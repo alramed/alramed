@@ -22,6 +22,11 @@ const fixtures=[
 ['Rankin modificada — mRS',null,Array.from({length:7},(_,i)=>[[i],i,'Grau '+i])],
 ['GAD-7',null,[[[0,0,0,0,0,0,0],0,'Mínimo'],[[3,2,0,0,0,0,0],5,'Leve'],[[3,3,3,1,0,0,0],10,'Moderado'],[[3,3,3,3,3,0,0],15,'Grave'],[[3,3,3,3,3,3,3],21,'Grave']]]
 ];
+fixtures.push(
+['SOFA-2 — soma por domínio',null,[[[0,0,0,0,0,0],0,'Total SOFA-2'],[[4,4,4,4,4,4],24,'Total SOFA-2']]],
+['Phoenix — soma por domínio',null,[[[0,0,0,0],0,'Total Phoenix'],[[1,1,0,0],2,'Total Phoenix'],[[3,6,2,2],13,'Total Phoenix']]],
+['SOFA original — soma por domínio',null,[[[0,0,0,0,0,0],0,'Total SOFA original'],[[4,4,4,4,4,4],24,'Total SOFA original']]],
+['RASS',null,[[[-5],-5,'Sedação'],[[-1],-1,'Sedação'],[[0],0,'Alerta e calmo'],[[4],4,'Agitação']]]);
 test('every published calculator has fixtures',async({page})=>{await page.goto('http://127.0.0.1:4173/');expect((await page.locator('#cards h3').allTextContents()).sort()).toEqual(fixtures.map(f=>f[0]).sort())});
 for(const [name,weights,cases] of fixtures)test('clinical regression: '+name,async({page})=>{await page.goto('http://127.0.0.1:4173/');await page.locator('#cards .card').filter({has:page.getByRole('heading',{name,exact:true})}).getByRole('button',{name:'Abrir calculadora'}).click();const fields=page.locator('#criteria '+(weights?'input':'select'));await expect(page.locator('#risk')).toHaveText('Avaliação incompleta');if(weights){expect((await fields.evaluateAll(es=>es.map(e=>Number(e.value))))).toEqual(weights)}else{await page.locator('#confirmed').check();await expect(page.locator('#risk')).toHaveText('Avaliação incompleta')}
 for(const [values,total,risk] of cases){await page.locator('#form button[type=reset]').click();await expect(page.locator('#risk')).toHaveText('Avaliação incompleta');if(weights){for(const i of values)await fields.nth(i).check()}else{await expect(fields).toHaveCount(values.length);for(let i=0;i<values.length;i++)await fields.nth(i).selectOption(String(values[i]))}await page.locator('#confirmed').check();await expect(page.locator('#score')).toHaveText(total.toLocaleString('pt-BR'));await expect(page.locator('#risk')).toHaveText(risk)}
