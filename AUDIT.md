@@ -91,3 +91,8 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - PHQ-9: alerta textual dinâmico para item 9 positivo mesmo antes de confirmação, conforme https://health.mil/-/media/Files/MHS/Policy-Files/SignedandDatedDHAAI602504DepressionSuicideRiskScreening.ashx#page=9 ; teste de regressão acrescentado. Tradução validada pendente.
 - STOP-Bang: fonte adaptada https://members.cpac-apcc.org/apps/REPIT/outils987/osascreen/indexen.html confirma combinações mas usa limites inclusivos diferentes; implementação não alterada até conferir original.
 - Sintaxe verificada, execução CI e deploy não confirmados. FINDRISC, Katz, Lawton e matriz individual pendentes.
+
+## 12ª rodada
+- STOP-Bang: classificação combinada conforme apêndice 1 CHEST https://www.stopbang.ca/publication/pdf/pubchest1.pdf#page=26 ; >40 cm preservado nesta versão. Página atual usa ≥40 cm; não misturar. Destaque da faixa por classificação, nove fixtures. Licenciamento e tradução pendentes.
+- Inventário AUDIT-MATRIX.md criado com 73 títulos e referências indicadas, sem atribuir validação a menções históricas.
+- CI da rodada 11 (47732246727) em andamento na consulta. Sintaxe conferida; testes novos não executados. FINDRISC, Katz, Lawton e demais pendências permanecem.
