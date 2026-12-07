@@ -9,7 +9,7 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | PERC — Exclusão de TEP | https://doi.org/10.1111/j.1538-7836.2008.02944.x | Pendente | Pendente |
 | qSOFA | https://doi.org/10.1001/jama.2016.0287 | Pendente | Pendente |
 | SIRS | https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026 | Pendente | Pendente |
-| Glasgow — GCS | https://www.glasgowcomascale.org/ | Pendente | Pendente |
+| Glasgow — GCS | https://www.glasgowcomascale.org/permissions/ | Clínica/pesquisa gratuitas com atribuição | Comercial não explícito |
 | CURB-65 | https://www.nice.org.uk/guidance/NG250/chapter/recommendations | Pendente | Pendente |
 | CHA₂DS₂-VA | https://doi.org/10.1093/eurheartj/ehae176 | Pendente | Pendente |
 | BISAP | https://doi.org/10.1136/gut.2008.152702 | Pendente | Pendente |
@@ -17,13 +17,13 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | RCRI — Lee | https://doi.org/10.1161/01.CIR.100.10.1043 | Pendente | Pendente |
 | ABCD² | https://www.nice.org.uk/guidance/ng128/chapter/recommendations | Pendente | Pendente |
 | sPESI | https://doi.org/10.1001/archinternmed.2010.199 | Pendente | Pendente |
-| NEWS2 — escala 1 | https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf | Pendente | Pendente |
+| NEWS2 — escala 1 | https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/ | Reprodução condicionada; congelar adaptação | Comercial digital não esclarecido |
 | Killip | https://pubmed.ncbi.nlm.nih.gov/6059183/ | Pendente | Pendente |
 | ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Pendente | Pendente |
 | Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Pendente | Pendente |
 | Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | Pendente | Pendente |
-| GAD-7 | https://doi.org/10.1001/archinte.166.10.1092 | Pendente | Pendente |
-| SOFA-2 — soma por domínio | https://doi.org/10.1001/jama.2025.20516 | Pendente | Pendente |
+| GAD-7 | https://manual.jointcommission.org/pub/BHCInstruments/RomInstr00054/instructions_PHQ.pdf | Manual declara domínio público; AIMS confirma uso clínico | Candidato prioritário; revisão final pendente |
+| SOFA-2 — soma por domínio | https://jamanetwork.com/journals/jama/fullarticle/2840822 | Artigo recuperado; licença exata não confirmada | Pendente |
 | Phoenix — soma por domínio | https://doi.org/10.1001/jama.2024.0179 | Pendente | Pendente |
 | SOFA original — soma por domínio | https://doi.org/10.1001/jama.2016.0287 | Pendente | Pendente |
 | RASS | https://doi.org/10.1164/rccm.2107138 | Pendente | Pendente |
@@ -31,7 +31,7 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | HAS-BLED | https://doi.org/10.1378/chest.10-0134 | Pendente | Pendente |
 | HEART | https://abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-117-01-0181/0066-782X-abc-117-01-0181-en.pdf#page=26 | Pendente | Pendente |
 | Westley | https://doi.org/10.1001/archpedi.1978.02120330044008 | Pendente | Pendente |
-| PHQ-9 | https://doi.org/10.1046/j.1525-1497.2001.016009606.x | Pendente | Pendente |
+| PHQ-9 | https://manual.jointcommission.org/pub/BHCInstruments/RomInstr00054/instructions_PHQ.pdf | Manual declara domínio público; termos Pfizer arquivados divergentes | Pendente de reconciliação |
 | 4Ts | https://doi.org/10.1182/blood-2012-07-443051 | Pendente | Pendente |
 | TIMI — SCA sem supra | https://doi.org/10.1001/jama.284.7.835 | Pendente | Pendente |
 | Geneva revisado | https://doi.org/10.7326/0003-4819-144-3-200602070-00004 | Pendente | Pendente |
@@ -77,3 +77,6 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Pendente | Pendente |
 ## Política rodada 36 — 2026-12-07
 MUST excluído do planejamento inicial, sem apagar código. Fonte oficial consultada: https://www.bapen.org.uk/wp-content/uploads/2025/11/must-user-categories-and-costs-v5.pdf (tabela 1, p.4), formulário oficial acima. FLACC e Bedside PEWS congelados por incerteza jurídica, não por restrição comprovada. Outros suspensos permanecem suspensos. Priorizar análise das 65 ativas; métodos matemáticos com implementação própria são candidatos, não liberados automaticamente. Nenhuma autorização solicitada. Não promover protótipos sem evidência científica e jurídica e revisão independente.
+
+## Rodada 37 — 2026-12-07
+Fontes efetivamente inspecionadas: RCP seção NEWS2 and copyright; Glasgow Permissions; manual PHQ/GAD p.8 https://manual.jointcommission.org/pub/BHCInstruments/RomInstr00054/instructions_PHQ.pdf; https://aims.uw.edu/accordions/faq/; termos Pfizer arquivados https://delaware.contentdm.oclc.org/digital/api/collection/p16397coll3/id/2517/download (vigência desconhecida); JAMA https://jamanetwork.com/journals/jama/fullarticle/2840822 (correção 29/01/2026; licença não confirmada; PMC CAPTCHA). Nenhuma liberação comercial definitiva. Não alterar lógica clínica. Congelar novos trabalhos de adaptação NEWS2 até esclarecimento; não confundir com retirada pública. Reconferir afirmações de rodadas anteriores sem evidência recuperável, inclusive valores MUST.
