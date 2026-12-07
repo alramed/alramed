@@ -1,0 +1,5 @@
+const {test,expect}=require('@playwright/test');
+const {heart}=require('../review/heart-candidate.cjs');
+const base={eligible:true,assay:'conventional',history:0,ecg:0,risk:0,age:44,troponin:0,limit:1,sameUnit:true};
+test('HEART candidate boundaries',()=>{for(const [troponin,t] of [[0,0],[.999,0],[1,0],[1.001,1],[2.999,1],[3,1],[3.001,2]])expect(heart({...base,troponin}).t).toBe(t);for(const [age,score] of [[44,0],[45,1],[64,1],[65,2]])expect(heart({...base,age}).score).toBe(score);for(const [history,ecg,risk,age,troponin,score,band] of [[0,0,0,44,0,0,'low'],[1,1,1,44,0,3,'low'],[1,1,1,44,3,4,'intermediate'],[2,2,2,44,0,6,'intermediate'],[2,2,2,44,3,7,'high'],[2,2,2,65,4,10,'high']]){const r=heart({...base,history,ecg,risk,age,troponin});expect(r.score).toBe(score);expect(r.band).toBe(band);}});
+test('HEART candidate rejects unsupported inputs',()=>{for(const patch of [{eligible:false},{assay:'hs'},{sameUnit:false},{limit:0},{limit:NaN},{troponin:-1},{troponin:Infinity},{troponin:'1'},{age:17},{history:3},{ecg:undefined},{risk:null}])expect(heart({...base,...patch}).status).toBe('blocked');});
