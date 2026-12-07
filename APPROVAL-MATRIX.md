@@ -102,3 +102,7 @@ Todos isolados do site público; nenhum aprovado. Referências alegadamente cons
 
 ## Rodada 66 — PRAM
 Resumos primários 2000/2008 conferidos (PMID 11113831, 18346499); faixa 2–17 confirmada em 2008. Tabelas CPS 2021 e CTS/CPS 2015 conferidas. Candidato experimental distingue tórax silencioso e exige revisão de assimetria. GINA 2026 e licença comercial não confirmadas. Sem aprovação médica ou integração pública.
+
+
+## Rodada 67 — Cockcroft-Gault
+Fórmula conferida com FDA e relato do autor; resumo PMID 1244564 conferido. NKF/NIDDK/SBN e revisão de peso conferidos. Candidato isolado com estabilidade e peso explicitamente revisados. Direitos, texto integral primário, CI e revisão médica pendentes. Não aprovado para dosagem automática.
