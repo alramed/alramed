@@ -1,0 +1,4 @@
+const {test,expect}=require('@playwright/test');
+const {cg}=require('../review/cg-candidate.cjs');
+const b={stable:true,weightReviewed:true,specialPopulationReviewed:true,age:68,sex:'male',weightType:'actual',weightKg:72,creatinine:1,unit:'mg/dL'};
+test('CG exact examples and screening',()=>{for(const [patch,value] of [[{},72],[{sex:'female'},61.2],[{creatinine:2},36],[{weightKg:36},36],[{age:92},48],[{age:18},122],[{weightType:'ideal'},72],[{weightType:'adjusted'},72],[{creatinine:.5},144]])expect(Math.abs(cg({...b,...patch}).clearance-value)<1e-10).toBe(true);for(const patch of [{age:17},{age:93},{age:68.5},{stable:false},{stable:undefined},{weightReviewed:false},{specialPopulationReviewed:false},{weightType:undefined},{weightKg:0},{weightKg:Infinity},{creatinine:0},{creatinine:NaN},{creatinine:'1'},{unit:'µmol/L'},{sex:undefined},{creatinine:Number.MIN_VALUE}])expect(cg({...b,...patch}).status).toBe('blocked');expect(cg(null).status).toBe('blocked');});
