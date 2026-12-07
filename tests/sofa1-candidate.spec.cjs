@@ -1,0 +1,4 @@
+const {test,expect}=require('@playwright/test');
+const {sofa}=require('../review/sofa1-candidate.cjs');
+const base={eligible:true,windowConfirmed:true,support:true,pf:400,platelets:150,gcs:15,liver:0,cardio:0,renal:0};
+test('SOFA-1 partial candidate boundaries',()=>{for(const [key,cases] of Object.entries({pf:[[99,4],[100,3],[199,3],[200,2],[299,2],[300,1],[399,1],[400,0]],platelets:[[19,4],[20,3],[49,3],[50,2],[99,2],[100,1],[149,1],[150,0]],gcs:[[3,4],[5,4],[6,3],[9,3],[10,2],[12,2],[13,1],[14,1],[15,0]]}))for(const [v,score] of cases)expect(sofa({...base,[key]:v}).score).toBe(score);expect(sofa({...base,pf:80,support:false}).score).toBe(2);expect(sofa({...base,pf:80,platelets:10,gcs:3,liver:4,cardio:4,renal:4}).score).toBe(24);for(const patch of [{eligible:false},{windowConfirmed:false},{support:undefined},{pf:0},{platelets:-1},{gcs:2},{gcs:16},{liver:5},{cardio:undefined},{renal:1.5}])expect(sofa({...base,...patch}).status).toBe('blocked');});
