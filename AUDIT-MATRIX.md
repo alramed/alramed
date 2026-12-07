@@ -40,10 +40,10 @@
 | 34 | Bishop — original | https://pubmed.ncbi.nlm.nih.gov/14199536/ | Interpretação contextual conferida NICE NG207; pesos originais pendentes |
 | 35 | Ottawa — joelho | https://doi.org/10.1016/S0196-0644(96)70002-5 | Critérios confrontados com fontes secundárias; estudo original e elegibilidade integral pendentes |
 | 36 | mMRC | https://goldcopd.org/ | Menção no histórico; reconciliar evidência |
-| 37 | Fisher modificada | https://doi.org/10.1227/01.NEU.0000218821.34014.1B | Revisão individual a confirmar |
+| 37 | Fisher modificada | https://doi.org/10.1227/01.NEU.0000218821.34014.1B | Grau 2 corrigido para HIV isolada; fronteira 1 mm pendente |
 | 38 | AIR — apendicite | https://doi.org/10.1007/s00268-021-06042-2 | Revisão individual a confirmar |
 | 39 | Katz — independência | https://doi.org/10.1001/jama.1963.03060120024016 | Estrutura 0–6 confrontada com UW–Madison; definições operacionais pendentes |
-| 40 | Hunt-Hess | https://doi.org/10.3171/jns.1968.28.1.0014 | Revisão individual a confirmar |
+| 40 | Hunt-Hess | https://doi.org/10.3171/jns.1968.28.1.0014 | Descritores confrontados com AAFP 2023; original integral pendente |
 | 41 | Ottawa — tornozelo | https://doi.org/10.1001/jama.1993.03500110063034 | Critérios confrontados com fontes secundárias; estudo original e elegibilidade integral pendentes |
 | 42 | Ottawa — mediopé | https://doi.org/10.1001/jama.1993.03500110063034 | Critérios confrontados com fontes secundárias; estudo original e elegibilidade integral pendentes |
 | 43 | Rockall — pré-endoscópico | https://doi.org/10.1136/gut.38.3.316 | Revisão individual a confirmar |
@@ -63,7 +63,7 @@
 | 57 | H₂FPEF | https://doi.org/10.1161/CIRCULATIONAHA.118.034646 | Revisão individual a confirmar |
 | 58 | FOUR Score | https://doi.org/10.1002/ana.20611 | Revisão individual a confirmar |
 | 59 | Pitt Bacteremia Score | https://pubmed.ncbi.nlm.nih.gov/?term=Pitt+bacteremia+score | Revisão individual a confirmar | **SUSPENSA — não publicada.**
-| 60 | ASA — estado físico | https://www.asahq.org/standards-and-practice-parameters/statement-on-asa-physical-status-classification-system | Revisão individual a confirmar |
+| 60 | ASA — estado físico | https://www.asahq.org/standards-and-practice-parameters/statement-on-asa-physical-status-classification-system | Referência ASA 2026 atualizada; definições confrontadas com adaptação UPenn; validação independente pendente |
 | 61 | ISTH — CIVD manifesta | https://doi.org/10.1016/j.jtha.2025.03.038 | Tabela 1 ISTH 2025 reconferida; pesos e limites concordantes; validação independente pendente | **SUSPENSA — não publicada.**
 | 62 | TIMI — STEMI | https://doi.org/10.1161/01.CIR.102.17.2031 | Revisão individual a confirmar |
 | 63 | GRACE — escore original | https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15 | Revisão individual a confirmar |
