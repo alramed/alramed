@@ -143,3 +143,9 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - Hunt-Hess: descritores concordantes com https://www.aafp.org/afp/2023/1000/nontraumatic-sah-ruptured-intracranial-aneurysm ; original integral não consultado.
 - ASA: publicação oficial 2026 https://doi.org/10.1097/ao9.0000000000000002 e adaptação da revisão 2025 https://mss.apps.dental.upenn.edu/medical-history/asa-classification/ ; referência e nota E atualizadas.
 - 67 ativas, 5 suspensas. Sintaxe conferida; CI e deploy pendentes. Validação independente pendente.
+
+## 20ª rodada — resolução parcial
+- PSI: tabela Merck adaptada de Fine 1997 confirma FC ≥125 = 10 e demais pesos da etapa II; classe I depende de algoritmo inicial. Original integral não consultado. https://www.merckmanuals.com/professional/multimedia/table/risk-stratification-for-community-acquired-pneumonia-the-pneumonia-severity-index
+- Child-Pugh: tabela MSD e NHS SPS confirmam limites e classes; ascite refinada. https://www.msdmanuals.com/professional/multimedia/table/child-turcotte-pugh-scoring-system ; https://sps.nhs.uk/articles/calculating-and-using-the-child-pugh-score/
+- mMRC: PCRS confirma descritores; CDISC declara domínio público https://www.cdisc.org/standards/foundational/qrs/modified-medical-research-council-dyspnea-scale ; UKRI exclui versões modificadas de sua autorização https://www.ukri.org/councils/mrc/facilities-and-resources/find-an-mrc-facility-or-resource/mrc-dyspnoea-scale/ . Tradução/licenciamento final pendentes.
+- FLACC: fontes específicas não recuperadas nesta consulta; sem alteração. 67 ativas; sintaxe verificada, CI/deploy e validação independente pendentes.
