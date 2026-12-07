@@ -3,11 +3,11 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 
 | Instrumento | Referência cadastrada (não verificada) | Licença | Uso comercial |
 |---|---|---|---|
-| Wells — TEP | https://www.nice.org.uk/guidance/ng158/chapter/recommendations | Pendente | Pendente |
-| Wells — TVP | https://www.nice.org.uk/guidance/ng158/chapter/recommendations | Pendente | Pendente |
+| Wells — TEP | https://www.nice.org.uk/guidance/ng158/chapter/recommendations | Método próprio candidato; direitos específicos pendentes | Não liberado |
+| Wells — TVP | https://www.nice.org.uk/guidance/ng158/chapter/recommendations | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | PRAM — Asma pediátrica | https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=219 | Pendente | Pendente |
-| PERC — Exclusão de TEP | https://doi.org/10.1111/j.1538-7836.2008.02944.x | Pendente | Pendente |
-| qSOFA | https://doi.org/10.1001/jama.2016.0287 | Pendente | Pendente |
+| PERC — Exclusão de TEP | https://doi.org/10.1111/j.1538-7836.2008.02944.x | Método próprio candidato; direitos específicos pendentes | Não liberado |
+| qSOFA | https://doi.org/10.1001/jama.2016.0287 | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | SIRS | https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026 | Pendente | Pendente |
 | Glasgow — GCS | https://www.glasgowcomascale.org/permissions/ | Clínica/pesquisa gratuitas com atribuição | Comercial não explícito |
 | CURB-65 | https://www.nice.org.uk/guidance/NG250/chapter/recommendations | Pendente | Pendente |
@@ -27,7 +27,7 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | Phoenix — soma por domínio | https://doi.org/10.1001/jama.2024.0179 | Pendente | Pendente |
 | SOFA original — soma por domínio | https://doi.org/10.1001/jama.2016.0287 | Pendente | Pendente |
 | RASS | https://doi.org/10.1164/rccm.2107138 | Pendente | Pendente |
-| YEARS | https://doi.org/10.1016/S0140-6736(17)30885-1 | Pendente | Pendente |
+| YEARS | https://doi.org/10.1016/S0140-6736(17)30885-1 | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | HAS-BLED | https://doi.org/10.1378/chest.10-0134 | Pendente | Pendente |
 | HEART | https://abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-117-01-0181/0066-782X-abc-117-01-0181-en.pdf#page=26 | Pendente | Pendente |
 | Westley | https://doi.org/10.1001/archpedi.1978.02120330044008 | Pendente | Pendente |
@@ -45,9 +45,9 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | Ottawa — tornozelo | https://doi.org/10.1001/jama.1993.03500110063034 | Pendente | Pendente |
 | Ottawa — mediopé | https://doi.org/10.1001/jama.1993.03500110063034 | Pendente | Pendente |
 | Rockall — pré-endoscópico | https://doi.org/10.1136/gut.38.3.316 | Pendente | Pendente |
-| CKD-EPI 2021 — creatinina | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Pendente | Pendente |
-| CKD-EPI 2021 — creatinina e cistatina C | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Pendente | Pendente |
-| Cockcroft-Gault | https://doi.org/10.1159/000180580 | Pendente | Pendente |
+| CKD-EPI 2021 — creatinina | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Método próprio candidato; direitos específicos pendentes | Não liberado |
+| CKD-EPI 2021 — creatinina e cistatina C | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Método próprio candidato; direitos específicos pendentes | Não liberado |
+| Cockcroft-Gault | https://doi.org/10.1159/000180580 | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | Glasgow-Blatchford | https://doi.org/10.1016/S0140-6736(00)02816-6 | Pendente | Pendente |
 | MEWS — original | https://doi.org/10.1093/qjmed/94.10.521 | Pendente | Pendente |
 | KDIGO — categoria de albuminúria | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Pendente | Pendente |
@@ -63,9 +63,9 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | TIMI — STEMI | https://doi.org/10.1161/01.CIR.102.17.2031 | Pendente | Pendente |
 | GRACE — escore original | https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15 | Pendente | Pendente |
 | PESI | https://pmc.ncbi.nlm.nih.gov/articles/PMC2718410/ | Pendente | Pendente |
-| PSI — etapa por pontos (II–V) | https://doi.org/10.1056/NEJM199701233360402 | Pendente | Pendente |
-| Índice de choque | https://doi.org/10.2147/OAEM.S178358 | Pendente | Pendente |
-| MELD 3.0 — adultos | https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf#page=183 | Pendente | Pendente |
+| PSI — etapa por pontos (II–V) | https://doi.org/10.1056/NEJM199701233360402 | Método próprio candidato; direitos específicos pendentes | Não liberado |
+| Índice de choque | https://doi.org/10.2147/OAEM.S178358 | Método próprio candidato; direitos específicos pendentes | Não liberado |
+| MELD 3.0 — adultos | https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf#page=183 | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | Lawton–Brody — AIVD (0–8) | https://hign.org/consultgeri/try-this-series/lawton-instrumental-activities-daily-living-iadl-scale | Pendente | Pendente |
 | Robson — classificação obstétrica | https://www.who.int/publications/i/item/9789241513197 | Pendente | Pendente |
 | FLACC | https://pubmed.ncbi.nlm.nih.gov/9220806/ | Pendente | Pendente |
@@ -80,3 +80,6 @@ MUST excluído do planejamento inicial, sem apagar código. Fonte oficial consul
 
 ## Rodada 37 — 2026-12-07
 Fontes efetivamente inspecionadas: RCP seção NEWS2 and copyright; Glasgow Permissions; manual PHQ/GAD p.8 https://manual.jointcommission.org/pub/BHCInstruments/RomInstr00054/instructions_PHQ.pdf; https://aims.uw.edu/accordions/faq/; termos Pfizer arquivados https://delaware.contentdm.oclc.org/digital/api/collection/p16397coll3/id/2517/download (vigência desconhecida); JAMA https://jamanetwork.com/journals/jama/fullarticle/2840822 (correção 29/01/2026; licença não confirmada; PMC CAPTCHA). Nenhuma liberação comercial definitiva. Não alterar lógica clínica. Congelar novos trabalhos de adaptação NEWS2 até esclarecimento; não confundir com retirada pública. Reconferir afirmações de rodadas anteriores sem evidência recuperável, inclusive valores MUST.
+
+## Rodada 38
+Onze entradas (dez famílias se Wells agrupado): triagem jurídica preliminar de métodos e equações, não confirmação de licença. Fonte científica efetivamente recuperada: https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults (equações CKD-EPI 2021, creatinina e combinada). Não contém autorização comercial específica no trecho recuperado. Demais fontes e direitos não confirmados. Art. 8 da Lei 9610/98 é fundamento preliminar para método próprio, não autorização para reprodução de textos, tabelas ou marcas. Sem alteração clínica ou publicação.
