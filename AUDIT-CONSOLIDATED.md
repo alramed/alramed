@@ -1,6 +1,6 @@
 # Consolidação — rodada 23
 
-Inventário extraído do código: 66 ativas, 6 suspensas. Referências abaixo são as indicadas no código, não comprovação de consulta. Nenhuma ferramenta declarada validada. Revisões históricas precisam de evidência reproduzível.
+Inventário extraído do código: 65 ativas, 7 suspensas. Referências abaixo são as indicadas no código, não comprovação de consulta. Nenhuma ferramenta declarada validada. Revisões históricas precisam de evidência reproduzível.
 
 | Ferramenta | Estado | Referência atual | Próxima ação prioritária |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Inventário extraído do código: 66 ativas, 6 suspensas. Referências abaixo s�
 | KDIGO — categoria de albuminúria | Ativa | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Revisão documental independente pendente |
 | KDIGO — categoria de TFG | Ativa | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Revisão documental independente pendente |
 | FINDRISC | Ativa | https://www.gov.br/saude/pt-br/assuntos/pcdt/d/diabete-melito-tipo-2.pdf/@@download/file | Investigar direitos |
-| MUST | Ativa | https://www.bapen.org.uk/must-and-self-screening/must-calculator/ | Prioridade jurídica: autorização BAPEN |
+| MUST | Suspensa | https://www.bapen.org.uk/must-and-self-screening/must-calculator/ | Prioridade jurídica: autorização BAPEN |
 | Centor — original | Ativa | https://doi.org/10.1177/0272989X8100100304 | Revisão documental independente pendente |
 | McIsaac | Ativa | https://pubmed.ncbi.nlm.nih.gov/9484451/ | Revisão documental independente pendente |
 | AIMS65 | Ativa | https://doi.org/10.1016/j.gie.2011.06.033 | Revisão documental independente pendente |
@@ -82,3 +82,6 @@ BAPEN exige autorização de reprodução; tabela de preços inclui aplicativos 
 
 ## Limitações
 CI da versão anterior em andamento na consulta; não confirmada publicação. Não houve alterações clínicas nesta rodada. Validação médica e autorização comercial independentes pendentes.
+
+## Rodada 24
+MUST suspenso por autorização do usuário; 65 ativas e 7 suspensas. NEWS2: RCP permite reprodução condicionada a atribuição, ausência de modificação, gráficos em cores e aviso de tradução; versão parcial não tem conformidade confirmada. Fonte consultada: https://rcpwebstag.rcp.ac.uk/resources/national-early-warning-score-news-2/ . Demais licenças pendentes. Auditoria estrutural de 55 ferramentas genéricas: totais alcançáveis sem faixa inferior ausente: nenhuma lacuna detectada. Não comprova pesos clínicos. CI/deploy pendentes.
