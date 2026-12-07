@@ -20,7 +20,7 @@
 | 14 | sPESI | https://doi.org/10.1001/archinternmed.2010.199 | Menção no histórico; reconciliar evidência |
 | 15 | NEWS2 — escala 1 | https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf | Revisão individual a confirmar |
 | 16 | Killip | https://pubmed.ncbi.nlm.nih.gov/6059183/ | Menção no histórico; reconciliar evidência |
-| 17 | ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Revisão individual a confirmar |
+| 17 | ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Critérios e pesos confrontados com Hemphill 2001 e ENLS 6.0; revisão independente pendente |
 | 18 | FLACC | https://pubmed.ncbi.nlm.nih.gov/9220806/ | Revisão individual a confirmar |
 | 19 | Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Menção no histórico; reconciliar evidência |
 | 20 | Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | Revisão individual a confirmar |
@@ -75,4 +75,4 @@
 | 69 | MELD 3.0 — adultos | https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf#page=183 | Revisão individual a confirmar |
 | 70 | Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Revisão individual a confirmar |
 | 71 | Lawton–Brody — AIVD (0–8) | https://hign.org/consultgeri/try-this-series/lawton-instrumental-activities-daily-living-iadl-scale | Revisão individual a confirmar |
-| 72 | Robson — classificação obstétrica | https://www.who.int/publications/i/item/9789241513197 | Revisão individual a confirmar |
+| 72 | Robson — classificação obstétrica | https://www.who.int/publications/i/item/9789241513197 | Grupos e subdivisões confrontados com OMS 2017 tabela 3 e figura 2; revisão independente pendente |
