@@ -15,11 +15,11 @@
 | 9 | CHA₂DS₂-VA | https://doi.org/10.1093/eurheartj/ehae176 | Revisão individual a confirmar |
 | 10 | BISAP | https://doi.org/10.1136/gut.2008.152702 | Menção no histórico; reconciliar evidência |
 | 11 | Alvarado | https://doi.org/10.1016/S0196-0644(86)80993-3 | Menção no histórico; reconciliar evidência |
-| 12 | RCRI — Lee | https://doi.org/10.1161/01.CIR.100.10.1043 | Revisão individual a confirmar |
+| 12 | RCRI — Lee | https://doi.org/10.1161/01.CIR.100.10.1043 | SBC 2024 tabelas 4–5 conferidas; divergência creatinina AHA/ACC registrada |
 | 13 | ABCD² | https://www.nice.org.uk/guidance/ng128 | Revisão individual a confirmar |
 | 14 | sPESI | https://doi.org/10.1001/archinternmed.2010.199 | Menção no histórico; reconciliar evidência |
 | 15 | NEWS2 — escala 1 | https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf | Revisão individual a confirmar |
-| 16 | Killip | https://pubmed.ncbi.nlm.nih.gov/6059183/ | Menção no histórico; reconciliar evidência |
+| 16 | Killip | https://pubmed.ncbi.nlm.nih.gov/6059183/ | Descritores confrontados com JCS 2018 tabela 3 e ESC 2005; original integral pendente |
 | 17 | ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Critérios e pesos confrontados com Hemphill 2001 e ENLS 6.0; revisão independente pendente |
 | 18 | FLACC | https://pubmed.ncbi.nlm.nih.gov/9220806/ | Revisão individual a confirmar |
 | 19 | Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Menção no histórico; reconciliar evidência |
@@ -71,7 +71,7 @@
 | 65 | PSI — etapa por pontos (II–V) | https://doi.org/10.1056/NEJM199701233360402 | Revisão individual a confirmar |
 | 66 | NIHSS — itens pontuáveis | https://www.ninds.nih.gov/sites/default/files/documents/NIH_Stroke_Scale_508C_0.pdf | Revisão individual a confirmar |
 | 67 | Bedside PEWS — por subscores | https://doi.org/10.1186/cc10337 | Quatro domínios diretos conferidos em PMC3077313; três manuais; licença/patente pendente |
-| 68 | Índice de choque | https://doi.org/10.5811/westjem.2019.3.40665 | Revisão individual a confirmar |
+| 68 | Índice de choque | https://doi.org/10.5811/westjem.2019.3.40665 | Fórmula e interpretação conferidas Koch 2019; DOI corrigido |
 | 69 | MELD 3.0 — adultos | https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf#page=183 | Revisão individual a confirmar |
 | 70 | Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Tabela 2 JAMA 2024 reconferida; seleção manual e divergência R pendentes |
 | 71 | Lawton–Brody — AIVD (0–8) | https://hign.org/consultgeri/try-this-series/lawton-instrumental-activities-daily-living-iadl-scale | Revisão individual a confirmar |
