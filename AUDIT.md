@@ -65,3 +65,9 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - Glasgow-Blatchford: comparação parcial com tabela 5 https://pmc.ncbi.nlm.nih.gov/articles/PMC4753192/ ; conversões de ureia/BUN explicitadas; limites exatos e recomendação de alta pendentes de fonte primária/diretriz.
 - Alvarado: tabela WSES https://pmc.ncbi.nlm.nih.gov/articles/PMC8467193/ apresenta inconsistência interna na descompressão (2 pontos mas total declarado 10); não alterado até conferir original. AIR, BISAP, Child-Pugh, Killip e índice de choque inspecionados, conferência específica pendente.
 - Sintaxe JS conferida; CI/deploy e validação independente pendentes.
+
+## Oitava rodada
+- AIR: tabela 1 e proposta de revisão de 2021 https://doi.org/10.1007/s00268-021-06042-2 ; pesos concordantes, faixas 0–3/4–8/9–12 implementadas; intervalos decimais contíguos e fixtures 0,3,4,8,9,12. Não confundir com corte original ≥5. Revisão independente pendente.
+- CURB-65: NICE NG250 quadro 2 https://www.nice.org.uk/guidance/NG250/chapter/recommendations ; pesos e cortes concordantes; definição de confusão, contexto hospitalar e conversão BUN explicitados.
+- Westley: fonte paramédica consultada apresenta adaptação diferente, insuficiente para validar versão original; não alterado. BISAP, Child-Pugh, Killip, índice de choque, Centor, McIsaac, MEWS e mMRC inspecionados sem confronto bibliográfico conclusivo; PSI pendente.
+- Sintaxe JS e fixtures conferidas estaticamente; execução CI e deploy não confirmados. Sem validação clínica independente.
