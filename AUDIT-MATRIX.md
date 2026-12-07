@@ -76,3 +76,6 @@
 | 70 | Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Tabela 2 JAMA 2024 reconferida; seleção manual e divergência R pendentes | **SUSPENSA — não publicada.**
 | 71 | Lawton–Brody — AIVD (0–8) | https://hign.org/consultgeri/try-this-series/lawton-instrumental-activities-daily-living-iadl-scale | Revisão individual a confirmar |
 | 72 | Robson — classificação obstétrica | https://www.who.int/publications/i/item/9789241513197 | Grupos e subdivisões confrontados com OMS 2017 tabela 3 e figura 2; revisão independente pendente |
+
+### Rodada 22
+KDIGO: divergência interna confirmada, mantida nomenclatura S126. MEWS: FC ≤40 corrigida, adaptação identificada. Westley: faixas mantidas com fonte de 2023. Revisão independente pendente.
