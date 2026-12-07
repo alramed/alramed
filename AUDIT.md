@@ -149,3 +149,6 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - Child-Pugh: tabela MSD e NHS SPS confirmam limites e classes; ascite refinada. https://www.msdmanuals.com/professional/multimedia/table/child-turcotte-pugh-scoring-system ; https://sps.nhs.uk/articles/calculating-and-using-the-child-pugh-score/
 - mMRC: PCRS confirma descritores; CDISC declara domínio público https://www.cdisc.org/standards/foundational/qrs/modified-medical-research-council-dyspnea-scale ; UKRI exclui versões modificadas de sua autorização https://www.ukri.org/councils/mrc/facilities-and-resources/find-an-mrc-facility-or-resource/mrc-dyspnoea-scale/ . Tradução/licenciamento final pendentes.
 - FLACC: fontes específicas não recuperadas nesta consulta; sem alteração. 67 ativas; sintaxe verificada, CI/deploy e validação independente pendentes.
+
+## Suspensão preventiva FLACC
+Por autorização do usuário, FLACC removida do catálogo ativo até esclarecimento e obtenção de licença aplicável. Definição e fixtures preservadas. 66 ativas, 6 suspensas. Sintaxe e contagem verificadas; CI e deploy pendentes.
