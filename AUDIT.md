@@ -96,3 +96,9 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - STOP-Bang: classificação combinada conforme apêndice 1 CHEST https://www.stopbang.ca/publication/pdf/pubchest1.pdf#page=26 ; >40 cm preservado nesta versão. Página atual usa ≥40 cm; não misturar. Destaque da faixa por classificação, nove fixtures. Licenciamento e tradução pendentes.
 - Inventário AUDIT-MATRIX.md criado com 73 títulos e referências indicadas, sem atribuir validação a menções históricas.
 - CI da rodada 11 (47732246727) em andamento na consulta. Sintaxe conferida; testes novos não executados. FINDRISC, Katz, Lawton e demais pendências permanecem.
+
+## 13ª rodada
+- FINDRISC: faixas conferidas com PCDT DM2 2026, p. 4 https://www.gov.br/saude/pt-br/assuntos/pcdt/d/diabete-melito-tipo-2.pdf/@@download/file ; implementadas 0–6, 7–11, 12–14, 15–20, 21–26. Dez fixtures. Estudo brasileiro https://pmc.ncbi.nlm.nih.gov/articles/PMC9671235/ apresenta sobreposição em 7 no texto; adotado PCDT. Pesos e tradução integral pendentes.
+- ABCD2: NICE NG128 1.1.5–1.1.6 https://www.nice.org.uk/guidance/ng128/chapter/recommendations ; reforçada restrição de uso e encaminhamento imediato. Pesos não confrontados nesta rodada.
+- Fisher modificada: expandida sigla HIV para hemorragia intraventricular, sem alteração de pesos; fonte original pendente.
+- Katz, Lawton, ICH, Rankin, Hunt-Hess, Bishop e Robson inspecionados; confronto bibliográfico pendente. Sintaxe verificada, CI e publicação não confirmados.
