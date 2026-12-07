@@ -134,3 +134,6 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - Killip: JCS 2018 tabela 3 https://doi.org/10.1253/circj.CJ-19-0133 e ESC 2005 https://doi.org/10.1093/eurheartj/ehi044 ; descritores refinados sem mudar classes.
 - Índice de choque: revisão Koch 2019 https://pmc.ncbi.nlm.nih.gov/articles/PMC6698590/ confirma FC/PAS e faixa habitual 0,5–0,7; DOI e periódico corrigidos.
 - ASA inspecionada; fonte oficial não recuperada nesta rodada. Sem alteração. Sintaxe e total 72 verificados; CI, publicação e validação independente pendentes.
+
+## Suspensão preventiva autorizada pelo usuário
+67 ferramentas ativas; cinco definições preservadas, removidas do catálogo público: Bedside PEWS — por subscores; Phoenix — critérios por parâmetro; ISTH — CIVD manifesta; NIHSS — itens pontuáveis; Pitt Bacteremia Score. Reativação condicionada à resolução documentada das pendências científicas/licenciamento e revisão independente. Fixtures preservadas, testes de catálogo ajustados; teste Phoenix suspenso explicitamente. CI e deploy pendentes.
