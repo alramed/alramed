@@ -57,3 +57,11 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - YEARS: três critérios e limiares FEU concordantes com AHA/ACC 2026 DOI 10.1016/j.jacc.2025.11.005; apenas contador de critérios, aviso explícito.
 - H2FPEF: pesos concordantes com revisão https://pmc.ncbi.nlm.nih.gov/articles/PMC10814482/ ; fonte primária ainda requer conferência integral.
 - Killip e índice de choque: inspeção de código, confronto bibliográfico pendente. Sintaxe JS verificada, CI/deploy não confirmados. Nenhuma validação independente.
+
+## Sétima rodada
+- MELD 3.0 adultos: fórmula, limites, diálise e arredondamento concordantes com OPTN 9.1.D vigente 01/10/2026 https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf#page=183 e estudo https://pmc.ncbi.nlm.nih.gov/articles/PMC8608337/ .
+- AIMS65: cinco critérios concordantes com estudo original https://pubmed.ncbi.nlm.nih.gov/21907980/ (idade >65).
+- Rockall completo e pré-endoscópico: pesos e intervalos concordantes com tabela 2 https://pmc.ncbi.nlm.nih.gov/articles/PMC9750535/ ; descritor de comorbidade refinado. Fonte original ainda requer confronto integral.
+- Glasgow-Blatchford: comparação parcial com tabela 5 https://pmc.ncbi.nlm.nih.gov/articles/PMC4753192/ ; conversões de ureia/BUN explicitadas; limites exatos e recomendação de alta pendentes de fonte primária/diretriz.
+- Alvarado: tabela WSES https://pmc.ncbi.nlm.nih.gov/articles/PMC8467193/ apresenta inconsistência interna na descompressão (2 pontos mas total declarado 10); não alterado até conferir original. AIR, BISAP, Child-Pugh, Killip e índice de choque inspecionados, conferência específica pendente.
+- Sintaxe JS conferida; CI/deploy e validação independente pendentes.
