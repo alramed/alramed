@@ -98,3 +98,7 @@ Bloquear liberação assistencial/comercial se qualquer requisito estiver penden
 | SOFA original | Seis domínios com bloqueios | Sedação, suporte, janela, limites e vasopressores |
 
 Todos isolados do site público; nenhum aprovado. Referências alegadamente consultadas em rodadas anteriores sem conteúdo recuperável devem ser reconferidas; não constituem evidência verificada. CI 47832063640 ainda em andamento na consulta. Direitos e revisão médica pendentes para todos.
+
+
+## Rodada 66 — PRAM
+Resumos primários 2000/2008 conferidos (PMID 11113831, 18346499); faixa 2–17 confirmada em 2008. Tabelas CPS 2021 e CTS/CPS 2015 conferidas. Candidato experimental distingue tórax silencioso e exige revisão de assimetria. GINA 2026 e licença comercial não confirmadas. Sem aprovação médica ou integração pública.
