@@ -1,4 +1,4 @@
-// Experimental PRAM; CPS 2021 table 1 weights; age and room-air gates inherited from catalog.
+// Experimental PRAM; CPS 2021 table 1 weights; age supported by Ducharme 2008; room-air gate conservative.
 function pram(x={}){
  if(!x||typeof x!=='object')return {status:'blocked'};
  if(x.danger===true)return {status:'urgent-assessment'};
@@ -7,4 +7,13 @@ function pram(x={}){
  const score=parts.reduce((a,b)=>a+b,0);
  return {status:'calculated',score,parts,band:score<=3?'mild':score<=7?'moderate':'severe'};
 }
-module.exports={pram};
+// Explicitly distinguish silent chest from ordinary absent wheeze.
+function assessedPram(x={}){
+ if(!x||typeof x!=='object')return {status:'blocked'};
+ if(x.danger===true||x.wheezeFinding==='silent-chest')return {status:'urgent-assessment'};
+ const findings={absent:0,expiratory:1,inspiratory:2,audible:3};
+ if(!Object.hasOwn(findings,x.wheezeFinding)||x.asymmetryReviewed!==true)return {status:'blocked'};
+ if(x.air===3&&x.wheezeFinding==='absent')return {status:'review-required'};
+ return pram({...x,wheeze:findings[x.wheezeFinding]});
+}
+module.exports={pram,assessedPram};
