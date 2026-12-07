@@ -161,3 +161,6 @@ KDIGO 2024 PDF páginas 11 e 82 https://kdigo.org/wp-content/uploads/2024/03/KDI
 
 ## Rodada 24
 MUST suspenso por autorização do usuário; 65 ativas e 7 suspensas. NEWS2: RCP permite reprodução condicionada a atribuição, ausência de modificação, gráficos em cores e aviso de tradução; versão parcial não tem conformidade confirmada. Fonte consultada: https://rcpwebstag.rcp.ac.uk/resources/national-early-warning-score-news-2/ . Demais licenças pendentes. Auditoria estrutural de 55 ferramentas genéricas: totais alcançáveis sem faixa inferior ausente: nenhuma lacuna detectada. Não comprova pesos clínicos. CI/deploy pendentes.
+
+## Rodada 25
+YEARS: resumo original de 2017 e validação externa consultados; limiares estritos confirmados. Proposta e testes em memória em YEARS-REVIEW.md. Não integrada ao catálogo. PSI e licenciamento pendentes de consulta específica. 65 ativas, sem mudança clínica.
