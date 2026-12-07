@@ -14,3 +14,5 @@ Catálogo de 72 ferramentas com fixtures automatizadas; estas não são casos cl
 
 ## Catálogo atual
 67 ferramentas ativas e 5 suspensas preventivamente. A aprovação de testes desta versão ainda não foi confirmada.
+
+Atualização: 66 ferramentas ativas e 6 suspensas, incluindo FLACC. CI pendente.
