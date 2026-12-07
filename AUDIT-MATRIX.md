@@ -1,6 +1,6 @@
 # Inventário individual — ALRAMED
 
-72 ferramentas inventariadas: 66 ativas e 6 suspensas. Registro conservador: menção histórica não comprova conferência independente. Todas pendentes de validação médica e verificação de CI da versão atual.
+72 ferramentas inventariadas: 65 ativas e 7 suspensas. Registro conservador: menção histórica não comprova conferência independente. Todas pendentes de validação médica e verificação de CI da versão atual.
 
 | Nº | Ferramenta | Referência indicada no código | Situação documental |
 |---:|---|---|---|
@@ -55,7 +55,7 @@
 | 49 | KDIGO — categoria de albuminúria | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Revisão individual a confirmar |
 | 50 | KDIGO — categoria de TFG | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Revisão individual a confirmar |
 | 51 | FINDRISC | https://doi.org/10.2337/diacare.26.3.725 | Menção no histórico; reconciliar evidência |
-| 52 | MUST | https://www.bapen.org.uk/must-and-self-screening/must-calculator/ | Menção no histórico; reconciliar evidência |
+| 52 | MUST | https://www.bapen.org.uk/must-and-self-screening/must-calculator/ | Menção no histórico; reconciliar evidência | **SUSPENSA**
 | 53 | Centor — original | https://doi.org/10.1177/0272989X8100100304 | Revisão individual a confirmar |
 | 54 | McIsaac | https://pubmed.ncbi.nlm.nih.gov/9484451/ | Menção no histórico; reconciliar evidência |
 | 55 | AIMS65 | https://doi.org/10.1016/j.gie.2011.06.033 | Menção no histórico; reconciliar evidência |
@@ -79,3 +79,6 @@
 
 ### Rodada 22
 KDIGO: divergência interna confirmada, mantida nomenclatura S126. MEWS: FC ≤40 corrigida, adaptação identificada. Westley: faixas mantidas com fonte de 2023. Revisão independente pendente.
+
+## Rodada 24
+MUST suspenso por autorização do usuário; 65 ativas e 7 suspensas. NEWS2: RCP permite reprodução condicionada a atribuição, ausência de modificação, gráficos em cores e aviso de tradução; versão parcial não tem conformidade confirmada. Fonte consultada: https://rcpwebstag.rcp.ac.uk/resources/national-early-warning-score-news-2/ . Demais licenças pendentes. Auditoria estrutural de 55 ferramentas genéricas: totais alcançáveis sem faixa inferior ausente: nenhuma lacuna detectada. Não comprova pesos clínicos. CI/deploy pendentes.
