@@ -37,12 +37,12 @@
 | 31 | 4Ts | https://doi.org/10.1182/blood-2012-07-443051 | Menção no histórico; reconciliar evidência |
 | 32 | TIMI — SCA sem supra | https://doi.org/10.1001/jama.284.7.835 | Revisão individual a confirmar |
 | 33 | Geneva revisado | https://doi.org/10.7326/0003-4819-144-3-200602070-00004 | Menção no histórico; reconciliar evidência |
-| 34 | Bishop — original | https://pubmed.ncbi.nlm.nih.gov/14199536/ | Revisão individual a confirmar |
+| 34 | Bishop — original | https://pubmed.ncbi.nlm.nih.gov/14199536/ | Interpretação contextual conferida NICE NG207; pesos originais pendentes |
 | 35 | Ottawa — joelho | https://doi.org/10.1016/S0196-0644(96)70002-5 | Critérios confrontados com fontes secundárias; estudo original e elegibilidade integral pendentes |
 | 36 | mMRC | https://goldcopd.org/ | Menção no histórico; reconciliar evidência |
 | 37 | Fisher modificada | https://doi.org/10.1227/01.NEU.0000218821.34014.1B | Revisão individual a confirmar |
 | 38 | AIR — apendicite | https://doi.org/10.1007/s00268-021-06042-2 | Revisão individual a confirmar |
-| 39 | Katz — independência | https://doi.org/10.1001/jama.1963.03060120024016 | Revisão individual a confirmar |
+| 39 | Katz — independência | https://doi.org/10.1001/jama.1963.03060120024016 | Estrutura 0–6 confrontada com UW–Madison; definições operacionais pendentes |
 | 40 | Hunt-Hess | https://doi.org/10.3171/jns.1968.28.1.0014 | Revisão individual a confirmar |
 | 41 | Ottawa — tornozelo | https://doi.org/10.1001/jama.1993.03500110063034 | Critérios confrontados com fontes secundárias; estudo original e elegibilidade integral pendentes |
 | 42 | Ottawa — mediopé | https://doi.org/10.1001/jama.1993.03500110063034 | Critérios confrontados com fontes secundárias; estudo original e elegibilidade integral pendentes |
