@@ -71,3 +71,10 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - CURB-65: NICE NG250 quadro 2 https://www.nice.org.uk/guidance/NG250/chapter/recommendations ; pesos e cortes concordantes; definição de confusão, contexto hospitalar e conversão BUN explicitados.
 - Westley: fonte paramédica consultada apresenta adaptação diferente, insuficiente para validar versão original; não alterado. BISAP, Child-Pugh, Killip, índice de choque, Centor, McIsaac, MEWS e mMRC inspecionados sem confronto bibliográfico conclusivo; PSI pendente.
 - Sintaxe JS e fixtures conferidas estaticamente; execução CI e deploy não confirmados. Sem validação clínica independente.
+
+## Nona rodada
+- BISAP: cinco pesos e critérios conferidos com Wu 2008 https://gut.bmj.com/content/57/12/1698.short e https://impact.chp.gov.hk/calculator_8_1.php ; conversão BUN/ureia e janela de 24h explicitadas.
+- Centor/McIsaac: IDSA 2025 DOI 10.1093/cid/ciaf668 tabela 3 usa ≥38°C e edema ou exsudato; página IDSA usa >38°C. Mantidos descritores históricos, divergência documentada e indicação de testagem esclarecida.
+- Westley: pesos concordantes com anexo 11 MOHAP; faixas variam entre protocolos, mantidas provisoriamente. https://www.ncbi.nlm.nih.gov/books/NBK431070/table/article-20142.table2/ apresenta >12, deixando 12 sem classificação; não adotar sem revisão.
+- MEWS: tabela adaptada https://pmc.ncbi.nlm.nih.gov/articles/PMC4795640/ contém lacunas de fronteira; conferir original antes de alterar. Child-Pugh, Killip, choque, PSI e mMRC continuam pendentes.
+- Sintaxe JS conferida; validação independente pendente.
