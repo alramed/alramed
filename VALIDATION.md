@@ -10,4 +10,4 @@ npm install; npx playwright install; npm test. CI em Actions > ALRAMED Quality. 
 - Avaliação regulatória brasileira e finalidade pretendida documentadas.
 - Mudanças clínicas exigem revisão e regressão antes da publicação assistencial.
 ## Lacunas
-Cobertura clínica inicial PRAM e qSOFA; demais instrumentos exigem fixtures independentes. A CI não bloqueia publicação GitHub Pages automaticamente: configurar proteção de branch e fluxo de deploy após testes. Não usar dados identificáveis de pacientes nos testes. Não retirar aviso beta até aprovação formal.
+Catálogo de 73 ferramentas com fixtures automatizadas; estas não são casos clínicos independentes. O workflow de Pages depende do sucesso dos testes em três navegadores. Proteção de branch e concorrência ainda precisam de verificação. A aprovação assistencial permanece bloqueada até revisão clínica independente, revisão de versões parciais, política de expiração offline e avaliação regulatória. Não usar dados identificáveis de pacientes nos testes. Não retirar aviso beta até aprovação formal.
