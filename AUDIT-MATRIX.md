@@ -25,8 +25,8 @@
 | 19 | Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Menção no histórico; reconciliar evidência |
 | 20 | Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | Descritores confrontados com NINDS CDE; revisão independente pendente |
 | 21 | GAD-7 | https://doi.org/10.1001/archinte.166.10.1092 | Menção no histórico; reconciliar evidência |
-| 22 | SOFA-2 — soma por domínio | https://doi.org/10.1001/jama.2025.20516 | Revisão individual a confirmar |
-| 23 | Phoenix — soma por domínio | https://doi.org/10.1001/jama.2024.0179 | Revisão individual a confirmar |
+| 22 | SOFA-2 — soma por domínio | https://doi.org/10.1001/jama.2025.20516 | Estrutura 0–24 conferida JAMA 2025; somador parcial |
+| 23 | Phoenix — soma por domínio | https://doi.org/10.1001/jama.2024.0179 | Estrutura e limites por domínio conferidos JAMA 2024; somador parcial |
 | 24 | SOFA original — soma por domínio | https://doi.org/10.1001/jama.2016.0287 | Revisão individual a confirmar |
 | 25 | RASS | https://doi.org/10.1164/rccm.2107138 | Menção no histórico; reconciliar evidência |
 | 26 | YEARS | https://doi.org/10.1016/S0140-6736(17)30885-1 | Menção no histórico; reconciliar evidência |
@@ -64,15 +64,15 @@
 | 58 | FOUR Score | https://doi.org/10.1002/ana.20611 | Revisão individual a confirmar |
 | 59 | Pitt Bacteremia Score | https://pubmed.ncbi.nlm.nih.gov/?term=Pitt+bacteremia+score | Revisão individual a confirmar |
 | 60 | ASA — estado físico | https://www.asahq.org/standards-and-practice-parameters/statement-on-asa-physical-status-classification-system | Revisão individual a confirmar |
-| 61 | ISTH — CIVD manifesta | https://doi.org/10.1016/j.jtha.2025.03.038 | Revisão individual a confirmar |
+| 61 | ISTH — CIVD manifesta | https://doi.org/10.1016/j.jtha.2025.03.038 | Tabela 1 ISTH 2025 reconferida; pesos e limites concordantes; validação independente pendente |
 | 62 | TIMI — STEMI | https://doi.org/10.1161/01.CIR.102.17.2031 | Revisão individual a confirmar |
 | 63 | GRACE — escore original | https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15 | Revisão individual a confirmar |
 | 64 | PESI | https://www.ncbi.nlm.nih.gov/books/NBK611959/table/fm.s1.t10/ | Menção no histórico; reconciliar evidência |
 | 65 | PSI — etapa por pontos (II–V) | https://doi.org/10.1056/NEJM199701233360402 | Revisão individual a confirmar |
 | 66 | NIHSS — itens pontuáveis | https://www.ninds.nih.gov/sites/default/files/documents/NIH_Stroke_Scale_508C_0.pdf | Revisão individual a confirmar |
-| 67 | Bedside PEWS — por subscores | https://doi.org/10.1186/cc10337 | Revisão individual a confirmar |
+| 67 | Bedside PEWS — por subscores | https://doi.org/10.1186/cc10337 | Quatro domínios diretos conferidos em PMC3077313; três manuais; licença/patente pendente |
 | 68 | Índice de choque | https://doi.org/10.5811/westjem.2019.3.40665 | Revisão individual a confirmar |
 | 69 | MELD 3.0 — adultos | https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf#page=183 | Revisão individual a confirmar |
-| 70 | Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Revisão individual a confirmar |
+| 70 | Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Tabela 2 JAMA 2024 reconferida; seleção manual e divergência R pendentes |
 | 71 | Lawton–Brody — AIVD (0–8) | https://hign.org/consultgeri/try-this-series/lawton-instrumental-activities-daily-living-iadl-scale | Revisão individual a confirmar |
 | 72 | Robson — classificação obstétrica | https://www.who.int/publications/i/item/9789241513197 | Grupos e subdivisões confrontados com OMS 2017 tabela 3 e figura 2; revisão independente pendente |
