@@ -1,13 +1,10 @@
-// Execute only the catalogue filter and numeric handler, with simulated DOM fields.
+// Execute only the published catalogue and numeric handler, with simulated DOM fields.
 const assert = require('node:assert/strict');
 const html = require('node:fs').readFileSync(__dirname+'/../index.html','utf8');
-const data = html.split('\n').filter(l=>l.startsWith('data.push(...['))
-  .flatMap(l=>JSON.parse(l.slice(13,l.indexOf(']);')+1)));
-const filter = html.match(/^const suspendedTitles=.*$/m)[0];
-const removed = new Function('data',filter+'return suspendedCalculators')(data);
+const data = JSON.parse(html.split('const data=')[1].split('\n];')[0]+']');
 for (const suffix of ['albuminúria','TFG']) {
   const match = d=>d.title==='KDIGO — categoria de '+suffix;
-  assert.equal(removed.filter(match).length,1);
+  assert.ok(!html.includes('KDIGO — categoria de '+suffix));
   assert.equal(data.some(match),false);
 }
 const handler = html.split('function calculateResult()')[1];

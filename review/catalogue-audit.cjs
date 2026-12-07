@@ -12,13 +12,16 @@ const root=path.resolve(__dirname,'..');
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(pathToFileURL(path.join(root,'index.html')).href);
-    const [active,held]=await page.evaluate(()=>[data,suspendedCalculators].map(ds=>ds.map(d=>d.title)));
+    const active=await page.evaluate(()=>data.map(d=>d.title));
     const rows=fs.readFileSync(path.join(root,'APPROVAL-MATRIX.md'),'utf8').split('\n')
       .filter(l=>l.startsWith('| ') && !l.startsWith('| Ferramenta '))
       .map(l=>l.split('|').slice(1,-1).map(s=>s.trim())).filter(r=>r.length===8);
+    const held=rows.filter(r=>r[1]==='Suspensa').map(r=>r[0]);
     assert.equal(new Set([...active,...held]).size,active.length+held.length);
-    for(const [items,status] of [[active,'Ativa provisória'],[held,'Suspensa']]){
-      assert.deepEqual([...items].sort(),rows.filter(r=>r[1]===status).map(r=>r[0]).sort());
+    assert.deepEqual([...active].sort(),rows.filter(r=>r[1]==='Ativa provisória').map(r=>r[0]).sort());
+    for(const name of ['index.html','sw.js','manifest.webmanifest','icon.svg']){
+      const source=fs.readFileSync(path.join(root,name),'utf8');
+      for(const title of held) assert.ok(!source.includes(title),name+' contains '+title);
     }
     assert.equal(rows.length,active.length+held.length);
     const headings=await page.locator('#cards .card h3').allTextContents();
