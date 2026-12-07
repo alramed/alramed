@@ -5,7 +5,7 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 |---|---|---|---|
 | Wells — TEP | https://www.nice.org.uk/guidance/ng158/chapter/recommendations | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | Wells — TVP | https://www.nice.org.uk/guidance/ng158/chapter/recommendations | Método próprio candidato; direitos específicos pendentes | Não liberado |
-| PRAM — Asma pediátrica | https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=219 | Pendente | Pendente |
+| PRAM — Asma pediátrica | https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=219 | Código inspecionado; licença específica não confirmada | Pendente |
 | PERC — Exclusão de TEP | https://doi.org/10.1111/j.1538-7836.2008.02944.x | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | qSOFA | https://doi.org/10.1001/jama.2016.0287 | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | SIRS | https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026 | Pendente | Pendente |
@@ -15,13 +15,13 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | BISAP | https://doi.org/10.1136/gut.2008.152702 | Triagem de método próprio; direitos não verificados | Pendente |
 | Alvarado | https://doi.org/10.1016/S0196-0644(86)80993-3 | Triagem de método próprio; direitos não verificados | Pendente |
 | RCRI — Lee | https://doi.org/10.1161/01.CIR.100.10.1043 | Triagem de código próprio; licença específica não verificada | Pendente |
-| ABCD² | https://www.nice.org.uk/guidance/ng128/chapter/recommendations | Pendente | Pendente |
+| ABCD² | https://www.nice.org.uk/guidance/ng128/chapter/recommendations | Código inspecionado; licença específica não confirmada | Pendente |
 | sPESI | https://doi.org/10.1001/archinternmed.2010.199 | Pendente | Pendente |
 | NEWS2 — escala 1 | https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/ | Reprodução condicionada; congelar adaptação | Comercial digital não esclarecido |
 | Killip | https://pubmed.ncbi.nlm.nih.gov/6059183/ | Triagem de código próprio; licença específica não verificada | Pendente |
-| ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Pendente | Pendente |
+| ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Código inspecionado; licença específica não confirmada | Pendente |
 | Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Triagem de método próprio; direitos não verificados | Pendente |
-| Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | Pendente | Pendente |
+| Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | NINDS informa domínio público da versão van Swieten | Conferir tradução e versão do código |
 | GAD-7 | https://manual.jointcommission.org/pub/BHCInstruments/RomInstr00054/instructions_PHQ.pdf | Manual declara domínio público; AIMS confirma uso clínico | Candidato prioritário; revisão final pendente |
 | SOFA-2 — soma por domínio | https://jamanetwork.com/journals/jama/fullarticle/2840822 | Artigo recuperado; licença exata não confirmada | Pendente |
 | Phoenix — soma por domínio | https://doi.org/10.1001/jama.2024.0179 | Pendente | Pendente |
@@ -30,7 +30,7 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | YEARS | https://doi.org/10.1016/S0140-6736(17)30885-1 | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | HAS-BLED | https://doi.org/10.1378/chest.10-0134 | Fonte ESC suplementar restrita; original não verificado | Pendente |
 | HEART | https://abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-117-01-0181/0066-782X-abc-117-01-0181-en.pdf#page=26 | Triagem de código próprio; licença específica não verificada | Pendente |
-| Westley | https://doi.org/10.1001/archpedi.1978.02120330044008 | Pendente | Pendente |
+| Westley | https://doi.org/10.1001/archpedi.1978.02120330044008 | Código inspecionado; licença específica não confirmada | Pendente |
 | PHQ-9 | https://manual.jointcommission.org/pub/BHCInstruments/RomInstr00054/instructions_PHQ.pdf | Manual declara domínio público; termos Pfizer arquivados divergentes | Pendente de reconciliação |
 | 4Ts | https://doi.org/10.1182/blood-2012-07-443051 | Pendente | Pendente |
 | TIMI — SCA sem supra | https://doi.org/10.1001/jama.284.7.835 | Triagem de código próprio; licença específica não verificada | Pendente |
@@ -38,10 +38,10 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | Bishop — original | https://pubmed.ncbi.nlm.nih.gov/14199536/ | Pendente | Pendente |
 | Ottawa — joelho | https://doi.org/10.1016/S0196-0644(96)70002-5 | Pendente | Pendente |
 | mMRC | https://www.pcrs-uk.org/mrc-dyspnoea-scale | Pendente | Pendente |
-| Fisher modificada | https://doi.org/10.1227/01.NEU.0000218821.34014.1B | Pendente | Pendente |
+| Fisher modificada | https://doi.org/10.1227/01.NEU.0000218821.34014.1B | Código inspecionado; licença específica não confirmada | Pendente |
 | AIR — apendicite | https://doi.org/10.1007/s00268-021-06042-2 | Triagem de método próprio; direitos não verificados | Pendente |
-| Katz — independência | https://doi.org/10.1001/jama.1963.03060120024016 | Pendente | Pendente |
-| Hunt-Hess | https://doi.org/10.3171/jns.1968.28.1.0014 | Pendente | Pendente |
+| Katz — independência | https://doi.org/10.1001/jama.1963.03060120024016 | Código inspecionado; licença específica não confirmada | Pendente |
+| Hunt-Hess | https://doi.org/10.3171/jns.1968.28.1.0014 | Código inspecionado; licença específica não confirmada | Pendente |
 | Ottawa — tornozelo | https://doi.org/10.1001/jama.1993.03500110063034 | Pendente | Pendente |
 | Ottawa — mediopé | https://doi.org/10.1001/jama.1993.03500110063034 | Pendente | Pendente |
 | Rockall — pré-endoscópico | https://doi.org/10.1136/gut.38.3.316 | Triagem de método próprio; direitos não verificados | Pendente |
@@ -89,3 +89,6 @@ ESC copyright: https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/
 
 ## Rodada 40
 Main commit 11e1f6cbebb5041a77527e47498eab2d89793d71: nove suspensões preventivas adicionais, 56 ativas/16 suspensas. Branch experimental não sincronizada; não promover sem reconciliar. NEWS2, GCS, CHA2DS2-VA, SOFA2, Lawton, FINDRISC, RASS, FOUR, mMRC. Oito instrumentos GI/cirurgia inspecionados. Fonte secundária https://pmc.ncbi.nlm.nih.gov/articles/PMC6660932/ tabela 1 apresenta divergências de limites/unidades e síncope GBS (1 vs código 2); https://pmc.ncbi.nlm.nih.gov/articles/PMC13705710/ apresenta AIMS65 PAS <=90 e idade >65. Não corrigir com fontes secundárias conflitantes. AIMS65 DOI cadastrado 10.1016/j.gie.2011.06.033 diverge de 10.1016/j.gie.2011.06.024 informado por fonte secundária; verificar original. Nenhuma licença confirmada. GRACE/TIMI pendentes.
+
+## Rodada 41
+NINDS notice F2464 https://cde-fe.ninds.nih.gov/ninds/noc-report/F2464/Modified%20Rankin%20Scale%20%28mRS%29 informa domínio público da versão van Swieten e RFA, SmRSQ e mRS-9Q; NINDS não é titular. Tradução e correspondência do código ainda não conferidas. Sete demais instrumentos triados sem fonte específica de direitos; GRACE/TIMI ainda pendentes. Nenhuma nova suspensão por ausência de evidência específica nesta rodada. Main cache v3, instalação com reload; clientes offline antigos não revogáveis remotamente. CI anterior 47820752555 em andamento.
