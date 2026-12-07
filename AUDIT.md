@@ -48,3 +48,12 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - PESI/sPESI: ESC 2019 tabela 7 DOI 10.1093/eurheartj/ehz405; pesos e classes concordantes exceto FR PESI >30 na tabela ESC versus ≥30 no código. Mantido provisoriamente com aviso, verificar original. sPESI concordante.
 - Killip, Geneva e YEARS: código inspecionado, confronto específico pendente.
 - Sintaxe JS conferida; CI e deploy não confirmados. Sem aprovação assistencial.
+
+## Sexta rodada
+- CKD-EPI cr e cr-cys: coeficientes, expoentes e unidades conferidos com NIDDK https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults ; concordantes.
+- Cockcroft-Gault: fórmula concordante com KDIGO 2011 https://kdigo.org/wp-content/uploads/2017/02/KDIGO-DrugDosingReportFinal.pdf ; referência original e aviso de creatinina estável.
+- KDIGO TFG e albuminúria: KDIGO 2024 quadro nomenclatura S126; discrepância interna no limite 300 mg/g documentada, mantida convenção A2 30–300. https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf
+- Geneva revisado: pesos e cortes conferidos em https://www.jthjournal.org/article/S1538-7836%2822%2900862-5/fulltext ; definições de cirurgia/fratura e câncer refinadas com revisão https://doi.org/10.3389/fcvm.2025.1738139 .
+- YEARS: três critérios e limiares FEU concordantes com AHA/ACC 2026 DOI 10.1016/j.jacc.2025.11.005; apenas contador de critérios, aviso explícito.
+- H2FPEF: pesos concordantes com revisão https://pmc.ncbi.nlm.nih.gov/articles/PMC10814482/ ; fonte primária ainda requer conferência integral.
+- Killip e índice de choque: inspeção de código, confronto bibliográfico pendente. Sintaxe JS verificada, CI/deploy não confirmados. Nenhuma validação independente.
