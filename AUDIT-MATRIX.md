@@ -1,6 +1,6 @@
 # Inventário individual — ALRAMED
 
-72 ferramentas. Registro conservador: menção histórica não comprova conferência independente. Todas pendentes de validação médica e verificação de CI da versão atual.
+72 ferramentas inventariadas: 67 ativas e 5 suspensas. Registro conservador: menção histórica não comprova conferência independente. Todas pendentes de validação médica e verificação de CI da versão atual.
 
 | Nº | Ferramenta | Referência indicada no código | Situação documental |
 |---:|---|---|---|
@@ -62,17 +62,17 @@
 | 56 | Rockall — completo | https://doi.org/10.1136/gut.38.3.316 | Revisão individual a confirmar |
 | 57 | H₂FPEF | https://doi.org/10.1161/CIRCULATIONAHA.118.034646 | Revisão individual a confirmar |
 | 58 | FOUR Score | https://doi.org/10.1002/ana.20611 | Revisão individual a confirmar |
-| 59 | Pitt Bacteremia Score | https://pubmed.ncbi.nlm.nih.gov/?term=Pitt+bacteremia+score | Revisão individual a confirmar |
+| 59 | Pitt Bacteremia Score | https://pubmed.ncbi.nlm.nih.gov/?term=Pitt+bacteremia+score | Revisão individual a confirmar | **SUSPENSA — não publicada.**
 | 60 | ASA — estado físico | https://www.asahq.org/standards-and-practice-parameters/statement-on-asa-physical-status-classification-system | Revisão individual a confirmar |
-| 61 | ISTH — CIVD manifesta | https://doi.org/10.1016/j.jtha.2025.03.038 | Tabela 1 ISTH 2025 reconferida; pesos e limites concordantes; validação independente pendente |
+| 61 | ISTH — CIVD manifesta | https://doi.org/10.1016/j.jtha.2025.03.038 | Tabela 1 ISTH 2025 reconferida; pesos e limites concordantes; validação independente pendente | **SUSPENSA — não publicada.**
 | 62 | TIMI — STEMI | https://doi.org/10.1161/01.CIR.102.17.2031 | Revisão individual a confirmar |
 | 63 | GRACE — escore original | https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15 | Revisão individual a confirmar |
 | 64 | PESI | https://www.ncbi.nlm.nih.gov/books/NBK611959/table/fm.s1.t10/ | Menção no histórico; reconciliar evidência |
 | 65 | PSI — etapa por pontos (II–V) | https://doi.org/10.1056/NEJM199701233360402 | Revisão individual a confirmar |
-| 66 | NIHSS — itens pontuáveis | https://www.ninds.nih.gov/sites/default/files/documents/NIH_Stroke_Scale_508C_0.pdf | Revisão individual a confirmar |
-| 67 | Bedside PEWS — por subscores | https://doi.org/10.1186/cc10337 | Quatro domínios diretos conferidos em PMC3077313; três manuais; licença/patente pendente |
+| 66 | NIHSS — itens pontuáveis | https://www.ninds.nih.gov/sites/default/files/documents/NIH_Stroke_Scale_508C_0.pdf | Revisão individual a confirmar | **SUSPENSA — não publicada.**
+| 67 | Bedside PEWS — por subscores | https://doi.org/10.1186/cc10337 | Quatro domínios diretos conferidos em PMC3077313; três manuais; licença/patente pendente | **SUSPENSA — não publicada.**
 | 68 | Índice de choque | https://doi.org/10.5811/westjem.2019.3.40665 | Fórmula e interpretação conferidas Koch 2019; DOI corrigido |
 | 69 | MELD 3.0 — adultos | https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf#page=183 | Revisão individual a confirmar |
-| 70 | Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Tabela 2 JAMA 2024 reconferida; seleção manual e divergência R pendentes |
+| 70 | Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Tabela 2 JAMA 2024 reconferida; seleção manual e divergência R pendentes | **SUSPENSA — não publicada.**
 | 71 | Lawton–Brody — AIVD (0–8) | https://hign.org/consultgeri/try-this-series/lawton-instrumental-activities-daily-living-iadl-scale | Revisão individual a confirmar |
 | 72 | Robson — classificação obstétrica | https://www.who.int/publications/i/item/9789241513197 | Grupos e subdivisões confrontados com OMS 2017 tabela 3 e figura 2; revisão independente pendente |
