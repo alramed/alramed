@@ -137,3 +137,9 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 
 ## Suspensão preventiva autorizada pelo usuário
 67 ferramentas ativas; cinco definições preservadas, removidas do catálogo público: Bedside PEWS — por subscores; Phoenix — critérios por parâmetro; ISTH — CIVD manifesta; NIHSS — itens pontuáveis; Pitt Bacteremia Score. Reativação condicionada à resolução documentada das pendências científicas/licenciamento e revisão independente. Fixtures preservadas, testes de catálogo ajustados; teste Phoenix suspenso explicitamente. CI e deploy pendentes.
+
+## 19ª rodada — retomada após suspensão
+- Fisher modificada: reprodução da tabela 1 Frontera 2006 em https://ineuro.com.br/wp-content/uploads/Fisher-modificado.pdf inclui HIV isolada no grau 2; corrigido descritor. NINDS https://cde.nlm.nih.gov/deView?tinyId=gW7qob7oFeA não resolve exatamente 1 mm; pendência mantida.
+- Hunt-Hess: descritores concordantes com https://www.aafp.org/afp/2023/1000/nontraumatic-sah-ruptured-intracranial-aneurysm ; original integral não consultado.
+- ASA: publicação oficial 2026 https://doi.org/10.1097/ao9.0000000000000002 e adaptação da revisão 2025 https://mss.apps.dental.upenn.edu/medical-history/asa-classification/ ; referência e nota E atualizadas.
+- 67 ativas, 5 suspensas. Sintaxe conferida; CI e deploy pendentes. Validação independente pendente.
