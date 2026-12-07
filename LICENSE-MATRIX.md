@@ -11,14 +11,14 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | SIRS | https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026 | Pendente | Pendente |
 | Glasgow — GCS | https://www.glasgowcomascale.org/permissions/ | Clínica/pesquisa gratuitas com atribuição | Comercial não explícito |
 | CURB-65 | https://www.nice.org.uk/guidance/NG250/chapter/recommendations | Pendente | Pendente |
-| CHA₂DS₂-VA | https://doi.org/10.1093/eurheartj/ehae176 | Pendente | Pendente |
+| CHA₂DS₂-VA | https://doi.org/10.1093/eurheartj/ehae176 | ESC restringe conteúdo e CDS; congelar adaptação | Pendente análise método independente |
 | BISAP | https://doi.org/10.1136/gut.2008.152702 | Pendente | Pendente |
 | Alvarado | https://doi.org/10.1016/S0196-0644(86)80993-3 | Pendente | Pendente |
-| RCRI — Lee | https://doi.org/10.1161/01.CIR.100.10.1043 | Pendente | Pendente |
+| RCRI — Lee | https://doi.org/10.1161/01.CIR.100.10.1043 | Triagem de código próprio; licença específica não verificada | Pendente |
 | ABCD² | https://www.nice.org.uk/guidance/ng128/chapter/recommendations | Pendente | Pendente |
 | sPESI | https://doi.org/10.1001/archinternmed.2010.199 | Pendente | Pendente |
 | NEWS2 — escala 1 | https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/ | Reprodução condicionada; congelar adaptação | Comercial digital não esclarecido |
-| Killip | https://pubmed.ncbi.nlm.nih.gov/6059183/ | Pendente | Pendente |
+| Killip | https://pubmed.ncbi.nlm.nih.gov/6059183/ | Triagem de código próprio; licença específica não verificada | Pendente |
 | ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Pendente | Pendente |
 | Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Pendente | Pendente |
 | Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | Pendente | Pendente |
@@ -28,12 +28,12 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | SOFA original — soma por domínio | https://doi.org/10.1001/jama.2016.0287 | Pendente | Pendente |
 | RASS | https://doi.org/10.1164/rccm.2107138 | Pendente | Pendente |
 | YEARS | https://doi.org/10.1016/S0140-6736(17)30885-1 | Método próprio candidato; direitos específicos pendentes | Não liberado |
-| HAS-BLED | https://doi.org/10.1378/chest.10-0134 | Pendente | Pendente |
-| HEART | https://abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-117-01-0181/0066-782X-abc-117-01-0181-en.pdf#page=26 | Pendente | Pendente |
+| HAS-BLED | https://doi.org/10.1378/chest.10-0134 | Fonte ESC suplementar restrita; original não verificado | Pendente |
+| HEART | https://abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-117-01-0181/0066-782X-abc-117-01-0181-en.pdf#page=26 | Triagem de código próprio; licença específica não verificada | Pendente |
 | Westley | https://doi.org/10.1001/archpedi.1978.02120330044008 | Pendente | Pendente |
 | PHQ-9 | https://manual.jointcommission.org/pub/BHCInstruments/RomInstr00054/instructions_PHQ.pdf | Manual declara domínio público; termos Pfizer arquivados divergentes | Pendente de reconciliação |
 | 4Ts | https://doi.org/10.1182/blood-2012-07-443051 | Pendente | Pendente |
-| TIMI — SCA sem supra | https://doi.org/10.1001/jama.284.7.835 | Pendente | Pendente |
+| TIMI — SCA sem supra | https://doi.org/10.1001/jama.284.7.835 | Triagem de código próprio; licença específica não verificada | Pendente |
 | Geneva revisado | https://doi.org/10.7326/0003-4819-144-3-200602070-00004 | Pendente | Pendente |
 | Bishop — original | https://pubmed.ncbi.nlm.nih.gov/14199536/ | Pendente | Pendente |
 | Ottawa — joelho | https://doi.org/10.1016/S0196-0644(96)70002-5 | Pendente | Pendente |
@@ -57,11 +57,11 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | McIsaac | https://pubmed.ncbi.nlm.nih.gov/9484451/ | Pendente | Pendente |
 | AIMS65 | https://doi.org/10.1016/j.gie.2011.06.033 | Pendente | Pendente |
 | Rockall — completo | https://doi.org/10.1136/gut.38.3.316 | Pendente | Pendente |
-| H₂FPEF | https://doi.org/10.1161/CIRCULATIONAHA.118.034646 | Pendente | Pendente |
+| H₂FPEF | https://doi.org/10.1161/CIRCULATIONAHA.118.034646 | Triagem de código próprio; licença específica não verificada | Pendente |
 | FOUR Score | https://doi.org/10.1002/ana.20611 | Pendente | Pendente |
 | ASA — estado físico | https://doi.org/10.1097/ao9.0000000000000002 | Pendente | Pendente |
-| TIMI — STEMI | https://doi.org/10.1161/01.CIR.102.17.2031 | Pendente | Pendente |
-| GRACE — escore original | https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15 | Pendente | Pendente |
+| TIMI — STEMI | https://doi.org/10.1161/01.CIR.102.17.2031 | Triagem de código próprio; licença específica não verificada | Pendente |
+| GRACE — escore original | https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15 | Triagem de código próprio; licença específica não verificada | Pendente |
 | PESI | https://pmc.ncbi.nlm.nih.gov/articles/PMC2718410/ | Pendente | Pendente |
 | PSI — etapa por pontos (II–V) | https://doi.org/10.1056/NEJM199701233360402 | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | Índice de choque | https://doi.org/10.2147/OAEM.S178358 | Método próprio candidato; direitos específicos pendentes | Não liberado |
@@ -83,3 +83,6 @@ Fontes efetivamente inspecionadas: RCP seção NEWS2 and copyright; Glasgow Perm
 
 ## Rodada 38
 Onze entradas (dez famílias se Wells agrupado): triagem jurídica preliminar de métodos e equações, não confirmação de licença. Fonte científica efetivamente recuperada: https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults (equações CKD-EPI 2021, creatinina e combinada). Não contém autorização comercial específica no trecho recuperado. Demais fontes e direitos não confirmados. Art. 8 da Lei 9610/98 é fundamento preliminar para método próprio, não autorização para reprodução de textos, tabelas ou marcas. Sem alteração clínica ou publicação.
+
+## Rodada 39 — 2026-12-07
+ESC copyright: https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/ESC-Guidelines-Copyright ; política CDS https://www.escardio.org/guidelines/clinical-practice-guidelines/esc-guidelines-licensing-for-ai-llms-and-cds-tools/ informa €30.000/documento e €10.000 adicional por ano, preço final sujeito a avaliação. Não implica automaticamente exclusividade sobre métodos matemáticos. Congelar novas adaptações de conteúdo ESC, sem contratar licença. CHA2DS2-VA código comparado com tabela 10 ESC 2024 https://doi.org/10.1093/eurheartj/ehae176: pesos e faixas etárias concordantes; definições abreviadas, revisão clínica pendente. HAS-BLED suplemento ESC 2024: álcool >8 doses/semana vs código >=8; não corrigir sem original Pisters; creatinina >=200 µmol/L no suplemento, ESC 2020 >200. Sete demais instrumentos apenas inspecionados no código, licenças não verificadas. Sem mudança clínica ou main. CI 47819075886 em andamento.
