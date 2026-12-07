@@ -1,0 +1,77 @@
+# Matriz jurídica preliminar
+Nenhuma linha representa autorização. Verificar titular, licença exata, adaptação/tradução, uso comercial, atribuição, custos e eventuais patentes/marcas. Não promover a produção sem revisão. Referências do catálogo não são evidência de licença. Prioridade: MUST, FLACC, PEWS, NEWS2, Lawton, FINDRISC, PRAM, Glasgow, RASS, FOUR. SOFA-2: distinguir licença do consenso da tabela principal.
+
+| Instrumento | Referência cadastrada (não verificada) | Licença | Uso comercial |
+|---|---|---|---|
+| Wells — TEP | https://www.nice.org.uk/guidance/ng158/chapter/recommendations | Pendente | Pendente |
+| Wells — TVP | https://www.nice.org.uk/guidance/ng158/chapter/recommendations | Pendente | Pendente |
+| PRAM — Asma pediátrica | https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=219 | Pendente | Pendente |
+| PERC — Exclusão de TEP | https://doi.org/10.1111/j.1538-7836.2008.02944.x | Pendente | Pendente |
+| qSOFA | https://doi.org/10.1001/jama.2016.0287 | Pendente | Pendente |
+| SIRS | https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026 | Pendente | Pendente |
+| Glasgow — GCS | https://www.glasgowcomascale.org/ | Pendente | Pendente |
+| CURB-65 | https://www.nice.org.uk/guidance/NG250/chapter/recommendations | Pendente | Pendente |
+| CHA₂DS₂-VA | https://doi.org/10.1093/eurheartj/ehae176 | Pendente | Pendente |
+| BISAP | https://doi.org/10.1136/gut.2008.152702 | Pendente | Pendente |
+| Alvarado | https://doi.org/10.1016/S0196-0644(86)80993-3 | Pendente | Pendente |
+| RCRI — Lee | https://doi.org/10.1161/01.CIR.100.10.1043 | Pendente | Pendente |
+| ABCD² | https://www.nice.org.uk/guidance/ng128/chapter/recommendations | Pendente | Pendente |
+| sPESI | https://doi.org/10.1001/archinternmed.2010.199 | Pendente | Pendente |
+| NEWS2 — escala 1 | https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf | Pendente | Pendente |
+| Killip | https://pubmed.ncbi.nlm.nih.gov/6059183/ | Pendente | Pendente |
+| ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Pendente | Pendente |
+| Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Pendente | Pendente |
+| Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | Pendente | Pendente |
+| GAD-7 | https://doi.org/10.1001/archinte.166.10.1092 | Pendente | Pendente |
+| SOFA-2 — soma por domínio | https://doi.org/10.1001/jama.2025.20516 | Pendente | Pendente |
+| Phoenix — soma por domínio | https://doi.org/10.1001/jama.2024.0179 | Pendente | Pendente |
+| SOFA original — soma por domínio | https://doi.org/10.1001/jama.2016.0287 | Pendente | Pendente |
+| RASS | https://doi.org/10.1164/rccm.2107138 | Pendente | Pendente |
+| YEARS | https://doi.org/10.1016/S0140-6736(17)30885-1 | Pendente | Pendente |
+| HAS-BLED | https://doi.org/10.1378/chest.10-0134 | Pendente | Pendente |
+| HEART | https://abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-117-01-0181/0066-782X-abc-117-01-0181-en.pdf#page=26 | Pendente | Pendente |
+| Westley | https://doi.org/10.1001/archpedi.1978.02120330044008 | Pendente | Pendente |
+| PHQ-9 | https://doi.org/10.1046/j.1525-1497.2001.016009606.x | Pendente | Pendente |
+| 4Ts | https://doi.org/10.1182/blood-2012-07-443051 | Pendente | Pendente |
+| TIMI — SCA sem supra | https://doi.org/10.1001/jama.284.7.835 | Pendente | Pendente |
+| Geneva revisado | https://doi.org/10.7326/0003-4819-144-3-200602070-00004 | Pendente | Pendente |
+| Bishop — original | https://pubmed.ncbi.nlm.nih.gov/14199536/ | Pendente | Pendente |
+| Ottawa — joelho | https://doi.org/10.1016/S0196-0644(96)70002-5 | Pendente | Pendente |
+| mMRC | https://www.pcrs-uk.org/mrc-dyspnoea-scale | Pendente | Pendente |
+| Fisher modificada | https://doi.org/10.1227/01.NEU.0000218821.34014.1B | Pendente | Pendente |
+| AIR — apendicite | https://doi.org/10.1007/s00268-021-06042-2 | Pendente | Pendente |
+| Katz — independência | https://doi.org/10.1001/jama.1963.03060120024016 | Pendente | Pendente |
+| Hunt-Hess | https://doi.org/10.3171/jns.1968.28.1.0014 | Pendente | Pendente |
+| Ottawa — tornozelo | https://doi.org/10.1001/jama.1993.03500110063034 | Pendente | Pendente |
+| Ottawa — mediopé | https://doi.org/10.1001/jama.1993.03500110063034 | Pendente | Pendente |
+| Rockall — pré-endoscópico | https://doi.org/10.1136/gut.38.3.316 | Pendente | Pendente |
+| CKD-EPI 2021 — creatinina | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Pendente | Pendente |
+| CKD-EPI 2021 — creatinina e cistatina C | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Pendente | Pendente |
+| Cockcroft-Gault | https://doi.org/10.1159/000180580 | Pendente | Pendente |
+| Glasgow-Blatchford | https://doi.org/10.1016/S0140-6736(00)02816-6 | Pendente | Pendente |
+| MEWS — original | https://doi.org/10.1093/qjmed/94.10.521 | Pendente | Pendente |
+| KDIGO — categoria de albuminúria | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Pendente | Pendente |
+| KDIGO — categoria de TFG | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Pendente | Pendente |
+| FINDRISC | https://www.gov.br/saude/pt-br/assuntos/pcdt/d/diabete-melito-tipo-2.pdf/@@download/file | Pendente | Pendente |
+| Centor — original | https://doi.org/10.1177/0272989X8100100304 | Pendente | Pendente |
+| McIsaac | https://pubmed.ncbi.nlm.nih.gov/9484451/ | Pendente | Pendente |
+| AIMS65 | https://doi.org/10.1016/j.gie.2011.06.033 | Pendente | Pendente |
+| Rockall — completo | https://doi.org/10.1136/gut.38.3.316 | Pendente | Pendente |
+| H₂FPEF | https://doi.org/10.1161/CIRCULATIONAHA.118.034646 | Pendente | Pendente |
+| FOUR Score | https://doi.org/10.1002/ana.20611 | Pendente | Pendente |
+| ASA — estado físico | https://doi.org/10.1097/ao9.0000000000000002 | Pendente | Pendente |
+| TIMI — STEMI | https://doi.org/10.1161/01.CIR.102.17.2031 | Pendente | Pendente |
+| GRACE — escore original | https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15 | Pendente | Pendente |
+| PESI | https://pmc.ncbi.nlm.nih.gov/articles/PMC2718410/ | Pendente | Pendente |
+| PSI — etapa por pontos (II–V) | https://doi.org/10.1056/NEJM199701233360402 | Pendente | Pendente |
+| Índice de choque | https://doi.org/10.2147/OAEM.S178358 | Pendente | Pendente |
+| MELD 3.0 — adultos | https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf#page=183 | Pendente | Pendente |
+| Lawton–Brody — AIVD (0–8) | https://hign.org/consultgeri/try-this-series/lawton-instrumental-activities-daily-living-iadl-scale | Pendente | Pendente |
+| Robson — classificação obstétrica | https://www.who.int/publications/i/item/9789241513197 | Pendente | Pendente |
+| FLACC | https://pubmed.ncbi.nlm.nih.gov/9220806/ | Pendente | Pendente |
+| MUST | https://www.bapen.org.uk/must-and-self-screening/must-calculator/ | Pendente | Pendente |
+| Pitt Bacteremia Score | https://pubmed.ncbi.nlm.nih.gov/?term=Pitt+bacteremia+score | Pendente | Pendente |
+| ISTH — CIVD manifesta | https://doi.org/10.1016/j.jtha.2025.03.038 | Pendente | Pendente |
+| NIHSS — itens pontuáveis | https://www.ninds.nih.gov/sites/default/files/documents/NIH_Stroke_Scale_508C_0.pdf | Pendente | Pendente |
+| Bedside PEWS — por subscores | https://pmc.ncbi.nlm.nih.gov/articles/PMC3077313/ | Pendente | Pendente |
+| Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Pendente | Pendente |
