@@ -1,6 +1,6 @@
 # Inventário individual — ALRAMED
 
-73 ferramentas. Registro conservador: menção histórica não comprova conferência independente. Todas pendentes de validação médica e verificação de CI da versão atual.
+72 ferramentas. Registro conservador: menção histórica não comprova conferência independente. Todas pendentes de validação médica e verificação de CI da versão atual.
 
 | Nº | Ferramenta | Referência indicada no código | Situação documental |
 |---:|---|---|---|
@@ -55,25 +55,24 @@
 | 49 | KDIGO — categoria de albuminúria | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Revisão individual a confirmar |
 | 50 | KDIGO — categoria de TFG | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Revisão individual a confirmar |
 | 51 | FINDRISC | https://doi.org/10.2337/diacare.26.3.725 | Menção no histórico; reconciliar evidência |
-| 52 | STOP-Bang | https://www.stopbang.ca/publication/pdf/pubchest1.pdf#page=26 | Conferência CHEST nesta rodada; testes escritos |
-| 53 | MUST | https://www.bapen.org.uk/must-and-self-screening/must-calculator/ | Menção no histórico; reconciliar evidência |
-| 54 | Centor — original | https://doi.org/10.1177/0272989X8100100304 | Revisão individual a confirmar |
-| 55 | McIsaac | https://pubmed.ncbi.nlm.nih.gov/9484451/ | Menção no histórico; reconciliar evidência |
-| 56 | AIMS65 | https://doi.org/10.1016/j.gie.2011.06.033 | Menção no histórico; reconciliar evidência |
-| 57 | Rockall — completo | https://doi.org/10.1136/gut.38.3.316 | Revisão individual a confirmar |
-| 58 | H₂FPEF | https://doi.org/10.1161/CIRCULATIONAHA.118.034646 | Revisão individual a confirmar |
-| 59 | FOUR Score | https://doi.org/10.1002/ana.20611 | Revisão individual a confirmar |
-| 60 | Pitt Bacteremia Score | https://pubmed.ncbi.nlm.nih.gov/?term=Pitt+bacteremia+score | Revisão individual a confirmar |
-| 61 | ASA — estado físico | https://www.asahq.org/standards-and-practice-parameters/statement-on-asa-physical-status-classification-system | Revisão individual a confirmar |
-| 62 | ISTH — CIVD manifesta | https://doi.org/10.1016/j.jtha.2025.03.038 | Revisão individual a confirmar |
-| 63 | TIMI — STEMI | https://doi.org/10.1161/01.CIR.102.17.2031 | Revisão individual a confirmar |
-| 64 | GRACE — escore original | https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15 | Revisão individual a confirmar |
-| 65 | PESI | https://www.ncbi.nlm.nih.gov/books/NBK611959/table/fm.s1.t10/ | Menção no histórico; reconciliar evidência |
-| 66 | PSI — etapa por pontos (II–V) | https://doi.org/10.1056/NEJM199701233360402 | Revisão individual a confirmar |
-| 67 | NIHSS — itens pontuáveis | https://www.ninds.nih.gov/sites/default/files/documents/NIH_Stroke_Scale_508C_0.pdf | Revisão individual a confirmar |
-| 68 | Bedside PEWS — por subscores | https://doi.org/10.1186/cc10337 | Revisão individual a confirmar |
-| 69 | Índice de choque | https://doi.org/10.5811/westjem.2019.3.40665 | Revisão individual a confirmar |
-| 70 | MELD 3.0 — adultos | https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf#page=183 | Revisão individual a confirmar |
-| 71 | Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Revisão individual a confirmar |
-| 72 | Lawton–Brody — AIVD (0–8) | https://hign.org/consultgeri/try-this-series/lawton-instrumental-activities-daily-living-iadl-scale | Revisão individual a confirmar |
-| 73 | Robson — classificação obstétrica | https://www.who.int/publications/i/item/9789241513197 | Revisão individual a confirmar |
+| 52 | MUST | https://www.bapen.org.uk/must-and-self-screening/must-calculator/ | Menção no histórico; reconciliar evidência |
+| 53 | Centor — original | https://doi.org/10.1177/0272989X8100100304 | Revisão individual a confirmar |
+| 54 | McIsaac | https://pubmed.ncbi.nlm.nih.gov/9484451/ | Menção no histórico; reconciliar evidência |
+| 55 | AIMS65 | https://doi.org/10.1016/j.gie.2011.06.033 | Menção no histórico; reconciliar evidência |
+| 56 | Rockall — completo | https://doi.org/10.1136/gut.38.3.316 | Revisão individual a confirmar |
+| 57 | H₂FPEF | https://doi.org/10.1161/CIRCULATIONAHA.118.034646 | Revisão individual a confirmar |
+| 58 | FOUR Score | https://doi.org/10.1002/ana.20611 | Revisão individual a confirmar |
+| 59 | Pitt Bacteremia Score | https://pubmed.ncbi.nlm.nih.gov/?term=Pitt+bacteremia+score | Revisão individual a confirmar |
+| 60 | ASA — estado físico | https://www.asahq.org/standards-and-practice-parameters/statement-on-asa-physical-status-classification-system | Revisão individual a confirmar |
+| 61 | ISTH — CIVD manifesta | https://doi.org/10.1016/j.jtha.2025.03.038 | Revisão individual a confirmar |
+| 62 | TIMI — STEMI | https://doi.org/10.1161/01.CIR.102.17.2031 | Revisão individual a confirmar |
+| 63 | GRACE — escore original | https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15 | Revisão individual a confirmar |
+| 64 | PESI | https://www.ncbi.nlm.nih.gov/books/NBK611959/table/fm.s1.t10/ | Menção no histórico; reconciliar evidência |
+| 65 | PSI — etapa por pontos (II–V) | https://doi.org/10.1056/NEJM199701233360402 | Revisão individual a confirmar |
+| 66 | NIHSS — itens pontuáveis | https://www.ninds.nih.gov/sites/default/files/documents/NIH_Stroke_Scale_508C_0.pdf | Revisão individual a confirmar |
+| 67 | Bedside PEWS — por subscores | https://doi.org/10.1186/cc10337 | Revisão individual a confirmar |
+| 68 | Índice de choque | https://doi.org/10.5811/westjem.2019.3.40665 | Revisão individual a confirmar |
+| 69 | MELD 3.0 — adultos | https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf#page=183 | Revisão individual a confirmar |
+| 70 | Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Revisão individual a confirmar |
+| 71 | Lawton–Brody — AIVD (0–8) | https://hign.org/consultgeri/try-this-series/lawton-instrumental-activities-daily-living-iadl-scale | Revisão individual a confirmar |
+| 72 | Robson — classificação obstétrica | https://www.who.int/publications/i/item/9789241513197 | Revisão individual a confirmar |
