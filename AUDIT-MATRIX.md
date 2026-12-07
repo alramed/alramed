@@ -23,7 +23,7 @@
 | 17 | ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Critérios e pesos confrontados com Hemphill 2001 e ENLS 6.0; revisão independente pendente |
 | 18 | FLACC | https://pubmed.ncbi.nlm.nih.gov/9220806/ | Revisão individual a confirmar |
 | 19 | Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Menção no histórico; reconciliar evidência |
-| 20 | Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | Revisão individual a confirmar |
+| 20 | Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | Descritores confrontados com NINDS CDE; revisão independente pendente |
 | 21 | GAD-7 | https://doi.org/10.1001/archinte.166.10.1092 | Menção no histórico; reconciliar evidência |
 | 22 | SOFA-2 — soma por domínio | https://doi.org/10.1001/jama.2025.20516 | Revisão individual a confirmar |
 | 23 | Phoenix — soma por domínio | https://doi.org/10.1001/jama.2024.0179 | Revisão individual a confirmar |
@@ -38,14 +38,14 @@
 | 32 | TIMI — SCA sem supra | https://doi.org/10.1001/jama.284.7.835 | Revisão individual a confirmar |
 | 33 | Geneva revisado | https://doi.org/10.7326/0003-4819-144-3-200602070-00004 | Menção no histórico; reconciliar evidência |
 | 34 | Bishop — original | https://pubmed.ncbi.nlm.nih.gov/14199536/ | Revisão individual a confirmar |
-| 35 | Ottawa — joelho | https://doi.org/10.1016/S0196-0644(96)70002-5 | Revisão individual a confirmar |
+| 35 | Ottawa — joelho | https://doi.org/10.1016/S0196-0644(96)70002-5 | Critérios confrontados com fontes secundárias; estudo original e elegibilidade integral pendentes |
 | 36 | mMRC | https://goldcopd.org/ | Menção no histórico; reconciliar evidência |
 | 37 | Fisher modificada | https://doi.org/10.1227/01.NEU.0000218821.34014.1B | Revisão individual a confirmar |
 | 38 | AIR — apendicite | https://doi.org/10.1007/s00268-021-06042-2 | Revisão individual a confirmar |
 | 39 | Katz — independência | https://doi.org/10.1001/jama.1963.03060120024016 | Revisão individual a confirmar |
 | 40 | Hunt-Hess | https://doi.org/10.3171/jns.1968.28.1.0014 | Revisão individual a confirmar |
-| 41 | Ottawa — tornozelo | https://doi.org/10.1001/jama.1993.03500110063034 | Revisão individual a confirmar |
-| 42 | Ottawa — mediopé | https://doi.org/10.1001/jama.1993.03500110063034 | Revisão individual a confirmar |
+| 41 | Ottawa — tornozelo | https://doi.org/10.1001/jama.1993.03500110063034 | Critérios confrontados com fontes secundárias; estudo original e elegibilidade integral pendentes |
+| 42 | Ottawa — mediopé | https://doi.org/10.1001/jama.1993.03500110063034 | Critérios confrontados com fontes secundárias; estudo original e elegibilidade integral pendentes |
 | 43 | Rockall — pré-endoscópico | https://doi.org/10.1136/gut.38.3.316 | Revisão individual a confirmar |
 | 44 | CKD-EPI 2021 — creatinina | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Revisão individual a confirmar |
 | 45 | CKD-EPI 2021 — creatinina e cistatina C | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Revisão individual a confirmar |
