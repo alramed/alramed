@@ -1,6 +1,6 @@
 # Inventário individual — ALRAMED
 
-72 ferramentas inventariadas: 67 ativas e 5 suspensas. Registro conservador: menção histórica não comprova conferência independente. Todas pendentes de validação médica e verificação de CI da versão atual.
+72 ferramentas inventariadas: 66 ativas e 6 suspensas. Registro conservador: menção histórica não comprova conferência independente. Todas pendentes de validação médica e verificação de CI da versão atual.
 
 | Nº | Ferramenta | Referência indicada no código | Situação documental |
 |---:|---|---|---|
@@ -21,7 +21,7 @@
 | 15 | NEWS2 — escala 1 | https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf | Revisão individual a confirmar |
 | 16 | Killip | https://pubmed.ncbi.nlm.nih.gov/6059183/ | Descritores confrontados com JCS 2018 tabela 3 e ESC 2005; original integral pendente |
 | 17 | ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Critérios e pesos confrontados com Hemphill 2001 e ENLS 6.0; revisão independente pendente |
-| 18 | FLACC | https://pubmed.ncbi.nlm.nih.gov/9220806/ | Licenciamento e confronto integral dos descritores pendentes |
+| 18 | FLACC | https://pubmed.ncbi.nlm.nih.gov/9220806/ | Licenciamento e confronto integral dos descritores pendentes | **SUSPENSA — licenciamento pendente.**
 | 19 | Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Pesos e cortes conferidos MSD/NHS SPS; ascite refinada |
 | 20 | Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | Descritores confrontados com NINDS CDE; revisão independente pendente |
 | 21 | GAD-7 | https://doi.org/10.1001/archinte.166.10.1092 | Menção no histórico; reconciliar evidência |
