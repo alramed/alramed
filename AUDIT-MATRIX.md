@@ -21,8 +21,8 @@
 | 15 | NEWS2 — escala 1 | https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf | Revisão individual a confirmar |
 | 16 | Killip | https://pubmed.ncbi.nlm.nih.gov/6059183/ | Descritores confrontados com JCS 2018 tabela 3 e ESC 2005; original integral pendente |
 | 17 | ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Critérios e pesos confrontados com Hemphill 2001 e ENLS 6.0; revisão independente pendente |
-| 18 | FLACC | https://pubmed.ncbi.nlm.nih.gov/9220806/ | Revisão individual a confirmar |
-| 19 | Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Menção no histórico; reconciliar evidência |
+| 18 | FLACC | https://pubmed.ncbi.nlm.nih.gov/9220806/ | Licenciamento e confronto integral dos descritores pendentes |
+| 19 | Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Pesos e cortes conferidos MSD/NHS SPS; ascite refinada |
 | 20 | Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | Descritores confrontados com NINDS CDE; revisão independente pendente |
 | 21 | GAD-7 | https://doi.org/10.1001/archinte.166.10.1092 | Menção no histórico; reconciliar evidência |
 | 22 | SOFA-2 — soma por domínio | https://doi.org/10.1001/jama.2025.20516 | Estrutura 0–24 conferida JAMA 2025; somador parcial |
@@ -39,7 +39,7 @@
 | 33 | Geneva revisado | https://doi.org/10.7326/0003-4819-144-3-200602070-00004 | Menção no histórico; reconciliar evidência |
 | 34 | Bishop — original | https://pubmed.ncbi.nlm.nih.gov/14199536/ | Interpretação contextual conferida NICE NG207; pesos originais pendentes |
 | 35 | Ottawa — joelho | https://doi.org/10.1016/S0196-0644(96)70002-5 | Critérios confrontados com fontes secundárias; estudo original e elegibilidade integral pendentes |
-| 36 | mMRC | https://goldcopd.org/ | Menção no histórico; reconciliar evidência |
+| 36 | mMRC | https://goldcopd.org/ | Descritores confrontados PCRS; CDISC domínio público; tradução pendente |
 | 37 | Fisher modificada | https://doi.org/10.1227/01.NEU.0000218821.34014.1B | Grau 2 corrigido para HIV isolada; fronteira 1 mm pendente |
 | 38 | AIR — apendicite | https://doi.org/10.1007/s00268-021-06042-2 | Revisão individual a confirmar |
 | 39 | Katz — independência | https://doi.org/10.1001/jama.1963.03060120024016 | Estrutura 0–6 confrontada com UW–Madison; definições operacionais pendentes |
@@ -68,7 +68,7 @@
 | 62 | TIMI — STEMI | https://doi.org/10.1161/01.CIR.102.17.2031 | Revisão individual a confirmar |
 | 63 | GRACE — escore original | https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15 | Revisão individual a confirmar |
 | 64 | PESI | https://www.ncbi.nlm.nih.gov/books/NBK611959/table/fm.s1.t10/ | Menção no histórico; reconciliar evidência |
-| 65 | PSI — etapa por pontos (II–V) | https://doi.org/10.1056/NEJM199701233360402 | Revisão individual a confirmar |
+| 65 | PSI — etapa por pontos (II–V) | https://doi.org/10.1056/NEJM199701233360402 | Pesos concordantes tabela Merck adaptada de Fine; etapa I manual; original integral pendente |
 | 66 | NIHSS — itens pontuáveis | https://www.ninds.nih.gov/sites/default/files/documents/NIH_Stroke_Scale_508C_0.pdf | Revisão individual a confirmar | **SUSPENSA — não publicada.**
 | 67 | Bedside PEWS — por subscores | https://doi.org/10.1186/cc10337 | Quatro domínios diretos conferidos em PMC3077313; três manuais; licença/patente pendente | **SUSPENSA — não publicada.**
 | 68 | Índice de choque | https://doi.org/10.5811/westjem.2019.3.40665 | Fórmula e interpretação conferidas Koch 2019; DOI corrigido |
