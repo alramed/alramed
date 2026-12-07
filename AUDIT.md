@@ -116,3 +116,8 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - Ottawa tornozelo e mediopé: critérios concordantes com revisão https://pmc.ncbi.nlm.nih.gov/articles/PMC11879485/ e https://portal.acha.org/documents/resources/survey_data/benchmarking/Ottawa_Ankle_Rules_background_instructions_worksheet.pdf ; esclarecida confiabilidade do exame. Fontes primárias e elegibilidade integral pendentes.
 - Rankin: descritores 0–6 confrontados com NINDS https://cde-fe.ninds.nih.gov/ninds/noc-report/F2464/Modified%20Rankin%20Scale%20%28mRS%29 ; graus 1–5 refinados, sem mudar valores. Tradução validada pendente.
 - Fisher, Hunt-Hess e Bishop inspecionados, sem confronto conclusivo. Sintaxe conferida; CI e publicação não confirmados.
+
+## 16ª rodada
+- Bishop: interpretação contextual confrontada com NICE NG207 recomendações 1.3.7–1.3.9 e definição do escore https://www.nice.org.uk/guidance/ng207/chapter/recommendations ; esclarecidos limites ≤6, >6 e ≥8 sem alterar pesos. Tabela original pendente.
+- Katz: estrutura binária de seis itens confrontada com https://caarn.wisc.edu/measurement-tools/ ; esclarecida necessidade de definições operacionais por atividade. Lawton permanece somador de domínios pré-classificados; revisão integral pendente.
+- Sintaxe verificada, testes e publicação não confirmados. 72 ferramentas. Demais instrumentos previstos permanecem pendentes.
