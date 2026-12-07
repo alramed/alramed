@@ -1,0 +1,2 @@
+# Rodada 61
+HEART experimental: comparação decimal canônica via BigInt evita divisão binária na decisão de limiar. 43 assertions passaram em memória via adaptador, incluindo oito novas. Não recupera precisão perdida antes da entrada Number; mantém bloqueio de razão não finita. Matriz atualizada com cinco candidatos e bloqueios. Nenhuma fonte externa consultada; afirmações anteriores sem evidência recuperável não verificadas. CI 47832063640 em andamento. Sem mudanças públicas. YEARS elegibilidade, SOFA operacional e MEWS fontes ainda pendentes.
