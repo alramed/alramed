@@ -85,3 +85,9 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - GAD-7: estrutura e faixas superiores conferidas parcialmente com https://site.thoracic.org/assemblies/pr/outcome-measures/anxiety-and-depression-outcome-measures ; fonte contém erro textual na faixa mínima. Tradução validada e direitos de reprodução ainda pendentes.
 - PHQ-9, Katz, Lawton, STOP-Bang, FINDRISC e ISTH: código inspecionado, sem confronto bibliográfico conclusivo nesta rodada. ISTH requer revisão de versão recente; PHQ-9 requer alerta específico para item 9 e revisão de tradução.
 - Sintaxe conferida; CI e deploy não confirmados. Contagem acumulada de revisões deve ser reconciliada por instrumento; não representa validação clínica.
+
+## 11ª rodada
+- ISTH CIVD manifesta: substituída versão clássica pela revisão 2025, tabela 1 DOI 10.1016/j.jtha.2025.03.038; limites de plaquetas, TP e D-dímero atualizados. Mantido título para compatibilidade de favoritos; fonte e descrição explicitam versão. Revisão independente e testes de fronteira pendentes.
+- PHQ-9: alerta textual dinâmico para item 9 positivo mesmo antes de confirmação, conforme https://health.mil/-/media/Files/MHS/Policy-Files/SignedandDatedDHAAI602504DepressionSuicideRiskScreening.ashx#page=9 ; teste de regressão acrescentado. Tradução validada pendente.
+- STOP-Bang: fonte adaptada https://members.cpac-apcc.org/apps/REPIT/outils987/osascreen/indexen.html confirma combinações mas usa limites inclusivos diferentes; implementação não alterada até conferir original.
+- Sintaxe verificada, execução CI e deploy não confirmados. FINDRISC, Katz, Lawton e matriz individual pendentes.
