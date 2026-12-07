@@ -85,3 +85,16 @@ Referências abaixo são links cadastrados no código, não fontes verificadas n
 5. Avaliação regulatória e de privacidade do produto, aprovação de publicação e rastreabilidade.
 
 Bloquear liberação assistencial/comercial se qualquer requisito estiver pendente. Suspensão no catálogo é distinta de bloqueio de lançamento. Não reativar automaticamente.
+
+
+## Atualização rodada 61 — candidatos experimentais
+
+| Candidato | Implementação | Bloqueios |
+|---|---|---|
+| YEARS | D-dímero e limiar | Elegibilidade detalhada, FEU e ensaio |
+| PSI | Duas etapas | Critérios brutos, elegibilidade e fontes |
+| MEWS | Parâmetros numéricos | Lacunas da tabela e versão original |
+| HEART | Relação decimal sem arredondamento binário na comparação | Versão primária, ensaio, precisão da entrada |
+| SOFA original | Seis domínios com bloqueios | Sedação, suporte, janela, limites e vasopressores |
+
+Todos isolados do site público; nenhum aprovado. Referências alegadamente consultadas em rodadas anteriores sem conteúdo recuperável devem ser reconferidas; não constituem evidência verificada. CI 47832063640 ainda em andamento na consulta. Direitos e revisão médica pendentes para todos.
