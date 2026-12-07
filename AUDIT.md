@@ -128,3 +128,9 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - SOFA-2: https://doi.org/10.1001/jama.2025.20516 consultado; seis domínios 0–4, total 0–24 concordantes como somador, não calculadora integral.
 - Bedside PEWS: https://pmc.ncbi.nlm.nih.gov/articles/PMC3077313/ consultado; quatro domínios diretos concordantes; três subscores manuais. Declaração de patente no artigo exige avaliação de situação e licença antes do lançamento.
 - Sem alteração de pesos; sintaxe verificada, testes e deploy pendentes. 72 ferramentas. Revisão independente pendente.
+
+## 18ª rodada
+- RCRI: SBC 2024 tabelas 4–5 https://www.scielo.br/j/abc/a/NPrb8bhPV5J7bMDcqKT3SQr/ ; AHA/ACC 2024 tabela 4 https://doi.org/10.1161/CIR.0000000000001285 usa creatinina ≥2, SBC >2. Mantida SBC; descritor coronário refinado.
+- Killip: JCS 2018 tabela 3 https://doi.org/10.1253/circj.CJ-19-0133 e ESC 2005 https://doi.org/10.1093/eurheartj/ehi044 ; descritores refinados sem mudar classes.
+- Índice de choque: revisão Koch 2019 https://pmc.ncbi.nlm.nih.gov/articles/PMC6698590/ confirma FC/PAS e faixa habitual 0,5–0,7; DOI e periódico corrigidos.
+- ASA inspecionada; fonte oficial não recuperada nesta rodada. Sem alteração. Sintaxe e total 72 verificados; CI, publicação e validação independente pendentes.
