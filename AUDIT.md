@@ -121,3 +121,10 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - Bishop: interpretação contextual confrontada com NICE NG207 recomendações 1.3.7–1.3.9 e definição do escore https://www.nice.org.uk/guidance/ng207/chapter/recommendations ; esclarecidos limites ≤6, >6 e ≥8 sem alterar pesos. Tabela original pendente.
 - Katz: estrutura binária de seis itens confrontada com https://caarn.wisc.edu/measurement-tools/ ; esclarecida necessidade de definições operacionais por atividade. Lawton permanece somador de domínios pré-classificados; revisão integral pendente.
 - Sintaxe verificada, testes e publicação não confirmados. 72 ferramentas. Demais instrumentos previstos permanecem pendentes.
+
+## 17ª rodada — reconferência documental 06/12/2026
+- ISTH 2025: tabela 1 https://www.jthjournal.org/article/S1538-7836%2825%2900220-X/fulltext consultada; pesos, limites e corte 5 concordantes.
+- Phoenix: tabela 2 https://doi.org/10.1001/jama.2024.0196 e consenso https://pmc.ncbi.nlm.nih.gov/articles/PMC10900966/ consultados; soma e cortes concordantes; seleção manual e divergência de implementação R pendentes.
+- SOFA-2: https://doi.org/10.1001/jama.2025.20516 consultado; seis domínios 0–4, total 0–24 concordantes como somador, não calculadora integral.
+- Bedside PEWS: https://pmc.ncbi.nlm.nih.gov/articles/PMC3077313/ consultado; quatro domínios diretos concordantes; três subscores manuais. Declaração de patente no artigo exige avaliação de situação e licença antes do lançamento.
+- Sem alteração de pesos; sintaxe verificada, testes e deploy pendentes. 72 ferramentas. Revisão independente pendente.
