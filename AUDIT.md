@@ -16,3 +16,9 @@ Escopo: index.html, testes clinical/smoke, workflow quality, sw.js, VALIDATION.m
 - Revisão médica independente e avaliação regulatória brasileira.
 
 Status: auditoria inicial concluída, aprovação técnica e clínica pendentes. Não liberar para uso assistencial.
+
+## Segunda etapa — conferência dirigida
+- GRACE: pesos divergentes do nomograma hospitalar AHA/ACC 2014 e protocolo brasileiro de 2011. Corrigidos os oito domínios e fixtures (1, 372 e caso 185). Fonte: https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15 . Não equivale a GRACE 2.0; revisão independente pendente.
+- Phoenix: comparação com tabela 2 https://doi.org/10.1001/jama.2024.0196 e https://cloud.r-project.org/web/packages/phoenix/vignettes/phoenix.html . Pesos e limites laboratoriais concordantes; divergência de fronteiras respiratórias 200/220 e tratamento de dados ausentes requerem revisão. Referência primária e aviso atualizados. Não liberar para assistência.
+- Wells, PERC, PRAM, qSOFA, NEWS2 e PEWS: código inspecionado, confronto integral com fontes ainda pendente.
+- Testes atualizados, execução e deploy não confirmados.
