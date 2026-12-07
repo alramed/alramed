@@ -69,9 +69,11 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | Lawton–Brody — AIVD (0–8) | https://hign.org/consultgeri/try-this-series/lawton-instrumental-activities-daily-living-iadl-scale | Pendente | Pendente |
 | Robson — classificação obstétrica | https://www.who.int/publications/i/item/9789241513197 | Pendente | Pendente |
 | FLACC | https://pubmed.ncbi.nlm.nih.gov/9220806/ | Pendente | Pendente |
-| MUST | https://www.bapen.org.uk/must-and-self-screening/must-calculator/ | Pendente | Pendente |
+| MUST | https://www.bapen.org.uk/must-and-self-screening/reproducing-must-application-form/ | Autorização exigida; excluído do lançamento | App internacional £20.000 + VAT/12 meses; enquadramento web a confirmar |
 | Pitt Bacteremia Score | https://pubmed.ncbi.nlm.nih.gov/?term=Pitt+bacteremia+score | Pendente | Pendente |
 | ISTH — CIVD manifesta | https://doi.org/10.1016/j.jtha.2025.03.038 | Pendente | Pendente |
 | NIHSS — itens pontuáveis | https://www.ninds.nih.gov/sites/default/files/documents/NIH_Stroke_Scale_508C_0.pdf | Pendente | Pendente |
 | Bedside PEWS — por subscores | https://pmc.ncbi.nlm.nih.gov/articles/PMC3077313/ | Pendente | Pendente |
 | Phoenix — critérios por parâmetro | https://doi.org/10.1001/jama.2024.0196 | Pendente | Pendente |
+## Política rodada 36 — 2026-12-07
+MUST excluído do planejamento inicial, sem apagar código. Fonte oficial consultada: https://www.bapen.org.uk/wp-content/uploads/2025/11/must-user-categories-and-costs-v5.pdf (tabela 1, p.4), formulário oficial acima. FLACC e Bedside PEWS congelados por incerteza jurídica, não por restrição comprovada. Outros suspensos permanecem suspensos. Priorizar análise das 65 ativas; métodos matemáticos com implementação própria são candidatos, não liberados automaticamente. Nenhuma autorização solicitada. Não promover protótipos sem evidência científica e jurídica e revisão independente.
