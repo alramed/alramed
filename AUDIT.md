@@ -105,3 +105,8 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 
 ## Exclusão por decisão do responsável
 - STOP-Bang removido do catálogo, lógica, fixtures e matriz ativa. Histórico preservado. Total atual: 72 ferramentas. CI e publicação pendentes.
+
+## 14ª rodada
+- ICH Score: cinco critérios e pesos 0–6 concordantes com estudo original https://pubmed.ncbi.nlm.nih.gov/11283388/ e protocolo ENLS 6.0 https://www.neurocriticalcare.org/Portals/0/ENLS%205.0/ENLS%206.0/Protocol%20V6_0_Intracerebral%20Hemorrhage.pdf#page=11 ; reforçada limitação prognóstica.
+- Robson: lógica de dez grupos e subdivisões confrontada com OMS 2017 tabela 3 e figura 2 https://azerbaijan.un.org/sites/default/files/2020-06/Robson-Classification_Implementation-manual.pdf ; concordante para entradas válidas. Notas refinadas. Testes existentes não executados nesta rodada.
+- Matriz atualizada para ambos; catálogo 72. Sintaxe verificada. CI 47732780247 em andamento na consulta. Demais instrumentos do lote pendentes.
