@@ -152,3 +152,6 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 
 ## Suspensão preventiva FLACC
 Por autorização do usuário, FLACC removida do catálogo ativo até esclarecimento e obtenção de licença aplicável. Definição e fixtures preservadas. 66 ativas, 6 suspensas. Sintaxe e contagem verificadas; CI e deploy pendentes.
+
+## 21ª rodada — PESI
+Confronto documental: Aujesky 2005 tabela 2 https://pmc.ncbi.nlm.nih.gov/articles/PMC2718410/ ; Jiménez 2010 tabela 1 https://doi.org/10.1001/archinternmed.2010.199 ; Michigan Medicine 2024 tabela 9 https://www.ncbi.nlm.nih.gov/books/NBK611959/table/fm.s1.t10/ ; ESC 2019 tabela 7 https://doi.org/10.1093/eurheartj/ehz405 . Mantida FR ≥30/min +20 da versão original; referência e nota atualizadas. 66 ativas; sintaxe conferida; CI/deploy e revisão médica independente pendentes. KDIGO, MEWS e Westley ainda requerem confronto documental.
