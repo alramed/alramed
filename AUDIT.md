@@ -102,3 +102,6 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - ABCD2: NICE NG128 1.1.5–1.1.6 https://www.nice.org.uk/guidance/ng128/chapter/recommendations ; reforçada restrição de uso e encaminhamento imediato. Pesos não confrontados nesta rodada.
 - Fisher modificada: expandida sigla HIV para hemorragia intraventricular, sem alteração de pesos; fonte original pendente.
 - Katz, Lawton, ICH, Rankin, Hunt-Hess, Bishop e Robson inspecionados; confronto bibliográfico pendente. Sintaxe verificada, CI e publicação não confirmados.
+
+## Exclusão por decisão do responsável
+- STOP-Bang removido do catálogo, lógica, fixtures e matriz ativa. Histórico preservado. Total atual: 72 ferramentas. CI e publicação pendentes.
