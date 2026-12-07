@@ -1,0 +1,4 @@
+const {test,expect}=require('@playwright/test');
+const {years}=require('../review/years-candidate.cjs');
+test('YEARS candidate thresholds',()=>{for(let mask=0;mask<8;mask++)for(const dd of [0,499,500,501,999,1000,1001])expect(years({eligible:true,criteria:[0,1,2].map(i=>!!(mask&(1<<i))),dd,unit:'ng/mL FEU'}).status).toBe(dd<(mask?500:1000)?'below-threshold':'further-evaluation');});
+test('YEARS candidate blocks invalid inputs',()=>{const base={eligible:true,criteria:[false,false,false],dd:400,unit:'ng/mL FEU'};for(const patch of [{eligible:false},{eligible:undefined},{criteria:[false]},{criteria:[false,false,0]},{dd:-1},{dd:NaN},{dd:Infinity},{dd:'400'},{unit:'DDU'},{unit:undefined}])expect(years({...base,...patch}).status).toBe('blocked');});
