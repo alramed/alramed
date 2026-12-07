@@ -30,3 +30,12 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - qSOFA: Sepsis-3 DOI 10.1001/jama.2016.0287; três critérios e corte concordantes. SSC 2026 não revalidada nesta rodada.
 - Bedside PEWS: https://pmc.ncbi.nlm.nih.gov/articles/PMC3387627/ tabela 1; quatro domínios diretos concordantes, três subscores etários manuais; nota de maior pontuação de oxigênio. Não é integral.
 - NEWS2: confronto integral com tabela RCP pendente. Testes e deploy das alterações não confirmados. Nenhuma validação médica independente.
+
+## Quarta rodada
+- NEWS2 escala 1: sete domínios e pesos confrontados com RCP https://www.rcp.ac.uk/media/mjdns10c/nrap-copd-clinical-audit-dataset-v62-june-2025-final.pdf#page=15 ; fonte RCP 2017 e elegibilidade explicitadas. Escala 2 não implementada.
+- SIRS: critérios confrontados com tabela histórica https://cdn-links.lww.com/permalink/ccx/b/ccx_1_1_2025_07_09_simpson_cce-d-25-00088_sdc1.pdf#page=9 ; sem mudança de pesos.
+- SOFA-2: seis domínios 0–4, total 0–24 concordantes com JAMA 2025 DOI 10.1001/jama.2025.20516. Apenas somador; não auditado como cálculo integral. SOFA original e Glasgow inspecionados, fonte integral pendente.
+- FOUR: estrutura e descritores confrontados com DOI 10.1002/ana.20611 e https://www.coma.uliege.be/wp-content/uploads/2020/10/four-en.pdf ; refinados estímulo verbal, gesto e estado de mal mioclônico.
+- RASS: descritores refinados com MSD https://www.msdmanuals.com/pt/profissional/multimedia/table/escala-de-agita%C3%A7%C3%A3o-seda%C3%A7%C3%A3o-de-richmond ; fronteira exata 10 s requer conferência no original.
+- NIHSS: revisão parcial do manual NINDS https://www.ninds.nih.gov/sites/default/files/documents/NIH_Stroke_Scale_508C_0.pdf ; explicitada regra de ataxia; ainda não integral, requer treinamento e regras especiais.
+- Sem mudança de pesos nesta rodada. Sintaxe JS conferida; testes de navegador e deploy pendentes.
