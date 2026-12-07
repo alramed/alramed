@@ -32,18 +32,18 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | HEART | https://abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-117-01-0181/0066-782X-abc-117-01-0181-en.pdf#page=26 | Triagem de código próprio; licença específica não verificada | Pendente |
 | Westley | https://doi.org/10.1001/archpedi.1978.02120330044008 | Código inspecionado; licença específica não confirmada | Pendente |
 | PHQ-9 | https://manual.jointcommission.org/pub/BHCInstruments/RomInstr00054/instructions_PHQ.pdf | Manual declara domínio público; termos Pfizer arquivados divergentes | Pendente de reconciliação |
-| 4Ts | https://doi.org/10.1182/blood-2012-07-443051 | Pendente | Pendente |
+| 4Ts | https://doi.org/10.1182/blood-2012-07-443051 | Código inspecionado; direitos específicos não verificados | Pendente |
 | TIMI — SCA sem supra | https://doi.org/10.1001/jama.284.7.835 | Triagem de código próprio; licença específica não verificada | Pendente |
-| Geneva revisado | https://doi.org/10.7326/0003-4819-144-3-200602070-00004 | Pendente | Pendente |
+| Geneva revisado | https://doi.org/10.7326/0003-4819-144-3-200602070-00004 | Código inspecionado; direitos específicos não verificados | Pendente |
 | Bishop — original | https://pubmed.ncbi.nlm.nih.gov/14199536/ | Pendente | Pendente |
-| Ottawa — joelho | https://doi.org/10.1016/S0196-0644(96)70002-5 | Pendente | Pendente |
+| Ottawa — joelho | https://doi.org/10.1016/S0196-0644(96)70002-5 | Código inspecionado; direitos específicos não verificados | Pendente |
 | mMRC | https://www.pcrs-uk.org/mrc-dyspnoea-scale | Pendente | Pendente |
 | Fisher modificada | https://doi.org/10.1227/01.NEU.0000218821.34014.1B | Código inspecionado; licença específica não confirmada | Pendente |
 | AIR — apendicite | https://doi.org/10.1007/s00268-021-06042-2 | Triagem de método próprio; direitos não verificados | Pendente |
 | Katz — independência | https://doi.org/10.1001/jama.1963.03060120024016 | Código inspecionado; licença específica não confirmada | Pendente |
 | Hunt-Hess | https://doi.org/10.3171/jns.1968.28.1.0014 | Código inspecionado; licença específica não confirmada | Pendente |
-| Ottawa — tornozelo | https://doi.org/10.1001/jama.1993.03500110063034 | Pendente | Pendente |
-| Ottawa — mediopé | https://doi.org/10.1001/jama.1993.03500110063034 | Pendente | Pendente |
+| Ottawa — tornozelo | https://doi.org/10.1001/jama.1993.03500110063034 | Código inspecionado; direitos específicos não verificados | Pendente |
+| Ottawa — mediopé | https://doi.org/10.1001/jama.1993.03500110063034 | Código inspecionado; direitos específicos não verificados | Pendente |
 | Rockall — pré-endoscópico | https://doi.org/10.1136/gut.38.3.316 | Triagem de método próprio; direitos não verificados | Pendente |
 | CKD-EPI 2021 — creatinina | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | CKD-EPI 2021 — creatinina e cistatina C | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Método próprio candidato; direitos específicos pendentes | Não liberado |
@@ -53,8 +53,8 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | KDIGO — categoria de albuminúria | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Pendente | Pendente |
 | KDIGO — categoria de TFG | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Pendente | Pendente |
 | FINDRISC | https://www.gov.br/saude/pt-br/assuntos/pcdt/d/diabete-melito-tipo-2.pdf/@@download/file | Pendente | Pendente |
-| Centor — original | https://doi.org/10.1177/0272989X8100100304 | Pendente | Pendente |
-| McIsaac | https://pubmed.ncbi.nlm.nih.gov/9484451/ | Pendente | Pendente |
+| Centor — original | https://doi.org/10.1177/0272989X8100100304 | Código inspecionado; direitos específicos não verificados | Pendente |
+| McIsaac | https://pubmed.ncbi.nlm.nih.gov/9484451/ | Código inspecionado; direitos específicos não verificados | Pendente |
 | AIMS65 | https://doi.org/10.1016/j.gie.2011.06.033 | Triagem de método próprio; direitos não verificados | Pendente |
 | Rockall — completo | https://doi.org/10.1136/gut.38.3.316 | Triagem de método próprio; direitos não verificados | Pendente |
 | H₂FPEF | https://doi.org/10.1161/CIRCULATIONAHA.118.034646 | Triagem de código próprio; licença específica não verificada | Pendente |
@@ -92,3 +92,6 @@ Main commit 11e1f6cbebb5041a77527e47498eab2d89793d71: nove suspensões preventiv
 
 ## Rodada 41
 NINDS notice F2464 https://cde-fe.ninds.nih.gov/ninds/noc-report/F2464/Modified%20Rankin%20Scale%20%28mRS%29 informa domínio público da versão van Swieten e RFA, SmRSQ e mRS-9Q; NINDS não é titular. Tradução e correspondência do código ainda não conferidas. Sete demais instrumentos triados sem fonte específica de direitos; GRACE/TIMI ainda pendentes. Nenhuma nova suspensão por ausência de evidência específica nesta rodada. Main cache v3, instalação com reload; clientes offline antigos não revogáveis remotamente. CI anterior 47820752555 em andamento.
+
+## Rodada 42
+Sete novas entradas triadas pelo código: Centor, McIsaac, Ottawa (3), Geneva, 4Ts. PRAM/Katz reinspecionados. Busca pública por permissões retornou orientações genéricas, não termos específicos; nenhuma licença confirmada. GRACE/TIMI pendentes. CI 47821009971 em andamento. 56/16 confirmados no código main. Não houve alteração clínica nem novas suspensões. Evidências de rodadas anteriores sem fontes recuperáveis precisam de reconferência. Ottawa e 4Ts exigem revisão de elegibilidade e cronologia antes de aprovação.
