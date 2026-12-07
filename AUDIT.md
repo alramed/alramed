@@ -22,3 +22,11 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - Phoenix: comparação com tabela 2 https://doi.org/10.1001/jama.2024.0196 e https://cloud.r-project.org/web/packages/phoenix/vignettes/phoenix.html . Pesos e limites laboratoriais concordantes; divergência de fronteiras respiratórias 200/220 e tratamento de dados ausentes requerem revisão. Referência primária e aviso atualizados. Não liberar para assistência.
 - Wells, PERC, PRAM, qSOFA, NEWS2 e PEWS: código inspecionado, confronto integral com fontes ainda pendente.
 - Testes atualizados, execução e deploy não confirmados.
+
+## Terceira rodada
+- Wells TVP/TEP: NICE NG158 tabelas 1–2, pesos e cortes concordantes; TEP padronizado para >3 dias de imobilização conforme NICE, referência ajustada.
+- PERC: Kline 2008 DOI 10.1111/j.1538-7836.2008.02944.x; explicitados ar ambiente e intubação/internação. Elegibilidade continua dependente de avaliação clínica.
+- PRAM: CPS tabela 1 https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation ; pesos e cortes concordantes; notas de assimetria e segurança adicionadas.
+- qSOFA: Sepsis-3 DOI 10.1001/jama.2016.0287; três critérios e corte concordantes. SSC 2026 não revalidada nesta rodada.
+- Bedside PEWS: https://pmc.ncbi.nlm.nih.gov/articles/PMC3387627/ tabela 1; quatro domínios diretos concordantes, três subscores etários manuais; nota de maior pontuação de oxigênio. Não é integral.
+- NEWS2: confronto integral com tabela RCP pendente. Testes e deploy das alterações não confirmados. Nenhuma validação médica independente.
