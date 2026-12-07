@@ -23,3 +23,9 @@ function cardiovascular(map,ne,epi,other,mechanical,ceiling,dopamine){
 }
 module.exports.respiratory=respiratory;
 module.exports.cardiovascular=cardiovascular;
+
+ // Restricted to clinician-confirmed interpretable GCS and preclassified urine criteria.
+function brain(gcs,delirium){if(!Number.isInteger(gcs)||gcs<3||gcs>15||typeof delirium!=='boolean')return null;return Math.max(delirium?1:0,gcs===15?0:gcs>=13?1:gcs>=9?2:gcs>=6?3:4)}
+function kidney(cr,olig6,olig12,olig24,anuria12,rrt){if(![olig6,olig12,olig24,anuria12,rrt].every(x=>typeof x==='boolean'))return null;if(rrt)return 4;if(!valid(cr))return null;return Math.max(cr<=1.2?0:cr<=2?1:cr<=3.5?2:3,olig6?1:0,olig12?2:0,olig24||anuria12?3:0)}
+function total(scores){return Array.isArray(scores)&&scores.length===6&&Array.from(scores).every(x=>Number.isInteger(x)&&x>=0&&x<=4)?scores.reduce((a,b)=>a+b,0):null}
+module.exports.brain=brain;module.exports.kidney=kidney;module.exports.total=total;
