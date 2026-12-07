@@ -78,3 +78,10 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - Westley: pesos concordantes com anexo 11 MOHAP; faixas variam entre protocolos, mantidas provisoriamente. https://www.ncbi.nlm.nih.gov/books/NBK431070/table/article-20142.table2/ apresenta >12, deixando 12 sem classificação; não adotar sem revisão.
 - MEWS: tabela adaptada https://pmc.ncbi.nlm.nih.gov/articles/PMC4795640/ contém lacunas de fronteira; conferir original antes de alterar. Child-Pugh, Killip, choque, PSI e mMRC continuam pendentes.
 - Sintaxe JS conferida; validação independente pendente.
+
+## Décima rodada
+- 4Ts: critérios confrontados com Queensland Health tabela 2 https://www.health.qld.gov.au/__data/assets/pdf_file/0035/1178486/hit-guideline.pdf e diretriz https://doi.org/10.1111/bjh.12059 ; janela 5–10 preservada; guia ASH de bolso usa 5–14. Clarificados nadir e exposição prévia. Revisão clínica pendente.
+- MUST: efeito de doença aguda e perda involuntária conferidos com https://www.bapen.org.uk/must-and-self-screening/must-calculator/ ; notas refinadas, limites de IMC e perda de peso ainda requerem tabela integral.
+- GAD-7: estrutura e faixas superiores conferidas parcialmente com https://site.thoracic.org/assemblies/pr/outcome-measures/anxiety-and-depression-outcome-measures ; fonte contém erro textual na faixa mínima. Tradução validada e direitos de reprodução ainda pendentes.
+- PHQ-9, Katz, Lawton, STOP-Bang, FINDRISC e ISTH: código inspecionado, sem confronto bibliográfico conclusivo nesta rodada. ISTH requer revisão de versão recente; PHQ-9 requer alerta específico para item 9 e revisão de tradução.
+- Sintaxe conferida; CI e deploy não confirmados. Contagem acumulada de revisões deve ser reconciliada por instrumento; não representa validação clínica.
