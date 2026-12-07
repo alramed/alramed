@@ -39,3 +39,12 @@ Status: auditoria inicial concluída, aprovação técnica e clínica pendentes.
 - RASS: descritores refinados com MSD https://www.msdmanuals.com/pt/profissional/multimedia/table/escala-de-agita%C3%A7%C3%A3o-seda%C3%A7%C3%A3o-de-richmond ; fronteira exata 10 s requer conferência no original.
 - NIHSS: revisão parcial do manual NINDS https://www.ninds.nih.gov/sites/default/files/documents/NIH_Stroke_Scale_508C_0.pdf ; explicitada regra de ataxia; ainda não integral, requer treinamento e regras especiais.
 - Sem mudança de pesos nesta rodada. Sintaxe JS conferida; testes de navegador e deploy pendentes.
+
+## Quinta rodada
+- TIMI STEMI e sem supra: pesos e critérios concordantes com AHA/ACC 2025 DOI 10.1161/CIR.0000000000001309.
+- CHA2DS2-VA: ESC 2024 tabela 10 DOI 10.1093/eurheartj/ehae176; definições e interpretação refinadas.
+- HEART: estudo Six 2008 tabela 1 usa >2x troponina; adaptação SBC 2021 usa ≥3x. Identificada versão adaptada e corrigida fronteira de 3x; referência SBC 2021. Revisão independente necessária.
+- HAS-BLED: ESC 2020 tabela 10 e JCS/JHRS 2020 tabela 34; INR lábil explicitado, divergência renal > versus ≥200 µmol/L e álcool requerem fonte original.
+- PESI/sPESI: ESC 2019 tabela 7 DOI 10.1093/eurheartj/ehz405; pesos e classes concordantes exceto FR PESI >30 na tabela ESC versus ≥30 no código. Mantido provisoriamente com aviso, verificar original. sPESI concordante.
+- Killip, Geneva e YEARS: código inspecionado, confronto específico pendente.
+- Sintaxe JS conferida; CI e deploy não confirmados. Sem aprovação assistencial.
