@@ -12,15 +12,15 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | Glasgow — GCS | https://www.glasgowcomascale.org/permissions/ | Clínica/pesquisa gratuitas com atribuição | Comercial não explícito |
 | CURB-65 | https://www.nice.org.uk/guidance/NG250/chapter/recommendations | Pendente | Pendente |
 | CHA₂DS₂-VA | https://doi.org/10.1093/eurheartj/ehae176 | ESC restringe conteúdo e CDS; congelar adaptação | Pendente análise método independente |
-| BISAP | https://doi.org/10.1136/gut.2008.152702 | Pendente | Pendente |
-| Alvarado | https://doi.org/10.1016/S0196-0644(86)80993-3 | Pendente | Pendente |
+| BISAP | https://doi.org/10.1136/gut.2008.152702 | Triagem de método próprio; direitos não verificados | Pendente |
+| Alvarado | https://doi.org/10.1016/S0196-0644(86)80993-3 | Triagem de método próprio; direitos não verificados | Pendente |
 | RCRI — Lee | https://doi.org/10.1161/01.CIR.100.10.1043 | Triagem de código próprio; licença específica não verificada | Pendente |
 | ABCD² | https://www.nice.org.uk/guidance/ng128/chapter/recommendations | Pendente | Pendente |
 | sPESI | https://doi.org/10.1001/archinternmed.2010.199 | Pendente | Pendente |
 | NEWS2 — escala 1 | https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/ | Reprodução condicionada; congelar adaptação | Comercial digital não esclarecido |
 | Killip | https://pubmed.ncbi.nlm.nih.gov/6059183/ | Triagem de código próprio; licença específica não verificada | Pendente |
 | ICH Score | https://doi.org/10.1161/01.STR.32.4.891 | Pendente | Pendente |
-| Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Pendente | Pendente |
+| Child-Pugh | https://doi.org/10.1002/bjs.1800600817 | Triagem de método próprio; direitos não verificados | Pendente |
 | Rankin modificada — mRS | https://doi.org/10.1161/01.STR.19.5.604 | Pendente | Pendente |
 | GAD-7 | https://manual.jointcommission.org/pub/BHCInstruments/RomInstr00054/instructions_PHQ.pdf | Manual declara domínio público; AIMS confirma uso clínico | Candidato prioritário; revisão final pendente |
 | SOFA-2 — soma por domínio | https://jamanetwork.com/journals/jama/fullarticle/2840822 | Artigo recuperado; licença exata não confirmada | Pendente |
@@ -39,24 +39,24 @@ Nenhuma linha representa autorização. Verificar titular, licença exata, adapt
 | Ottawa — joelho | https://doi.org/10.1016/S0196-0644(96)70002-5 | Pendente | Pendente |
 | mMRC | https://www.pcrs-uk.org/mrc-dyspnoea-scale | Pendente | Pendente |
 | Fisher modificada | https://doi.org/10.1227/01.NEU.0000218821.34014.1B | Pendente | Pendente |
-| AIR — apendicite | https://doi.org/10.1007/s00268-021-06042-2 | Pendente | Pendente |
+| AIR — apendicite | https://doi.org/10.1007/s00268-021-06042-2 | Triagem de método próprio; direitos não verificados | Pendente |
 | Katz — independência | https://doi.org/10.1001/jama.1963.03060120024016 | Pendente | Pendente |
 | Hunt-Hess | https://doi.org/10.3171/jns.1968.28.1.0014 | Pendente | Pendente |
 | Ottawa — tornozelo | https://doi.org/10.1001/jama.1993.03500110063034 | Pendente | Pendente |
 | Ottawa — mediopé | https://doi.org/10.1001/jama.1993.03500110063034 | Pendente | Pendente |
-| Rockall — pré-endoscópico | https://doi.org/10.1136/gut.38.3.316 | Pendente | Pendente |
+| Rockall — pré-endoscópico | https://doi.org/10.1136/gut.38.3.316 | Triagem de método próprio; direitos não verificados | Pendente |
 | CKD-EPI 2021 — creatinina | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | CKD-EPI 2021 — creatinina e cistatina C | https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults | Método próprio candidato; direitos específicos pendentes | Não liberado |
 | Cockcroft-Gault | https://doi.org/10.1159/000180580 | Método próprio candidato; direitos específicos pendentes | Não liberado |
-| Glasgow-Blatchford | https://doi.org/10.1016/S0140-6736(00)02816-6 | Pendente | Pendente |
+| Glasgow-Blatchford | https://doi.org/10.1016/S0140-6736(00)02816-6 | Triagem de método próprio; direitos não verificados | Pendente |
 | MEWS — original | https://doi.org/10.1093/qjmed/94.10.521 | Pendente | Pendente |
 | KDIGO — categoria de albuminúria | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Pendente | Pendente |
 | KDIGO — categoria de TFG | https://kdigo.org/guidelines/ckd-evaluation-and-management/ | Pendente | Pendente |
 | FINDRISC | https://www.gov.br/saude/pt-br/assuntos/pcdt/d/diabete-melito-tipo-2.pdf/@@download/file | Pendente | Pendente |
 | Centor — original | https://doi.org/10.1177/0272989X8100100304 | Pendente | Pendente |
 | McIsaac | https://pubmed.ncbi.nlm.nih.gov/9484451/ | Pendente | Pendente |
-| AIMS65 | https://doi.org/10.1016/j.gie.2011.06.033 | Pendente | Pendente |
-| Rockall — completo | https://doi.org/10.1136/gut.38.3.316 | Pendente | Pendente |
+| AIMS65 | https://doi.org/10.1016/j.gie.2011.06.033 | Triagem de método próprio; direitos não verificados | Pendente |
+| Rockall — completo | https://doi.org/10.1136/gut.38.3.316 | Triagem de método próprio; direitos não verificados | Pendente |
 | H₂FPEF | https://doi.org/10.1161/CIRCULATIONAHA.118.034646 | Triagem de código próprio; licença específica não verificada | Pendente |
 | FOUR Score | https://doi.org/10.1002/ana.20611 | Pendente | Pendente |
 | ASA — estado físico | https://doi.org/10.1097/ao9.0000000000000002 | Pendente | Pendente |
@@ -86,3 +86,6 @@ Onze entradas (dez famílias se Wells agrupado): triagem jurídica preliminar de
 
 ## Rodada 39 — 2026-12-07
 ESC copyright: https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/ESC-Guidelines-Copyright ; política CDS https://www.escardio.org/guidelines/clinical-practice-guidelines/esc-guidelines-licensing-for-ai-llms-and-cds-tools/ informa €30.000/documento e €10.000 adicional por ano, preço final sujeito a avaliação. Não implica automaticamente exclusividade sobre métodos matemáticos. Congelar novas adaptações de conteúdo ESC, sem contratar licença. CHA2DS2-VA código comparado com tabela 10 ESC 2024 https://doi.org/10.1093/eurheartj/ehae176: pesos e faixas etárias concordantes; definições abreviadas, revisão clínica pendente. HAS-BLED suplemento ESC 2024: álcool >8 doses/semana vs código >=8; não corrigir sem original Pisters; creatinina >=200 µmol/L no suplemento, ESC 2020 >200. Sete demais instrumentos apenas inspecionados no código, licenças não verificadas. Sem mudança clínica ou main. CI 47819075886 em andamento.
+
+## Rodada 40
+Main commit 11e1f6cbebb5041a77527e47498eab2d89793d71: nove suspensões preventivas adicionais, 56 ativas/16 suspensas. Branch experimental não sincronizada; não promover sem reconciliar. NEWS2, GCS, CHA2DS2-VA, SOFA2, Lawton, FINDRISC, RASS, FOUR, mMRC. Oito instrumentos GI/cirurgia inspecionados. Fonte secundária https://pmc.ncbi.nlm.nih.gov/articles/PMC6660932/ tabela 1 apresenta divergências de limites/unidades e síncope GBS (1 vs código 2); https://pmc.ncbi.nlm.nih.gov/articles/PMC13705710/ apresenta AIMS65 PAS <=90 e idade >65. Não corrigir com fontes secundárias conflitantes. AIMS65 DOI cadastrado 10.1016/j.gie.2011.06.033 diverge de 10.1016/j.gie.2011.06.024 informado por fonte secundária; verificar original. Nenhuma licença confirmada. GRACE/TIMI pendentes.
