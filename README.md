@@ -37,6 +37,7 @@ O Playwright inicia seu próprio servidor na porta 4173. Para navegar manualment
 | [Triagem comercial individual das 52 ferramentas ativas](ROUND-79-REVIEW.md) | Consultar restrições, evidências e decisões pendentes por calculadora |
 | [Revisão das nove prioridades](ROUND-79B-REVIEW.md) | Alternativas aritméticas e restrições propostas para a primeira oferta comercial |
 | [Preservação das cinco ferramentas](ROUND-79C-REVIEW.md) | Versões de Wells, PRAM, Katz, Robson e minutas de autorização |
+| [Enquadramento sanitário](ROUND-80-REVIEW.md) | [Matriz dos 52 módulos](REGULATORY-MATRIX.md) e [consulta à Anvisa](ANVISA-CONSULTA.md) |
 | [Revisão de licenciamento](LICENSING-REVIEW.md) | Consultar o histórico de permissões e restrições |
 | [Auditoria consolidada](ROUND-75-REVIEW.md) | Entender os riscos e a classificação das ferramentas experimentais |
 | [Distribuição](ROUND-76-REVIEW.md) e [automação](ROUND-77-REVIEW.md) | Conferir a retirada das suspensas e os testes obrigatórios |
