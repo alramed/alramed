@@ -11,7 +11,7 @@
 
 Use Node.js 22 para reproduzir o ambiente da automação. Execute `npm ci` para instalar a árvore registrada. O comando substitui a pasta local node_modules. Em caso de divergência, revise a mudança do manifesto antes de gerar outro arquivo de versões.
 
-Para atualizar o Playwright, selecione uma versão revisada e substitua X.Y.Z no comando abaixo. Confira o diff do manifesto e do lockfile, inclusive origens dos pacotes e hashes. Registre os dois arquivos na mesma alteração.
+Para atualizar o Playwright, ajuste também a tag da imagem oficial e a verificação de versão no workflow. Selecione uma versão revisada e substitua X.Y.Z no comando abaixo. Confira o diff do manifesto e do lockfile, inclusive origens dos pacotes e hashes. Registre os dois arquivos na mesma alteração.
 
 ```sh
 npm install --save-dev --save-exact @playwright/test@X.Y.Z

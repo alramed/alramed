@@ -11,3 +11,5 @@ Base ea1948ca71cd0f35a31edf94809dcaa1d965dbd2. A versão direta de @playwright/t
 - npm audit encontrou zero vulnerabilidades conhecidas na árvore consultada. O resultado não cobre falhas no código clínico, infraestrutura ou privacidade.
 
 Consultar o [guia de manutenção](MAINTENANCE.md) e o [histórico de execuções](https://github.com/alramed/alramed/actions/workflows/quality.yml). A aprovação comercial permanece pendente.
+
+A execução 261 atingiu o limite de 20 minutos ao baixar dependências do Ubuntu. A revisão seguinte usa a imagem oficial do Playwright v1.56.1-noble com navegadores pré-instalados e confere a versão do pacote instalado antes dos testes.
