@@ -1,0 +1,31 @@
+# Manutenção do ALRAMED
+
+## Alterar uma calculadora
+
+1. Identifique título, versão, população e situação na [matriz](APPROVAL-MATRIX.md). Consulte a fonte primária e a diretriz aplicável. Registre unidades, exclusões, arredondamento e incertezas no relatório da rodada.
+2. Mantenha protótipos em `review/`. Para mudanças clínicas, documente a avaliação independente segundo o [protocolo](CLINICAL-VALIDATION-PROTOCOL.md), junto com direitos, finalidade e decisão de publicação. Evite dados reais de pacientes nos exemplos, logs e capturas.
+3. Teste cada limite abaixo, no ponto e acima. Confira entradas ausentes, unidades incompatíveis e limpeza do resultado anterior. Inclua casos independentes da implementação em `tests/` ou scripts com sufixo `-test.cjs` ou `-regression.cjs` em `review/`.
+4. Se a composição do catálogo mudar, reconcilie títulos, referências, favoritos, matriz e contagens dos testes. Confira as suspensões no HTML distribuído. Para alterações de cache, revise `sw.js` e valide a migração e a reabertura offline.
+
+## Atualizar dependências
+
+Use Node.js 22 para reproduzir o ambiente da automação. Execute `npm ci` para instalar a árvore registrada. O comando substitui a pasta local node_modules. Em caso de divergência, revise a mudança do manifesto antes de gerar outro arquivo de versões.
+
+Para atualizar o Playwright, selecione uma versão revisada e substitua X.Y.Z no comando abaixo. Confira o diff do manifesto e do lockfile, inclusive origens dos pacotes e hashes. Registre os dois arquivos na mesma alteração.
+
+```sh
+npm install --save-dev --save-exact @playwright/test@X.Y.Z
+git diff -- package.json package-lock.json
+npm ci
+npm audit
+npx playwright install --with-deps chromium firefox webkit
+npm test
+```
+
+Se uma vulnerabilidade for informada, registre o pacote, o caminho da dependência e a versão corrigida. Reavalie o impacto e repita os testes após a atualização. O lockfile cobre os pacotes npm. A imagem do executor, as ações e os binários de navegador têm ciclos próprios.
+
+## Conferir a publicação
+
+A [automação](.github/workflows/quality.yml) usa npm ci e verifica avisos de segurança com npm audit. O nível alto ou crítico reprova a etapa. Falhas de consulta também exigem investigação. Examine o log do job browser-tests e o relatório Playwright quando disponível. A publicação depende do sucesso do job e da execução na main fora de pull requests.
+
+Confira os quatro arquivos publicados — index.html, sw.js, manifest.webmanifest e icon.svg — contra o commit aprovado. Teste busca, cálculo, limpeza, favoritos e modo offline. Se houver regressão, identifique o último commit aprovado, prepare uma reversão específica, execute a suíte e confirme a nova publicação. Preserve o histórico das revisões.

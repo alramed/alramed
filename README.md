@@ -1,16 +1,42 @@
-## Hi there 👋
+# ALRAMED
 
-<!--
-**alramed/alramed** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+[Consultar calculadoras](https://alramed.github.io/alramed/) · [Resultados dos testes](https://github.com/alramed/alramed/actions/workflows/quality.yml) · [Matriz de aprovação](APPROVAL-MATRIX.md)
 
-Here are some ideas to get you started:
+Biblioteca de calculadoras médicas em português, com pesquisa por nome e especialidade, favoritos e acesso offline após o primeiro carregamento e a instalação do cache.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+**Estado na rodada 78** — 52 calculadoras ativas em caráter provisório e 20 suspensas. O lançamento comercial continua pendente. A aprovação nos testes técnicos não comprova validade clínica, autorização de uso comercial ou regularidade sanitária.
+
+## Executar localmente
+
+Use Node.js 22, como no GitHub Actions, npm e Python 3. Na raiz do repositório, execute os comandos abaixo em Linux.
+
+```sh
+npm ci
+npx playwright install --with-deps chromium firefox webkit
+npm test
+```
+
+O Playwright inicia seu próprio servidor na porta 4173. Para navegar manualmente, execute `python3 -m http.server 8080 --bind 127.0.0.1` e abra [localhost:8080](http://localhost:8080/). Use apenas dados fictícios nos testes.
+
+| Objetivo | Comando |
+|---|---|
+| Conferir os testes disponíveis | `npm test -- --list` |
+| Rodar as regressões numéricas isoladas | `npm test -- --project=regressions` |
+| Comparar o catálogo com a matriz | `npm test -- catalogue-audit.spec.cjs` |
+| Verificar suspensões e migração do cache | `npm test -- distribution.spec.cjs` |
+| Consultar o relatório após a execução | `npx playwright show-report` |
+| Verificar dependências conhecidas como vulneráveis | `npm audit` |
+
+## Onde encontrar cada informação
+
+| Documento | Uso |
+|---|---|
+| [Guia de manutenção](MAINTENANCE.md) | Atualizar dependências, revisar mudanças e conferir a publicação |
+| [Matriz individual](APPROVAL-MATRIX.md) | Identificar ferramentas, prioridades e pendências registradas |
+| [Protocolo de validação médica](CLINICAL-VALIDATION-PROTOCOL.md) | Planejar a revisão independente e documentar divergências |
+| [Revisão de licenciamento](LICENSING-REVIEW.md) | Consultar o histórico de permissões e restrições |
+| [Auditoria consolidada](ROUND-75-REVIEW.md) | Entender os riscos e a classificação das ferramentas experimentais |
+| [Distribuição](ROUND-76-REVIEW.md) e [automação](ROUND-77-REVIEW.md) | Conferir a retirada das suspensas e os testes obrigatórios |
+| [Rodada 78](ROUND-78-REVIEW.md) | Consultar a verificação das dependências e da instalação limpa |
+
+Os relatórios de rodada registram o estado na data da revisão. Ao verificar uma ferramenta, confira a versão atual do código, a matriz e os registros posteriores. Se houver divergência, documente-a antes de decidir pela publicação.
