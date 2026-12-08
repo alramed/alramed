@@ -27,6 +27,7 @@ test('erase only ALRAMED preferences',async({page})=>{
  await page.goto(base);
  await page.evaluate(()=>{
   localStorage.setItem('other','keep');
+  localStorage.setItem('alramed-consent-v1',JSON.stringify({theme:true,fav:true}));
   localStorage.setItem('alramed-favorites-v1','["PHQ-9"]');
   localStorage.setItem('alramed-theme','dark');
  });
@@ -35,5 +36,52 @@ test('erase only ALRAMED preferences',async({page})=>{
  await page.locator('#privacyLink').click();
  await page.locator('#clearPreferences').click();
  await expect(page.locator('#theme')).toHaveAttribute('aria-pressed','false');
- expect(await page.evaluate(()=>({...localStorage}))).toEqual({other:'keep'});
+ expect(await page.evaluate(()=>({...localStorage}))).toEqual({other:'keep','alramed-consent-v1':JSON.stringify({theme:true,fav:true})});
+});
+test('no optional writes before consent or after refusal',async({page})=>{
+ await page.goto(base);
+ await expect(page.locator('#consent')).toBeVisible();
+ await page.locator('#theme').click();
+ await page.locator('#search').fill('PRAM');
+ await page.locator('#cards .favorite-star').click();
+ expect(await page.evaluate(()=>localStorage.length)).toBe(0);
+ await page.locator('#deny').click();
+ await page.reload();
+ await expect(page.locator('#consent')).toBeHidden();
+ await page.locator('#theme').click();
+ await page.locator('#search').fill('PRAM');
+ await page.locator('#cards .favorite-star').click();
+ await page.getByRole('button',{name:'Abrir calculadora'}).click();
+ await expect(page.locator('#calculator')).toBeVisible();
+ expect(await page.evaluate(()=>Object.keys(localStorage))).toEqual(['alramed-consent-v1']);
+});
+test('theme only, followed by withdrawal',async({page})=>{
+ await page.goto(base);
+ await page.locator('#custom').click();
+ await expect(page.locator('#allowFav')).not.toBeChecked();
+ await page.locator('#allowTheme').check();
+ await page.locator('#saveChoice').click();
+ await page.locator('#theme').click();
+ await page.locator('#search').fill('PRAM');
+ await page.locator('#cards .favorite-star').click();
+ await page.reload();
+ await expect(page.locator('#theme')).toHaveAttribute('aria-pressed','true');
+ expect(await page.evaluate(()=>localStorage.getItem('alramed-favorites-v1'))).toBeNull();
+ await page.locator('#privacyLink').click();
+ await page.locator('#manage').click();
+ await expect(page.locator('#allowTheme')).toBeChecked();
+ await page.locator('#deny').click();
+ expect(await page.evaluate(()=>Object.keys(localStorage))).toEqual(['alramed-consent-v1']);
+ await expect(page.locator('#theme')).toHaveAttribute('aria-pressed','false');
+});
+test('legacy preferences stay inactive until a decision',async({page})=>{
+ await page.goto(base);
+ await page.evaluate(()=>{
+  localStorage.setItem('alramed-theme','dark');
+  localStorage.setItem('alramed-favorites-v1','["PRAM"]');
+ });
+ await page.reload();
+ await expect(page.locator('#theme')).toHaveAttribute('aria-pressed','false');
+ await page.locator('#deny').click();
+ expect(await page.evaluate(()=>Object.keys(localStorage))).toEqual(['alramed-consent-v1']);
 });
