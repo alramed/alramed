@@ -34,6 +34,7 @@ O Playwright inicia seu próprio servidor na porta 4173. Para navegar manualment
 | [Guia de manutenção](MAINTENANCE.md) | Atualizar dependências, revisar mudanças e conferir a publicação |
 | [Matriz individual](APPROVAL-MATRIX.md) | Identificar ferramentas, prioridades e pendências registradas |
 | [Protocolo de validação médica](CLINICAL-VALIDATION-PROTOCOL.md) | Planejar a revisão independente e documentar divergências |
+| [Triagem comercial individual das 52 ferramentas ativas](ROUND-79-REVIEW.md) | Consultar restrições, evidências e decisões pendentes por calculadora |
 | [Revisão de licenciamento](LICENSING-REVIEW.md) | Consultar o histórico de permissões e restrições |
 | [Auditoria consolidada](ROUND-75-REVIEW.md) | Entender os riscos e a classificação das ferramentas experimentais |
 | [Distribuição](ROUND-76-REVIEW.md) e [automação](ROUND-77-REVIEW.md) | Conferir a retirada das suspensas e os testes obrigatórios |

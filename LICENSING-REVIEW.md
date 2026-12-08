@@ -1,5 +1,7 @@
 # Licenciamento — rodada 26 (2026-12-07)
 
+Rodada 79 — [Triagem comercial individual das 52 ferramentas ativas](ROUND-79-REVIEW.md). As aprovações formais permanecem pendentes.
+
 NEWS2: fonte oficial https://rcpwebstag.rcp.ac.uk/resources/national-early-warning-score-news-2/ permite reprodução condicionada a atribuição, ausência de alterações, gráficos em cores e aviso de tradução. Conformidade do software parcial pendente.
 
 Glasgow: https://www.glasgowcomascale.org/permissions/ autoriza assistência e pesquisa clínica sem licença, com atribuição. Uso comercial em plataforma de terceiros não explicitamente resolvido no trecho consultado.

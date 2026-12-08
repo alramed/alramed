@@ -1,5 +1,7 @@
 # Matriz de aprovação individual — rodada 53
 
+Rodada 79 — [Triagem comercial individual das 52 ferramentas ativas](ROUND-79-REVIEW.md). As aprovações formais permanecem pendentes.
+
 Referências abaixo são links cadastrados no código, não fontes verificadas nesta rodada. Nenhuma aprovação científica, jurídica ou médica é presumida. A cobertura nominal dos testes não comprova correção dos descritores, classificação, interface ou uso clínico.
 
 | Ferramenta | Estado no código | Matemática | Evidência científica | Direitos comerciais | Revisão médica | Prioridade | Referência cadastrada |
