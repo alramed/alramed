@@ -1,5 +1,7 @@
 # Licenciamento — rodada 26 (2026-12-07)
 
+[Rodada 79-C — preservação de Wells, PRAM, Katz e Robson](ROUND-79C-REVIEW.md)
+
 [Rodada 79-B — decisões comerciais para as nove prioridades](ROUND-79B-REVIEW.md)
 
 Rodada 79 — [Triagem comercial individual das 52 ferramentas ativas](ROUND-79-REVIEW.md). As aprovações formais permanecem pendentes.
