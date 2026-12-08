@@ -44,3 +44,5 @@ O Playwright inicia seu próprio servidor na porta 4173. Para navegar manualment
 | [Rodada 78](ROUND-78-REVIEW.md) | Consultar a verificação das dependências e da instalação limpa |
 
 Os relatórios de rodada registram o estado na data da revisão. Ao verificar uma ferramenta, confira a versão atual do código, a matriz e os registros posteriores. Se houver divergência, documente-a antes de decidir pela publicação.
+
+[Rodada 81 — privacidade e segurança do beta](ROUND-81-REVIEW.md)

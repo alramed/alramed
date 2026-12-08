@@ -29,3 +29,7 @@ Se uma vulnerabilidade for informada, registre o pacote, o caminho da dependênc
 A [automação](.github/workflows/quality.yml) usa npm ci e verifica avisos de segurança com npm audit. O nível alto ou crítico reprova a etapa. Falhas de consulta também exigem investigação. Examine o log do job browser-tests e o relatório Playwright quando disponível. A publicação depende do sucesso do job e da execução na main fora de pull requests.
 
 Confira os quatro arquivos publicados — index.html, sw.js, manifest.webmanifest e icon.svg — contra o commit aprovado. Teste busca, cálculo, limpeza, favoritos e modo offline. Se houver regressão, identifique o último commit aprovado, prepare uma reversão específica, execute a suíte e confirme a nova publicação. Preserve o histórico das revisões.
+
+## Política de conteúdo
+
+Após editar script ou estilo em index.html, execute `node scripts/update-csp.cjs` e depois `node scripts/update-csp.cjs --check`. Teste também a atualização offline e incremente a versão do cache ao distribuir uma nova interface.
