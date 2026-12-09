@@ -2,6 +2,8 @@
 
 Minuta interna para o formulário do art. 19 da RDC 657/2022. Não protocolada. Identificar razão social, CNPJ, endereço, responsável legal, responsável técnico se constituído e contato antes do envio. Consultar a seção de [manuais da Anvisa](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/produtos-para-a-saude/manuais) e o canal Fale Conosco. Confirmar o procedimento e formulário vigentes.
 
+Finalidade declarada em 9 de dezembro de 2026: consulta de scores clínicos para a prática clínica, inicialmente por acadêmicos de medicina e das demais áreas da saúde. O responsável pelo produto declarou que responde pela ALRAMED. Na consulta, distinguir o beta com casos fictícios da oferta pretendida e esclarecer o uso em estágios com pacientes.
+
 À Anvisa, área técnica de equipamentos e software médico
 
 Solicitamos orientação sobre o enquadramento sanitário do ALRAMED, aplicação web em português acessível em https://alramed.github.io/alramed/, com operação offline. A versão analisada, commit 11d4892, oferece gratuitamente 52 ferramentas, sem exigir cadastro. Embora descrita como beta educacional, permite inserir dados individuais e fornece pontuações, estimativas, categorias de risco e, em alguns casos, indicações relacionadas à investigação diagnóstica. O acesso não é restrito a profissionais. A versão avaliada não prescreve doses automaticamente.
