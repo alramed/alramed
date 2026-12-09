@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 const base='http://127.0.0.1:4173/';
 async function open(page,name){await page.locator('#search').fill(name);await page.locator('#cards .card').filter({has:page.getByRole('heading',{name,exact:true})}).getByRole('button',{name:'Abrir calculadora'}).click()}
 test.beforeEach(async({page})=>{await page.goto(base)});
-test('catalogue initializes without errors',async({page})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.reload();await expect(page.locator('#cards .card')).not.toHaveCount(0);expect(errors).toEqual([])});
+test('catalogue initializes without errors',async({context})=>{const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);await expect(page.locator('#cards .card')).not.toHaveCount(0);expect(errors).toEqual([])});
 for(const [q,expected] of [['asma','PRAM'],['wels','Wells'],['sepse','qSOFA'],['pneumonia','CURB-65']])test('search '+q,async({page})=>{await page.locator('#search').fill(q);await expect(page.locator('#cards')).toContainText(expected)});
 test('no results',async({page})=>{await page.locator('#search').fill('zzzzzzzzzz');await expect(page.locator('#empty')).toBeVisible()});
 test('favorites persist and remove',async({page})=>{await page.locator('#accept').click();await page.locator('#search').fill('PRAM');await page.locator('#cards .favorite-star').click();await page.reload();await page.locator('#favoriteTools').click();await expect(page.locator('#cards .card')).toHaveCount(1);await expect(page.locator('#cards')).toContainText('PRAM');await page.locator('#cards .favorite-star').click();await expect(page.locator('#cards .card')).toHaveCount(0)});
