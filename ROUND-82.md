@@ -13,3 +13,7 @@ Executar npx playwright test tests/safety82.spec.cjs. Abertura sequencial dos 52
 Para cada fórmula, registrar versão, referência, população, caso sintético, unidade original, resultado esperado calculado independentemente, resultado observado, divergência, responsável e data. Revisar plausibilidade dos limites, combinações incompatíveis dentro da faixa, alertas e arredondamento perto das decisões. Os testes de interface não validam precisão clínica ou adequação para prescrição. Manter o beta educacional e lançamento comercial pendente.
 
 [Referência de unidades e equações para adultos do NIDDK](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults)
+
+### Correção dos testes de regressão
+
+Ajustada a leitura da função de cálculo multilinha e atualizado o formulário simulado usado pelo teste renal. Os dois scripts passaram localmente, incluindo 12 cenários renais de invalidação e os casos existentes de Wells, Katz, PRAM e Robson. Alterações restritas aos testes e a este registro. A revisão clínica independente segue pendente.

@@ -13,7 +13,14 @@ const run = new Function('current','$',handler.slice(handler.indexOf("if(current
 for (const [formula,values,score] of [['cr',[0,60,1],'86,2'],['cys',[0,60,1,1],'84,8'],['cg',[0,60,1,72],'80,0']]) {
   const current = data.find(d=>d.formula===formula);
   assert.equal(current.fields.length,values.length);
-  const fields = values.map(v=>({value:String(v),checkValidity:()=>true}));
+  const fields = values.map((value,index)=>({
+    value:String(value),
+    get validity(){return {valid:this.checkValidity(),badInput:false}},
+    checkValidity(){return this.value!=='' && Number.isFinite(Number(this.value))},
+    getAttribute(name){return name==='aria-label'?current.fields[index][0]:this[name]},
+    setAttribute(name,value){this[name]=value},
+    min:current.fields[index][1], max:current.fields[index][2]
+  }));
   const ui = {criteria:{querySelectorAll:()=>fields},confirmed:{checked:true},score:{},risk:{},interpretation:{}};
   const calculate = ()=>run(current,key=>ui[key]);
   calculate();

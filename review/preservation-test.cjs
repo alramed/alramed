@@ -2,8 +2,10 @@
 const assert=require('node:assert/strict');
 const html=require('node:fs').readFileSync(__dirname+'/../index.html','utf8');
 const data=JSON.parse(html.split('const data=')[1].split('\n];')[0]+']');
-const handler=html.split('\n').find(line=>line.startsWith('function calculateResult()'));
-const run=new Function('current','$',handler+';calculateResult()');
+const start=html.indexOf('function calculateResult()');
+const end=html.indexOf("\n$('search').addEventListener",start);
+assert.ok(start>=0 && end>start, 'Trecho de cálculo ausente');
+const run=new Function('current','$',html.slice(start,end)+';calculateResult()');
 const get=title=>data.find(d=>d.title===title);
 function simulate(d,indices,confirmed=true){
   const inputs=d.items ? d.items.filter((_,i)=>indices[i]).map(row=>({value:String(row[1])})) : [];
