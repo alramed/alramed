@@ -4,7 +4,7 @@ O responsável pelo produto declarou que responde pela ALRAMED. O público inici
 
 | Destinatário | Pergunta a resolver | O que registrar |
 |---|---|---|
-| Responsável pelo produto | Qual identificação pública corresponde ao controlador? Qual canal privado será monitorado para pedidos, correções e incidentes? A primeira oferta permitirá dados individuais reais? | Identificação, contato testado e descrição do uso. |
+| Responsável pelo produto | A primeira oferta permitirá dados individuais reais? | Descrição do uso pretendido. Controlador e contato informados em 11 de dezembro de 2026. |
 | Assessoria regulatória ou Anvisa | Dada a finalidade de consulta para a prática clínica, como enquadrar as funções que recebem dados individuais e devolvem probabilidade, gravidade ou classificação? Como muda a análise entre exercícios fictícios e uso em estágio com pacientes? | Orientação por função e medidas aplicáveis à distribuição, inclusive offline. Ver [minuta](ANVISA-CONSULTA.md). |
 | Revisor de Wells | Os dois modelos de TEP e TVP apresentam população, condições temporais e interpretação dos resultados limítrofes com clareza suficiente para estudantes? | Versão, caso sintético no corte e interpretação esperada. |
 | Revisor de PRAM | Os descritores de entrada de ar e sibilância distinguem todas as escolhas da versão de referência e preservam a interpretação nos limites de gravidade? | Item, referência e exemplo sintético que possa gerar confusão. |
