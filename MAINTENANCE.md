@@ -37,3 +37,9 @@ Após editar script ou estilo em index.html, execute `node scripts/update-csp.cj
 ## Interface das calculadoras • 12 de dezembro de 2026
 
 O formulário organiza critérios e resultado em colunas quando há pelo menos 850 pixels de largura interna. O título da saída acompanha o tipo de ferramenta. Verificação local em Chromium com Wells para TEP, PRAM, Katz, Robson e CKD-EPI por creatinina, com 390, 820 e 1440 pixels nos dois temas. Em cada percurso, foram conferidos confirmação, exibição do resultado, largura da página e limpeza. Passaram os testes de preservação, regressão renal e política de conteúdo. As capturas da consulta regulatória retratam a versão anterior identificada no anexo.
+
+## Catálogo • 12 de dezembro de 2026
+
+Cada cartão apresenta a especialidade filtrada ou a primeira área cadastrada, com as demais em texto secundário. Os controles de especialidade e favoritos levam aos resultados. A estrela tem ação independente da abertura do cartão.
+
+Testes locais no Chromium em 390, 820 e 1440 pixels. Verificados os quatro atalhos, o filtro de Pediatria, a volta às especialidades, a inclusão e remoção do PRAM nos favoritos e a abertura da calculadora nos dois temas. Conferida a preservação de Wells, PRAM, Katz e Robson. Teste em dispositivos físicos pendente.
