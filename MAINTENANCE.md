@@ -33,3 +33,7 @@ Confira os quatro arquivos publicados — index.html, sw.js, manifest.webmanifes
 ## Política de conteúdo
 
 Após editar script ou estilo em index.html, execute `node scripts/update-csp.cjs` e depois `node scripts/update-csp.cjs --check`. Teste também a atualização offline e incremente a versão do cache ao distribuir uma nova interface.
+
+## Interface das calculadoras • 12 de dezembro de 2026
+
+O formulário organiza critérios e resultado em colunas quando há pelo menos 850 pixels de largura interna. O título da saída acompanha o tipo de ferramenta. Verificação local em Chromium com Wells para TEP, PRAM, Katz, Robson e CKD-EPI por creatinina, com 390, 820 e 1440 pixels nos dois temas. Em cada percurso, foram conferidos confirmação, exibição do resultado, largura da página e limpeza. Passaram os testes de preservação, regressão renal e política de conteúdo. As capturas da consulta regulatória retratam a versão anterior identificada no anexo.
