@@ -57,3 +57,7 @@ Os valores representam receita bruta hipotética. Para estimar resultado, descon
 ## Registro
 
 Produzidas três artes e uma versão em PDF. Conferidas as dimensões, a separação entre texto e rodapé e a composição das três páginas. Publicação nas redes, mudança da primeira tela e oferta paga ficam para decisão do responsável.
+
+## Atualização da página inicial em 12 de dezembro de 2026
+
+A busca ganhou quatro atalhos e um título que informa a consulta ativa. Cada botão leva o foco aos resultados e mantém a escolha da ferramenta com o usuário. No Chromium, os quatro atalhos passaram em 390, 820 e 1440 pixels, incluindo a apresentação de Wells para TEP e TVP e a conferência da largura da página. O teste com estudantes segue como proposta.
