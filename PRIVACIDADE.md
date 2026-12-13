@@ -1,6 +1,6 @@
 # Política de privacidade e armazenamento local da ALRAMED
 
-Versão de 11 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é [suporte.repertoriosnota1000@gmail.com](mailto:suporte.repertoriosnota1000@gmail.com).
+Versão de 13 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é [suporte.repertoriosnota1000@gmail.com](mailto:suporte.repertoriosnota1000@gmail.com).
 
 ## O que acontece durante uma consulta
 
@@ -8,10 +8,12 @@ O beta funciona sem cadastro. Pesquisas, critérios selecionados, valores e resu
 
 | Recurso | O que guarda e para quê | Como controlar |
 |---|---|---|
-| Escolha de privacidade | Duas opções locais registram se o site pode lembrar tema e favoritos, inclusive quando você recusa. | Em Privacidade, selecione “Alterar escolhas de privacidade”. Limpar os dados do site reinicia o aviso. |
+| Escolha de privacidade | As escolhas locais registram a permissão para lembrar tema, favoritos e estudos, inclusive quando você recusa. | Em Privacidade, selecione “Alterar escolhas de privacidade”. Limpar os dados do site reinicia o aviso. |
 | Favoritos e tema | Com sua permissão, o navegador guarda os títulos favoritos e o tema para o próximo acesso. Sem permissão, as escolhas duram enquanto a página estiver aberta. | Recuse, personalize ou retire a permissão. “Apagar favoritos e tema” apaga os valores e preserva a decisão. |
 | Acesso offline | Uma cópia local de arquivos públicos permite reabrir o aplicativo. | Limpe os dados do site nas configurações do navegador para remover os arquivos. A limpeza pode afetar outras páginas da mesma origem. |
 | Hospedagem | Ao acessar o site pela rede, o GitHub Pages registra o endereço IP para segurança. O projeto ainda precisa documentar prazo de retenção, localização do tratamento e condições aplicáveis do provedor. | Consulte a [documentação da hospedagem](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) e a [declaração de privacidade do GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). |
+
+Em Meus estudos, a opção de salvar permite guardar disciplinas, títulos e marcações de revisão neste navegador. Esses dados permanecem até você apagá-los ou retirar a permissão. Sem autorização, as listas duram apenas nesta página. Use “Apagar todas as listas” para remover os estudos. O progresso não inclui respostas ou resultados das calculadoras.
 
 O beta não utiliza publicidade comportamental ou ferramentas de audiência. Links para referências clínicas levam a sites com políticas próprias. Em dispositivo compartilhado, os títulos salvos podem indicar interesses de saúde. Você pode usar todas as calculadoras com as preferências opcionais recusadas.
 

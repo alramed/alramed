@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uOTLz9dwvNEi56Z8pA3UUT9RtshYH43QDaYZHsKyhQg='; style-src 'sha256-r8b/8ZNDJJ1sSDprL7YGMtAXD8R+SCjFDEuRxT2ABKs='; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wtdPf9fhjnwKykP7BEXEsb+reSKrlH3hI9esJkHkfFg='; style-src 'sha256-o8YKxA92COqX+FH0cy3+PKzffj+Q6thtCodkwOaLopc='; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -124,13 +124,43 @@ select{max-width:55%;padding:10px;border:1px solid var(--line);border-radius:8px
 }
 .quickbar button,.topactions button,.specialty,.nav-specialties .navlink{transition:transform .15s}
 #cards .primary:hover{transform:none}
-</style></head><body><aside id="rail"><a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#baf7d9"/><path d="M10 33 22 10h5l11 23M15 25h18M8 25h7l4-7 5 13 4-6h12" fill="none" stroke="#123a3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ALRAMED<small>CLINICAL WORKSPACE</small></span></a><div class="navlabel">ESPAÇO CLÍNICO</div><a class="navlink" href="#inicio">⌂ &nbsp; Visão geral</a><a class="navlink" href="#catalogo">▦ &nbsp; Biblioteca de scores</a><a class="navlink" href="#catalogo" id="navFavorites">★ &nbsp; Meus favoritos</a><a class="navlink" href="#catalogo" id="navSearch">⌕ &nbsp; Pesquisar</a><div class="navlabel">ESPECIALIDADES</div><nav id="navSpecialties" class="nav-specialties" aria-label="Especialidades médicas"></nav><div class="navlabel">PLATAFORMA</div><a class="navlink" href="#sobre">ⓘ &nbsp; Sobre o ALRAMED</a><a class="navlink" href="#standards">Scientific Standards</a><div class="railfoot">ALRAMED / 01<br>Conhecimento em movimento.<br>Versão educacional</div></aside><header><button id="mobileMenu" aria-label="Abrir menu" aria-expanded="false">☰</button><span class="toplabel">Workspace / Visão geral</span><a class="logo" href="./">ALRA<b>MED</b></a><div class="topactions"><a href="#catalogo">Biblioteca</a><button id="theme" aria-label="Alternar tema" aria-pressed="false">◐ Tema</button></div></header><main><section id="consent" aria-labelledby="choiceTitle" tabindex="-1" hidden>
+
+#estudos{background:var(--panel);border:1px solid var(--line);border-radius:18px;scroll-margin-top:85px;margin:16px 0;overflow-wrap:anywhere}
+#estudos summary{padding:20px;cursor:pointer;font-size:18px;color:var(--accent);font-weight:700}
+#estudos summary small{font-size:14px;margin-left:16px;color:var(--sub);font-weight:500}
+.study-content{padding:0 20px 20px}
+.study-top,.study-add,.study-row,.study-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.study-top{padding:18px;border-radius:13px;background:var(--bg);gap:24px}
+.study-top>div{min-width:0;flex:1 1 220px}
+#estudos label,#studyCount{font-size:15px;font-weight:600}
+#estudos select{display:block;max-width:100%;width:100%;min-width:0;font:inherit;min-height:46px}
+#studyArea,#studyProgress{margin-top:8px}
+#studyProgress{display:block;accent-color:var(--accent);width:100%;height:14px}
+#studyTool{flex:1 1 230px}
+#estudos button{min-height:44px}
+#studyList{margin:16px 0}
+.study-row{border-bottom:1px solid var(--line);padding:12px 0}
+.study-row label{flex:1 1 220px;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px}
+.study-row input{flex:none;width:22px;height:22px;accent-color:#006c62}
+.study-row small{display:block;color:var(--sub);font-weight:400}
+.study-row:has(:checked) small{color:var(--accent);font-weight:700}
+.study-bottom{font-size:14px}
+#studyNotice{flex:1 1 235px}
+#estudos button:disabled{opacity:.6;cursor:default}
+@media(max-width:580px){
+ #estudos summary small{display:block;margin:5px 0 0 20px}
+ .study-add button,.study-row label{flex-basis:100%}
+ .study-row button{flex:1}
+ .study-top{gap:14px}
+}
+</style></head><body><aside id="rail"><a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#baf7d9"/><path d="M10 33 22 10h5l11 23M15 25h18M8 25h7l4-7 5 13 4-6h12" fill="none" stroke="#123a3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ALRAMED<small>CLINICAL WORKSPACE</small></span></a><div class="navlabel">ESPAÇO CLÍNICO</div><a class="navlink" href="#inicio">⌂ &nbsp; Visão geral</a><a class="navlink" href="#catalogo">▦ &nbsp; Biblioteca de scores</a><a class="navlink" href="#estudos" id="navStudy">✓ &nbsp; Meus estudos</a><a class="navlink" href="#catalogo" id="navFavorites">★ &nbsp; Meus favoritos</a><a class="navlink" href="#catalogo" id="navSearch">⌕ &nbsp; Pesquisar</a><div class="navlabel">ESPECIALIDADES</div><nav id="navSpecialties" class="nav-specialties" aria-label="Especialidades médicas"></nav><div class="navlabel">PLATAFORMA</div><a class="navlink" href="#sobre">ⓘ &nbsp; Sobre o ALRAMED</a><a class="navlink" href="#standards">Scientific Standards</a><div class="railfoot">ALRAMED / 01<br>Conhecimento em movimento.<br>Versão educacional</div></aside><header><button id="mobileMenu" aria-label="Abrir menu" aria-expanded="false">☰</button><span class="toplabel">Workspace / Visão geral</span><a class="logo" href="./">ALRA<b>MED</b></a><div class="topactions"><a href="#catalogo">Biblioteca</a><button id="theme" aria-label="Alternar tema" aria-pressed="false">◐ Tema</button></div></header><main><section id="consent" aria-labelledby="choiceTitle" tabindex="-1" hidden>
 <strong id="choiceTitle">Cookies e privacidade</strong>
-<p>Podemos lembrar seu tema e suas calculadoras favoritas neste navegador? Você pode usar todas as calculadoras sem aceitar. Guardamos sua decisão para evitar novos avisos. <a href="#privacy" id="policy">Como usamos os dados</a></p>
+<p>Podemos salvar tema, favoritos e listas de estudo com seu progresso neste navegador? Você pode usar todas as calculadoras sem aceitar. Guardamos sua decisão para evitar novos avisos. <a href="#privacy" id="policy">Como usamos os dados</a></p>
 <div class="choices"><button id="accept">Aceitar todos</button><button id="deny">Recusar opcionais</button><button id="custom" aria-expanded="false" aria-controls="options">Personalizar</button></div>
 <div id="options" hidden><p>Sempre ativos: registro da escolha e arquivos públicos para uso offline. Não usamos cookies de publicidade ou análise.</p>
 <label><input type="checkbox" id="allowTheme"> Lembrar tema claro ou escuro</label>
 <label><input type="checkbox" id="allowFav"> Salvar calculadoras favoritas</label>
+<label><input type="checkbox" id="allowStudy"> Salvar listas e progresso de estudos</label>
 <button id="saveChoice">Salvar escolhas</button></div></section><section class="hero" id="inicio"><svg class="heroart" viewBox="0 0 440 330" aria-hidden="true"><g fill="none" stroke="#baf7d9" stroke-opacity=".23"><circle cx="280" cy="165" r="145"/><circle cx="280" cy="165" r="113"/><circle cx="280" cy="165" r="80"/><circle cx="280" cy="165" r="47"/><path d="M280 0v330M115 165h330M163 48l234 234M163 282 397 48"/></g><path d="M25 165h145l25-42 29 90 35-130 29 82h152" fill="none" stroke="#baf7d9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="259" cy="83" r="5" fill="#baf7d9"/><circle cx="224" cy="213" r="5" fill="#baf7d9"/></svg><div class="hero-label">ALRAMED · Beta educacional</div>
 <h1>Qual score você<br>quer estudar?</h1>
 <p>Confira os critérios e consulte a referência. Use apenas casos fictícios.</p><div class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" autocomplete="off" spellcheck="false" type="search" aria-label="Pesquisar calculadoras" placeholder="Busque por nome ou sigla"><span class="key">Ctrl K</span></div>
@@ -139,14 +169,26 @@ select{max-width:55%;padding:10px;border:1px solid var(--line);border-radius:8px
 <button type="button">PRAM</button>
 <button type="button">Katz</button>
 <button type="button">Robson</button>
-</div></section><div class="strip"><div class="stat"><i>▦</i><div><strong id="calcCount">—</strong><small>Calculadoras disponíveis</small></div></div><div class="stat"><i>＋</i><div><strong id="areaCount">—</strong><small>Áreas no catálogo</small></div></div><div class="stat"><i>◎</i><div><strong>Sem cadastro</strong><small>Acesso direto</small></div></div></div><section class="pwa-panel" aria-label="Aplicativo ALRAMED"><div><strong>ALRAMED no seu dispositivo</strong><p>Instale para acesso rápido. Calculadoras disponíveis offline após preparação.</p><span id="offlineStatus" role="status">Verificando disponibilidade offline…</span></div><div class="pwa-actions"><button type="button" id="installApp" class="primary">Instalar aplicativo</button><button type="button" id="pwaHelp" aria-expanded="false">Como instalar</button></div><div id="installHelp" class="pwa-help" hidden><p><b>Android / Chrome:</b> menu ⋮ → Instalar aplicativo ou Adicionar à tela inicial.</p><p><b>iPhone / Safari:</b> Compartilhar → Adicionar à Tela de Início.</p><p><b>Computador:</b> procure o ícone de instalação na barra de endereço do navegador compatível.</p><p>Abra online primeiro e aguarde a confirmação de disponibilidade offline. Referências externas exigem internet. Confira atualizações científicas ao reconectar.</p></div></section><section id="catalogo"><h2>Explore por especialidade</h2><p class="muted catalog-note">Escolha uma área ou pesquise por nome, sigla ou condição clínica.</p><div class="specialty-grid" id="categories"></div><div class="quickbar"><button type="button" id="backAreas">↑ Especialidades</button><button id="allTools" type="button">▦ Todas</button><button id="favoriteTools" type="button">☆ Meus favoritos <span id="favoriteCount">0</span></button><span class="muted" id="storageNote">Favoritos temporários nesta página.</span><a id="privacyLink" href="#privacy">Privacidade</a></div><div class="catalog-head"><h2 id="catalogTitle" tabindex="-1">Todas as calculadoras</h2><span class="muted" id="resultCount" aria-live="polite"></span></div><div class="cards" id="cards"></div><p id="empty" class="muted" hidden>Nenhuma calculadora disponível para este filtro. Novas ferramentas serão adicionadas futuramente.</p></section><article id="calculator" hidden><div class="tag" id="calcTags"></div><div class="calc-heading"><h2 id="calcTitle" tabindex="-1"></h2><button type="button" id="calcFavorite" aria-pressed="false">☆ Favoritar</button></div><p id="description"></p><form id="form" autocomplete="off"><div class="assessment"><fieldset><legend id="criteriaTitle">Critérios</legend><div id="criteria"></div></fieldset><label class="confirm-row"><input type="checkbox" id="confirmed"> Confirmei a avaliação de todos os critérios.</label></div><div class="summary-panel"><div class="result" aria-live="polite"><div class="result-label" id="resultLabel">Pontuação</div><div class="score" id="score">0</div><strong id="risk">Avaliação incompleta</strong><p id="interpretation"></p></div><section class="reference-panel" aria-labelledby="rangeTitle"><h3 id="rangeTitle">Valores de referência e pontos de corte</h3><ul class="reference-ranges" id="referenceRanges"></ul><p class="muted" id="rangeNote"></p></section></div><div class="actions"><button type="reset">Limpar avaliação</button><button type="button" id="close">Voltar ao catálogo</button></div></form><h3>Referências e limitações</h3><p id="reference"></p><p class="muted">Versão beta educacional, não validada para uso assistencial. Ferramenta para a população indicada na descrição. Não confirma nem exclui diagnóstico isoladamente. A conduta depende da avaliação clínica e do protocolo aplicável. Não utilizar para retardar atendimento de pacientes instáveis.</p></article><section class="standards" id="standards"><h2>ALRAMED Scientific Standards</h2><p>Cinco compromissos científicos. Plataforma beta educacional, ainda não validada para uso assistencial.</p><div class="standards-grid"><div><strong>01 / Evidence Based</strong><p>Fundamentação em evidências científicas.</p></div><div><strong>02 / Always Updated</strong><p>Revisão periódica a cada 90 dias.</p></div><div><strong>03 / Clinical Safety</strong><p>Segurança e limites de aplicação.</p></div><div><strong>04 / Scientific Transparency</strong><p>Referências rastreáveis e versões identificadas.</p></div><div><strong>05 / Clinical Validation</strong><p>Compromisso com testes e revisão médica independente; pendente.</p></div></div></section></main><footer id="sobre">ALRAMED · Apoio à avaliação clínica · Não substitui julgamento profissional. Beta educacional. Use apenas dados fictícios.
+</div></section><details id="estudos">
+<summary><span>Meus estudos</span><small id="studyTotal">Monte sua lista de revisão</small></summary>
+<div class="study-content">
+<div class="study-top">
+<div><label for="studyArea">Disciplina</label><select id="studyArea"></select></div>
+<div><strong id="studyCount" role="status"></strong><progress id="studyProgress" aria-label="Progresso da disciplina" value="0" max="1"></progress></div>
+</div>
+<p class="muted">Escolha uma disciplina e adicione as calculadoras que deseja estudar. Marque cada revisão depois de praticar com um caso fictício.</p>
+<div class="study-add"><select id="studyTool" aria-label="Calculadora para adicionar"></select><button type="button" class="primary" id="studyAdd">Adicionar à lista</button></div>
+<small id="studySelection" class="muted" hidden></small><div id="studyList"></div>
+<div class="study-bottom"><span class="muted" id="studyNotice" role="status"></span><button type="button" id="studySettings">Preferências de privacidade</button>
+<button type="button" id="studyClear" hidden>Apagar todas as listas</button></div>
+</div></details><div class="strip"><div class="stat"><i>▦</i><div><strong id="calcCount">—</strong><small>Calculadoras disponíveis</small></div></div><div class="stat"><i>＋</i><div><strong id="areaCount">—</strong><small>Áreas no catálogo</small></div></div><div class="stat"><i>◎</i><div><strong>Sem cadastro</strong><small>Acesso direto</small></div></div></div><section class="pwa-panel" aria-label="Aplicativo ALRAMED"><div><strong>ALRAMED no seu dispositivo</strong><p>Instale para acesso rápido. Calculadoras disponíveis offline após preparação.</p><span id="offlineStatus" role="status">Verificando disponibilidade offline…</span></div><div class="pwa-actions"><button type="button" id="installApp" class="primary">Instalar aplicativo</button><button type="button" id="pwaHelp" aria-expanded="false">Como instalar</button></div><div id="installHelp" class="pwa-help" hidden><p><b>Android / Chrome:</b> menu ⋮ → Instalar aplicativo ou Adicionar à tela inicial.</p><p><b>iPhone / Safari:</b> Compartilhar → Adicionar à Tela de Início.</p><p><b>Computador:</b> procure o ícone de instalação na barra de endereço do navegador compatível.</p><p>Abra online primeiro e aguarde a confirmação de disponibilidade offline. Referências externas exigem internet. Confira atualizações científicas ao reconectar.</p></div></section><section id="catalogo"><h2>Explore por especialidade</h2><p class="muted catalog-note">Escolha uma área ou pesquise por nome, sigla ou condição clínica.</p><div class="specialty-grid" id="categories"></div><div class="quickbar"><button type="button" id="backAreas">↑ Especialidades</button><button id="allTools" type="button">▦ Todas</button><button id="favoriteTools" type="button">☆ Meus favoritos <span id="favoriteCount">0</span></button><span class="muted" id="storageNote">Favoritos temporários nesta página.</span><a id="privacyLink" href="#privacy">Privacidade</a></div><div class="catalog-head"><h2 id="catalogTitle" tabindex="-1">Todas as calculadoras</h2><span class="muted" id="resultCount" aria-live="polite"></span></div><div class="cards" id="cards"></div><p id="empty" class="muted" hidden>Nenhuma calculadora disponível para este filtro. Novas ferramentas serão adicionadas futuramente.</p></section><article id="calculator" hidden><div class="tag" id="calcTags"></div><div class="calc-heading"><h2 id="calcTitle" tabindex="-1"></h2><button type="button" id="calcFavorite" aria-pressed="false">☆ Favoritar</button></div><p id="description"></p><form id="form" autocomplete="off"><div class="assessment"><fieldset><legend id="criteriaTitle">Critérios</legend><div id="criteria"></div></fieldset><label class="confirm-row"><input type="checkbox" id="confirmed"> Confirmei a avaliação de todos os critérios.</label></div><div class="summary-panel"><div class="result" aria-live="polite"><div class="result-label" id="resultLabel">Pontuação</div><div class="score" id="score">0</div><strong id="risk">Avaliação incompleta</strong><p id="interpretation"></p></div><section class="reference-panel" aria-labelledby="rangeTitle"><h3 id="rangeTitle">Valores de referência e pontos de corte</h3><ul class="reference-ranges" id="referenceRanges"></ul><p class="muted" id="rangeNote"></p></section></div><div class="actions"><button type="reset">Limpar avaliação</button><button type="button" id="close">Voltar ao catálogo</button></div></form><h3>Referências e limitações</h3><p id="reference"></p><p class="muted">Versão beta educacional, não validada para uso assistencial. Ferramenta para a população indicada na descrição. Não confirma nem exclui diagnóstico isoladamente. A conduta depende da avaliação clínica e do protocolo aplicável. Não utilizar para retardar atendimento de pacientes instáveis.</p></article><section class="standards" id="standards"><h2>ALRAMED Scientific Standards</h2><p>Cinco compromissos científicos. Plataforma beta educacional, ainda não validada para uso assistencial.</p><div class="standards-grid"><div><strong>01 / Evidence Based</strong><p>Fundamentação em evidências científicas.</p></div><div><strong>02 / Always Updated</strong><p>Revisão periódica a cada 90 dias.</p></div><div><strong>03 / Clinical Safety</strong><p>Segurança e limites de aplicação.</p></div><div><strong>04 / Scientific Transparency</strong><p>Referências rastreáveis e versões identificadas.</p></div><div><strong>05 / Clinical Validation</strong><p>Compromisso com testes e revisão médica independente; pendente.</p></div></div></section></main><footer id="sobre">ALRAMED · Apoio à avaliação clínica · Não substitui julgamento profissional. Beta educacional. Use apenas dados fictícios.
 <details id="privacy"><summary>Privacidade e dados no dispositivo</summary>
 <p>Os cálculos e a busca ocorrem neste navegador. O aplicativo não mantém histórico de resultados. Fechar a calculadora ou trocar de especialidade descarta as respostas do formulário. Não informe nomes, documentos ou dados reais de pacientes.</p>
-<p>Usamos armazenamento local para registrar sua decisão até que você a altere ou limpe os dados do site. Só salvamos o tema e os títulos favoritos com sua permissão. Ao retirar a permissão, removemos os dados correspondentes. Em aparelhos compartilhados, esses títulos podem revelar interesses de saúde.</p>
+<p>Usamos armazenamento local para registrar sua decisão até que você a altere ou limpe os dados do site. Com sua permissão, salvamos o tema, os favoritos e, em opção separada, as listas de estudo e seu progresso. Ao retirar a permissão, removemos os dados correspondentes. Em aparelhos compartilhados, esses títulos podem revelar interesses de saúde.</p>
 <button id="manage" type="button">Alterar escolhas de privacidade</button> <button id="clearPreferences" type="button">Apagar favoritos e tema</button><p role="status" id="privacyStatus"></p>
 <p>O modo offline guarda arquivos públicos do site. Para removê-los, limpe os dados deste site nas configurações do navegador. Isso pode afetar outras páginas da mesma origem.</p>
 <p>Ao acessar ou atualizar o site, o GitHub Pages registra o endereço IP para segurança. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">Consulte a documentação do GitHub</a>. Links externos seguem as políticas dos respectivos sites.</p></details><details class="legal"><summary id="politica-de-privacidade">Política de privacidade</summary>
-<p>Versão de 11 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é <a href="mailto:suporte.repertoriosnota1000@gmail.com"><span>suporte.repertoriosnota1000@gmail.com</span></a>.</p>
+<p>Versão de 13 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é <a href="mailto:suporte.repertoriosnota1000@gmail.com"><span>suporte.repertoriosnota1000@gmail.com</span></a>.</p>
 <h2 id="o-que-acontece-durante-uma-consulta">O que acontece durante uma consulta</h2>
 <p>O beta funciona sem cadastro. Pesquisas, critérios selecionados, valores e resultados são processados no navegador. A aplicação não mantém histórico de pacientes nem envia as respostas a uma API de cálculo. Use casos fictícios. Evite inserir nomes, prontuários, documentos ou relatos que identifiquem pessoas. Fechar a calculadora descarta a avaliação e preserva a busca enquanto a página estiver aberta.</p>
 <table>
@@ -160,7 +202,7 @@ select{max-width:55%;padding:10px;border:1px solid var(--line);border-radius:8px
 <tbody>
 <tr class="odd">
 <td>Escolha de privacidade</td>
-<td>Duas opções locais registram se o site pode lembrar tema e favoritos, inclusive quando você recusa.</td>
+<td>As escolhas locais registram a permissão para lembrar tema, favoritos e estudos, inclusive quando você recusa.</td>
 <td>Em Privacidade, selecione “Alterar escolhas de privacidade”. Limpar os dados do site reinicia o aviso.</td>
 </tr>
 <tr class="even">
@@ -180,6 +222,7 @@ select{max-width:55%;padding:10px;border:1px solid var(--line);border-radius:8px
 </tr>
 </tbody>
 </table>
+<p>Em Meus estudos, a opção de salvar permite guardar disciplinas, títulos e marcações de revisão neste navegador. Esses dados permanecem até você apagá-los ou retirar a permissão. Sem autorização, as listas duram apenas nesta página. Use “Apagar todas as listas” para remover os estudos. O progresso não inclui respostas ou resultados das calculadoras.</p>
 <p>O beta não utiliza publicidade comportamental ou ferramentas de audiência. Links para referências clínicas levam a sites com políticas próprias. Em dispositivo compartilhado, os títulos salvos podem indicar interesses de saúde. Você pode usar todas as calculadoras com as preferências opcionais recusadas.</p>
 <h2 id="direitos-e-atendimento">Direitos e atendimento</h2>
 <p>Você pode solicitar confirmação de tratamento, acesso, correção e informações sobre compartilhamento, além de exercer os demais direitos aplicáveis e revogar permissões concedidas. As preferências locais podem ser apagadas no próprio dispositivo. A ALRAMED não dispõe de uma conta de usuário para localizar remotamente esses dados.</p>
@@ -333,7 +376,9 @@ function render(){const q=normalize($('search').value.trim());$('cards').replace
  $('cards').append(card);
 }
 $('catalogTitle').textContent=onlyFavorites?'Meus favoritos':q?'Resultados para “'+$('search').value.trim()+'”':selected==='Todas'?'Todas as calculadoras':selected;$('resultCount').textContent=filtered.length+' '+(filtered.length===1?'resultado':'resultados');$('empty').textContent=onlyFavorites?'Nenhum favorito nesta lista. Use a estrela de uma calculadora para salvá-la.':q?'Nenhuma calculadora corresponde à pesquisa. Tente outro termo.':'Nenhuma calculadora publicada nesta área. Novas ferramentas estão em planejamento.';$('empty').hidden=filtered.length>0}
-function openCalc(d){
+function openCalc(d,fromStudy=false){
+ openedFromStudy=fromStudy;
+ $('close').textContent=fromStudy?'Voltar aos estudos':'Voltar ao catálogo';
  $('criteriaTitle').textContent=d.fields?'Dados para o cálculo':d.groups?'Selecione uma opção por critério':'Selecione os critérios presentes';
  $('resultLabel').textContent=d.kind==='robson'?'Grupo obstétrico':d.kind==='numeric'?'Resultado':'Pontuação';
  current=d;syncCalcFavorite();$('calcTags').textContent=d.cats.join(' · ');$('calcTitle').textContent=d.title;$('description').textContent=d.desc;$('criteria').replaceChildren();if(d.fields){for(const [name,min,max,step] of d.fields){const l=document.createElement('label');l.className='criterion';const s=document.createElement('span');s.textContent=name;let el;if(Array.isArray(min)){el=document.createElement('select');el.add(new Option('Selecione',''));for(const [label,value] of min)el.add(new Option(label,value))}else{el=document.createElement('input');el.type='number';el.min=min;el.max=max;el.step=step;el.required=true}el.setAttribute('aria-label',name);l.append(s,el);$('criteria').append(l)}}else if(d.groups){for(const [name,...opts] of d.groups){const l=document.createElement('label');l.className='criterion';const s=document.createElement('span');s.textContent=name;const sel=document.createElement('select');sel.setAttribute('aria-label',name);sel.add(new Option('Selecione',''));for(const [label,p] of opts)sel.add(new Option(label+' ('+p+')',p));l.append(s,sel);
@@ -409,6 +454,172 @@ for(const shortcut of document.querySelectorAll('.shortcuts button')){
 }
 $('favoriteTools').onclick=showFavorites;$('navFavorites').onclick=e=>{e.preventDefault();showFavorites()};$('allTools').onclick=()=>selectCategory('Todas');$('calcFavorite').onclick=()=>{if(current)toggleFavorite(current)};$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('catalogo').scrollIntoView();$('cards').querySelector('.primary')?.focus()}});function invalidateResult(e){if(e.target.id!=='confirmed')$('confirmed').checked=false;update()}$('form').addEventListener('input',invalidateResult);$('form').addEventListener('change',invalidateResult);$('form').addEventListener('reset',()=>setTimeout(update,0));$('form').addEventListener('submit',e=>e.preventDefault());
 window.addEventListener('pagehide',()=>{discardEvaluation();$('search').value='';render()});
+// Only catalogue titles and self-reported review status belong in a study list.
+const studyKey='alramed-study-v1';
+const studyPlan=new Map();
+let openedFromStudy=false;
+let studyTitle='';
+const studyArea=$('studyArea');
+const studyTool=$('studyTool');
+function describeStudyTool(){
+ const title=studyTool.value;
+ $('studySelection').textContent=title;
+ $('studySelection').hidden=!title||title.length<28;
+}
+studyTool.onchange=describeStudyTool;
+const studyAreas=[...new Set(data.flatMap(tool=>tool.cats))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+function loadStudy(){
+ studyPlan.clear();
+ if(readChoice()?.study!==true)return;
+ try{
+  const saved=JSON.parse(localStorage.getItem(studyKey)||'[]');
+  if(!Array.isArray(saved))return;
+  for(const item of saved){
+   if(typeof item?.reviewed!=='boolean')continue;
+   if(!data.some(tool=>tool.title===item.title&&tool.cats.includes(item.area)))continue;
+   if(!studyPlan.has(item.area))studyPlan.set(item.area,new Map());
+   studyPlan.get(item.area).set(item.title,item.reviewed);
+  }
+ }catch{
+  $('studyNotice').textContent='Não foi possível acessar as listas salvas.';
+ }
+}
+function saveStudy(){
+ const allowed=choice?.study===true&&readChoice()?.study===true;
+ const entries=[];
+ for(const [area,items] of studyPlan){
+  for(const [title,reviewed] of items)entries.push({area,title,reviewed});
+ }
+ try{
+  if(allowed&&entries.length)localStorage.setItem(studyKey,JSON.stringify(entries));
+  else if(allowed||choice?.study===false)localStorage.removeItem(studyKey);
+  $('studyNotice').textContent=allowed?'Listas e progresso salvos neste navegador.':'Listas temporárias. Ao recarregar a página, você perde o progresso.';
+ }catch{
+  $('studyNotice').textContent='Falha ao atualizar o armazenamento. Verifique os dados do site neste navegador.';
+ }
+}
+function showStudy(){
+ $('estudos').open=true;
+ $('estudos').scrollIntoView({block:'start'});
+}
+function updateProgress(){
+ const entries=[...studyPlan.values()].flatMap(list=>[...list.values()]);
+ const currentList=studyPlan.get(studyArea.value)||new Map();
+ const reviewed=[...currentList.values()].filter(Boolean).length;
+ $('studyTotal').textContent=entries.length?entries.filter(Boolean).length+' de '+entries.length+' '+(entries.length===1?'revisão concluída':'revisões concluídas'):'Monte sua lista de revisão';
+ $('studyCount').textContent=currentList.size?reviewed+' de '+currentList.size+(currentList.size===1?' revisada':' revisadas'):'Lista vazia';
+ $('studyProgress').max=currentList.size||1;
+ $('studyProgress').value=reviewed;
+ $('studyClear').hidden=!entries.length;
+}
+function studyRow(tool,items){
+ const row=document.createElement('div');
+ row.className='study-row';
+ const label=document.createElement('label');
+ const check=document.createElement('input');
+ check.type='checkbox';
+ check.value=tool.title;
+ check.checked=items.get(tool.title);
+ const name=document.createElement('span');
+ name.textContent=tool.title;
+ const status=document.createElement('small');
+ function refresh(){status.textContent=check.checked?'Revisada':'Marcar como revisada'}
+ refresh();
+ check.onchange=()=>{
+  items.set(tool.title,check.checked);
+  refresh();
+  saveStudy();
+  updateProgress();
+ };
+ name.append(status);
+ label.append(check,name);
+ const open=document.createElement('button');
+ open.type='button';
+ open.textContent='Estudar';
+ open.setAttribute('aria-label','Estudar '+tool.title);
+ open.onclick=()=>{
+  studyTitle=tool.title;
+  openCalc(tool,true);
+ };
+ const remove=document.createElement('button');
+ remove.type='button';
+ remove.textContent='Remover';
+ remove.setAttribute('aria-label','Remover da lista '+tool.title);
+ remove.onclick=()=>{
+  items.delete(tool.title);
+  if(!items.size)studyPlan.delete(studyArea.value);
+  saveStudy();
+  renderStudy();
+  studyTool.focus();
+ };
+ row.append(label,open,remove);
+ return row;
+}
+function renderStudy(){
+ const selectedArea=studyArea.value||studyPlan.keys().next().value||studyAreas[0];
+ studyArea.replaceChildren();
+ for(const area of studyAreas){
+  const count=studyPlan.get(area)?.size||0;
+  studyArea.add(new Option(count?area+' ('+count+')':area,area));
+ }
+ studyArea.value=selectedArea;
+ const items=studyPlan.get(selectedArea)||new Map();
+ const tools=data.filter(tool=>tool.cats.includes(selectedArea));
+ studyTool.replaceChildren();
+ $('studyList').replaceChildren();
+ for(const title of items.keys()){
+  const tool=tools.find(tool=>tool.title===title);
+  if(tool)$('studyList').append(studyRow(tool,items));
+ }
+ for(const tool of tools){
+  if(!items.has(tool.title))studyTool.add(new Option(tool.title,tool.title));
+ }
+ const full=!studyTool.options.length;
+ if(full)studyTool.add(new Option('Disciplina completa',''));
+ studyTool.disabled=full;
+ describeStudyTool();
+ $('studyAdd').disabled=full;
+ updateProgress();
+}
+studyArea.onchange=renderStudy;
+$('studyAdd').onclick=()=>{
+ if(!studyTool.value)return;
+ if(!studyPlan.has(studyArea.value))studyPlan.set(studyArea.value,new Map());
+ studyPlan.get(studyArea.value).set(studyTool.value,false);
+ saveStudy();
+ renderStudy();
+ $('studyList').lastElementChild.querySelector('input').focus();
+};
+$('studyClear').onclick=()=>{
+ if(!confirm('Apagar as listas e o progresso de todas as disciplinas?'))return;
+ studyPlan.clear();
+ saveStudy();
+ renderStudy();
+ studyArea.focus();
+};
+$('navStudy').onclick=event=>{
+ event.preventDefault();
+ closeMenu();
+ showStudy();
+ studyArea.focus({preventScroll:true});
+};
+let returnToStudy=false;
+$('studySettings').onclick=()=>{
+ $('manage').click();
+ returnToStudy=true;
+};
+function refreshStudy(){
+ choice=readChoice();
+ $('studyNotice').textContent=choice?.study===true?'Listas e progresso salvos neste navegador.':'Listas temporárias. Ao recarregar a página, você perde o progresso.';
+ loadStudy();
+ renderStudy();
+}
+refreshStudy();
+window.addEventListener('storage',event=>{
+ if(event.key===studyKey||event.key===null||
+   (event.key===choiceKey&&Boolean(choice?.study)!==(readChoice()?.study===true)))refreshStudy();
+});
+
 function expandOptions(open){
  $('options').hidden=!open;
  $('custom').setAttribute('aria-expanded',String(open));
@@ -416,18 +627,23 @@ function expandOptions(open){
 $('custom').onclick=()=>expandOptions($('options').hidden);
 $('policy').onclick=()=>{$('privacy').open=true};
 $('manage').onclick=()=>{
+ returnToStudy=false;
  $('allowTheme').checked=!!choice?.theme;
  $('allowFav').checked=!!choice?.fav;
+ $('allowStudy').checked=choice?.study===true;
  expandOptions(true);
  $('consent').hidden=false;
  $('consent').focus();
  $('consent').scrollIntoView();
 };
-function decide(theme,fav){
+function decide(theme,fav,study){
  const previous=choice;
- choice={theme,fav};
+ choice={theme,fav,study};
  let ok=true;
  try{localStorage.setItem(choiceKey,JSON.stringify(choice))}catch{ok=false}
+ if(!study&&previous?.study)studyPlan.clear();
+ saveStudy();
+ renderStudy();
  if(!fav&&previous?.fav){favorites.clear();syncCalcFavorite();render()}
  if(!theme&&previous?.theme)setTheme(false);
  try{
@@ -441,11 +657,15 @@ function decide(theme,fav){
  $('storageNote').textContent=ok?(fav?'Favoritos neste navegador.':'Favoritos temporários nesta página.'):'Não foi possível confirmar as alterações no navegador. Verifique os dados do site.';
  $('consent').hidden=true;
  $('privacyStatus').textContent='';
- $('search').focus();
+ if(returnToStudy){
+  returnToStudy=false;
+  showStudy();
+  studyArea.focus({preventScroll:true});
+ }else $('search').focus();
 }
-$('accept').onclick=()=>decide(true,true);
-$('deny').onclick=()=>decide(false,false);
-$('saveChoice').onclick=()=>decide($('allowTheme').checked,$('allowFav').checked);
+$('accept').onclick=()=>decide(true,true,true);
+$('deny').onclick=()=>decide(false,false,false);
+$('saveChoice').onclick=()=>decide($('allowTheme').checked,$('allowFav').checked,$('allowStudy').checked);
 $('privacyLink').onclick=()=>{$('privacy').open=true};
 $('clearPreferences').onclick=()=>{
  favorites.clear();
@@ -460,7 +680,15 @@ $('clearPreferences').onclick=()=>{
   $('privacyStatus').textContent='Preferências limpas nesta página. Não foi possível confirmar a remoção no navegador.';
  }
 };
-$('close').onclick=()=>{discardEvaluation();$('search').focus()};render();
+$('close').onclick=()=>{
+ discardEvaluation();
+ if(openedFromStudy){
+  showStudy();
+  const review=[...$('studyList').querySelectorAll('input')].find(input=>input.value===studyTitle);
+  (review||$('studyArea')).focus();
+ }else $('search').focus();
+};
+render();
 
 const theme=$('theme');function setTheme(d,persist=false){document.body.classList.toggle('dark',d);theme.setAttribute('aria-pressed',String(d));theme.textContent=d?'☀ Claro':'◐ Escuro';if(persist&&choice?.theme&&readChoice()?.theme)try{localStorage.setItem('alramed-theme',d?'dark':'light')}catch(e){}}
 try{setTheme(!!choice?.theme&&localStorage.getItem('alramed-theme')==='dark')}catch(e){setTheme(false)}theme.onclick=()=>setTheme(!document.body.classList.contains('dark'),true);

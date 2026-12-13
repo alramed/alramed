@@ -43,3 +43,9 @@ O formulário organiza critérios e resultado em colunas quando há pelo menos 8
 Cada cartão apresenta a especialidade filtrada ou a primeira área cadastrada, com as demais em texto secundário. Os controles de especialidade e favoritos levam aos resultados. A estrela tem ação independente da abertura do cartão.
 
 Testes locais no Chromium em 390, 820 e 1440 pixels. Verificados os quatro atalhos, o filtro de Pediatria, a volta às especialidades, a inclusão e remoção do PRAM nos favoritos e a abertura da calculadora nos dois temas. Conferida a preservação de Wells, PRAM, Katz e Robson. Teste em dispositivos físicos pendente.
+
+## Meus estudos • 13 de dezembro de 2026
+
+A área utiliza as disciplinas com calculadoras ativas. Cada revisão é independente por disciplina e marcada manualmente. A permissão study no registro de escolhas é opcional. Escolhas antigas mantêm o recurso temporário. A chave alramed-study-v1 registra somente disciplina, título e marcação. Remover a permissão apaga as listas salvas.
+
+Testes direcionados em tests/study.spec.cjs e tests/privacy.spec.cjs. Conferidos também menu, remoção e limpeza em Chromium com larguras de 390, 820 e 1440 pixels. Verificação em iPad físico pendente.
