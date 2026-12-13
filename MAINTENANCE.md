@@ -49,3 +49,7 @@ Testes locais no Chromium em 390, 820 e 1440 pixels. Verificados os quatro atalh
 A área utiliza as disciplinas com calculadoras ativas. Cada revisão é independente por disciplina e marcada manualmente. A permissão study no registro de escolhas é opcional. Escolhas antigas mantêm o recurso temporário. A chave alramed-study-v1 registra somente disciplina, título e marcação. Remover a permissão apaga as listas salvas.
 
 Testes direcionados em tests/study.spec.cjs e tests/privacy.spec.cjs. Conferidos também menu, remoção e limpeza em Chromium com larguras de 390, 820 e 1440 pixels. Verificação em iPad físico pendente.
+
+## Navegação de estudos • 13 de dezembro de 2026
+
+Meus estudos abre em #estudos, com navegação lateral em telas largas e barra inferior até 850 pixels. A troca de seção preserva as listas na memória e descarta o formulário clínico aberto. O salvamento entre recargas depende da permissão já existente. O teste de histórico em tests/study.spec.cjs cobre a volta pelo navegador com uma revisão temporária. Conferência local em Chromium com larguras de 390, 820 e 1440 pixels. Verificação física no iPad pendente.
