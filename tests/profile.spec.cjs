@@ -1,0 +1,38 @@
+const {test,expect}=require('@playwright/test');
+const base='http://127.0.0.1:4173/';
+test('visitor access, temporary profile and study navigation',async({page})=>{
+ await page.goto(base);
+ await page.locator('#deny').click();
+ await page.locator('#search').fill('PRAM');
+ await page.locator('#cards .primary').click();
+ await expect(page.locator('#calculator')).toBeVisible();
+ await page.goto(base+'#perfil');
+ await page.locator('#nickname').fill('Lia');
+ await page.locator('#academic button[type=submit]').click();
+ await page.locator('#profileStudy').click();
+ await expect(page.locator('#studyHeading')).toContainText('Lia');
+ expect(await page.evaluate(()=>localStorage.getItem('alramed-profile-v1'))).toBeNull();
+ await page.reload();
+ await expect(page.locator('#studyHeading')).not.toContainText('Lia');
+});
+test('local profile permission, edit and revocation',async({page})=>{
+ await page.goto(base+'#perfil');
+ await page.locator('#custom').click();
+ await page.locator('#allowProfile').check();
+ await page.locator('#saveChoice').click();
+ await page.locator('#nickname').fill('Lu');
+ await page.locator('#course').selectOption('Medicina');
+ await page.locator('#semester').selectOption('3º semestre');
+ await page.locator('#academic button[type=submit]').click();
+ await page.reload();
+ await expect(page.locator('#nickname')).toHaveValue('Lu');
+ await expect(page.locator('#course')).toHaveValue('Medicina');
+ await page.locator('#nickname').fill('Luna');
+ await page.locator('#academic button[type=submit]').click();
+ await expect(page.locator('#profileGreeting')).toContainText('Luna');
+ await page.locator('#profileSettings').click();
+ await page.locator('#allowProfile').uncheck();
+ await page.locator('#saveChoice').click();
+ await expect(page.locator('#nickname')).toHaveValue('');
+ expect(await page.evaluate(()=>localStorage.getItem('alramed-profile-v1'))).toBeNull();
+});

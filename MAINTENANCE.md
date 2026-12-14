@@ -53,3 +53,9 @@ Testes direcionados em tests/study.spec.cjs e tests/privacy.spec.cjs. Conferidos
 ## Navegação de estudos • 13 de dezembro de 2026
 
 Meus estudos abre em #estudos, com navegação lateral em telas largas e barra inferior até 850 pixels. A troca de seção preserva as listas na memória e descarta o formulário clínico aberto. O salvamento entre recargas depende da permissão já existente. O teste de histórico em tests/study.spec.cjs cobre a volta pelo navegador com uma revisão temporária. Conferência local em Chromium com larguras de 390, 820 e 1440 pixels. Verificação física no iPad pendente.
+
+## Perfil opcional • 14 de dezembro de 2026
+
+Perfil em #perfil com uso temporário, permissão de armazenamento independente, edição e exclusão. Acesso de visitante preservado. Cache v19. Sem alteração de cálculos ou licenças.
+
+Passaram 11 testes direcionados de perfil, estudos e privacidade, a verificação de CSP, a regressão de preservação e o teste simulado de conta. Conferência em Chromium com larguras de 390, 820 e 1440 pixels. Pendentes o teste em iPad físico e a ativação do Firebase descrita em conta/README.md. A integração experimental permanece fora da publicação.

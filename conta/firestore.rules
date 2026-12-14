@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /profiles/{uid} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function valid(d) {
+        return d.keys().hasOnly(['nickname','course','semester','institution'])
+          && d.nickname is string && d.nickname.size() > 0 && d.nickname.size() <= 48
+          && d.course is string && d.course.size() <= 60
+          && d.semester is string && d.semester.size() <= 32
+          && d.institution is string && d.institution.size() <= 90;
+      }
+      allow get, delete: if owner();
+      allow create, update: if owner() && valid(request.resource.data);
+    }
+  }
+}

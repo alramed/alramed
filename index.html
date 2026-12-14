@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3/kOfl9J8pQ1c19FX1oc1WPHEZikcteLOsTDNbjJcUA='; style-src 'sha256-EcjBrhDvHZ36XXmSpLHJfve6dRlSOFNAePNlWS8SUgs='; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vWEQCntCffsTBTOPKHuzSRsLcR+PAj5MMoVqKZL4JKM='; style-src 'sha256-bbZfvsbBsRS9IhqI0Exg3eq1sKRgEVvs7R7bPH0o9Ek='; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -135,7 +135,7 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
  html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
  .topactions>a{display:none}
- #mobileTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;bottom:0;inset-inline:0;padding:5px 3px calc(5px + env(safe-area-inset-bottom));z-index:8;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 22px #102c300b}
+ #mobileTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;inset-inline:0;padding:5px 3px calc(5px + env(safe-area-inset-bottom));z-index:8;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 22px #102c300b}
  #mobileTabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:clamp(10px,2.85vw,13px);font-weight:600;color:var(--sub);text-decoration:none;border-radius:12px;text-align:center}
  #mobileTabs span{font-size:21px;line-height:1.15}
  #mobileTabs a[aria-current]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
@@ -166,21 +166,56 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
  .study-row button{flex:1}
  .study-top{gap:14px}
 }
-</style></head><body><aside id="rail"><a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#baf7d9"/><path d="M10 33 22 10h5l11 23M15 25h18M8 25h7l4-7 5 13 4-6h12" fill="none" stroke="#123a3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ALRAMED<small>CLINICAL WORKSPACE</small></span></a><div class="navlabel">ESPAÇO CLÍNICO</div><a class="navlink" href="#inicio">⌂ &nbsp; Visão geral</a><a class="navlink" href="#catalogo">▦ &nbsp; Biblioteca de scores</a><a class="navlink" href="#estudos" id="navStudy">✓ &nbsp; Meus estudos</a><a class="navlink" href="#favoritos" id="navFavorites">★ &nbsp; Meus favoritos</a><a class="navlink" href="#inicio" id="navSearch">⌕ &nbsp; Pesquisar</a><div class="navlabel">ESPECIALIDADES</div><nav id="navSpecialties" class="nav-specialties" aria-label="Especialidades médicas"></nav><div class="navlabel">PLATAFORMA</div><a class="navlink" href="#sobre">ⓘ &nbsp; Sobre o ALRAMED</a><a class="navlink" href="#standards">Scientific Standards</a><div class="railfoot">ALRAMED / 01<br>Conhecimento em movimento.<br>Versão educacional</div></aside><header><button id="mobileMenu" aria-label="Abrir menu" aria-expanded="false">☰</button><span class="toplabel">Workspace / Visão geral</span><a class="logo" href="./">ALRA<b>MED</b></a><div class="topactions"><a href="#catalogo">Biblioteca</a><button id="theme" aria-label="Alternar tema" aria-pressed="false">◐ Tema</button></div></header>
+
+#perfil{scroll-margin-top:85px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+#profileHeading{font-size:clamp(30px,4vw,46px);margin:0;letter-spacing:-.04em}
+#profileGreeting{color:var(--mint);overflow-wrap:anywhere;margin:8px 0 0}
+.profile-content{padding:0 clamp(16px,3vw,34px) 30px}
+.profile-overview,.profile-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.profile-overview{background:var(--bg);border-radius:14px;padding:18px}
+#profileFavorites{margin:3px 0 0;color:var(--sub)}
+#academic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+#academic label{font-weight:600;font-size:15px;min-width:0}
+#academic input,#academic select{display:block;width:100%;max-width:100%;font:inherit;font-weight:400;font-size:16px;margin-top:6px;background:var(--panel);color:var(--ink);border:1px solid var(--sub);border-radius:10px;padding:12px;min-height:46px}
+.profile-actions{grid-column:1/-1;justify-content:flex-start}
+#perfil button{min-height:44px}
+@media(max-width:370px){#mobileTabs a{font-size:9.5px}}
+</style></head><body><aside id="rail"><a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#baf7d9"/><path d="M10 33 22 10h5l11 23M15 25h18M8 25h7l4-7 5 13 4-6h12" fill="none" stroke="#123a3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ALRAMED<small>CLINICAL WORKSPACE</small></span></a><div class="navlabel">ESPAÇO CLÍNICO</div><a class="navlink" href="#inicio">⌂ &nbsp; Visão geral</a><a class="navlink" href="#catalogo">▦ &nbsp; Biblioteca de scores</a><a class="navlink" href="#estudos" id="navStudy">✓ &nbsp; Meus estudos</a><a class="navlink" href="#perfil" id="navProfile">◯ &nbsp; Meu perfil</a><a class="navlink" href="#favoritos" id="navFavorites">★ &nbsp; Meus favoritos</a><a class="navlink" href="#inicio" id="navSearch">⌕ &nbsp; Pesquisar</a><div class="navlabel">ESPECIALIDADES</div><nav id="navSpecialties" class="nav-specialties" aria-label="Especialidades médicas"></nav><div class="navlabel">PLATAFORMA</div><a class="navlink" href="#sobre">ⓘ &nbsp; Sobre o ALRAMED</a><a class="navlink" href="#standards">Scientific Standards</a><div class="railfoot">ALRAMED / 01<br>Conhecimento em movimento.<br>Versão educacional</div></aside><header><button id="mobileMenu" aria-label="Abrir menu" aria-expanded="false">☰</button><span class="toplabel">Workspace / Visão geral</span><a class="logo" href="./">ALRA<b>MED</b></a><div class="topactions"><a href="#catalogo">Biblioteca</a><button id="theme" aria-label="Alternar tema" aria-pressed="false">◐ Tema</button></div></header>
 <nav id="mobileTabs" aria-label="Navegação principal">
 <a href="#inicio"><span aria-hidden="true">⌂</span>Início</a>
 <a href="#catalogo"><span aria-hidden="true">▦</span>Calculadoras</a>
 <a href="#favoritos"><span aria-hidden="true">☆</span>Favoritos</a>
-<a href="#estudos"><span aria-hidden="true">✓</span>Meus estudos</a>
+<a href="#estudos"><span aria-hidden="true">✓</span>Estudos</a>
+<a href="#perfil"><span aria-hidden="true">◯</span>Perfil</a>
 </nav><main><section id="consent" aria-labelledby="choiceTitle" tabindex="-1" hidden>
 <strong id="choiceTitle">Cookies e privacidade</strong>
-<p>Podemos salvar tema, favoritos e listas de estudo com seu progresso neste navegador? Você pode usar todas as calculadoras sem aceitar. Guardamos sua decisão para evitar novos avisos. <a href="#privacy" id="policy">Como usamos os dados</a></p>
+<p>Podemos salvar tema, favoritos, listas de estudo, progresso e perfil acadêmico neste navegador? Você pode usar todas as calculadoras sem aceitar. Guardamos sua decisão para evitar novos avisos. <a href="#privacy" id="policy">Como usamos os dados</a></p>
 <div class="choices"><button id="accept">Aceitar todos</button><button id="deny">Recusar opcionais</button><button id="custom" aria-expanded="false" aria-controls="options">Personalizar</button></div>
 <div id="options" hidden><p>Sempre ativos: registro da escolha e arquivos públicos para uso offline. Não usamos cookies de publicidade ou análise.</p>
 <label><input type="checkbox" id="allowTheme"> Lembrar tema claro ou escuro</label>
 <label><input type="checkbox" id="allowFav"> Salvar calculadoras favoritas</label>
 <label><input type="checkbox" id="allowStudy"> Salvar listas e progresso de estudos</label>
-<button id="saveChoice">Salvar escolhas</button></div></section><section id="estudos" aria-labelledby="studyHeading" hidden>
+<label><input type="checkbox" id="allowProfile"> Lembrar perfil acadêmico neste navegador</label>
+<button id="saveChoice">Salvar escolhas</button></div></section><section id="perfil" hidden aria-labelledby="profileHeading">
+<div class="study-heading"><h1 id="profileHeading" tabindex="-1">Meu perfil</h1>
+<p id="profileGreeting">Personalize sua área de estudos</p></div>
+<div class="profile-content">
+<div class="profile-overview">
+<div><strong id="profileProgress"></strong><p id="profileFavorites"></p></div>
+<button id="profileStudy" type="button">Ir para meus estudos</button>
+</div>
+<h2>Perfil acadêmico</h2>
+<p class="muted">Este perfil é opcional e funciona só neste navegador. Em aparelhos compartilhados, outras pessoas podem vê-lo. Use um apelido e evite dados de pacientes.</p>
+<form id="academic" autocomplete="off">
+<label>Nome ou apelido<input id="nickname" maxlength="48" required placeholder="Como quer ser chamado?"></label>
+<label>Curso (opcional)<select id="course"><option value="">Selecione</option><option>Medicina</option><option>Enfermagem</option><option>Fisioterapia</option><option>Farmácia</option><option>Odontologia</option><option>Nutrição</option><option>Outra área</option></select></label>
+<label>Etapa (opcional)<select id="semester"><option value="">Selecione</option></select></label>
+<label>Instituição (opcional)<input id="institution" maxlength="90" placeholder="Faculdade ou universidade"></label>
+<div class="profile-actions"><button type="submit" class="primary">Aplicar perfil</button><button type="button" id="removeProfile" hidden>Excluir perfil local</button></div>
+</form>
+<p id="profileStatus" role="status"></p>
+<button type="button" id="profileSettings">Preferências de privacidade</button>
+</div></section><section id="estudos" aria-labelledby="studyHeading" hidden>
 <div class="study-heading"><h1 id="studyHeading" tabindex="-1">Meus estudos</h1><small id="studyTotal">Monte sua lista de revisão</small></div>
 <div class="study-content">
 <div class="study-top">
@@ -207,7 +242,7 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 <button id="manage" type="button">Alterar escolhas de privacidade</button> <button id="clearPreferences" type="button">Apagar favoritos e tema</button><p role="status" id="privacyStatus"></p>
 <p>O modo offline guarda arquivos públicos do site. Para removê-los, limpe os dados deste site nas configurações do navegador. Isso pode afetar outras páginas da mesma origem.</p>
 <p>Ao acessar ou atualizar o site, o GitHub Pages registra o endereço IP para segurança. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">Consulte a documentação do GitHub</a>. Links externos seguem as políticas dos respectivos sites.</p></details><details class="legal"><summary id="politica-de-privacidade">Política de privacidade</summary>
-<p>Versão de 13 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é <a href="mailto:suporte.repertoriosnota1000@gmail.com"><span>suporte.repertoriosnota1000@gmail.com</span></a>.</p>
+<p>Versão de 14 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é <a href="mailto:suporte.repertoriosnota1000@gmail.com"><span>suporte.repertoriosnota1000@gmail.com</span></a>.</p>
 <h2 id="o-que-acontece-durante-uma-consulta">O que acontece durante uma consulta</h2>
 <p>O beta funciona sem cadastro. Pesquisas, critérios selecionados, valores e resultados são processados no navegador. A aplicação não mantém histórico de pacientes nem envia as respostas a uma API de cálculo. Use casos fictícios. Evite inserir nomes, prontuários, documentos ou relatos que identifiquem pessoas. Fechar a calculadora descarta a avaliação e preserva a busca enquanto a página estiver aberta.</p>
 <table>
@@ -221,7 +256,7 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 <tbody>
 <tr class="odd">
 <td>Escolha de privacidade</td>
-<td>As escolhas locais registram a permissão para lembrar tema, favoritos e estudos, inclusive quando você recusa.</td>
+<td>As escolhas locais registram a permissão para lembrar tema, favoritos, estudos e perfil, inclusive quando você recusa.</td>
 <td>Em Privacidade, selecione “Alterar escolhas de privacidade”. Limpar os dados do site reinicia o aviso.</td>
 </tr>
 <tr class="even">
@@ -241,7 +276,7 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 </tr>
 </tbody>
 </table>
-<p>Em Meus estudos, a opção de salvar permite guardar disciplinas, títulos e marcações de revisão neste navegador. Esses dados permanecem até você apagá-los ou retirar a permissão. Sem autorização, as listas duram apenas nesta página. Use “Apagar todas as listas” para remover os estudos. O progresso não inclui respostas ou resultados das calculadoras.</p>
+<p>O perfil acadêmico é opcional e local. Nome ou apelido, curso, etapa e instituição personalizam a área de estudos. Com sua permissão, ficam no navegador até você excluir o perfil, retirar a permissão ou limpar os dados do site. Sem permissão, o perfil é temporário. A exclusão do perfil preserva listas e favoritos. Em Meus estudos, a opção de salvar permite guardar disciplinas, títulos e marcações de revisão neste navegador. Esses dados permanecem até você apagá-los ou retirar a permissão. Sem autorização, as listas duram apenas nesta página. Use “Apagar todas as listas” para remover os estudos. O progresso não inclui respostas ou resultados das calculadoras.</p>
 <p>O beta não utiliza publicidade comportamental ou ferramentas de audiência. Links para referências clínicas levam a sites com políticas próprias. Em dispositivo compartilhado, os títulos salvos podem indicar interesses de saúde. Você pode usar todas as calculadoras com as preferências opcionais recusadas.</p>
 <h2 id="direitos-e-atendimento">Direitos e atendimento</h2>
 <p>Você pode solicitar confirmação de tratamento, acesso, correção e informações sobre compartilhamento, além de exercer os demais direitos aplicáveis e revogar permissões concedidas. As preferências locais podem ser apagadas no próprio dispositivo. A ALRAMED não dispõe de uma conta de usuário para localizar remotamente esses dados.</p>
@@ -624,14 +659,17 @@ $('studyClear').onclick=()=>{
  renderStudy();
  studyArea.focus();
 };
-const views=['inicio','catalogo','favoritos','estudos'];
+const views=['inicio','catalogo','favoritos','estudos','perfil'];
 const viewLinks=document.querySelectorAll('#mobileTabs a,#rail a.navlink:not(#navSearch),.topactions a');
 function setView(view){
  const studying=view==='estudos';
  $('estudos').hidden=!studying;
- $('libraryView').hidden=studying;
- $('standards').hidden=studying;
- document.querySelector('.toplabel').textContent=studying?'Workspace / Meus estudos':'Workspace / Visão geral';
+ const profile=view==='perfil';
+ $('perfil').hidden=!profile;
+ $('libraryView').hidden=studying||profile;
+ $('standards').hidden=studying||profile;
+ if(profile)updateProfileSummary();
+ document.querySelector('.toplabel').textContent=profile?'Workspace / Meu perfil':studying?'Workspace / Meus estudos':'Workspace / Visão geral';
  for(const link of viewLinks){
   if(link.hash==='#'+view)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
@@ -641,7 +679,10 @@ function navigate(view){
  closeMenu();
  discardEvaluation();
  setView(view);
- if(view==='estudos'){
+ if(view==='perfil'){
+  $('perfil').scrollIntoView();
+  $('profileHeading').focus({preventScroll:true});
+ }else if(view==='estudos'){
   showStudy();
   $('studyHeading').focus({preventScroll:true});
  }else if(view==='favoritos')showFavorites();
@@ -674,6 +715,82 @@ window.addEventListener('storage',event=>{
    (event.key===choiceKey&&Boolean(choice?.study)!==(readChoice()?.study===true)))refreshStudy();
 });
 
+const profileKey='alramed-profile-v1';
+const profileFields=['nickname','course','semester','institution'];
+let localProfile=null;
+for(let i=1;i<=12;i++)$('semester').add(new Option(i+'º semestre'));
+$('semester').add(new Option('Formação concluída'));
+function profileHint(){
+ $('profileStatus').textContent=readChoice()?.profile===true?
+ 'Ao aplicar, o perfil ficará salvo neste navegador.':
+ 'Perfil temporário. Para mantê-lo após recarregar, permita o salvamento nas preferências.';
+}
+function updateProfileSummary(){
+ const name=localProfile?.nickname;
+ $('profileGreeting').textContent=name?'Olá, '+name+'!':'Personalize sua área de estudos';
+ $('studyHeading').textContent=name?'Meus estudos · '+name:'Meus estudos';
+ $('profileProgress').textContent=$('studyTotal').textContent;
+ $('profileFavorites').textContent=favorites.size===1?'1 favorito':favorites.size+' favoritos';
+ $('removeProfile').hidden=!name;
+}
+function loadProfile(){
+ localProfile=null;
+ $('academic').reset();
+ profileHint();
+ try{
+  if(readChoice()?.profile===true){
+   const saved=JSON.parse(localStorage.getItem(profileKey));
+   if(typeof saved?.nickname==='string'&&saved.nickname.trim()){
+    for(const id of profileFields){
+     const value=typeof saved[id]==='string'?saved[id]:'';
+     $(id).value=value.slice(0,$(id).maxLength||100);
+    }
+    localProfile=profileValues();
+   }
+  }
+ }catch{$('profileStatus').textContent='Não foi possível recuperar o perfil local.'}
+ updateProfileSummary();
+}
+function profileValues(){
+ return Object.fromEntries(profileFields.map(id=>[id,$(id).value.trim()]));
+}
+function persistProfile(){
+ if(readChoice()?.profile!==true){profileHint();return}
+ try{
+  localStorage.setItem(profileKey,JSON.stringify(localProfile));
+  $('profileStatus').textContent='Perfil salvo neste navegador.';
+ }catch{$('profileStatus').textContent='Perfil aplicado apenas nesta página. Falha ao salvar no navegador.'}
+}
+function resetProfile(){
+ localProfile=null;
+ $('academic').reset();
+ updateProfileSummary();
+ try{
+  localStorage.removeItem(profileKey);
+  $('profileStatus').textContent='Perfil local excluído.';
+ }catch{$('profileStatus').textContent='Não foi possível confirmar a exclusão. Limpe os dados do site.'}
+}
+$('academic').onsubmit=event=>{
+ event.preventDefault();
+ const values=profileValues();
+ if(!values.nickname){
+  $('profileStatus').textContent='Informe seu nome ou apelido.';
+  $('nickname').focus();
+  return;
+ }
+ localProfile=values;
+ updateProfileSummary();
+ persistProfile();
+};
+$('removeProfile').onclick=()=>{if(confirm('Excluir o perfil deste navegador?'))resetProfile()};
+$('profileSettings').onclick=()=>$('manage').click();
+$('profileStudy').onclick=()=>visit('estudos');
+window.addEventListener('storage',event=>{
+ if(event.key===profileKey||event.key===null||
+    (event.key===choiceKey&&event.oldValue!==event.newValue&&readChoice()?.profile!==true))loadProfile();
+});
+loadProfile();
+
 function expandOptions(open){
  $('options').hidden=!open;
  $('custom').setAttribute('aria-expanded',String(open));
@@ -685,16 +802,20 @@ $('manage').onclick=()=>{
  $('allowTheme').checked=!!choice?.theme;
  $('allowFav').checked=!!choice?.fav;
  $('allowStudy').checked=choice?.study===true;
+ $('allowProfile').checked=choice?.profile===true;
  expandOptions(true);
  $('consent').hidden=false;
  $('consent').focus();
  $('consent').scrollIntoView();
 };
-function decide(theme,fav,study){
+function decide(theme,fav,study,profile){
  const previous=choice;
- choice={theme,fav,study};
+ choice={theme,fav,study,profile};
  let ok=true;
  try{localStorage.setItem(choiceKey,JSON.stringify(choice))}catch{ok=false}
+ if(!profile&&previous?.profile)resetProfile();
+ else if(profile&&localProfile)persistProfile();
+ else profileHint();
  if(!study&&previous?.study)studyPlan.clear();
  saveStudy();
  renderStudy();
@@ -715,12 +836,13 @@ function decide(theme,fav,study){
   returnToStudy=false;
   showStudy();
   studyArea.focus({preventScroll:true});
- }else if(!$('estudos').hidden)showStudy();
+ }else if(!$('perfil').hidden)navigate('perfil');
+ else if(!$('estudos').hidden)showStudy();
  else $('search').focus();
 }
-$('accept').onclick=()=>decide(true,true,true);
-$('deny').onclick=()=>decide(false,false,false);
-$('saveChoice').onclick=()=>decide($('allowTheme').checked,$('allowFav').checked,$('allowStudy').checked);
+$('accept').onclick=()=>decide(true,true,true,true);
+$('deny').onclick=()=>decide(false,false,false,false);
+$('saveChoice').onclick=()=>decide($('allowTheme').checked,$('allowFav').checked,$('allowStudy').checked,$('allowProfile').checked);
 $('privacyLink').onclick=()=>{$('privacy').open=true};
 $('clearPreferences').onclick=()=>{
  favorites.clear();
