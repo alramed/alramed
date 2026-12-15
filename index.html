@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WJUDxWZROT8xbZxquAZmnhNDwP3aTyETpfe6mT5uR/I='; style-src 'sha256-k1CkHHBXLPw/tblaqU+jv7J4bcbG/dyaZQDrmPrXyTA='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p1IQSQjYKD0ZrSJLx9ivntl4/nhyVThDyg7DU7iwXWU='; style-src 'sha256-zvaWdQd7aRXMfcSwBoaEANovtMGIKIXWe/gtBtHI55U='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -182,7 +182,7 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 #accountBody{padding:0 18px 12px}
 #accountBody iframe:not([hidden]){display:block;border:0;width:100%;background:var(--panel)}
 #accountHelp{font-size:15px;line-height:1.55;color:var(--sub)}
-#accountHelp a{color:var(--accent);font-weight:700}
+#retryAccount{margin-top:8px}
 #accountHelp[hidden]{display:none}
 .profile-content{padding:0 clamp(16px,3vw,34px) 30px}
 .profile-overview,.profile-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
@@ -222,9 +222,9 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
 <span><strong id="accountTitle">Conta gratuita</strong><small id="accountSubtitle">Entre com o Google para transferir perfil, favoritos e estudos.</small></span></summary>
 <div id="accountBody">
-<p id="accountHelp" role="status"><span id="accountMessage">Carregando conta…</span> <a href="./conta/">Abrir página da conta</a></p>
+<p id="accountHelp" role="status"><span id="accountMessage">Carregando conta…</span> <button id="retryAccount" type="button" hidden>Tentar novamente</button></p>
 </div></details>
-<h2>Perfil acadêmico</h2>
+<h2 id="academicHeading" tabindex="-1">Perfil acadêmico</h2>
 <p class="muted">O perfil funciona sem conta. Só vai para a nuvem se você confirmar o envio. Em aparelhos compartilhados, outras pessoas podem vê-lo. Use um apelido e evite dados de pacientes.</p>
 <form id="academic" autocomplete="off">
 <label>Nome ou apelido<input id="nickname" maxlength="48" required placeholder="Como quer ser chamado?"></label>
@@ -764,11 +764,12 @@ function openAccountPanel(){
  const frame=document.createElement('iframe');
  frame.title='Conta ALRAMED';
  frame.height='240';
- frame.src='./conta/#painel';
+ frame.src='./conta/?v=24#painel';
  frame.referrerPolicy='no-referrer';
  frame.hidden=true;
  const fail=()=>{
   if(frame!==accountFrame)return;
+  $('retryAccount').hidden=false;
   frame.remove();
   accountFrame=null;
   $('accountHelp').hidden=false;
@@ -797,10 +798,22 @@ function openAccountPanel(){
   frame.hidden=false;
  };
  frame.onerror=fail;
+ $('retryAccount').hidden=true;
  message.textContent='Carregando conta…';
  accountFrame=frame;
  $('accountBody').append(frame);
 }
+$('retryAccount').onclick=openAccountPanel;
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||!accountFrame||event.source!==accountFrame.contentWindow||
+    !accountPanel.open||$('perfil').hidden)return;
+ if(event.data?.action==='permissions')$('profileSettings').click();
+ if(event.data?.action==='continueProfile'){
+  accountPanel.open=false;
+  $('academicHeading').focus({preventScroll:true});
+  $('academicHeading').scrollIntoView({block:'center'});
+ }
+});
 accountPanel.ontoggle=openAccountPanel;
 window.addEventListener('online',openAccountPanel);
 const profileKey='alramed-profile-v1';
@@ -972,17 +985,26 @@ for(const link of viewLinks){
 }
 function restoreView(){
  const view=location.hash.slice(1);
+ if(view==='conta'){
+  history.replaceState(null,'','#perfil');
+  navigate('perfil');
+  accountPanel.open=true;
+  return;
+ }
  if(views.includes(view))navigate(view);
  else if(!view)navigate('inicio');
 }
 window.addEventListener('popstate',restoreView);
-if(views.includes(location.hash.slice(1)))restoreView();
+if(location.hash==='#conta'||views.includes(location.hash.slice(1)))restoreView();
 else setView('inicio');
-if(location.hash==='#politica-de-privacidade'){
+function showPrivacyPolicy(){
+ if(location.hash!=='#politica-de-privacidade')return;
  const heading=$('politica-de-privacidade');
  heading.parentElement.open=true;
  heading.scrollIntoView();
 }
+window.addEventListener('hashchange',showPrivacyPolicy);
+showPrivacyPolicy();
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();focusSearch()}if(e.key==='Escape')closeMenu()});document.addEventListener('click',e=>{if(rail.classList.contains('open')&&!rail.contains(e.target)&&!menu.contains(e.target))closeMenu()});
  
 let installPrompt=null,offlineReady=false;const installBtn=$('installApp'),status=$('offlineStatus');function installed(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}function refreshPwa(){status.textContent=offlineReady?(navigator.onLine?'Disponível offline neste navegador':'Modo offline · conteúdo armazenado; verifique atualizações ao reconectar'):(navigator.onLine?'Preparando acesso offline…':'Offline não confirmado');installBtn.hidden=installed()}function help(){const el=$('installHelp');el.hidden=!el.hidden;$('pwaHelp').setAttribute('aria-expanded',String(!el.hidden))}$('pwaHelp').onclick=help;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});installBtn.onclick=async()=>{if(!installPrompt){$('installHelp').hidden=false;$('pwaHelp').setAttribute('aria-expanded','true');return}const p=installPrompt;installPrompt=null;try{await p.prompt();await p.userChoice}catch(e){}refreshPwa()};window.addEventListener('appinstalled',()=>{installPrompt=null;refreshPwa()});window.addEventListener('online',refreshPwa);window.addEventListener('offline',refreshPwa);refreshPwa();if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{const registration=await navigator.serviceWorker.ready;const home=new URL('index.html',registration.scope).href;const keys=await caches.keys();offlineReady=false;for(const key of keys.filter(k=>k.startsWith('alramed-shell-'))){const c=await caches.open(key);if(await c.match(home)){offlineReady=true;break}}refreshPwa()}).catch(()=>{status.textContent='Não foi possível preparar o acesso offline.'})}else status.textContent='Este navegador não oferece suporte ao acesso offline.';

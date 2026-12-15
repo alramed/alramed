@@ -5,7 +5,10 @@ import {googleAccount} from './firebase.mjs';
 import {mount} from './ui.mjs';
 
 // Public web app identifiers. Authorization is enforced by firestore.rules.
-mount(()=>googleAccount({
+// A top-level login would be lost as soon as the user returns to the profile.
+if (window.self === window.top) {
+  window.location.replace('../#conta');
+} else mount(()=>googleAccount({
   apiKey:'AIzaSyDlr-pAkpFIg0dqy41M211ZOOLwhxuPUA8',
   projectId:'alramed-beff0',
   authDomain:'alramed-beff0.firebaseapp.com',

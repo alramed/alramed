@@ -42,7 +42,7 @@ test('restoring from the account tab updates the open profile and study greeting
  await page.locator('#allowProfile').check();
  await page.locator('#saveChoice').click();
  const other=await context.newPage();
- await other.goto(base+'conta/');
+ await other.goto(base+'#perfil');
  await other.evaluate(()=>localStorage.setItem('alramed-profile-v1',JSON.stringify({nickname:'Teste',course:'Medicina',semester:'4º semestre',institution:''})));
  await expect(page.locator('#nickname')).toHaveValue('Teste');
  await expect(page.locator('#semester')).toHaveValue('4º semestre');
@@ -56,7 +56,7 @@ test('account restores favorites and study progress across tabs without reload',
  await page.goto(base+'#perfil');
  await page.locator('#accept').click();
  const other=await context.newPage();
- await other.goto(base+'conta/');
+ await other.goto(base+'#perfil');
  await other.evaluate(()=>{
   localStorage.setItem('alramed-favorites-v1',JSON.stringify(['Wells — TEP']));
   localStorage.setItem('alramed-study-v1',JSON.stringify([{title:'Wells — TEP',area:'Emergência',reviewed:true}]));

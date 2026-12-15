@@ -21,7 +21,8 @@ test('account opens inline on demand, with no Google request before sign-in',asy
   expect(page.context().pages()).toHaveLength(1);
   expect(external).toEqual([]);
   await page.goto(base+'conta/');
-  await expect(page.locator('#enter')).toBeEnabled();
+  await expect(page).toHaveURL(base+'#perfil');
+  await expect(frame.locator('#enter')).toBeEnabled();
   expect(external).toEqual([]);
   await page.goto(base+'#politica-de-privacidade');
   await expect(page.getByText(/A conta online é opcional/)).toBeVisible();
@@ -30,7 +31,7 @@ async function simulateAccount(page){
   const ui=fs.readFileSync('conta/ui.mjs','utf8').replace(/^import .*$/gm,'').replace('export function','function');
   const codec=fs.readFileSync('conta/catalog.mjs','utf8').replaceAll('export function','function');
   const validate=fs.readFileSync('conta/firebase.mjs','utf8').split('export function googleAccount')[0].replace('export function','function');
-  await page.context().route('**/conta/account.js',route=>route.fulfill({contentType:'application/javascript',body:validate+codec+ui+`
+  await page.context().route('**/conta/account.js*',route=>route.fulfill({contentType:'application/javascript',body:validate+codec+ui+`
     document.body.dataset.mockAccount='ready';
     mount(()=>({
       saveList:async(k,ids)=>window[k]=ids,readList:async k=>window[k],enter:async()=>'test@example.org',save:async data=>window.saved=data,
@@ -93,7 +94,7 @@ test('explicit profile transfers and independent removal with simulated account'
 });
 
 test('local profile still works when the online panel cannot load',async({page})=>{
-  await page.context().route('**/conta/account.js',route=>route.abort());
+  await page.context().route('**/conta/account.js*',route=>route.abort());
   await page.goto(base+'#perfil');
   await page.locator('#deny').click();
   await page.locator('#accountPanel summary').click();
@@ -101,7 +102,7 @@ test('local profile still works when the online panel cannot load',async({page})
   await page.locator('#nickname').fill('Lia');
   await page.locator('#academic button[type=submit]').click();
   await expect(page.locator('#profileGreeting')).toContainText('Lia');
-  await expect(page.locator('#accountHelp a')).toHaveAttribute('href','./conta/');
+  await expect(page.locator('#retryAccount')).toBeVisible();
 });
 test('embedded session stays available across views and clears on sign-out',async({page})=>{
   await simulateAccount(page);
@@ -113,10 +114,16 @@ test('embedded session stays available across views and clears on sign-out',asyn
   await expect(frame.locator('body')).toHaveAttribute('data-mock-account','ready');
   await frame.locator('#enter').click();
   await expect(page.locator('#accountTitle')).toHaveText('Conta conectada');
+  await expect(frame.locator('#status')).toContainText('Você entrou');
+  await frame.locator('#permissions').click();
+  await expect(page.locator('#allowProfile')).toBeVisible();
+  await page.locator('#saveChoice').click();
   await frame.getByText('Meus estudos',{exact:true}).click();
   await expect(frame.locator('#restore-study')).toBeVisible();
   await expect.poll(()=>frame.locator('main').evaluate(el=>el.scrollHeight<=el.ownerDocument.defaultView.innerHeight)).toBe(true);
-  await summary.click();
+  await frame.locator('#continueProfile').click();
+  await expect(page.locator('#academicHeading')).toBeFocused();
+  await expect(page.locator('#accountPanel')).not.toHaveAttribute('open','');
   await page.locator('#profileStudy').click();
   await page.goBack();
   await summary.click();

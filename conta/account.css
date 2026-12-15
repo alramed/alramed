@@ -10,7 +10,7 @@ h2{font-size:1.2rem;margin-top:1.6rem}
 section{background:white;border:1px solid #c6d9dc;border-radius:1rem;padding:1.25rem;box-shadow:0 8px 28px #17334508}
 section p:first-child{margin-top:0}
 button{cursor:pointer;font:inherit;font-weight:650;width:100%;border-radius:.65rem;background:white;color:#00675f;border:1px solid #759fa0;margin:.3rem 0;padding:.75rem}
-#enter,#send{background:#00675f;color:white}
+#enter,#continueProfile{background:#00675f;color:white}
 #remove{color:#992e23;border-color:currentColor}
 button:disabled{opacity:.65;cursor:wait}
 summary{cursor:pointer;padding:.8rem 0}
@@ -23,12 +23,14 @@ summary{cursor:pointer;padding:.8rem 0}
 .embedded main{display:flow-root;margin:0;max-width:none;padding:0}
 .embedded section{padding:1rem 0 .5rem;border:0;background:none;box-shadow:none}
 .embedded section p{margin:0 0 .8rem}
-.embedded #status{margin:.5rem 0 0}
+.embedded #status{margin:.5rem 0;color:inherit;overflow-wrap:anywhere}
+#identity{display:block;margin:.2rem 0 .75rem}
+#continueProfile{margin-bottom:1rem}
 .embedded main>a{display:inline-block;padding:.4rem 0;font-size:.9rem}
 .embedded details{border-bottom:1px solid #80969866}
 .embedded.dark :is(a,summary){color:#77dfbd}
 .embedded.dark button{color:#e5f2ef;background:#192c30;border-color:#698c8c}
-.embedded.dark :is(#send,#enter){background:#77dfbd;color:#102c30}
+.embedded.dark :is(#continueProfile,#enter){background:#77dfbd;color:#102c30}
 .embedded.dark #remove{color:#ffb9ad}
 @media(min-width:580px){
  .embedded #enter{width:auto;padding:.75rem 1.6rem}

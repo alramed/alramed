@@ -11,6 +11,12 @@ const preview=p=>Object.values(p).filter(Boolean).join(' · ');
 export function mount(create){
   const embedded=window.parent!==window && location.hash==='#painel';
   document.body.classList.toggle('embedded',embedded);
+  if(embedded){
+    for(const id of ['continueProfile','permissions']){
+      el(id).hidden=false;
+      el(id).onclick=()=>window.parent.postMessage({action:id},location.origin);
+    }
+  }
   let account, email;
   function session(value){
     email=value;
@@ -43,7 +49,7 @@ export function mount(create){
   bind('enter',async()=>{
     account??=create();
     session(await account.enter() || 'Conta Google conectada');
-    return 'Sessão iniciada. Nenhum perfil foi transferido.';
+    return 'Você entrou com o Google. Nenhum perfil foi transferido automaticamente.';
   });
   const permission='Em Meu perfil, permita lembrar o perfil neste navegador antes de transferir.';
   bind('send',async()=>{

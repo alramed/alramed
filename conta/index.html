@@ -6,9 +6,9 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self'; frame-src https://alramed-beff0.firebaseapp.com; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Conta acadêmica | ALRAMED</title>
-<link rel="stylesheet" href="account.css">
+<link rel="stylesheet" href="account.css?v=24">
 <link rel="icon" href="../icon.svg">
-<script defer src="account.js"></script>
+<script defer src="account.js?v=24"></script>
 </head>
 <body>
 <header><a href="../#perfil">← Meu perfil</a><strong>ALRAMED</strong></header>
@@ -19,9 +19,12 @@
 <section>
 <p id="loginNotice">Ao entrar, você cria ou acessa sua conta ALRAMED pelo Google. O Firebase recebe seu identificador, nome, e-mail e, se disponível, foto de perfil.</p>
 <button id="enter" disabled>Entrar com Google</button>
+<p id="status" role="status">Carregando… Se a página não abrir, verifique sua conexão e recarregue.</p>
 <div id="connected" hidden>
 <strong id="identity"></strong>
-<p>Em Meu perfil, permita salvar no navegador o que deseja transferir. Cada envio ou restauração substitui apenas a cópia escolhida.</p>
+<button id="continueProfile" hidden>Continuar no meu perfil</button>
+<p>Seu perfil acadêmico é opcional. Se já o salvou em outro dispositivo, use “Restaurar perfil da conta”. Cada transferência substitui apenas a cópia escolhida.</p>
+<button id="permissions" hidden>Escolher o que lembrar no navegador</button>
 <button id="send">Enviar perfil deste navegador</button>
 <button id="restore">Restaurar perfil da conta</button>
 <p>Os títulos podem revelar interesses de saúde. Escolha cada lista separadamente. Não há envio automático.</p>
@@ -41,7 +44,7 @@
 <button id="remove">Excluir conta ALRAMED</button>
 </details>
 </div>
-<p id="status" role="status">Carregando… Se a página não abrir, verifique sua conexão e recarregue.</p>
+
 </section>
 <h2>O que é transferido?</h2>
 <p>Você pode enviar o perfil acadêmico, os favoritos ou as revisões por disciplina. As listas usam códigos do catálogo e marcações de revisão. Respostas e cálculos ficam fora da conta. Nunca informe dados de pacientes.</p>
