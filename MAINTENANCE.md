@@ -95,3 +95,9 @@ O login permanece em memória por padrão. “Manter-me conectado nesta aba” p
 Meu perfil ganhou acesso aos favoritos. Meus estudos abre a próxima pendência da disciplina sem marcar conclusão. Nenhuma fórmula ou regra clínica foi alterada.
 
 Verificação local com npm test --prefix conta, build do painel e 19 testes Chromium de conta, perfil, estudos e privacidade, incluindo simulação de retomada em 360 px. Verificar também o login Google na publicação e a saída após recarregar.
+
+## Busca e início em telas menores • 15 de dezembro de 2026
+
+Resultados aparecem antes das especialidades durante a busca. Enter leva ao título, inclusive sem resultados. Limpar busca devolve o foco ao campo. O resumo do catálogo ocupa uma linha e o atalho Instalar leva às instruções após as especialidades. Ícones vetoriais na navegação móvel. Cache v26.
+
+Passaram 36 testes locais em Chromium de início, busca, navegação, modo offline, privacidade, perfil e estudos. A nova cobertura inclui larguras de 320, 390, 820 e 1280 px. Sem alterações em conteúdo clínico. Fica pendente a conferência com teclado virtual em aparelhos físicos.
