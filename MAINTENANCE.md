@@ -59,3 +59,7 @@ Meus estudos abre em #estudos, com navegação lateral em telas largas e barra i
 Perfil em #perfil com uso temporário, permissão de armazenamento independente, edição e exclusão. Acesso de visitante preservado. Cache v19. Sem alteração de cálculos ou licenças.
 
 Passaram 11 testes direcionados de perfil, estudos e privacidade, a verificação de CSP, a regressão de preservação e o teste simulado de conta. Conferência em Chromium com larguras de 390, 820 e 1440 pixels. Pendentes o teste em iPad físico e a ativação do Firebase descrita em conta/README.md. A integração experimental permanece fora da publicação.
+
+## Contato • 14 de dezembro de 2026
+
+Atualizados os três links de contato do site, a política de privacidade e a minuta de consulta. Cache v20. Verificados os destinos e os textos dos links e a preservação dos scripts. Pendentes a confirmação de recebimento na nova caixa e o acesso ao Firebase.

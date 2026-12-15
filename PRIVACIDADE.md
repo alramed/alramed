@@ -1,6 +1,6 @@
 # Política de privacidade e armazenamento local da ALRAMED
 
-Versão de 14 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é [suporte.repertoriosnota1000@gmail.com](mailto:suporte.repertoriosnota1000@gmail.com).
+Versão de 14 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é [alramed.workspace@gmail.com](mailto:alramed.workspace@gmail.com).
 
 ## O que acontece durante uma consulta
 
@@ -21,4 +21,4 @@ O beta não utiliza publicidade comportamental ou ferramentas de audiência. Lin
 
 Você pode solicitar confirmação de tratamento, acesso, correção e informações sobre compartilhamento, além de exercer os demais direitos aplicáveis e revogar permissões concedidas. As preferências locais podem ser apagadas no próprio dispositivo. A ALRAMED não dispõe de uma conta de usuário para localizar remotamente esses dados.
 
-Para exercer seus direitos ou esclarecer dúvidas sobre dados, escreva para [suporte.repertoriosnota1000@gmail.com](mailto:suporte.repertoriosnota1000@gmail.com). Descreva o recurso e o problema, sem incluir prontuários ou informações de pacientes. Consulte a [LGPD](https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).
+Para exercer seus direitos ou esclarecer dúvidas sobre dados, escreva para [alramed.workspace@gmail.com](mailto:alramed.workspace@gmail.com). Descreva o recurso e o problema, sem incluir prontuários ou informações de pacientes. Consulte a [LGPD](https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).

@@ -1,10 +1,10 @@
 # Consulta de enquadramento — ALRAMED
 
-Minuta para consulta de enquadramento, atualizada em 11 de dezembro de 2026. Situação: preparada para conferência antes do envio.
+Minuta para consulta de enquadramento, atualizada em 14 de dezembro de 2026. Situação: preparada para conferência antes do envio.
 
 **Solicitante e responsável pelo produto:** Caique Neves.
 
-**Contato:** suporte.repertoriosnota1000@gmail.com.
+**Contato:** alramed.workspace@gmail.com.
 
 **Produto:** ALRAMED, aplicação web com acesso offline.
 
