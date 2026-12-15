@@ -101,3 +101,9 @@ Verificação local com npm test --prefix conta, build do painel e 19 testes Chr
 Resultados aparecem antes das especialidades durante a busca. Enter leva ao título, inclusive sem resultados. Limpar busca devolve o foco ao campo. O resumo do catálogo ocupa uma linha e o atalho Instalar leva às instruções após as especialidades. Ícones vetoriais na navegação móvel. Cache v26.
 
 Passaram 36 testes locais em Chromium de início, busca, navegação, modo offline, privacidade, perfil e estudos. A nova cobertura inclui larguras de 320, 390, 820 e 1280 px. Sem alterações em conteúdo clínico. Fica pendente a conferência com teclado virtual em aparelhos físicos.
+
+## Navegação nas calculadoras • 15 de dezembro de 2026
+
+Atalhos internos levam aos critérios, ao resultado e às referências sem trocar de página. Campos de seleção e numéricos têm contagem de preenchimento. A confirmação com um desses campos vazio ou inválido oferece um atalho até ele. Critérios de marcação continuam independentes. A escolha longa aparece por extenso abaixo da lista. A fonte foi separada das limitações e o aviso educacional continua visível. Cache v27.
+
+Passaram 27 testes Chromium de interface, uso básico, segurança de entrada e estudos. Comparação textual confirmou a preservação dos dados do catálogo, do cálculo e das faixas. A verificação da interface em celular e tablet foi simulada. Teste em aparelhos físicos permanece pendente.
