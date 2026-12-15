@@ -15,15 +15,26 @@
 <main>
 <small>PERFIL ACADÊMICO</small>
 <h1>Conta gratuita</h1>
-<p>Use o mesmo perfil em outro dispositivo. As calculadoras continuam livres para visitantes.</p>
+<p>Leve seu perfil e suas listas para outro dispositivo. As calculadoras continuam livres para visitantes.</p>
 <section>
 <p>Ao entrar, você cria ou acessa sua conta ALRAMED pelo Google. O Firebase recebe seu identificador, nome, e-mail e, se disponível, foto de perfil.</p>
 <button id="enter" disabled>Entrar com Google</button>
 <div id="connected" hidden>
 <strong id="identity"></strong>
-<p>Para transferir, ative “Lembrar perfil acadêmico neste navegador” em Meu perfil. Confira os dados antes de substituir uma cópia.</p>
+<p>Em Meu perfil, permita salvar no navegador o que deseja transferir. Cada envio ou restauração substitui apenas a cópia escolhida.</p>
 <button id="send">Enviar perfil deste navegador</button>
 <button id="restore">Restaurar perfil da conta</button>
+<p>Os títulos podem revelar interesses de saúde. Escolha cada lista separadamente. Não há envio automático.</p>
+<details><summary>Favoritos</summary>
+<button id="send-fav">Enviar favoritos</button>
+<button id="restore-fav">Restaurar favoritos</button>
+<button id="clear-fav">Apagar favoritos da conta</button>
+</details>
+<details><summary>Meus estudos</summary>
+<button id="send-study">Enviar listas e progresso</button>
+<button id="restore-study">Restaurar listas e progresso</button>
+<button id="clear-study">Apagar estudos da conta</button>
+</details>
 <button id="exit">Sair</button>
 <details><summary>Gerenciar conta</summary>
 <p>Para excluir, entre novamente se sua sessão for antiga. A exclusão não remove sua conta Google nem o perfil salvo no navegador.</p>
@@ -33,7 +44,7 @@
 <p id="status" role="status">Carregando… Se a página não abrir, verifique sua conexão e recarregue.</p>
 </section>
 <h2>O que é transferido?</h2>
-<p>Somente apelido ou nome, curso, etapa e instituição, quando você confirmar o envio. Favoritos, estudos e cálculos ficam fora da conta. Nunca informe dados de pacientes.</p>
+<p>Você pode enviar o perfil acadêmico, os favoritos ou as revisões por disciplina. As listas usam códigos do catálogo e marcações de revisão. Respostas e cálculos ficam fora da conta. Nunca informe dados de pacientes.</p>
 <p>A sessão termina ao sair ou recarregar. Em dispositivos compartilhados, apague também o perfil local em Meu perfil.</p>
 <a href="../#politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de privacidade</a>
 </main>

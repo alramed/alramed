@@ -23,3 +23,17 @@ await assert.rejects(account.save({nickname:'Ana'}));
 await account.enter();
 await account.remove();
 assert.deepEqual(events.slice(1),['profiles/A','A']);
+
+import {encode,decode} from './catalog.mjs';
+import {readFileSync} from 'node:fs';
+const tools=JSON.parse(readFileSync(new URL('../index.html',import.meta.url),'utf8').split('const data=')[1].split('\n];')[0]+']');
+const fav=tools.map(t=>t.title);
+const study=tools.flatMap(t=>t.cats.map((area,i)=>({title:t.title,area,reviewed:i%2===0})));
+for(const [kind,list] of Object.entries({fav,study})){
+  const codes=encode(kind,list);
+  assert.deepEqual(decode(kind,codes),list);
+  assert.throws(()=>encode(kind,['texto livre']));
+  assert.throws(()=>decode(kind,[1,1]));
+  assert.throws(()=>decode(kind,[0]));
+}
+assert.throws(()=>decode('study',[-1,1]));

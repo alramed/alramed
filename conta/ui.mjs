@@ -1,10 +1,11 @@
 import {academicProfile} from './firebase.mjs';
 
+import {encode,decode} from './catalog.mjs';
 const profileKey='alramed-profile-v1';
 const el=id=>document.getElementById(id);
-function allowed(){
+function allowed(kind='profile'){
   const c=JSON.parse(localStorage.getItem('alramed-consent-v1'));
-  return c?.profile===true && typeof c.theme==='boolean' && typeof c.fav==='boolean';
+  return c?.[kind]===true && typeof c.theme==='boolean' && typeof c.fav==='boolean';
 }
 const preview=p=>Object.values(p).filter(Boolean).join(' · ');
 export function mount(create){
@@ -30,7 +31,7 @@ export function mount(create){
         el('status').textContent=await run();
       } catch(e) {
         el('status').textContent=e.message==='partial'
-          ? 'O perfil online foi apagado. A exclusão da conta não foi confirmada. Entre novamente e repita a exclusão.'
+          ? 'Os dados online foram apagados. A exclusão da conta não foi confirmada. Entre novamente e repita a exclusão.'
           : messages[e.code] || 'Não foi possível confirmar a operação. Confira sua conexão ou entre novamente.';
       } finally {buttons.forEach(b=>b.disabled=false)}
     };
@@ -60,13 +61,46 @@ export function mount(create){
     localStorage.setItem(profileKey,JSON.stringify(data));
     return 'Perfil restaurado neste navegador. Ele continuará aqui após sair.';
   });
+  for(const [kind,label,key] of [
+    ['fav','Favoritos','alramed-favorites-v1'],
+    ['study','Meus estudos','alramed-study-v1']
+  ]){
+    const permission='Permita o armazenamento de “'+label+'” nas preferências de privacidade.';
+    const summary=items=>items.length+' itens. '+items.slice(0,4).map(v=>kind==='fav'?v:v.area+' · '+v.title).join(', ')+(items.length>4?'…':'');
+    bind('send-'+kind,async()=>{
+      if(!allowed(kind))return permission;
+      const items=JSON.parse(localStorage.getItem(key)||'[]');
+      const ids=encode(kind,items);
+      if(!ids.length)return 'Nenhum item local para enviar. A cópia online foi preservada.';
+      if(!confirm(label+' · Substituir a lista online de '+email+'?\n'+summary(items)))return 'Envio cancelado.';
+      if(!allowed(kind))return permission;
+      await account.saveList(kind,ids);
+      return label+' · Cópia online atualizada.';
+    });
+    bind('restore-'+kind,async()=>{
+      if(!allowed(kind))return permission;
+      const before=localStorage.getItem(key);
+      const items=decode(kind,await account.readList(kind));
+      if(!items.length)return label+' · Nenhuma cópia online.';
+      if(!confirm(label+' · Substituir a lista neste navegador pela de '+email+'?\n'+summary(items)))return 'Restauração cancelada.';
+      if(!allowed(kind))return permission;
+      if(before!==localStorage.getItem(key))return 'A lista local mudou. Confira antes de restaurar.';
+      localStorage.setItem(key,JSON.stringify(items));
+      return label+' · Lista restaurada neste navegador.';
+    });
+    bind('clear-'+kind,async()=>{
+      if(!confirm('Apagar a cópia online de “'+label+'” de '+email+'? A lista local será preservada.'))return 'Exclusão cancelada.';
+      await account.saveList(kind,[]);
+      return label+' · Cópia online apagada.';
+    });
+  }
   bind('exit',async()=>{
     await account.exit();
     session(null);
     return 'Você saiu. O perfil local foi preservado.';
   });
   bind('remove',async()=>{
-    if(!confirm('Excluir definitivamente a conta ALRAMED de '+email+' e o perfil online? O perfil local e a conta Google serão preservados.'))return 'Exclusão cancelada.';
+    if(!confirm('Excluir definitivamente a conta ALRAMED de '+email+' e todas as cópias online? O perfil local e a conta Google serão preservados.'))return 'Exclusão cancelada.';
     await account.remove();
     session(null);
     return 'Conta ALRAMED e perfil online excluídos.';

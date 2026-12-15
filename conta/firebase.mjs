@@ -32,13 +32,24 @@ export function googleAccount(config, sdk) {
       return result.user.email;
     },
     async save(input) {
-      await sdk.setDoc(session().ref, academicProfile(input));
+      await sdk.setDoc(session().ref, academicProfile(input),{merge:true});
     },
     async read() {
       const {user, ref} = session();
       const result = await sdk.getDocFromServer(ref);
       if (auth.currentUser !== user) throw new Error('Sessão alterada');
-      return result.exists() ? academicProfile(result.data()) : null;
+      return result.exists() && result.data().nickname ? academicProfile(result.data()) : null;
+    },
+    async saveList(kind, ids) {
+      if(!['fav','study'].includes(kind))throw new TypeError('kind');
+      await sdk.setDoc(session().ref,{[kind]:ids},{merge:true});
+    },
+    async readList(kind) {
+      if(!['fav','study'].includes(kind))throw new TypeError('kind');
+      const {user,ref}=session();
+      const result=await sdk.getDocFromServer(ref);
+      if(auth.currentUser!==user)throw new Error('Sessão alterada');
+      return result.exists() ? result.data()[kind] || [] : [];
     },
     exit: () => sdk.signOut(auth),
     async remove() {

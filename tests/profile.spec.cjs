@@ -36,3 +36,32 @@ test('local profile permission, edit and revocation',async({page})=>{
  await expect(page.locator('#nickname')).toHaveValue('');
  expect(await page.evaluate(()=>localStorage.getItem('alramed-profile-v1'))).toBeNull();
 });
+test('restoring from the account tab updates the open profile and study greeting',async({page,context})=>{
+ await page.goto(base+'#perfil');
+ await page.locator('#custom').click();
+ await page.locator('#allowProfile').check();
+ await page.locator('#saveChoice').click();
+ const other=await context.newPage();
+ await other.goto(base+'conta/');
+ await other.evaluate(()=>localStorage.setItem('alramed-profile-v1',JSON.stringify({nickname:'Teste',course:'Medicina',semester:'4º semestre',institution:''})));
+ await expect(page.locator('#nickname')).toHaveValue('Teste');
+ await expect(page.locator('#semester')).toHaveValue('4º semestre');
+ await page.locator('#profileStudy').click();
+ await expect(page.locator('#studyHeading')).toContainText('Teste');
+ await other.evaluate(()=>localStorage.removeItem('alramed-profile-v1'));
+ await expect(page.locator('#studyHeading')).not.toContainText('Teste');
+ await other.close();
+});
+test('account restores favorites and study progress across tabs without reload',async({page,context})=>{
+ await page.goto(base+'#perfil');
+ await page.locator('#accept').click();
+ const other=await context.newPage();
+ await other.goto(base+'conta/');
+ await other.evaluate(()=>{
+  localStorage.setItem('alramed-favorites-v1',JSON.stringify(['Wells — TEP']));
+  localStorage.setItem('alramed-study-v1',JSON.stringify([{title:'Wells — TEP',area:'Emergência',reviewed:true}]));
+ });
+ await expect(page.locator('#profileFavorites')).toHaveText('1 favorito');
+ await expect(page.locator('#profileProgress')).toContainText('1 de 1');
+ await other.close();
+});

@@ -30,6 +30,14 @@ try {
   await deny(setDoc(ref(a),{nickname:'Lia'}));
   await deny(setDoc(doc(a,'patients','alice'),profile));
   await deny(setDoc(doc(a,'profiles/alice/results/1'),profile));
+  await allow(updateDoc(ref(a),{fav:[1,52],study:[-119,2]}));
+  await allow(updateDoc(ref(a),{fav:Array.from({length:52},(_,i)=>i+1),study:Array.from({length:119},(_,i)=>-i-1)}));
+  await deny(updateDoc(ref(b),{fav:[1]}));
+  await deny(updateDoc(ref(guest),{study:[2]}));
+  for(const bad of [{fav:[0]},{fav:[53]},{fav:['texto']},{fav:[1,1]},{study:[-120]},{study:[0]},{study:[{}]},{study:'texto'},{study:[1],result:1}])
+    await deny(updateDoc(ref(a),bad));
+  await allow(deleteDoc(ref(a)));
+  await allow(setDoc(ref(a),{fav:[1]}));
   await allow(deleteDoc(ref(a)));
   await deny(setDoc(ref(b),profile));
   console.log(count,'checks passed');

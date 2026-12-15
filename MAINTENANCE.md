@@ -69,3 +69,7 @@ Atualizados os três links de contato do site, a política de privacidade e a mi
 Domínio autorizado e regras individuais publicadas no Firestore. Página de conta separada das calculadoras, autenticação em memória e transferência manual dos quatro campos acadêmicos. Atualizadas a política e a publicação estática. Cache v21.
 
 Passaram 25 verificações no emulador do Firestore e 12 testes locais no Chromium, incluindo transferência simulada, privacidade e cache. Teste do adaptador e CSP aprovados. Auditoria npm da conta sem alertas. Pendente validar uma sessão real entre dispositivos e exclusão com conta de teste.
+
+## Transferência de listas em teste • 14 de dezembro de 2026
+
+Preparados controles separados para favoritos e revisões com confirmação, permissões locais e atualização entre abas. As listas usam apenas códigos do catálogo. Transferência do perfil verificada com dois clientes da mesma conta simulada e uma conta distinta. Passaram 40 testes das regras no emulador, os testes do adaptador e 17 testes direcionados em Chromium. A validação real com Google e a autorização para publicar as regras ampliadas permanecem pendentes.
