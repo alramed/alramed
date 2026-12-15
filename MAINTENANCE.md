@@ -87,3 +87,11 @@ Na primeira execução remota, o WebKit móvel carregou o pacote real em dois ce
 O acesso direto a /conta/ agora abre o painel em Meu perfil antes da autenticação. O botão para continuar recolhe o painel sem navegar nem descartar a sessão. A confirmação aparece junto ao e-mail e há um atalho para as permissões locais. Corrigida a abertura da política de privacidade por âncora na mesma aba. Cache v24.
 
 Passaram 19 testes em Chromium, incluindo o endereço direto, login simulado, permissões, retorno ao formulário e saída. Sessões de abas antigas não são migradas. Recarregar encerra a sessão. Pendente validação em aparelhos físicos.
+
+## Sessão opcional e revisões • 15 de dezembro de 2026
+
+O login permanece em memória por padrão. “Manter-me conectado nesta aba” permite retomar a sessão no perfil após atualizar. O painel mostra nome, foto disponível e saída. A política de privacidade acompanha a mudança. Perfil, favoritos e estudos continuam com transferências individuais confirmadas.
+
+Meu perfil ganhou acesso aos favoritos. Meus estudos abre a próxima pendência da disciplina sem marcar conclusão. Nenhuma fórmula ou regra clínica foi alterada.
+
+Verificação local com npm test --prefix conta, build do painel e 19 testes Chromium de conta, perfil, estudos e privacidade, incluindo simulação de retomada em 360 px. Verificar também o login Google na publicação e a saída após recarregar.

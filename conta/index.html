@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self'; frame-src https://alramed-beff0.firebaseapp.com; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self'; frame-src https://alramed-beff0.firebaseapp.com; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; img-src 'self' data: https://lh3.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Conta acadêmica | ALRAMED</title>
-<link rel="stylesheet" href="account.css?v=24">
+<link rel="stylesheet" href="account.css?v=25">
 <link rel="icon" href="../icon.svg">
-<script defer src="account.js?v=24"></script>
+<script defer src="account.js?v=25"></script>
 </head>
 <body>
 <header><a href="../#perfil">← Meu perfil</a><strong>ALRAMED</strong></header>
@@ -18,10 +18,18 @@
 <p>Leve seu perfil e suas listas para outro dispositivo. As calculadoras continuam livres para visitantes.</p>
 <section>
 <p id="loginNotice">Ao entrar, você cria ou acessa sua conta ALRAMED pelo Google. O Firebase recebe seu identificador, nome, e-mail e, se disponível, foto de perfil.</p>
+<div id="sessionChoice">
+<label><input id="remember" type="checkbox" autocomplete="off" aria-describedby="rememberHelp"> Manter-me conectado nesta aba</label>
+<p id="rememberHelp">Permite atualizar a página sem entrar de novo. Evite em aparelhos compartilhados.</p>
+</div>
 <button id="enter" disabled>Entrar com Google</button>
 <p id="status" role="status">Carregando… Se a página não abrir, verifique sua conexão e recarregue.</p>
 <div id="connected" hidden>
-<strong id="identity"></strong>
+<div class="account-user">
+<img id="photo" width="44" height="44" alt="" referrerpolicy="no-referrer" hidden>
+<div><strong id="displayName"></strong><span id="identity"></span></div>
+<button id="exit">Sair</button></div>
+<p id="duration"></p>
 <button id="continueProfile" hidden>Continuar no meu perfil</button>
 <p>Seu perfil acadêmico é opcional. Se já o salvou em outro dispositivo, use “Restaurar perfil da conta”. Cada transferência substitui apenas a cópia escolhida.</p>
 <button id="permissions" hidden>Escolher o que lembrar no navegador</button>
@@ -38,7 +46,6 @@
 <button id="restore-study">Restaurar listas e progresso</button>
 <button id="clear-study">Apagar estudos da conta</button>
 </details>
-<button id="exit">Sair</button>
 <details><summary>Gerenciar conta</summary>
 <p>Para excluir, entre novamente se sua sessão for antiga. A exclusão não remove sua conta Google nem o perfil salvo no navegador.</p>
 <button id="remove">Excluir conta ALRAMED</button>
@@ -48,7 +55,7 @@
 </section>
 <h2>O que é transferido?</h2>
 <p>Você pode enviar o perfil acadêmico, os favoritos ou as revisões por disciplina. As listas usam códigos do catálogo e marcações de revisão. Respostas e cálculos ficam fora da conta. Nunca informe dados de pacientes.</p>
-<p>A sessão termina ao sair ou recarregar. Em dispositivos compartilhados, apague também o perfil local em Meu perfil.</p>
+<p>Use “Sair” para encerrar a sessão nesta aba. Em dispositivos compartilhados, apague também o perfil local em Meu perfil.</p>
 <a href="../#politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de privacidade</a>
 </main>
 </body></html>

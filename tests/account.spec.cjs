@@ -33,7 +33,9 @@ async function simulateAccount(page){
   const validate=fs.readFileSync('conta/firebase.mjs','utf8').split('export function googleAccount')[0].replace('export function','function');
   await page.context().route('**/conta/account.js*',route=>route.fulfill({contentType:'application/javascript',body:validate+codec+ui+`
     document.body.dataset.mockAccount='ready';
-    mount(()=>({
+    mount(remember=>({
+      identity:()=>({name:'Teste',photo:'https://example.org/untrusted'}),
+      resume:async()=>remember?'test@example.org':null,
       saveList:async(k,ids)=>window[k]=ids,readList:async k=>window[k],enter:async()=>'test@example.org',save:async data=>window.saved=data,
       read:async()=>({nickname:'Bia',extra:'ignore'}),exit:async()=>{},remove:async()=>{}
     }));`}));
@@ -134,5 +136,33 @@ test('embedded session stays available across views and clears on sign-out',asyn
   await frame.locator('#exit').click();
   await expect(frame.locator('#identity')).toBeEmpty();
   await expect(page.locator('#accountTitle')).toHaveText('Conta gratuita');
+});
+test('optional tab session survives reload, exits and leaves guest navigation available',async({page})=>{
+  await page.setViewportSize({width:360,height:760});
+  await simulateAccount(page);
+  await page.goto(base+'#conta');
+  await page.locator('#deny').click();
+  const frame=page.frameLocator('#accountBody iframe');
+  await expect(frame.locator('#remember')).not.toBeChecked();
+  await frame.locator('#enter').click();
+  await expect(frame.locator('#duration')).toContainText('atualizar');
+  await page.reload();
+  await expect(page.locator('#accountBody iframe')).toHaveCount(0);
+  await page.locator('#accountPanel summary').click();
+  await frame.locator('#remember').check();
+  await frame.locator('#enter').click();
+  await expect(frame.locator('#displayName')).toHaveText('Teste');
+  await expect(frame.locator('#photo')).not.toHaveAttribute('src',/.+/);
+  await page.reload();
+  await expect(frame.locator('#status')).toContainText('Sessão retomada');
+  await expect(page.locator('#accountTitle')).toHaveText('Conta conectada');
+  await expect(frame.locator('#identity')).toHaveText('test@example.org');
+  expect(await frame.locator('body').evaluate(b=>b.scrollWidth<=b.ownerDocument.defaultView.innerWidth)).toBe(true);
+  await frame.locator('#exit').click();
+  await expect(frame.locator('#remember')).not.toBeChecked();
+  await page.reload();
+  await expect(page.locator('#accountBody iframe')).toHaveCount(0);
+  await page.locator('#profileFav').click();
+  await expect(page).toHaveURL(base+'#favoritos');
 });
 });

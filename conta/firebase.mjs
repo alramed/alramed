@@ -11,14 +11,14 @@ export function academicProfile(input) {
 }
 
 // Call once, with the modular Firebase SDK, only after the user opts in.
-export function googleAccount(config, sdk) {
+export function googleAccount(config, sdk, remember=false) {
   const {apiKey, authDomain, projectId, appId} = config ?? {};
   if (![apiKey, authDomain, projectId, appId].every(v => typeof v === 'string' && v.trim())) {
     throw new Error('Configuração pública incompleta');
   }
-  const app = sdk.initializeApp({apiKey, authDomain, projectId, appId});
+  const app = sdk.initializeApp({apiKey, authDomain, projectId, appId}, remember?'alramed-tab':'alramed-memory');
   const auth = sdk.initializeAuth(app, {
-    persistence: sdk.inMemoryPersistence,
+    persistence: remember ? sdk.browserSessionPersistence : sdk.inMemoryPersistence,
     popupRedirectResolver: sdk.browserPopupRedirectResolver
   });
   function session() {
@@ -27,6 +27,11 @@ export function googleAccount(config, sdk) {
     return {user, ref:sdk.doc(sdk.getFirestore(app), 'profiles', user.uid)};
   }
   return {
+    async resume() {
+      await auth.authStateReady();
+      return auth.currentUser?.email;
+    },
+    identity:()=>({name:auth.currentUser?.displayName,photo:auth.currentUser?.photoURL}),
     async enter() {
       const result = await sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider());
       return result.user.email;

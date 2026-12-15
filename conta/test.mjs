@@ -37,3 +37,18 @@ for(const [kind,list] of Object.entries({fav,study})){
   assert.throws(()=>decode(kind,[0]));
 }
 assert.throws(()=>decode('study',[-1,1]));
+
+for(const remember of [false,true]){
+  const calls=[];
+  const sdk={
+    initializeApp:(_,name)=>name,
+    browserSessionPersistence:'SESSION',inMemoryPersistence:'NONE',
+    initializeAuth:(app,options)=>{
+      calls.push([app,options.persistence]);
+      return {authStateReady:async()=>calls.push('ready'),currentUser:{email:'teste@example.org'}};
+    }
+  };
+  const instance=googleAccount({apiKey:'test',authDomain:'test',projectId:'test',appId:'test'},sdk,remember);
+  assert.equal(await instance.resume(),'teste@example.org');
+  assert.deepEqual(calls,[remember?['alramed-tab','SESSION']:['alramed-memory','NONE'],'ready']);
+}

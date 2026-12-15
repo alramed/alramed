@@ -60,3 +60,19 @@ test('mobile tabs preserve temporary reviews during history navigation',async({p
  await expect(page.locator('#studyList input')).toBeChecked();
  await expect(page.locator('#mobileTabs a[href="#estudos"]')).toHaveAttribute('aria-current','page');
 });
+
+test('next review skips completed items and requires manual completion',async({page})=>{
+ await page.goto(base);
+ await page.locator('#deny').click();
+ await addPram(page);
+ const title=await page.locator('#studyTool').inputValue();
+ await page.locator('#studyAdd').click();
+ const checks=page.locator('#studyList input');
+ await checks.first().check();
+ await page.locator('#studyNext').click();
+ await expect(page.locator('#calcTitle')).toHaveText(title);
+ await page.locator('#close').click();
+ await expect(checks.last()).not.toBeChecked();
+ await checks.last().check();
+ await expect(page.locator('#studyNext')).toBeHidden();
+});

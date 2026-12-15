@@ -37,3 +37,12 @@ summary{cursor:pointer;padding:.8rem 0}
  .embedded :is(#send,#restore){width:calc(50% - .4rem)}
  .embedded #send{margin-right:.45rem}
 }
+#sessionChoice label,.account-user{display:flex;align-items:center;gap:.7rem}
+#sessionChoice label{cursor:pointer;min-height:44px;font-weight:650}
+#remember{width:20px;height:20px;flex:none;margin:0;accent-color:#00675f}
+#rememberHelp,#duration,#identity{font-size:.9rem}
+.account-user{flex-wrap:wrap;margin:.75rem 0}
+.account-user div{min-width:0;flex:1 1 130px}
+#identity{margin:0}
+#photo{border-radius:50%;object-fit:cover}
+#exit{width:auto;min-height:44px;padding:.5rem 1rem}

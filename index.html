@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p1IQSQjYKD0ZrSJLx9ivntl4/nhyVThDyg7DU7iwXWU='; style-src 'sha256-zvaWdQd7aRXMfcSwBoaEANovtMGIKIXWe/gtBtHI55U='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xJ9HFPZpynrsBBewAA1LP/AZqxYYfnhr06pN7ATvB4c='; style-src 'sha256-zvaWdQd7aRXMfcSwBoaEANovtMGIKIXWe/gtBtHI55U='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -216,7 +216,8 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 <div class="profile-content">
 <div class="profile-overview">
 <div><strong id="profileProgress"></strong><p id="profileFavorites"></p></div>
-<button id="profileStudy" type="button">Ir para meus estudos</button>
+<div class="profile-actions"><button id="profileStudy" type="button">Ir para meus estudos</button>
+<button id="profileFav" type="button">Ver favoritos</button></div>
 </div>
 <details id="accountPanel">
 <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
@@ -240,7 +241,7 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 <div class="study-content">
 <div class="study-top">
 <div><label for="studyArea">Disciplina</label><select id="studyArea"></select></div>
-<div><strong id="studyCount" role="status"></strong><progress id="studyProgress" aria-label="Progresso da disciplina" value="0" max="1"></progress></div>
+<div><strong id="studyCount" role="status"></strong><progress id="studyProgress" aria-label="Progresso da disciplina" value="0" max="1"></progress><button id="studyNext" type="button" hidden>Revisar próxima pendência</button></div>
 </div>
 <p class="muted">Escolha uma disciplina e adicione as calculadoras que deseja estudar. Marque cada revisão depois de praticar com um caso fictício.</p>
 <div class="study-add"><select id="studyTool" aria-label="Calculadora para adicionar"></select><button type="button" class="primary" id="studyAdd">Adicionar à lista</button></div>
@@ -297,7 +298,7 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 </tbody>
 </table>
 <p>O perfil acadêmico é opcional. Por padrão, fica neste navegador. Nome ou apelido, curso, etapa e instituição personalizam a área de estudos. Com sua permissão, ficam no navegador até você excluir o perfil, retirar a permissão ou limpar os dados do site. Sem permissão, o perfil é temporário. A exclusão do perfil local preserva listas e favoritos. Em Meus estudos, a opção de salvar permite guardar disciplinas, títulos e marcações de revisão neste navegador. Esses dados permanecem até você apagá-los ou retirar a permissão. Sem autorização, as listas duram apenas nesta página. Use “Apagar todas as listas” para remover os estudos. O progresso não inclui respostas ou resultados das calculadoras.</p>
-<p>A conta online é opcional. Ao entrar com Google, o Firebase Authentication recebe o identificador da conta, nome, e-mail e foto disponível para autenticação. O serviço pode processar dados técnicos de conexão e usar cookies próprios. A sessão continua ao recolher o painel ou mudar de seção. Use “Sair” ou recarregue a página para encerrá-la. A sessão Google pode continuar aberta. Após sua confirmação, o Cloud Firestore em São Paulo recebe a cópia escolhida, associada à sua conta. As opções são os quatro campos do perfil, os códigos dos favoritos e os códigos de ferramentas e disciplinas com as marcações de revisão. Esses códigos permitem identificar interesses de saúde. Cada transferência é manual. É possível apagar cada lista online em Conta gratuita. Buscas, respostas e cálculos ficam fora da conta. Nunca inclua dados de pacientes. Você pode substituir o perfil online ou excluir a conta ALRAMED no painel da conta. A exclusão local e a retirada da permissão do navegador não apagam a cópia online, que permanece até ser substituída ou excluída. Sair ou excluir a conta não apaga o perfil local. <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer" target="_blank">Privacidade do Firebase</a>.</p>
+<p>A conta online é opcional. Ao entrar com Google, o Firebase Authentication recebe o identificador da conta, nome, e-mail e foto disponível para autenticação. O serviço pode processar dados técnicos de conexão e usar cookies próprios. A sessão continua ao recolher o painel ou mudar de seção. Por padrão, recarregar encerra a sessão. Se marcar “Manter-me conectado nesta aba”, o Firebase guarda a autenticação no armazenamento de sessão do navegador para retomá-la ao abrir o perfil. O painel mostra nome e e-mail e pode carregar sua foto do Google. Em aparelhos compartilhados, deixe a opção desmarcada. Use “Sair” antes de deixar o aparelho. A sessão Google pode continuar aberta. Após sua confirmação, o Cloud Firestore em São Paulo recebe a cópia escolhida, associada à sua conta. As opções são os quatro campos do perfil, os códigos dos favoritos e os códigos de ferramentas e disciplinas com as marcações de revisão. Esses códigos permitem identificar interesses de saúde. Cada transferência é manual. É possível apagar cada lista online em Conta gratuita. Buscas, respostas e cálculos ficam fora da conta. Nunca inclua dados de pacientes. Você pode substituir o perfil online ou excluir a conta ALRAMED no painel da conta. A exclusão local e a retirada da permissão do navegador não apagam a cópia online, que permanece até ser substituída ou excluída. Sair ou excluir a conta não apaga o perfil local. <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer" target="_blank">Privacidade do Firebase</a>.</p>
 <p>O beta não utiliza publicidade comportamental ou ferramentas de audiência. Links para referências clínicas levam a sites com políticas próprias. Em dispositivo compartilhado, os títulos salvos podem indicar interesses de saúde. Você pode usar todas as calculadoras com as preferências opcionais recusadas.</p>
 <h2 id="direitos-e-atendimento">Direitos e atendimento</h2>
 <p>Você pode solicitar confirmação de tratamento, acesso, correção e informações sobre compartilhamento, além de exercer os demais direitos aplicáveis e revogar permissões concedidas. As preferências locais podem ser apagadas no próprio dispositivo. A ALRAMED não consegue apagar remotamente as preferências locais.</p>
@@ -593,7 +594,15 @@ function updateProgress(){
  $('studyCount').textContent=currentList.size?reviewed+' de '+currentList.size+(currentList.size===1?' revisada':' revisadas'):'Lista vazia';
  $('studyProgress').max=currentList.size||1;
  $('studyProgress').value=reviewed;
+ const next=[...currentList].find(([,done])=>!done);
+ const tool=next && data.find(item=>item.title===next[0] && item.cats.includes(studyArea.value));
+ $('studyNext').hidden=!tool;
+ $('studyNext').onclick=tool?()=>startReview(tool):null;
  $('studyClear').hidden=!entries.length;
+}
+function startReview(tool){
+ studyTitle=tool.title;
+ openCalc(tool,true);
 }
 function studyRow(tool,items){
  const row=document.createElement('div');
@@ -620,10 +629,7 @@ function studyRow(tool,items){
  open.type='button';
  open.textContent='Estudar';
  open.setAttribute('aria-label','Estudar '+tool.title);
- open.onclick=()=>{
-  studyTitle=tool.title;
-  openCalc(tool,true);
- };
+ open.onclick=()=>startReview(tool);
  const remove=document.createElement('button');
  remove.type='button';
  remove.textContent='Remover';
@@ -701,6 +707,9 @@ function navigate(view){
  discardEvaluation();
  setView(view);
  if(view==='perfil'){
+  try{
+   if(!accountFrame && sessionStorage.getItem('alramed-tab-auth')==='1')accountPanel.open=true;
+  }catch{}
   $('perfil').scrollIntoView();
   $('profileHeading').focus({preventScroll:true});
  }else if(view==='estudos'){
@@ -764,7 +773,7 @@ function openAccountPanel(){
  const frame=document.createElement('iframe');
  frame.title='Conta ALRAMED';
  frame.height='240';
- frame.src='./conta/?v=24#painel';
+ frame.src='./conta/?v=25#painel';
  frame.referrerPolicy='no-referrer';
  frame.hidden=true;
  const fail=()=>{
@@ -780,7 +789,7 @@ function openAccountPanel(){
   const doc=frame.contentDocument;
   const main=doc?.querySelector('main');
   const connected=doc?.getElementById('connected');
-  if(!main||!connected||doc.getElementById('enter')?.disabled!==false)return fail();
+  if(!main||!connected||!doc.body.hasAttribute('data-account-ready'))return fail();
   const theme=()=>doc.body.classList.toggle('dark',document.body.classList.contains('dark'));
   const update=()=>{
    $('accountTitle').textContent=connected.hidden?'Conta gratuita':'Conta conectada';
@@ -885,6 +894,7 @@ $('academic').onsubmit=event=>{
 };
 $('removeProfile').onclick=()=>{if(confirm('Excluir o perfil deste navegador?'))resetProfile()};
 $('profileSettings').onclick=()=>$('manage').click();
+$('profileFav').onclick=()=>visit('favoritos');
 $('profileStudy').onclick=()=>visit('estudos');
 window.addEventListener('storage',event=>{
  if(event.key===profileKey||event.key===null||

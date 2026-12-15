@@ -17,10 +17,30 @@ export function mount(create){
       el(id).onclick=()=>window.parent.postMessage({action:id},location.origin);
     }
   }
-  let account, email;
+  const tabKey='alramed-tab-auth';
+  let account, email, remember=false;
+  function forget(){
+    try{sessionStorage.removeItem(tabKey)}catch{}
+    el('remember').checked=false;
+    remember=false;
+  }
+  document.body.dataset.accountReady='true';
   function session(value){
     email=value;
     el('identity').textContent=value || '';
+    el('sessionChoice').hidden=!!value;
+    const info=value && account.identity?.();
+    el('displayName').textContent=info?.name || '';
+    const photo=el('photo');
+    photo.hidden=true;
+    photo.removeAttribute('src');
+    if(info?.photo?.startsWith('https://lh3.googleusercontent.com/')){
+      photo.onload=()=>{photo.hidden=!email};
+      photo.onerror=()=>{photo.hidden=true};
+      photo.src=info.photo;
+    }
+    if(!value)forget();
+    el('duration').textContent=!value?'':remember?'Conectado nesta aba, inclusive após atualizar. Use “Sair” ao terminar.':'Ao atualizar a página, você precisará entrar novamente.';
     el('connected').hidden=!value;
     el('enter').hidden=!!value;
     el('loginNotice').hidden=!!value;
@@ -34,7 +54,7 @@ export function mount(create){
   };
   function bind(id,run){
     el(id).onclick=async()=>{
-      const buttons=document.querySelectorAll('button');
+      const buttons=document.querySelectorAll('button, #remember');
       buttons.forEach(b=>b.disabled=true);
       el('status').textContent='Aguarde…';
       try {
@@ -47,8 +67,15 @@ export function mount(create){
     };
   }
   bind('enter',async()=>{
-    account??=create();
-    session(await account.enter() || 'Conta Google conectada');
+    remember=el('remember').checked;
+    if(remember){
+      try{sessionStorage.setItem(tabKey,'1')}
+      catch{forget();return 'O navegador bloqueou o armazenamento. Entre sem manter a sessão.'}
+    }
+    try{
+      account=create(remember);
+      session(await account.enter() || 'Conta Google conectada');
+    }catch(error){forget();throw error}
     return 'Você entrou com o Google. Nenhum perfil foi transferido automaticamente.';
   });
   const permission='Em Meu perfil, permita lembrar o perfil neste navegador antes de transferir.';
@@ -116,6 +143,25 @@ export function mount(create){
     return 'Conta ALRAMED e perfil online excluídos.';
   });
   window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
-  el('status').textContent='';
-  el('enter').disabled=false;
+  try{remember=sessionStorage.getItem(tabKey)==='1'}catch{}
+  if(!remember){
+    el('status').textContent='';
+    el('enter').disabled=false;
+    return;
+  }
+  el('status').textContent='Verificando sessão…';
+  el('remember').disabled=true;
+  (async()=>{
+    try{
+      account=create(true);
+      const restored=await account.resume();
+      session(restored);
+      el('status').textContent=restored?'Sessão retomada. Nenhum dado foi transferido.':'Sessão encerrada. Entre novamente.';
+    }catch{
+      el('status').textContent='Não foi possível verificar a sessão. Recarregue para tentar novamente.';
+      return;
+    }
+    el('enter').disabled=false;
+    el('remember').disabled=false;
+  })();
 }
