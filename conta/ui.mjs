@@ -9,12 +9,16 @@ function allowed(kind='profile'){
 }
 const preview=p=>Object.values(p).filter(Boolean).join(' · ');
 export function mount(create){
+  const embedded=window.parent!==window && location.hash==='#painel';
+  document.body.classList.toggle('embedded',embedded);
   let account, email;
   function session(value){
     email=value;
     el('identity').textContent=value || '';
     el('connected').hidden=!value;
     el('enter').hidden=!!value;
+    el('loginNotice').hidden=!!value;
+    if(!value)document.querySelectorAll('details').forEach(item=>item.open=false);
   }
   const messages={
     'auth/popup-blocked':'Permita a janela de login e tente novamente.',

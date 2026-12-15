@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nOE/NXlUiGHVRSeAjOO7OcLQKPR+x6BayG5uiU0hps4='; style-src 'sha256-6zmacz0HodVnoRZNkOP3QVAQMhWtXwUGLyA/v6vg8fk='; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WJUDxWZROT8xbZxquAZmnhNDwP3aTyETpfe6mT5uR/I='; style-src 'sha256-k1CkHHBXLPw/tblaqU+jv7J4bcbG/dyaZQDrmPrXyTA='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -170,7 +170,20 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 #perfil{scroll-margin-top:85px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
 #profileHeading{font-size:clamp(30px,4vw,46px);margin:0;letter-spacing:-.04em}
 #profileGreeting{color:var(--mint);overflow-wrap:anywhere;margin:8px 0 0}
-.account-link{margin:20px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.account-link p{margin:.5em 0;color:var(--sub)}.account-link a{color:var(--accent);display:inline-block;padding:10px 0;font-weight:700;text-decoration:underline}
+#accountPanel{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:0;overflow:hidden}
+#accountPanel summary{display:flex;align-items:center;gap:14px;padding:18px;list-style:none;cursor:pointer;color:var(--ink);scroll-margin-top:90px}
+#accountPanel summary::-webkit-details-marker{display:none}
+#accountPanel summary:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+#accountPanel summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);margin:0 5px 5px auto;flex:none}
+#accountPanel[open] summary::after{transform:rotate(225deg);margin-top:8px}
+#accountPanel svg{width:26px;color:var(--accent);flex:none}
+#accountPanel small{display:block;font-size:14px;font-weight:400;color:var(--sub);margin-top:4px;line-height:1.4}
+#accountPanel[open] summary{border-bottom:1px solid var(--line)}
+#accountBody{padding:0 18px 12px}
+#accountBody iframe:not([hidden]){display:block;border:0;width:100%;background:var(--panel)}
+#accountHelp{font-size:15px;line-height:1.55;color:var(--sub)}
+#accountHelp a{color:var(--accent);font-weight:700}
+#accountHelp[hidden]{display:none}
 .profile-content{padding:0 clamp(16px,3vw,34px) 30px}
 .profile-overview,.profile-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
 .profile-overview{background:var(--bg);border-radius:14px;padding:18px}
@@ -205,9 +218,12 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 <div><strong id="profileProgress"></strong><p id="profileFavorites"></p></div>
 <button id="profileStudy" type="button">Ir para meus estudos</button>
 </div>
-<aside class="account-link"><strong>Conta gratuita</strong>
-<p>Transfira perfil, favoritos ou estudos com o Google. Você escolhe o que enviar. Requer internet e permissão local para cada opção.</p>
-<a href="./conta/" target="_blank" rel="noopener noreferrer">Acessar conta em nova aba ↗</a></aside>
+<details id="accountPanel">
+<summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+<span><strong id="accountTitle">Conta gratuita</strong><small id="accountSubtitle">Entre com o Google para transferir perfil, favoritos e estudos.</small></span></summary>
+<div id="accountBody">
+<p id="accountHelp" role="status"><span id="accountMessage">Carregando conta…</span> <a href="./conta/">Abrir página da conta</a></p>
+</div></details>
 <h2>Perfil acadêmico</h2>
 <p class="muted">O perfil funciona sem conta. Só vai para a nuvem se você confirmar o envio. Em aparelhos compartilhados, outras pessoas podem vê-lo. Use um apelido e evite dados de pacientes.</p>
 <form id="academic" autocomplete="off">
@@ -246,7 +262,7 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 <button id="manage" type="button">Alterar escolhas de privacidade</button> <button id="clearPreferences" type="button">Apagar favoritos e tema</button><p role="status" id="privacyStatus"></p>
 <p>O modo offline guarda arquivos públicos do site. Para removê-los, limpe os dados deste site nas configurações do navegador. Isso pode afetar outras páginas da mesma origem.</p>
 <p>Ao acessar ou atualizar o site, o GitHub Pages registra o endereço IP para segurança. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">Consulte a documentação do GitHub</a>. Links externos seguem as políticas dos respectivos sites.</p></details><details class="legal"><summary id="politica-de-privacidade">Política de privacidade</summary>
-<p>Versão de 14 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é <a href="mailto:alramed.workspace@gmail.com"><span>alramed.workspace@gmail.com</span></a>.</p>
+<p>Versão de 15 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é <a href="mailto:alramed.workspace@gmail.com"><span>alramed.workspace@gmail.com</span></a>.</p>
 <h2 id="o-que-acontece-durante-uma-consulta">O que acontece durante uma consulta</h2>
 <p>O beta funciona sem cadastro. Pesquisas, critérios selecionados, valores e resultados são processados no navegador. A aplicação não mantém histórico de pacientes nem envia as respostas a uma API de cálculo. Use casos fictícios. Evite inserir nomes, prontuários, documentos ou relatos que identifiquem pessoas. Fechar a calculadora descarta a avaliação e preserva a busca enquanto a página estiver aberta.</p>
 <table>
@@ -281,7 +297,7 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 </tbody>
 </table>
 <p>O perfil acadêmico é opcional. Por padrão, fica neste navegador. Nome ou apelido, curso, etapa e instituição personalizam a área de estudos. Com sua permissão, ficam no navegador até você excluir o perfil, retirar a permissão ou limpar os dados do site. Sem permissão, o perfil é temporário. A exclusão do perfil local preserva listas e favoritos. Em Meus estudos, a opção de salvar permite guardar disciplinas, títulos e marcações de revisão neste navegador. Esses dados permanecem até você apagá-los ou retirar a permissão. Sem autorização, as listas duram apenas nesta página. Use “Apagar todas as listas” para remover os estudos. O progresso não inclui respostas ou resultados das calculadoras.</p>
-<p>A conta online é opcional. Ao entrar com Google, o Firebase Authentication recebe o identificador da conta, nome, e-mail e foto disponível para autenticação. O serviço pode processar dados técnicos de conexão e usar cookies próprios. A sessão do app termina ao sair ou recarregar. A sessão Google pode continuar aberta. Após sua confirmação, o Cloud Firestore em São Paulo recebe a cópia escolhida, associada à sua conta. As opções são os quatro campos do perfil, os códigos dos favoritos e os códigos de ferramentas e disciplinas com as marcações de revisão. Esses códigos permitem identificar interesses de saúde. Cada transferência é manual. É possível apagar cada lista online em Conta gratuita. Buscas, respostas e cálculos ficam fora da conta. Nunca inclua dados de pacientes. Você pode substituir o perfil online ou excluir a conta ALRAMED na página da conta. A exclusão local e a retirada da permissão do navegador não apagam a cópia online, que permanece até ser substituída ou excluída. Sair ou excluir a conta não apaga o perfil local. <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer" target="_blank">Privacidade do Firebase</a>.</p>
+<p>A conta online é opcional. Ao entrar com Google, o Firebase Authentication recebe o identificador da conta, nome, e-mail e foto disponível para autenticação. O serviço pode processar dados técnicos de conexão e usar cookies próprios. A sessão continua ao recolher o painel ou mudar de seção. Use “Sair” ou recarregue a página para encerrá-la. A sessão Google pode continuar aberta. Após sua confirmação, o Cloud Firestore em São Paulo recebe a cópia escolhida, associada à sua conta. As opções são os quatro campos do perfil, os códigos dos favoritos e os códigos de ferramentas e disciplinas com as marcações de revisão. Esses códigos permitem identificar interesses de saúde. Cada transferência é manual. É possível apagar cada lista online em Conta gratuita. Buscas, respostas e cálculos ficam fora da conta. Nunca inclua dados de pacientes. Você pode substituir o perfil online ou excluir a conta ALRAMED no painel da conta. A exclusão local e a retirada da permissão do navegador não apagam a cópia online, que permanece até ser substituída ou excluída. Sair ou excluir a conta não apaga o perfil local. <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer" target="_blank">Privacidade do Firebase</a>.</p>
 <p>O beta não utiliza publicidade comportamental ou ferramentas de audiência. Links para referências clínicas levam a sites com políticas próprias. Em dispositivo compartilhado, os títulos salvos podem indicar interesses de saúde. Você pode usar todas as calculadoras com as preferências opcionais recusadas.</p>
 <h2 id="direitos-e-atendimento">Direitos e atendimento</h2>
 <p>Você pode solicitar confirmação de tratamento, acesso, correção e informações sobre compartilhamento, além de exercer os demais direitos aplicáveis e revogar permissões concedidas. As preferências locais podem ser apagadas no próprio dispositivo. A ALRAMED não consegue apagar remotamente as preferências locais.</p>
@@ -735,6 +751,58 @@ window.addEventListener('storage',event=>{
    (event.key===choiceKey&&studyChanged)){refreshStudy();updateProfileSummary()}
 });
 
+// Keep Google authentication in the dedicated account document. No request until expanded.
+const accountPanel=$('accountPanel');
+let accountFrame;
+function openAccountPanel(){
+ if(!accountPanel.open||accountFrame)return;
+ const message=$('accountMessage');
+ if(!navigator.onLine){
+  message.textContent='Sem conexão. Seu perfil local continua disponível. Reconecte para entrar.';
+  return;
+ }
+ const frame=document.createElement('iframe');
+ frame.title='Conta ALRAMED';
+ frame.height='240';
+ frame.src='./conta/#painel';
+ frame.referrerPolicy='no-referrer';
+ frame.hidden=true;
+ const fail=()=>{
+  if(frame!==accountFrame)return;
+  frame.remove();
+  accountFrame=null;
+  $('accountHelp').hidden=false;
+  message.textContent='Não foi possível abrir a conta. Feche e abra este painel para tentar novamente.';
+ };
+ frame.onload=()=>{
+  if(frame!==accountFrame)return;
+  const doc=frame.contentDocument;
+  const main=doc?.querySelector('main');
+  const connected=doc?.getElementById('connected');
+  if(!main||!connected||doc.getElementById('enter')?.disabled!==false)return fail();
+  const theme=()=>doc.body.classList.toggle('dark',document.body.classList.contains('dark'));
+  const update=()=>{
+   $('accountTitle').textContent=connected.hidden?'Conta gratuita':'Conta conectada';
+   $('accountSubtitle').textContent=connected.hidden?'Entre com o Google para transferir perfil, favoritos e estudos.':'Gerencie suas cópias ou saia da conta. Fechar o painel mantém a sessão.';
+  };
+  theme();
+  update();
+  new MutationObserver(theme).observe(document.body,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(update).observe(connected,{attributes:true,attributeFilter:['hidden']});
+  new ResizeObserver(()=>{
+   const height=Math.ceil(main.getBoundingClientRect().height);
+   if(height>0)frame.height=String(height+2);
+  }).observe(main);
+  $('accountHelp').hidden=true;
+  frame.hidden=false;
+ };
+ frame.onerror=fail;
+ message.textContent='Carregando conta…';
+ accountFrame=frame;
+ $('accountBody').append(frame);
+}
+accountPanel.ontoggle=openAccountPanel;
+window.addEventListener('online',openAccountPanel);
 const profileKey='alramed-profile-v1';
 const profileFields=['nickname','course','semester','institution'];
 let localProfile=null;

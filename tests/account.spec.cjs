@@ -1,19 +1,32 @@
 const {test,expect}=require('@playwright/test');
 const fs=require('node:fs');
 const base='http://127.0.0.1:4173/';
-test('account opens separately, with no Google request before user action',async({page})=>{
+test('account opens inline on demand, with no Google request before sign-in',async({page})=>{
   const external=[];
   page.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url())});
   await page.goto(base+'#perfil');
   await page.locator('#deny').click();
-  await expect(page.locator('.account-link a')).toHaveAttribute('href','./conta/');
+  const panel=page.locator('#accountPanel summary');
+  const frame=page.frameLocator('#accountBody iframe');
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await panel.click();
+  await expect(frame.locator('#enter')).toBeVisible();
+  await expect(frame.locator('header')).toBeHidden();
+  await expect(page).toHaveURL(base+'#perfil');
+  await page.locator('#theme').click();
+  await expect(frame.locator('body')).toHaveClass(/dark/);
+  await panel.click();
+  await panel.click();
+  await expect(page.locator('#accountBody iframe')).toHaveCount(1);
+  expect(page.context().pages()).toHaveLength(1);
+  expect(external).toEqual([]);
   await page.goto(base+'conta/');
   await expect(page.locator('#enter')).toBeEnabled();
   expect(external).toEqual([]);
   await page.goto(base+'#politica-de-privacidade');
   await expect(page.getByText(/A conta online é opcional/)).toBeVisible();
 });
-test('explicit profile transfers and independent removal with simulated account',async({page})=>{
+async function simulateAccount(page){
   const ui=fs.readFileSync('conta/ui.mjs','utf8').replace(/^import .*$/gm,'').replace('export function','function');
   const codec=fs.readFileSync('conta/catalog.mjs','utf8').replaceAll('export function','function');
   const validate=fs.readFileSync('conta/firebase.mjs','utf8').split('export function googleAccount')[0].replace('export function','function');
@@ -22,6 +35,9 @@ test('explicit profile transfers and independent removal with simulated account'
       saveList:async(k,ids)=>window[k]=ids,readList:async k=>window[k],enter:async()=>'test@example.org',save:async data=>window.saved=data,
       read:async()=>({nickname:'Bia',extra:'ignore'}),exit:async()=>{},remove:async()=>{}
     }));`}));
+}
+test('explicit profile transfers and independent removal with simulated account',async({page})=>{
+  await simulateAccount(page);
   await page.goto(base+'conta/');
   await page.locator('#enter').click();
   await page.locator('#send').click();
@@ -68,4 +84,40 @@ test('explicit profile transfers and independent removal with simulated account'
   await page.locator('#remove').click();
   await expect(page.locator('#status')).toContainText('excluídos');
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('alramed-profile-v1')))).toEqual({nickname:'Bia',course:'',semester:'',institution:''});
+});
+
+test('local profile still works when the online panel cannot load',async({page})=>{
+  await page.route('**/conta/account.js',route=>route.abort());
+  await page.goto(base+'#perfil');
+  await page.locator('#deny').click();
+  await page.locator('#accountPanel summary').click();
+  await expect(page.locator('#accountHelp')).toContainText('Não foi possível');
+  await page.locator('#nickname').fill('Lia');
+  await page.locator('#academic button[type=submit]').click();
+  await expect(page.locator('#profileGreeting')).toContainText('Lia');
+  await expect(page.locator('#accountHelp a')).toHaveAttribute('href','./conta/');
+});
+test('embedded session stays available across views and clears on sign-out',async({page})=>{
+  await simulateAccount(page);
+  await page.goto(base+'#perfil');
+  await page.locator('#accept').click();
+  const summary=page.locator('#accountPanel summary');
+  await summary.click();
+  const frame=page.frameLocator('#accountBody iframe');
+  await frame.locator('#enter').click();
+  await expect(page.locator('#accountTitle')).toHaveText('Conta conectada');
+  await frame.getByText('Meus estudos',{exact:true}).click();
+  await expect(frame.locator('#restore-study')).toBeVisible();
+  await expect.poll(()=>frame.locator('main').evaluate(el=>el.scrollHeight<=el.ownerDocument.defaultView.innerHeight)).toBe(true);
+  await summary.click();
+  await page.locator('#profileStudy').click();
+  await page.goBack();
+  await summary.click();
+  await expect(frame.locator('#identity')).toHaveText('test@example.org');
+  page.once('dialog',d=>d.accept());
+  await frame.locator('#restore').click();
+  await expect(page.locator('#nickname')).toHaveValue('Bia');
+  await frame.locator('#exit').click();
+  await expect(frame.locator('#identity')).toBeEmpty();
+  await expect(page.locator('#accountTitle')).toHaveText('Conta gratuita');
 });

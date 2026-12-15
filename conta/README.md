@@ -1,6 +1,6 @@
 # Conta acadêmica opcional
 
-A página conta/ carrega o pacote local. A autenticação inicia quando a pessoa escolhe entrar. O perfil local e o online são independentes. A transferência exige permissão local e confirmação. Firebase Authentication usa a sessão em memória. Firestore Lite lê apenas profiles/{uid}. O SDK não é carregado nas calculadoras.
+Em Meu perfil, o painel expande a página conta/ na mesma aba. O endereço direto continua disponível. Apenas abrir o painel ou acessar esse endereço carrega o pacote local. Recolher o painel mantém a sessão em memória até sair ou recarregar. A autenticação inicia quando a pessoa escolhe entrar. O perfil local e o online são independentes. A transferência exige permissão local e confirmação. Firebase Authentication usa a sessão em memória. Firestore Lite lê apenas profiles/{uid}. O SDK não é carregado nas calculadoras.
 
 Projeto alramed-beff0, região southamerica-east1, domínio alramed.github.io. Os identificadores web em browser.mjs são públicos. Nunca incluir credenciais de serviço. Alterar firestore.rules no repositório não publica regras automaticamente.
 

@@ -6,7 +6,7 @@ const hash=tag=>{
   if(parts.length!==2) throw Error(tag);
   return "'sha256-"+crypto.createHash('sha256').update(parts[1].split('</'+tag+'>')[0]).digest('base64')+"'";
 };
-const policy=`default-src 'none'; script-src ${hash('script')}; style-src ${hash('style')}; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'`;
+const policy=`default-src 'none'; script-src ${hash('script')}; style-src ${hash('style')}; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'`;
 const meta='<meta http-equiv="Content-Security-Policy" content="'+policy+'">';
 const next=html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/,meta);
 if(!next.includes(meta)) throw Error('Meta CSP ausente');

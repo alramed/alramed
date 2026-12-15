@@ -73,3 +73,9 @@ Passaram 25 verificações no emulador do Firestore e 12 testes locais no Chromi
 ## Transferência de listas em teste • 14 de dezembro de 2026
 
 Preparados controles separados para favoritos e revisões com confirmação, permissões locais e atualização entre abas. As listas usam apenas códigos do catálogo. Transferência do perfil verificada com dois clientes da mesma conta simulada e uma conta distinta. Passaram 40 testes das regras no emulador, os testes do adaptador e 17 testes direcionados em Chromium. Após autorização, as regras ampliadas foram publicadas e conferidas após recarga. Login Google, gravação e restauração do perfil fictício passaram no site público. O teste real utilizou duas abas do mesmo navegador. Validação em dois dispositivos físicos pendente.
+
+## Conta em Meu perfil • 15 de dezembro de 2026
+
+A conta abre na mesma aba, sob demanda, com tema e altura adaptáveis. O login Google continua usando a janela de autenticação. Recolher o painel preserva a sessão. A página direta continua disponível. Cache v23. Catálogo de calculadoras preservado.
+
+Passaram 19 testes direcionados em Chromium, incluindo sessão simulada, restauração no mesmo documento, saída, falha de conexão, privacidade e acesso sem conta. Painel conferido em larguras simuladas de 375, 820 e 1440 pixels. Validação em dois dispositivos físicos pendente.
