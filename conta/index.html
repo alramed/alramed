@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self'; frame-src https://alramed-beff0.firebaseapp.com; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Conta acadêmica | ALRAMED</title>
+<link rel="stylesheet" href="account.css">
+<link rel="icon" href="../icon.svg">
+<script defer src="account.js"></script>
+</head>
+<body>
+<header><a href="../#perfil">← Meu perfil</a><strong>ALRAMED</strong></header>
+<main>
+<small>PERFIL ACADÊMICO</small>
+<h1>Conta gratuita</h1>
+<p>Use o mesmo perfil em outro dispositivo. As calculadoras continuam livres para visitantes.</p>
+<section>
+<p>Ao entrar, você cria ou acessa sua conta ALRAMED pelo Google. O Firebase recebe seu identificador, nome, e-mail e, se disponível, foto de perfil.</p>
+<button id="enter" disabled>Entrar com Google</button>
+<div id="connected" hidden>
+<strong id="identity"></strong>
+<p>Para transferir, ative “Lembrar perfil acadêmico neste navegador” em Meu perfil. Confira os dados antes de substituir uma cópia.</p>
+<button id="send">Enviar perfil deste navegador</button>
+<button id="restore">Restaurar perfil da conta</button>
+<button id="exit">Sair</button>
+<details><summary>Gerenciar conta</summary>
+<p>Para excluir, entre novamente se sua sessão for antiga. A exclusão não remove sua conta Google nem o perfil salvo no navegador.</p>
+<button id="remove">Excluir conta ALRAMED</button>
+</details>
+</div>
+<p id="status" role="status">Carregando… Se a página não abrir, verifique sua conexão e recarregue.</p>
+</section>
+<h2>O que é transferido?</h2>
+<p>Somente apelido ou nome, curso, etapa e instituição, quando você confirmar o envio. Favoritos, estudos e cálculos ficam fora da conta. Nunca informe dados de pacientes.</p>
+<p>A sessão termina ao sair ou recarregar. Em dispositivos compartilhados, apague também o perfil local em Meu perfil.</p>
+<a href="../#politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de privacidade</a>
+</main>
+</body></html>

@@ -6,7 +6,7 @@ assert.throws(() => academicProfile({nickname:'N', institution:'x'.repeat(91)}))
 const auth = {}, events = [];
 const account = googleAccount({apiKey:'test',authDomain:'test',projectId:'test',appId:'test'}, {
   initializeApp(){}, initializeAuth:()=>auth, GoogleAuthProvider:class {},
-  signInWithPopup(){auth.currentUser={uid:'A'}}, getFirestore(){},
+  signInWithPopup(){auth.currentUser={uid:'A'};return {user:auth.currentUser}}, getFirestore(){},
   doc:(_,collection,id)=>collection+'/'+id,
   setDoc:(ref,data)=>events.push([ref,data]),
   getDocFromServer:()=>({exists:()=>true,data:()=>({nickname:'Ana',extra:'ignore'})}),

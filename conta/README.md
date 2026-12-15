@@ -1,12 +1,13 @@
-# Conta Google experimental
+# Conta acadêmica opcional
 
-O site publicado não carrega esta pasta. O perfil local funciona sem Firebase.
-O teste `node conta/test.mjs` usa um SDK simulado e não verifica as regras do servidor.
+A página conta/ carrega o pacote local. A autenticação inicia quando a pessoa escolhe entrar. O perfil local e o online são independentes. A transferência exige permissão local e confirmação. Firebase Authentication usa a sessão em memória. Firestore Lite lê apenas profiles/{uid}. O SDK não é carregado nas calculadoras.
 
-## Antes de oferecer cadastro
+Projeto alramed-beff0, região southamerica-east1, domínio alramed.github.io. Os identificadores web em browser.mjs são públicos. Nunca incluir credenciais de serviço. Alterar firestore.rules no repositório não publica regras automaticamente.
 
-1. Criar um projeto Firebase dedicado no plano Spark, sem faturamento, registrar um app web e habilitar Google em Authentication. Autorizar apenas os domínios necessários. Criar Firestore em modo de produção.
-2. Validar firestore.rules no emulador com visitante e dois usuários. Negar listagens, gravação de campos extras e acesso cruzado. Publicar as regras no projeto dedicado antes de conectar a interface.
-3. Integrar uma versão fixa do SDK modular por meio de um pacote local. Passar a googleAccount a configuração pública do app e as exportações de firebase/app, firebase/auth e firebase/firestore. Nunca incluir credenciais administrativas. Revisar CSP, cache e publicação em homologação.
-4. Informar o tratamento de dados e o provedor na política de privacidade. Manter a opção de visitante. Carregar o SDK apenas após opção expressa. Acionar enter por gesto do usuário. Oferecer envio e restauração manuais com confirmação antes de sobrescrever. Limpar a visualização remota ao sair. Nunca enviar dados clínicos, resultados, favoritos ou revisões.
-5. Testar cancelamento, troca de usuário, indisponibilidade, cotas, saída e exclusão. Solicitar autenticação recente antes de remove. Se só a exclusão do documento funcionar, informar a falha parcial e permitir repetir a exclusão da conta. Excluir o perfil do dispositivo é uma ação independente.
+## Verificações
+
+Com Node 24.12 ou superior, no diretório conta, executar npm ci --ignore-scripts, npm test e npm run build. Executar os testes de navegador da raiz após a compilação. O arquivo account.js é gerado e apenas ele, index.html e account.css desta pasta são publicados.
+
+Para os testes de regras, iniciar um emulador Firestore exclusivo para demo-alramed em 127.0.0.1 porta 8091, com Java 21. Executar node rules.test.mjs. O teste limpa apenas os dados desse projeto de demonstração no emulador.
+
+A verificação real envolve entrar com uma conta de teste, enviar um apelido fictício, sair e restaurar em outro dispositivo. Não usar dados de atendimento. Para excluir a conta, iniciar sessão recente. A exclusão do documento precede a remoção do usuário. Em falha parcial, repetir a exclusão após entrar novamente.

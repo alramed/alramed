@@ -1,4 +1,3 @@
-// Experimental. The public site does not import this module.
 const limits = {nickname:48, course:60, semester:32, institution:90};
 export function academicProfile(input) {
   const output = {};
@@ -29,7 +28,8 @@ export function googleAccount(config, sdk) {
   }
   return {
     async enter() {
-      await sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider());
+      const result = await sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider());
+      return result.user.email;
     },
     async save(input) {
       await sdk.setDoc(session().ref, academicProfile(input));
@@ -44,7 +44,7 @@ export function googleAccount(config, sdk) {
     async remove() {
       const {user, ref} = session();
       await sdk.deleteDoc(ref);
-      await sdk.deleteUser(user);
+      try { await sdk.deleteUser(user); } catch { throw new Error('partial'); }
     }
   };
 }

@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild browser.mjs --bundle --minify --outfile=account.js --legal-comments=eof",
+    "test": "node test.mjs"
+  },
+  "dependencies": {"firebase":"13.5.1"},
+  "devDependencies": {"esbuild":"0.28.2","@firebase/rules-unit-testing":"6.0.0"}
+}

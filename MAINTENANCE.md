@@ -63,3 +63,9 @@ Passaram 11 testes direcionados de perfil, estudos e privacidade, a verificaçã
 ## Contato • 14 de dezembro de 2026
 
 Atualizados os três links de contato do site, a política de privacidade e a minuta de consulta. Cache v20. Verificados os destinos e os textos dos links e a preservação dos scripts. Pendentes a confirmação de recebimento na nova caixa e o acesso ao Firebase.
+
+## Conta Google • 14 de dezembro de 2026
+
+Domínio autorizado e regras individuais publicadas no Firestore. Página de conta separada das calculadoras, autenticação em memória e transferência manual dos quatro campos acadêmicos. Atualizadas a política e a publicação estática. Cache v21.
+
+Passaram 25 verificações no emulador do Firestore e 12 testes locais no Chromium, incluindo transferência simulada, privacidade e cache. Teste do adaptador e CSP aprovados. Auditoria npm da conta sem alertas. Pendente validar uma sessão real entre dispositivos e exclusão com conta de teste.
