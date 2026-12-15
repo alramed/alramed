@@ -55,7 +55,8 @@ jobs:
       - run: npm run build --prefix conta
       - uses: actions/configure-pages@v5
       - run: |
-          mkdir -p public/conta
+          mkdir -p public/conta public/piloto
+          cp piloto/index.html piloto/piloto.css piloto/piloto.js public/piloto/
           cp conta/index.html conta/account.css conta/account.js public/conta/
           cp index.html sw.js manifest.webmanifest icon.svg icon-180.png icon-192.png icon-512.png public/
       - uses: actions/upload-pages-artifact@v3

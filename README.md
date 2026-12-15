@@ -1,6 +1,6 @@
 # ALRAMED
 
-[Consultar calculadoras](https://alramed.github.io/alramed/) · [Resultados dos testes](https://github.com/alramed/alramed/actions/workflows/quality.yml) · [Matriz de aprovação](APPROVAL-MATRIX.md)
+[Consultar calculadoras](https://alramed.github.io/alramed/) · [Piloto educacional](PILOTO.md) · [Resultados dos testes](https://github.com/alramed/alramed/actions/workflows/quality.yml) · [Matriz de aprovação](APPROVAL-MATRIX.md)
 
 Biblioteca de calculadoras médicas em português, com pesquisa por nome e especialidade, favoritos e acesso offline após o primeiro carregamento e a instalação do cache.
 

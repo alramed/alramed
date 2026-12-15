@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Piloto com estudantes | ALRAMED</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="piloto.css">
+<script defer src="piloto.js"></script>
+</head>
+<body>
+<header><strong><img src="../icon.svg" width="34" height="34" alt="">ALRAMED</strong><span>Beta educacional</span></header>
+<main>
+<section class="intro">
+<small>TESTE DE USABILIDADE</small>
+<h1>Como foi usar a ALRAMED?</h1>
+<p>Ajude a melhorar a plataforma para estudantes de medicina e saúde. São três tarefas rápidas, sem cadastro. A participação é voluntária.</p>
+<p><strong>Use apenas casos fictícios.</strong> Não use dados de pacientes nem faça o teste durante um atendimento.</p>
+<a class="button" href="../" target="_blank" rel="noopener noreferrer">Abrir ALRAMED em outra aba <span aria-hidden="true">↗</span></a>
+</section>
+<p class="instructions">Mantenha este roteiro aberto. Na outra aba, você pode escolher “Recusar opcionais”. Volte aqui para marcar como foi cada tarefa. Se já usa o site, remova ao final apenas os itens que adicionou para o teste.</p>
+<noscript>Ative o JavaScript para responder ao roteiro. Você também pode escrever para alramed.workspace@gmail.com sem incluir informações clínicas.</noscript>
+<form autocomplete="off" hidden>
+<div class="progress"><label for="progress">Seu progresso</label><span role="status" id="count"></span><progress id="progress" max="3" value="0"></progress></div>
+<fieldset>
+<legend><span>01</span> Encontrar uma referência</legend>
+<p>Pesquise “Wells”, abra “Wells — TEP” e toque em “Referências”. Localize o link da fonte. Não é preciso abri-lo nem preencher os critérios.</p>
+</fieldset>
+<fieldset>
+<legend><span>02</span> Localizar um favorito</legend>
+<p>Volte ao catálogo, pesquise “Katz” e marque a estrela se estiver vazia. Abra “Favoritos” ou “Meus favoritos” e procure a calculadora.</p>
+</fieldset>
+<fieldset>
+<legend><span>03</span> Organizar uma revisão</legend>
+<p>Em “Estudos” ou “Meus estudos”, escolha Pediatria. Adicione “PRAM — Asma pediátrica” se ainda não estiver na lista. Abra a ferramenta pelo botão “Estudar” e volte aos estudos.</p>
+</fieldset>
+<section class="review">
+<h2>Revise sua resposta</h2>
+<p>O resumo inclui somente as três escolhas. O roteiro não grava respostas no site. Se você enviar um e-mail, a equipe receberá também seu endereço de remetente. Retire assinaturas e não inclua dados de pacientes, imagens ou resultados.</p>
+<p id="recipient">Destino <strong>alramed.workspace@gmail.com</strong></p>
+<pre id="summary" tabindex="0"></pre>
+<div class="actions">
+<a class="button" id="mail" hidden>Abrir rascunho de e-mail</a>
+<button type="button" id="copy" hidden>Copiar resumo</button>
+<button type="reset">Limpar respostas</button>
+</div>
+<p id="notice" role="status"></p>
+</section>
+</form>
+</main>
+<footer><a href="../#politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de privacidade</a><a href="../#termos-de-uso" target="_blank" rel="noopener noreferrer">Termos de uso</a></footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#eef3f3;color:#142d32;font:16px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(100% - 32px,720px);margin:auto}
+header,footer,header strong,.actions,.button{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:22px 0;color:#476064;font-size:14px}
+header strong{letter-spacing:.08em;font-size:18px;color:#123637}
+section,fieldset{padding:clamp(16px,4vw,30px);border-radius:20px;background:white;border:1px solid #d1dfdf;margin:0 0 16px;min-width:0}
+.intro{background:linear-gradient(125deg,#102c30,#15554e);color:white;border:0}
+small{color:#baf7d9;font-weight:700;letter-spacing:.14em;font-size:12px}
+h1,h2,legend{line-height:1.2;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(30px,6vw,46px);margin:10px 0}
+h2{font-size:24px}
+p{margin:12px 0 18px}
+a{color:#00675f}
+button,.button,.choices label{min-height:46px;border:1px solid #aec5c4;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;padding:10px 14px;background:white;color:#164044}
+.button{display:inline-flex;justify-content:center;text-decoration:none;background:#00675f;color:white;border-color:transparent}
+.intro .button{background:#baf7d9;color:#102c30}
+.instructions,.review p{color:#415c60;overflow-wrap:anywhere}
+.progress{display:grid;grid-template-columns:1fr auto;gap:6px;margin:24px 0 18px;font-weight:650}
+progress{width:100%;grid-column:1/-1;accent-color:#006c62;height:10px}
+legend{float:left;width:100%;padding:0;font-size:20px;font-weight:700}
+legend span{font-size:15px;color:#00675f;margin-right:6px}
+fieldset p{clear:both;padding-top:10px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choices label{display:flex;align-items:center;gap:9px;font-size:15px}
+input{width:18px;height:18px;flex:none;margin:0;accent-color:#00675f}
+label:has(:checked){background:#e3f8ee;border-color:#00675f}
+:focus-visible,label:has(:focus-visible){outline:3px solid #3570bd;outline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#eef3f3;padding:16px;border-radius:12px}
+#notice{font-size:14px;margin:14px 0 0}
+@media(max-width:480px){.choices{grid-template-columns:1fr}.actions>*{width:100%}header{padding:14px 0}.button{font-size:15px}header span{font-size:12px}}
