@@ -10,4 +10,4 @@ Versão de 11 de dezembro de 2026. Responsável pelo produto: Caique Neves.
 
 **Referências, versões e direitos.** Consulte as fontes indicadas em cada ferramenta. A disponibilidade do beta não concede licença comercial sobre instrumentos, traduções, marcas ou materiais de terceiros. Ao usar uma cópia offline, reconecte-se para receber as atualizações disponíveis.
 
-**Relato de erro.** Ao encontrar uma divergência, interrompa o uso daquele resultado e anote nome da ferramenta, campos, unidades, resultado exibido e esperado. Use um exemplo fictício reproduzível. Envie o relato para [suporte.repertoriosnota1000@gmail.com](mailto:suporte.repertoriosnota1000@gmail.com).
+**Relato de erro.** Ao encontrar uma divergência, interrompa o uso daquele resultado e anote nome da ferramenta, campos, unidades, resultado exibido e esperado. Use um exemplo fictício reproduzível. Envie o relato para [alramed.workspace@gmail.com](mailto:alramed.workspace@gmail.com).

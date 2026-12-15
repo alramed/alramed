@@ -4,14 +4,17 @@
 
 Biblioteca de calculadoras médicas em português, com pesquisa por nome e especialidade, favoritos e acesso offline após o primeiro carregamento e a instalação do cache.
 
-**Estado na rodada 78** — 52 calculadoras ativas em caráter provisório e 20 suspensas. O lançamento comercial continua pendente. A aprovação nos testes técnicos não comprova validade clínica, autorização de uso comercial ou regularidade sanitária.
+**Beta educacional** com 52 calculadoras disponíveis para estudos com casos fictícios e 20 suspensas. Consulte a [revisão técnica de 15 de dezembro de 2026](BETA-TECNICO.md) e as [pendências do produto](DECISAO-COMERCIAL.md). O lançamento comercial continua pendente. A aprovação nos testes técnicos não comprova validade clínica, autorização de uso comercial ou regularidade sanitária.
 
 ## Executar localmente
 
-Use Node.js 22, como no GitHub Actions, npm e Python 3. Na raiz do repositório, execute os comandos abaixo em Linux.
+Use Node.js 24.12 ou superior da série 24, npm e Python 3. Na raiz do repositório, execute os comandos abaixo em Linux.
 
 ```sh
 npm ci
+npm ci --prefix conta --ignore-scripts
+npm test --prefix conta
+npm run build --prefix conta
 npx playwright install --with-deps chromium firefox webkit
 npm test
 ```
