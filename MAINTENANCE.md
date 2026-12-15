@@ -107,3 +107,11 @@ Passaram 36 testes locais em Chromium de início, busca, navegação, modo offli
 Atalhos internos levam aos critérios, ao resultado e às referências sem trocar de página. Campos de seleção e numéricos têm contagem de preenchimento. A confirmação com um desses campos vazio ou inválido oferece um atalho até ele. Critérios de marcação continuam independentes. A escolha longa aparece por extenso abaixo da lista. A fonte foi separada das limitações e o aviso educacional continua visível. Cache v27.
 
 Passaram 27 testes Chromium de interface, uso básico, segurança de entrada e estudos. Comparação textual confirmou a preservação dos dados do catálogo, do cálculo e das faixas. A verificação da interface em celular e tablet foi simulada. Teste em aparelhos físicos permanece pendente.
+
+## Instalação e acesso offline • 15 de dezembro de 2026
+
+O painel diferencia instalação, acesso offline e disponibilidade de versão nova. Inclui instruções para Safari, Chrome e computador e ícones PNG exportados do SVG existente. A verificação consulta o worker ativo e os seis arquivos públicos. Nenhum perfil ou formulário entra no cache. A nova versão é preparada sem recarregar a avaliação aberta. A verificação manual também permite recuperar arquivos ausentes.
+
+Ao publicar alterações na interface ou no catálogo, incrementar juntos VERSION em sw.js e alramed-version no HTML. O worker recusa uma página com versão divergente. Manter os arquivos de instalação na lista pública do workflow.
+
+Passaram 38 testes locais de instalação, atualização, distribuição, busca, conta e privacidade. Em Chromium, simulamos perda de arquivo e troca de versão com avaliação fictícia, seguida de reabertura offline. A instalação pelo sistema operacional em aparelhos físicos continua pendente.

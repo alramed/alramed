@@ -57,7 +57,7 @@ jobs:
       - run: |
           mkdir -p public/conta
           cp conta/index.html conta/account.css conta/account.js public/conta/
-          cp index.html sw.js manifest.webmanifest icon.svg public/
+          cp index.html sw.js manifest.webmanifest icon.svg icon-180.png icon-192.png icon-512.png public/
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_attempt }}

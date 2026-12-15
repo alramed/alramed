@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CADi+Q06vC8zuGeXCcSWhgdf2gsTxCp+iaTdaiECb2I='; style-src 'sha256-ahaAr7JfttA3DoqbBfNMYq/w1zWizR0QQjzIZLwdz/0='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OHMSxvht0n1chrw+Ozd+r1ymK3r2nHxhC72FVlgaLnc='; style-src 'sha256-WsmtMtPb2zBt59dq9nV3A6Up3Q5ltbKaUiXCSadresg='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="28"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -243,6 +243,16 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
  #results:first-child h2{flex-basis:100%}
  #resultCount{margin-right:auto}
 }
+.app-copy{flex:1 1 310px}
+#appInfo button{min-height:44px}
+#appVersion{font-size:12px;color:var(--sub);margin-left:8px}
+#appNotice,.pwa-help{padding:14px 16px;border-radius:12px;background:var(--bg);line-height:1.55}
+#appNotice{background:var(--panel);border-left:4px solid var(--accent);margin:0 0 16px}
+#checkMessage{flex-basis:100%;color:var(--sub);font-size:14px}
+#checkMessage:empty{display:none}
+#appInfo p{font-size:14px;line-height:1.5}
+#appInfo .pwa-help p+p{margin-top:12px}
+@media(max-width:600px){#appInfo{padding:16px}.pwa-actions{width:100%}.pwa-actions button{flex:1 1 140px}}
 </style></head><body><aside id="rail"><a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#baf7d9"/><path d="M10 33 22 10h5l11 23M15 25h18M8 25h7l4-7 5 13 4-6h12" fill="none" stroke="#123a3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ALRAMED<small>CLINICAL WORKSPACE</small></span></a><div class="navlabel">ESPAÇO CLÍNICO</div><a class="navlink" href="#inicio">⌂ &nbsp; Visão geral</a><a class="navlink" href="#catalogo">▦ &nbsp; Biblioteca de scores</a><a class="navlink" href="#estudos" id="navStudy">✓ &nbsp; Meus estudos</a><a class="navlink" href="#perfil" id="navProfile">◯ &nbsp; Meu perfil</a><a class="navlink" href="#favoritos" id="navFavorites">★ &nbsp; Meus favoritos</a><a class="navlink" href="#inicio" id="navSearch">⌕ &nbsp; Pesquisar</a><div class="navlabel">ESPECIALIDADES</div><nav id="navSpecialties" class="nav-specialties" aria-label="Especialidades médicas"></nav><div class="navlabel">PLATAFORMA</div><a class="navlink" href="#sobre">ⓘ &nbsp; Sobre o ALRAMED</a><a class="navlink" href="#standards">Scientific Standards</a><div class="railfoot">ALRAMED / 01<br>Conhecimento em movimento.<br>Versão educacional</div></aside><header><button id="mobileMenu" aria-label="Abrir menu" aria-expanded="false">☰</button><span class="toplabel">Workspace / Visão geral</span><a class="logo" href="./">ALRA<b>MED</b></a><div class="topactions"><a href="#catalogo">Biblioteca</a><button id="theme" aria-label="Alternar tema" aria-pressed="false">◐ Tema</button></div></header>
 <nav id="mobileTabs" aria-label="Navegação principal">
 <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3Z"/></svg>Início</a>
@@ -250,7 +260,7 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 <a href="#favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.8l6.5-.9Z"/></svg>Favoritos</a>
 <a href="#estudos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Estudos</a>
 <a href="#perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Perfil</a>
-</nav><main><section id="consent" aria-labelledby="choiceTitle" tabindex="-1" hidden>
+</nav><main><p id="appNotice" role="status" hidden></p><section id="consent" aria-labelledby="choiceTitle" tabindex="-1" hidden>
 <strong id="choiceTitle">Cookies e privacidade</strong>
 <p>Podemos salvar tema, favoritos, listas de estudo, progresso e perfil acadêmico neste navegador? Você pode usar todas as calculadoras sem aceitar. Guardamos sua decisão para evitar novos avisos. <a href="#privacy" id="policy">Como usamos os dados</a></p>
 <div class="choices"><button id="accept">Aceitar todos</button><button id="deny">Recusar opcionais</button><button id="custom" aria-expanded="false" aria-controls="options">Personalizar</button></div>
@@ -310,7 +320,23 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 <div><h2>Especialidades</h2>
 <p class="muted catalog-note"><strong id="calcCount">—</strong> calculadoras em <strong id="areaCount">—</strong> áreas · Sem cadastro</p></div>
 <button id="jumpInstall" type="button" aria-label="Instalar app neste dispositivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Instalar</button>
-</div><div class="specialty-grid" id="categories"></div><section class="pwa-panel" id="appInfo" tabindex="-1" aria-label="Aplicativo ALRAMED"><div><strong>ALRAMED no seu dispositivo</strong><p>Instale para acesso rápido. Calculadoras disponíveis offline após preparação.</p><span id="offlineStatus" role="status">Verificando disponibilidade offline…</span></div><div class="pwa-actions"><button type="button" id="installApp" class="primary">Instalar aplicativo</button><button type="button" id="pwaHelp" aria-expanded="false">Como instalar</button></div><div id="installHelp" class="pwa-help" hidden><p><b>Android / Chrome:</b> menu ⋮ → Instalar aplicativo ou Adicionar à tela inicial.</p><p><b>iPhone / Safari:</b> Compartilhar → Adicionar à Tela de Início.</p><p><b>Computador:</b> procure o ícone de instalação na barra de endereço do navegador compatível.</p><p>Abra online primeiro e aguarde a confirmação de disponibilidade offline. Referências externas exigem internet. Confira atualizações científicas ao reconectar.</p></div></section><div class="quickbar"><button type="button" id="backAreas">↑ Especialidades</button><button id="allTools" type="button">▦ Todas</button><button id="favoriteTools" type="button">☆ Meus favoritos <span id="favoriteCount">0</span></button><span class="muted" id="storageNote">Favoritos temporários nesta página.</span><a id="privacyLink" href="#privacy">Privacidade</a></div><div id="results"><div class="catalog-head"><h2 id="catalogTitle" tabindex="-1">Todas as calculadoras</h2><span class="muted" id="resultCount" aria-live="polite"></span><button type="button" id="clearQuery" hidden>Limpar busca</button></div><div class="cards" id="cards"></div><p id="empty" class="muted" hidden>Nenhuma calculadora disponível para este filtro. Novas ferramentas serão adicionadas futuramente.</p></div></section></div><article id="calculator" hidden><div class="tag" id="calcTags"></div><div class="calc-heading"><h2 id="calcTitle" tabindex="-1"></h2><button type="button" id="calcFavorite" aria-pressed="false">☆ Favoritar</button></div><p id="description"></p>
+</div><div class="specialty-grid" id="categories"></div><section class="pwa-panel" id="appInfo" tabindex="-1" aria-label="Aplicativo ALRAMED"><div class="app-copy">
+<strong id="appTitle">ALRAMED no seu dispositivo</strong>
+<p>As calculadoras funcionam sem internet após o preparo. Conta e referências externas exigem conexão.</p>
+<span id="offlineStatus" role="status">Verificando acesso offline…</span> <span id="appVersion"></span>
+</div>
+<div class="pwa-actions">
+<button type="button" id="installApp" class="primary" hidden>Instalar aplicativo</button>
+<button type="button" id="pwaHelp" aria-expanded="false" aria-controls="installHelp">Como instalar</button>
+<button type="button" id="checkVersion" disabled>Verificar atualização</button>
+</div>
+<div id="installHelp" class="pwa-help" hidden>
+<p><b>iPhone ou iPad</b> · No Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”. Confirme em “Adicionar”.</p>
+<p><b>Android</b> · No Chrome, abra o menu ⋮ e procure “Instalar aplicativo” ou “Adicionar à tela inicial”.</p>
+<p><b>Computador</b> · Procure a opção de instalação na barra de endereço ou no menu do navegador.</p>
+<p>Abra a ALRAMED com internet e aguarde a mensagem “Disponível offline” antes de se desconectar.</p>
+</div>
+<span id="checkMessage" role="status"></span></section><div class="quickbar"><button type="button" id="backAreas">↑ Especialidades</button><button id="allTools" type="button">▦ Todas</button><button id="favoriteTools" type="button">☆ Meus favoritos <span id="favoriteCount">0</span></button><span class="muted" id="storageNote">Favoritos temporários nesta página.</span><a id="privacyLink" href="#privacy">Privacidade</a></div><div id="results"><div class="catalog-head"><h2 id="catalogTitle" tabindex="-1">Todas as calculadoras</h2><span class="muted" id="resultCount" aria-live="polite"></span><button type="button" id="clearQuery" hidden>Limpar busca</button></div><div class="cards" id="cards"></div><p id="empty" class="muted" hidden>Nenhuma calculadora disponível para este filtro. Novas ferramentas serão adicionadas futuramente.</p></div></section></div><article id="calculator" hidden><div class="tag" id="calcTags"></div><div class="calc-heading"><h2 id="calcTitle" tabindex="-1"></h2><button type="button" id="calcFavorite" aria-pressed="false">☆ Favoritar</button></div><p id="description"></p>
 <nav class="calc-links" aria-label="Nesta calculadora">
 <button type="button" data-jump="assessmentFields">Critérios</button>
 <button type="button" data-jump="resultPanel">Resultado</button>
@@ -1116,5 +1142,147 @@ window.addEventListener('hashchange',showPrivacyPolicy);
 showPrivacyPolicy();
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();focusSearch()}if(e.key==='Escape')closeMenu()});document.addEventListener('click',e=>{if(rail.classList.contains('open')&&!rail.contains(e.target)&&!menu.contains(e.target))closeMenu()});
  
-let installPrompt=null,offlineReady=false;const installBtn=$('installApp'),status=$('offlineStatus');function installed(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}function refreshPwa(){status.textContent=offlineReady?(navigator.onLine?'Disponível offline neste navegador':'Modo offline · conteúdo armazenado; verifique atualizações ao reconectar'):(navigator.onLine?'Preparando acesso offline…':'Offline não confirmado');installBtn.hidden=installed()}function help(){const el=$('installHelp');el.hidden=!el.hidden;$('pwaHelp').setAttribute('aria-expanded',String(!el.hidden))}$('pwaHelp').onclick=help;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});installBtn.onclick=async()=>{if(!installPrompt){$('installHelp').hidden=false;$('pwaHelp').setAttribute('aria-expanded','true');return}const p=installPrompt;installPrompt=null;try{await p.prompt();await p.userChoice}catch(e){}refreshPwa()};window.addEventListener('appinstalled',()=>{installPrompt=null;refreshPwa()});window.addEventListener('online',refreshPwa);window.addEventListener('offline',refreshPwa);refreshPwa();if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{const registration=await navigator.serviceWorker.ready;const home=new URL('index.html',registration.scope).href;const keys=await caches.keys();offlineReady=false;for(const key of keys.filter(k=>k.startsWith('alramed-shell-'))){const c=await caches.open(key);if(await c.match(home)){offlineReady=true;break}}refreshPwa()}).catch(()=>{status.textContent='Não foi possível preparar o acesso offline.'})}else status.textContent='Este navegador não oferece suporte ao acesso offline.';
+const pageVersion=Number(document.querySelector('meta[name="alramed-version"]').content);
+const appMode=matchMedia('(display-mode: standalone)');
+let installPrompt=null,installedHere=false;
+function showInstallHelp(show){
+ $('installHelp').hidden=!show;
+ $('pwaHelp').setAttribute('aria-expanded',String(show));
+}
+function refreshInstall(){
+ const installed=installedHere||appMode.matches||navigator.standalone===true;
+ $('installApp').hidden=installed||!installPrompt;
+ $('pwaHelp').hidden=installed;
+ $('appTitle').textContent=installed?'ALRAMED instalada':'ALRAMED no seu dispositivo';
+ $('jumpInstall').lastChild.textContent=installed?'Aplicativo':'Instalar';
+ $('jumpInstall').setAttribute('aria-label',installed?'Ver estado do aplicativo':'Instalar app neste dispositivo');
+ if(installed)showInstallHelp(false);
+}
+$('pwaHelp').onclick=()=>showInstallHelp($('installHelp').hidden);
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ installPrompt=event;
+ refreshInstall();
+});
+$('installApp').onclick=async()=>{
+ if(!installPrompt)return showInstallHelp(true);
+ const prompt=installPrompt;
+ installPrompt=null;
+ $('installApp').disabled=true;
+ try{
+  await prompt.prompt();
+  const choice=await prompt.userChoice;
+  if(choice.outcome!=='accepted')showInstallHelp(true);
+ }catch{showInstallHelp(true)}
+ finally{$('installApp').disabled=false;refreshInstall()}
+};
+window.addEventListener('appinstalled',()=>{
+ installPrompt=null;
+ installedHere=true;
+ refreshInstall();
+});
+appMode.addEventListener?.('change',refreshInstall);
+refreshInstall();
+
+let registration,activeVersion=0,offlineState='checking',lastCheck=0,requestId=0;
+function refreshOffline(){
+ const online=navigator.onLine;
+ const newer=activeVersion>pageVersion;
+ const ready=offlineState==='ready'&&activeVersion>=pageVersion;
+ $('offlineStatus').textContent=offlineState==='unsupported'?'Acesso offline indisponível neste navegador.':
+  ready?(online?'Disponível offline neste navegador':'Modo offline · cópia armazenada'):
+  offlineState==='checking'&&online?'Verificando acesso offline…':'Acesso offline não confirmado.';
+ $('appVersion').textContent='Versão '+pageVersion;
+ $('appNotice').hidden=online&&!newer;
+ $('appNotice').textContent=newer?'Nova versão disponível. Termine sua atividade e reabra a página para atualizar.':
+  'Sem conexão. A conta e as fontes externas precisam de internet.';
+ $('checkVersion').disabled=!online||offlineState==='checking'||offlineState==='unsupported';
+ $('checkVersion').textContent=offlineState==='failed'?'Tentar novamente':'Verificar atualização';
+}
+async function verifyOffline(repair=false){
+ const id=++requestId;
+ const worker=navigator.serviceWorker.controller||registration?.active;
+ if(!worker){offlineState='failed';refreshOffline();return}
+ const channel=new MessageChannel();
+ let timer;
+ try{
+  const info=await new Promise((resolve,reject)=>{
+   timer=setTimeout(reject,repair?20000:5000);
+   channel.port1.onmessage=event=>resolve(event.data);
+   worker.postMessage(repair?'offline-repair':'offline-status',[channel.port2]);
+  });
+  if(id!==requestId)return;
+  activeVersion=info.version;
+  offlineState=info.ready&&activeVersion>=pageVersion?'ready':'failed';
+ }catch{if(id===requestId)offlineState='failed'}
+ finally{clearTimeout(timer);channel.port1.close();refreshOffline()}
+}
+async function checkVersion(manual=false){
+ if(!navigator.onLine||!('serviceWorker' in navigator))return;
+ if(!manual&&offlineState!=='failed'&&Date.now()-lastCheck<3600000)return;
+ lastCheck=Date.now();
+ const repair=offlineState==='failed';
+ if(manual){
+  offlineState='checking';
+  $('checkMessage').textContent='Verificando…';
+  refreshOffline();
+ }
+ try{
+  if(!registration?.active)await prepareOffline();
+  else{
+   await registration.update();
+   const pending=registration.installing||registration.waiting;
+   if(pending&&manual){
+    $('checkMessage').textContent='Preparando nova versão…';
+    await new Promise((resolve,reject)=>{
+     const timer=setTimeout(()=>finish(false),20000);
+     function finish(ok){
+      clearTimeout(timer);
+      pending.removeEventListener('statechange',inspect);
+      if(ok)resolve();else reject();
+     }
+     function inspect(){
+      if(pending.state==='activated')finish(true);
+      if(pending.state==='redundant')finish(false);
+     }
+     pending.addEventListener('statechange',inspect);
+     inspect();
+    });
+   }
+   await verifyOffline(repair&&!pending);
+  }
+  if(manual)$('checkMessage').textContent=offlineState!=='ready'?'Verifique a conexão e tente novamente.':
+   activeVersion>pageVersion?'Atualização pronta.':'Nenhuma nova versão encontrada.';
+ }catch{
+  if(offlineState==='checking'){
+   if(registration?.active)await verifyOffline();
+   else offlineState='failed';
+  }
+  if(manual)$('checkMessage').textContent='Não foi possível verificar a atualização.';
+  refreshOffline();
+ }
+}
+async function prepareOffline(){
+ registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+ let timer;
+ try{
+  await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>{timer=setTimeout(reject,20000)})]);
+  await verifyOffline();
+ }finally{clearTimeout(timer)}
+}
+$('checkVersion').onclick=()=>checkVersion(true);
+window.addEventListener('online',()=>{refreshOffline();checkVersion()});
+window.addEventListener('offline',()=>{$('checkMessage').textContent='';refreshOffline()});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden)checkVersion();
+});
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  $('checkMessage').textContent='';
+  verifyOffline();
+ });
+ lastCheck=Date.now();
+ prepareOffline().catch(()=>{offlineState='failed';refreshOffline()});
+}else offlineState='unsupported';
+refreshOffline();
 </script></body></html>
