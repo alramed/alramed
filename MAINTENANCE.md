@@ -79,3 +79,5 @@ Preparados controles separados para favoritos e revisões com confirmação, per
 A conta abre na mesma aba, sob demanda, com tema e altura adaptáveis. O login Google continua usando a janela de autenticação. Recolher o painel preserva a sessão. A página direta continua disponível. Cache v23. Catálogo de calculadoras preservado.
 
 Passaram 19 testes direcionados em Chromium, incluindo sessão simulada, restauração no mesmo documento, saída, falha de conexão, privacidade e acesso sem conta. Painel conferido em larguras simuladas de 375, 820 e 1440 pixels. Validação em dois dispositivos físicos pendente.
+
+Na primeira execução remota, o WebKit móvel carregou o pacote real em dois cenários simulados. O grupo de simulação agora controla as requisições no contexto inteiro, bloqueia o service worker só nesse grupo e verifica a presença da simulação antes de entrar. O teste com o pacote real e os testes de cache continuam com o service worker ativo.

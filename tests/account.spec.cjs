@@ -30,15 +30,21 @@ async function simulateAccount(page){
   const ui=fs.readFileSync('conta/ui.mjs','utf8').replace(/^import .*$/gm,'').replace('export function','function');
   const codec=fs.readFileSync('conta/catalog.mjs','utf8').replaceAll('export function','function');
   const validate=fs.readFileSync('conta/firebase.mjs','utf8').split('export function googleAccount')[0].replace('export function','function');
-  await page.route('**/conta/account.js',route=>route.fulfill({contentType:'application/javascript',body:validate+codec+ui+`
+  await page.context().route('**/conta/account.js',route=>route.fulfill({contentType:'application/javascript',body:validate+codec+ui+`
+    document.body.dataset.mockAccount='ready';
     mount(()=>({
       saveList:async(k,ids)=>window[k]=ids,readList:async k=>window[k],enter:async()=>'test@example.org',save:async data=>window.saved=data,
       read:async()=>({nickname:'Bia',extra:'ignore'}),exit:async()=>{},remove:async()=>{}
     }));`}));
 }
+// WebKit can serve frame resources via the service worker before page.route.
+// Keep the real bundle and worker in the smoke test above. Stub only these cases.
+test.describe('controlled account responses',()=>{
+test.use({serviceWorkers:'block'});
 test('explicit profile transfers and independent removal with simulated account',async({page})=>{
   await simulateAccount(page);
   await page.goto(base+'conta/');
+  await expect(page.locator('body')).toHaveAttribute('data-mock-account','ready');
   await page.locator('#enter').click();
   await page.locator('#send').click();
   await expect(page.locator('#status')).toContainText('permita');
@@ -87,7 +93,7 @@ test('explicit profile transfers and independent removal with simulated account'
 });
 
 test('local profile still works when the online panel cannot load',async({page})=>{
-  await page.route('**/conta/account.js',route=>route.abort());
+  await page.context().route('**/conta/account.js',route=>route.abort());
   await page.goto(base+'#perfil');
   await page.locator('#deny').click();
   await page.locator('#accountPanel summary').click();
@@ -104,6 +110,7 @@ test('embedded session stays available across views and clears on sign-out',asyn
   const summary=page.locator('#accountPanel summary');
   await summary.click();
   const frame=page.frameLocator('#accountBody iframe');
+  await expect(frame.locator('body')).toHaveAttribute('data-mock-account','ready');
   await frame.locator('#enter').click();
   await expect(page.locator('#accountTitle')).toHaveText('Conta conectada');
   await frame.getByText('Meus estudos',{exact:true}).click();
@@ -120,4 +127,5 @@ test('embedded session stays available across views and clears on sign-out',asyn
   await frame.locator('#exit').click();
   await expect(frame.locator('#identity')).toBeEmpty();
   await expect(page.locator('#accountTitle')).toHaveText('Conta gratuita');
+});
 });
