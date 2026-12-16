@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qKJKtUEnyX1dDccFPsOYnc3U0xTCSjDRNQExeptY5Ss='; style-src 'sha256-P6LrurIUd/eugvt80HFWRQIiye2MxJ0184Fz6/eyxPk='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="34"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lFZJBlwd+w5Ulgnv5clr9jqURewM0WHNIzQsbGR0MLc='; style-src 'sha256-xBa6kfWQR2QdgKCqItzjwv2BqB6XN+abs9KDR+k80Jg='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="35"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -282,8 +282,15 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 #labBack,#labBackTop{margin-top:16px}
 #labBackTop{display:block;color:var(--accent)}
 #labTitle{margin-top:16px}
-#labFilterLabel{display:inline-flex;align-items:center;gap:8px;min-height:44px}
-#labOnlyConverters{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+#labFilterLabel,#labFavLabel{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+#labOnlyConverters,#labOnlyFavorites{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+#labFavLabel{margin-right:16px}
+#labFavorite[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#labFavNote{color:var(--sub);margin:8px 0;font-size:14px}
+#labFavSettings{margin-bottom:10px}
+#favoriteExamList{display:flex;flex-wrap:wrap;gap:8px}
+#favoriteExamList button{min-height:46px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+#favoriteExams{margin:16px 0}
 #labDetail{overflow-wrap:anywhere}#labTitle{hyphens:auto}
 #labDetail p{max-width:60ch;line-height:1.6}
 body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background:transparent;color:#d9eeea}
@@ -297,11 +304,12 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 <a href="#perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Perfil</a>
 </nav><main><p id="appNotice" role="status" hidden></p><section id="consent" aria-labelledby="choiceTitle" tabindex="-1" hidden>
 <strong id="choiceTitle">Cookies e privacidade</strong>
-<p>Podemos salvar tema, favoritos, listas de estudo, progresso e perfil acadêmico neste navegador? Você pode usar todas as calculadoras sem aceitar. Guardamos sua decisão para evitar novos avisos. <a href="#privacy" id="policy">Como usamos os dados</a></p>
+<p>Podemos salvar tema, calculadoras e exames favoritos, listas de estudo, progresso e perfil acadêmico neste navegador? Você pode usar todas as calculadoras sem aceitar. Guardamos sua decisão para evitar novos avisos. <a href="#privacy" id="policy">Como usamos os dados</a></p>
 <div class="choices"><button id="accept">Aceitar todos</button><button id="deny">Recusar opcionais</button><button id="custom" aria-expanded="false" aria-controls="options">Personalizar</button></div>
 <div id="options" hidden><p>Sempre ativos: registro da escolha e arquivos públicos para uso offline. Não usamos cookies de publicidade ou análise.</p>
 <label><input type="checkbox" id="allowTheme"> Lembrar tema claro ou escuro</label>
 <label><input type="checkbox" id="allowFav"> Salvar calculadoras favoritas</label>
+<label><input type="checkbox" id="allowLabFav"> Salvar exames favoritos apenas neste navegador</label>
 <label><input type="checkbox" id="allowStudy"> Salvar listas e progresso de estudos</label>
 <label><input type="checkbox" id="allowProfile"> Lembrar perfil acadêmico neste navegador</label>
 <button id="saveChoice">Salvar escolhas</button></div></section><section id="perfil" hidden aria-labelledby="profileHeading">
@@ -315,7 +323,7 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 </div>
 <details id="accountPanel">
 <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
-<span><strong id="accountTitle">Conta gratuita</strong><small id="accountSubtitle">Entre com o Google para transferir perfil, favoritos e estudos.</small></span></summary>
+<span><strong id="accountTitle">Conta gratuita</strong><small id="accountSubtitle">Entre com o Google para transferir perfil, calculadoras favoritas e estudos.</small></span></summary>
 <div id="accountBody">
 <p id="accountHelp" role="status"><span id="accountMessage">Carregando conta…</span> <button id="retryAccount" type="button" hidden>Tentar novamente</button></p>
 </div></details>
@@ -338,6 +346,7 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 <label>Nome ou sigla<input id="labQuery" type="search" placeholder="Ex. creatinina ou Cr" autocomplete="off"></label>
 <label>Categoria<select id="labCategory" autocomplete="off"><option value="">Todas</option></select></label>
 </div>
+<label id="labFavLabel"><input type="checkbox" autocomplete="off" id="labOnlyFavorites"> Só favoritos</label>
 <label id="labFilterLabel"><input autocomplete="off" type="checkbox" id="labOnlyConverters"> Apenas exames com conversor</label>
 <p id="labStatus" role="status"></p>
 <button id="labClear" type="button" hidden>Limpar filtros</button>
@@ -347,6 +356,9 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 <button id="labBackTop" type="button">← Lista de exames</button>
 <h2 id="labTitle" tabindex="-1"></h2>
 <small id="labGroup"></small>
+<div><button id="labFavorite" type="button" aria-pressed="false">☆ Adicionar aos favoritos</button>
+<p id="labFavNote" role="status"></p>
+<button id="labFavSettings" type="button">Preferências de privacidade</button></div>
 <section id="labConverter" aria-labelledby="labConverterTitle" hidden>
 <h3 id="labConverterTitle">Converter unidades</h3>
 <p id="labHint">Use valores fictícios. Digite vírgula ou ponto decimal, sem agrupar milhares. Mudar o sentido limpa o valor.</p>
@@ -406,7 +418,7 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 <p><b>Computador</b> · Procure a opção de instalação na barra de endereço ou no menu do navegador.</p>
 <p>Abra a ALRAMED com internet e aguarde a mensagem “Disponível offline” antes de se desconectar.</p>
 </div>
-<span id="checkMessage" role="status"></span></section><div class="quickbar"><button type="button" id="backAreas">↑ Especialidades</button><button id="allTools" type="button">▦ Todas</button><button id="favoriteTools" type="button">☆ Meus favoritos <span id="favoriteCount">0</span></button><span class="muted" id="storageNote">Favoritos temporários nesta página.</span><a id="privacyLink" href="#privacy">Privacidade</a></div><div id="results"><div class="catalog-head"><h2 id="catalogTitle" tabindex="-1">Todas as calculadoras</h2><span class="muted" id="resultCount" aria-live="polite"></span><button type="button" id="clearQuery" hidden>Limpar busca</button></div><div class="cards" id="cards"></div><p id="empty" class="muted" hidden>Nenhuma calculadora disponível para este filtro. Novas ferramentas serão adicionadas futuramente.</p></div></section></div><article id="calculator" hidden><div class="tag" id="calcTags"></div><div class="calc-heading"><h2 id="calcTitle" tabindex="-1"></h2><button type="button" id="calcFavorite" aria-pressed="false">☆ Favoritar</button></div><p id="description"></p>
+<span id="checkMessage" role="status"></span></section><div class="quickbar"><button type="button" id="backAreas">↑ Especialidades</button><button id="allTools" type="button">▦ Todas</button><button id="favoriteTools" type="button">☆ Meus favoritos <span id="favoriteCount">0</span></button><span class="muted" id="storageNote">Calculadoras favoritas temporárias nesta página.</span><a id="privacyLink" href="#privacy">Privacidade</a></div><div id="results"><div class="catalog-head"><h2 id="catalogTitle" tabindex="-1">Todas as calculadoras</h2><span class="muted" id="resultCount" aria-live="polite"></span><button type="button" id="clearQuery" hidden>Limpar busca</button></div><section id="favoriteExams" hidden><h3>Exames favoritos</h3><div id="favoriteExamList"></div><h3>Calculadoras favoritas</h3></section><div class="cards" id="cards"></div><p id="empty" class="muted" hidden>Nenhuma calculadora disponível para este filtro. Novas ferramentas serão adicionadas futuramente.</p></div></section></div><article id="calculator" hidden><div class="tag" id="calcTags"></div><div class="calc-heading"><h2 id="calcTitle" tabindex="-1"></h2><button type="button" id="calcFavorite" aria-pressed="false">☆ Favoritar</button></div><p id="description"></p>
 <nav class="calc-links" aria-label="Nesta calculadora">
 <button type="button" data-jump="assessmentFields">Critérios</button>
 <button type="button" data-jump="resultPanel">Resultado</button>
@@ -421,7 +433,7 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 <button id="manage" type="button">Alterar escolhas de privacidade</button> <button id="clearPreferences" type="button">Apagar favoritos e tema</button><p role="status" id="privacyStatus"></p>
 <p>O modo offline guarda arquivos públicos do site. Para removê-los, limpe os dados deste site nas configurações do navegador. Isso pode afetar outras páginas da mesma origem.</p>
 <p>Ao acessar ou atualizar o site, o GitHub Pages registra o endereço IP para segurança. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">Consulte a documentação do GitHub</a>. Links externos seguem as políticas dos respectivos sites.</p></details><details class="legal"><summary id="politica-de-privacidade">Política de privacidade</summary>
-<p>Versão de 15 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é <a href="mailto:alramed.workspace@gmail.com"><span>alramed.workspace@gmail.com</span></a>.</p>
+<p>Versão de 16 de dezembro de 2026. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é <a href="mailto:alramed.workspace@gmail.com"><span>alramed.workspace@gmail.com</span></a>.</p>
 <h2 id="o-que-acontece-durante-uma-consulta">O que acontece durante uma consulta</h2>
 <p>O beta funciona sem cadastro. Pesquisas, critérios selecionados, valores e resultados são processados no navegador. A aplicação não mantém histórico de pacientes nem envia as respostas a uma API de cálculo. Use casos fictícios. Evite inserir nomes, prontuários, documentos ou relatos que identifiquem pessoas. Fechar a calculadora descarta a avaliação e preserva a busca enquanto a página estiver aberta.</p>
 <table>
@@ -440,7 +452,7 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 </tr>
 <tr class="even">
 <td>Favoritos e tema</td>
-<td>Com sua permissão, o navegador guarda os títulos favoritos e o tema para o próximo acesso. Sem permissão, as escolhas duram enquanto a página estiver aberta.</td>
+<td>Você pode autorizar separadamente o tema, os títulos das calculadoras favoritas e os identificadores dos exames favoritos. Os exames favoritos ficam apenas neste navegador, fora da cópia da conta. Valores e resultados dos conversores não são salvos. Sem permissão, as escolhas duram enquanto a página estiver aberta.</td>
 <td>Recuse, personalize ou retire a permissão. “Apagar favoritos e tema” apaga os valores e preserva a decisão.</td>
 </tr>
 <tr class="odd">
@@ -456,7 +468,7 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 </tbody>
 </table>
 <p>O perfil acadêmico é opcional. Por padrão, fica neste navegador. Nome ou apelido, curso, etapa e instituição personalizam a área de estudos. Com sua permissão, ficam no navegador até você excluir o perfil, retirar a permissão ou limpar os dados do site. Sem permissão, o perfil é temporário. A exclusão do perfil local preserva listas e favoritos. Em Meus estudos, a opção de salvar permite guardar disciplinas, títulos e marcações de revisão neste navegador. Esses dados permanecem até você apagá-los ou retirar a permissão. Sem autorização, as listas duram apenas nesta página. Use “Apagar todas as listas” para remover os estudos. O progresso não inclui respostas ou resultados das calculadoras.</p>
-<p>A conta online é opcional. Ao entrar com Google, o Firebase Authentication recebe o identificador da conta, nome, e-mail e foto disponível para autenticação. O serviço pode processar dados técnicos de conexão e usar cookies próprios. A sessão continua ao recolher o painel ou mudar de seção. Por padrão, recarregar encerra a sessão. Se marcar “Manter-me conectado nesta aba”, o Firebase guarda a autenticação no armazenamento de sessão do navegador para retomá-la ao abrir o perfil. O painel mostra nome e e-mail e pode carregar sua foto do Google. Em aparelhos compartilhados, deixe a opção desmarcada. Use “Sair” antes de deixar o aparelho. A sessão Google pode continuar aberta. Após sua confirmação, o Cloud Firestore em São Paulo recebe a cópia escolhida, associada à sua conta. As opções são os quatro campos do perfil, os códigos dos favoritos e os códigos de ferramentas e disciplinas com as marcações de revisão. Esses códigos permitem identificar interesses de saúde. Cada transferência é manual. É possível apagar cada lista online em Conta gratuita. Buscas, respostas e cálculos ficam fora da conta. Nunca inclua dados de pacientes. Você pode substituir o perfil online ou excluir a conta ALRAMED no painel da conta. A exclusão local e a retirada da permissão do navegador não apagam a cópia online, que permanece até ser substituída ou excluída. Sair ou excluir a conta não apaga o perfil local. <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer" target="_blank">Privacidade do Firebase</a>.</p>
+<p>A conta online é opcional. Ao entrar com Google, o Firebase Authentication recebe o identificador da conta, nome, e-mail e foto disponível para autenticação. O serviço pode processar dados técnicos de conexão e usar cookies próprios. A sessão continua ao recolher o painel ou mudar de seção. Por padrão, recarregar encerra a sessão. Se marcar “Manter-me conectado nesta aba”, o Firebase guarda a autenticação no armazenamento de sessão do navegador para retomá-la ao abrir o perfil. O painel mostra nome e e-mail e pode carregar sua foto do Google. Em aparelhos compartilhados, deixe a opção desmarcada. Use “Sair” antes de deixar o aparelho. A sessão Google pode continuar aberta. Após sua confirmação, o Cloud Firestore em São Paulo recebe a cópia escolhida, associada à sua conta. As opções são os quatro campos do perfil, os códigos das calculadoras favoritas e os códigos de ferramentas e disciplinas com as marcações de revisão. Esses códigos permitem identificar interesses de saúde. Cada transferência é manual. É possível apagar cada lista online em Conta gratuita. Buscas, respostas e cálculos ficam fora da conta. Nunca inclua dados de pacientes. Você pode substituir o perfil online ou excluir a conta ALRAMED no painel da conta. A exclusão local e a retirada da permissão do navegador não apagam a cópia online, que permanece até ser substituída ou excluída. Sair ou excluir a conta não apaga o perfil local. <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer" target="_blank">Privacidade do Firebase</a>.</p>
 <p>O beta não utiliza publicidade comportamental ou ferramentas de audiência. Links para referências clínicas levam a sites com políticas próprias. Em dispositivo compartilhado, os títulos salvos podem indicar interesses de saúde. Você pode usar todas as calculadoras com as preferências opcionais recusadas.</p>
 <h2 id="direitos-e-atendimento">Direitos e atendimento</h2>
 <p>Você pode solicitar confirmação de tratamento, acesso, correção e informações sobre compartilhamento, além de exercer os demais direitos aplicáveis e revogar permissões concedidas. As preferências locais podem ser apagadas no próprio dispositivo. A ALRAMED não consegue apagar remotamente as preferências locais.</p>
@@ -541,10 +553,10 @@ function readChoice(){
 }
 let choice=readChoice();
 $('consent').hidden=!!choice;
-if(choice?.fav)$('storageNote').textContent='Favoritos neste navegador.';
+if(choice?.fav)$('storageNote').textContent='Calculadoras favoritas neste navegador.';
 let favorites=new Set();if(choice?.fav)try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))favorites=new Set(saved.filter(x=>data.some(d=>d.title===x)))}catch(e){}
 let onlyFavorites=false;
-function toggleFavorite(d){if(favorites.has(d.title))favorites.delete(d.title);else favorites.add(d.title);if(choice?.fav&&readChoice()?.fav)try{localStorage.setItem(key,JSON.stringify([...favorites]));$('storageNote').textContent='Favoritos salvos neste navegador.'}catch(e){$('storageNote').textContent='Armazenamento indisponível: favoritos válidos apenas nesta sessão.'}render();syncCalcFavorite()}
+function toggleFavorite(d){if(favorites.has(d.title))favorites.delete(d.title);else favorites.add(d.title);if(choice?.fav&&readChoice()?.fav)try{localStorage.setItem(key,JSON.stringify([...favorites]));$('storageNote').textContent='Calculadoras favoritas salvas neste navegador.'}catch(e){$('storageNote').textContent='Armazenamento indisponível: favoritos válidos apenas nesta sessão.'}render();syncCalcFavorite()}
 function favoriteButton(d){const b=document.createElement('button');b.className='favorite-star';b.type='button';const on=favorites.has(d.title);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',(on?'Remover dos favoritos: ':'Adicionar aos favoritos: ')+d.title);b.onclick=()=>toggleFavorite(d);return b}
 function syncCalcFavorite(){if(!current)return;const on=favorites.has(current.title);$('calcFavorite').textContent=on?'★ Remover favorito':'☆ Favoritar';$('calcFavorite').setAttribute('aria-pressed',String(on))}
 function showFavorites(){selectCategory('Todas');onlyFavorites=true;render();closeMenu();focusResults()}
@@ -589,12 +601,13 @@ $('clearQuery').onclick=()=>{
  $('inicio').scrollIntoView({block:'start'});
 };
 function render(){
+ renderFavoriteExams();
  const q=normalize($('search').value.trim());
  const results=$('results'), catalog=$('catalogo');
  if(q && catalog.firstElementChild!==results)catalog.prepend(results);
  if(!q && catalog.lastElementChild!==results)catalog.append(results);
  $('clearQuery').hidden=!q;
- $('cards').replaceChildren();const filtered=data.filter(d=>(selected==='Todas'||d.cats.includes(selected))&&(!onlyFavorites||favorites.has(d.title))).map(d=>({d,rank:relevance(d,q)})).filter(x=>x.rank>0).sort((a,b)=>b.rank-a.rank).map(x=>x.d);$('favoriteCount').textContent=data.filter(d=>favorites.has(d.title)).length;$('favoriteTools').setAttribute('aria-pressed',String(onlyFavorites));$('allTools').setAttribute('aria-pressed',String(!onlyFavorites));for(const d of filtered){
+ $('cards').replaceChildren();const filtered=data.filter(d=>(selected==='Todas'||d.cats.includes(selected))&&(!onlyFavorites||favorites.has(d.title))).map(d=>({d,rank:relevance(d,q)})).filter(x=>x.rank>0).sort((a,b)=>b.rank-a.rank).map(x=>x.d);$('favoriteCount').textContent=data.filter(d=>favorites.has(d.title)).length+labFavorites.size;$('favoriteTools').setAttribute('aria-pressed',String(onlyFavorites));$('allTools').setAttribute('aria-pressed',String(!onlyFavorites));for(const d of filtered){
  const area=d.cats.includes(selected)?selected:d.cats[0];
  const style=specialtyStyles.get(area);
  const card=document.createElement('div');
@@ -631,7 +644,7 @@ function render(){
  card.append(open);
  $('cards').append(card);
 }
-$('catalogTitle').textContent=onlyFavorites?'Meus favoritos':q?'Resultados para “'+$('search').value.trim()+'”':selected==='Todas'?'Todas as calculadoras':selected;$('resultCount').textContent=filtered.length+' '+(filtered.length===1?'resultado':'resultados');$('empty').textContent=onlyFavorites?'Nenhum favorito nesta lista. Use a estrela de uma calculadora para salvá-la.':q?'Nenhuma calculadora corresponde à pesquisa. Tente outro termo.':'Nenhuma calculadora publicada nesta área. Novas ferramentas estão em planejamento.';$('empty').hidden=filtered.length>0}
+$('catalogTitle').textContent=onlyFavorites?'Meus favoritos':q?'Resultados para “'+$('search').value.trim()+'”':selected==='Todas'?'Todas as calculadoras':selected;const count=filtered.length+(onlyFavorites?labFavorites.size:0);$('resultCount').textContent=count+' '+(count===1?'resultado':'resultados');$('empty').textContent=onlyFavorites?'Nenhuma calculadora favorita. Use a estrela de uma calculadora ou adicione um exame no Laboratório.':q?'Nenhuma calculadora corresponde à pesquisa. Tente outro termo.':'Nenhuma calculadora publicada nesta área. Novas ferramentas estão em planejamento.';$('empty').hidden=filtered.length>0}
 function openCalc(d,fromStudy=false){
  openedFromStudy=fromStudy;
  $('close').textContent=fromStudy?'Voltar aos estudos':'Voltar ao catálogo';
@@ -1053,11 +1066,78 @@ $('labDirection').onchange=()=>{
 $('labReset').onclick=()=>{clearConversion();$('labValue').focus()};
 window.addEventListener('pagehide',clearConversion);
 window.addEventListener('pageshow',clearConversion);
+const labFavKey='alramed-lab-favorites-v1';
+const labFavId=item=>'lab/'+item.id;
+const labFavorites=new Set();
+let labSaveFailed=false;
+function loadLabFavorites(){
+ labFavorites.clear();
+ labSaveFailed=false;
+ if(choice?.labFav!==true)return;
+ try{
+  const saved=JSON.parse(localStorage.getItem(labFavKey)||'[]');
+  if(Array.isArray(saved))for(const item of labs){
+   if(saved.includes(labFavId(item)))labFavorites.add(labFavId(item));
+  }
+ }catch{labSaveFailed=true}
+}
+loadLabFavorites();
+function saveLabFavorites(){
+ try{
+  if(choice?.labFav===true&&readChoice()?.labFav===true&&labFavorites.size){
+   localStorage.setItem(labFavKey,JSON.stringify([...labFavorites]));
+  }else localStorage.removeItem(labFavKey);
+  labSaveFailed=false;
+ }catch{labSaveFailed=true}
+}
+function renderFavoriteExams(){
+ const panel=$('favoriteExams');
+ panel.hidden=!onlyFavorites||!labFavorites.size;
+ $('favoriteExamList').replaceChildren();
+ if(panel.hidden)return;
+ for(const item of labs){
+  if(!labFavorites.has(labFavId(item)))continue;
+  const button=labButton(item.name+' ('+item.abbr+')',()=>{
+   const route='laboratorio/'+item.id;
+   history.pushState({fromFavorites:true},'','#'+route);
+   navigate(route);
+  });
+  $('favoriteExamList').append(button);
+ }
+}
+function syncLabFavorite(){
+ const id=$('labTitle').dataset.item;
+ const active=labFavorites.has('lab/'+id);
+ $('labFavorite').setAttribute('aria-pressed',String(active));
+ $('labFavorite').textContent=active?'★ Remover dos favoritos':'☆ Adicionar aos favoritos';
+ $('labFavNote').textContent=labSaveFailed?'Não foi possível confirmar a gravação ou a remoção neste navegador.':
+  choice?.labFav===true?'Exames favoritos ficam apenas neste navegador.':'Favoritos temporários. Para mantê-los, autorize o salvamento de exames.';
+ $('labFavSettings').hidden=choice?.labFav===true&&!labSaveFailed;
+}
+function refreshLabFavorites(){
+ syncLabFavorite();
+ if(!$('labList').hidden&&!$('laboratorio').hidden)filterLab();
+ if(onlyFavorites)render();
+ else $('favoriteCount').textContent=favorites.size+labFavorites.size;
+ updateProfileSummary();
+}
+$('labFavorite').onclick=()=>{
+ const id='lab/'+$('labTitle').dataset.item;
+ if(labFavorites.has(id))labFavorites.delete(id);
+ else labFavorites.add(id);
+ if(choice?.labFav===true){
+  if(readChoice()?.labFav===true)saveLabFavorites();
+  else labSaveFailed=true;
+ }
+ refreshLabFavorites();
+};
+$('labFavSettings').onclick=()=>$('manage').click();
 function filterLab(){
+ const onlyStarred=$('labOnlyFavorites').checked;
  const onlyConverters=$('labOnlyConverters').checked;
  const query=labText($('labQuery').value);
  const group=$('labCategory').value;
- const matches=labs.filter(item=>(!onlyConverters||labConversions.has(item.id))&&(!group||group===item.group)&&
+ const matches=labs.filter(item=>(!onlyStarred||labFavorites.has(labFavId(item)))&&(!onlyConverters||labConversions.has(item.id))&&(!group||group===item.group)&&
   labText([item.name,item.abbr,item.aliases].join(' ')).includes(query));
  $('labResults').replaceChildren(...matches.map(item=>{
   const route='laboratorio/'+item.id;
@@ -1068,17 +1148,22 @@ function filterLab(){
   button.id='lab-'+item.id;
   const title=document.createElement('strong');
   title.textContent=item.name+' ('+item.abbr+')';
+  if(labFavorites.has(labFavId(item)))button.append('★ Favorito');
   button.append(title,item.group+' · '+item.unit+(labConversions.has(item.id)?' · Conversor':''));
   return button;
  }));
- $('labClear').hidden=!query&&!group&&!onlyConverters;
- $('labStatus').textContent=matches.length===0?'Nenhum exame encontrado. Tente outro nome ou sigla.':
+ $('labClear').hidden=!query&&!group&&!onlyConverters&&!onlyStarred;
+ $('labStatus').textContent=onlyStarred&&!labFavorites.size?'Abra a ficha de um exame e use a estrela para adicioná-lo aos favoritos.':matches.length===0?'Nenhum exame encontrado. Tente outro nome ou sigla.':
   matches.length===1?'1 exame disponível':matches.length+' exames disponíveis';
 }
 function showLabItem(item){
  $('labTitle').textContent=item.name+' ('+item.abbr+')';
  $('labTitle').dataset.item=item.id;
  $('labGroup').textContent=item.group;
+ syncLabFavorite();
+ const fromFavorites=history.state?.fromFavorites;
+ $('labBackTop').textContent=fromFavorites?'← Meus favoritos':'← Lista de exames';
+ $('labBack').textContent=fromFavorites?'← Voltar aos favoritos':'← Voltar à lista';
  prepareConversion(item);
  const info=$('labInfo');
  info.replaceChildren();
@@ -1114,14 +1199,22 @@ function showLabItem(item){
 }
 $('labQuery').oninput=filterLab;
 $('labCategory').onchange=filterLab;
+$('labOnlyFavorites').onchange=filterLab;
 $('labOnlyConverters').onchange=filterLab;
 function resetLabFilters(){
+ $('labOnlyFavorites').checked=false;
  $('labOnlyConverters').checked=false;
  $('labQuery').value=$('labCategory').value='';
 }
 window.addEventListener('pagehide',resetLabFilters);
 window.addEventListener('pageshow',event=>{
- if(event.persisted)filterLab();
+ if(!event.persisted)return;
+ const enabled=readChoice()?.labFav===true;
+ if(enabled||choice?.labFav){
+  choice=readChoice();
+  loadLabFavorites();
+  refreshLabFavorites();
+ }else filterLab();
 });
 $('labClear').onclick=()=>{
  resetLabFilters();
@@ -1129,7 +1222,7 @@ $('labClear').onclick=()=>{
  $('labQuery').focus();
 };
 $('labBackTop').onclick=$('labBack').onclick=()=>{
- if(history.state?.fromLab)return history.back();
+ if(history.state?.fromLab||history.state?.fromFavorites)return history.back();
  history.replaceState(null,'','#laboratorio');
  navigate('laboratorio');
 };
@@ -1215,6 +1308,7 @@ function refreshStudy(){
 }
 refreshStudy();
 window.addEventListener('storage',event=>{
+ const priorLab=choice?.labFav===true;
  const studyChanged=event.key===choiceKey && Boolean(choice?.study)!==(readChoice()?.study===true);
  if(event.key===key||event.key===null||event.key===choiceKey){
   const previous=choice?.fav;
@@ -1229,6 +1323,10 @@ window.addEventListener('storage',event=>{
    render();
    updateProfileSummary();
   }
+ }
+ if((event.key===labFavKey&&choice?.labFav===true)||event.key===null||(event.key===choiceKey&&priorLab!==(choice?.labFav===true))){
+  loadLabFavorites();
+  refreshLabFavorites();
  }
  if(event.key===studyKey||event.key===null||
    (event.key===choiceKey&&studyChanged)){refreshStudy();updateProfileSummary()}
@@ -1267,7 +1365,7 @@ function openAccountPanel(){
   const theme=()=>doc.body.classList.toggle('dark',document.body.classList.contains('dark'));
   const update=()=>{
    $('accountTitle').textContent=connected.hidden?'Conta gratuita':'Conta conectada';
-   $('accountSubtitle').textContent=connected.hidden?'Entre com o Google para transferir perfil, favoritos e estudos.':'Gerencie suas cópias ou saia da conta. Fechar o painel mantém a sessão.';
+   $('accountSubtitle').textContent=connected.hidden?'Entre com o Google para transferir perfil, calculadoras favoritas e estudos.':'Gerencie suas cópias ou saia da conta. Fechar o painel mantém a sessão.';
   };
   theme();
   update();
@@ -1314,7 +1412,8 @@ function updateProfileSummary(){
  $('profileGreeting').textContent=name?'Olá, '+name+'!':'Personalize sua área de estudos';
  $('studyHeading').textContent=name?'Meus estudos · '+name:'Meus estudos';
  $('profileProgress').textContent=$('studyTotal').textContent;
- $('profileFavorites').textContent=favorites.size===1?'1 favorito':favorites.size+' favoritos';
+ const totalFavorites=favorites.size+labFavorites.size;
+ $('profileFavorites').textContent=totalFavorites===1?'1 favorito':totalFavorites+' favoritos';
  $('removeProfile').hidden=!name;
 }
 function loadProfile(){
@@ -1386,6 +1485,7 @@ $('manage').onclick=()=>{
  returnToStudy=false;
  $('allowTheme').checked=!!choice?.theme;
  $('allowFav').checked=!!choice?.fav;
+ $('allowLabFav').checked=choice?.labFav===true;
  $('allowStudy').checked=choice?.study===true;
  $('allowProfile').checked=choice?.profile===true;
  expandOptions(true);
@@ -1393,9 +1493,9 @@ $('manage').onclick=()=>{
  $('consent').focus();
  $('consent').scrollIntoView();
 };
-function decide(theme,fav,study,profile){
+function decide(theme,fav,study,profile,labFav){
  const previous=choice;
- choice={theme,fav,study,profile};
+ choice={theme,fav,study,profile,labFav};
  let ok=true;
  try{localStorage.setItem(choiceKey,JSON.stringify(choice))}catch{ok=false}
  if(!profile&&previous?.profile)resetProfile();
@@ -1404,7 +1504,12 @@ function decide(theme,fav,study,profile){
  if(!study&&previous?.study)studyPlan.clear();
  saveStudy();
  renderStudy();
- if(!fav&&previous?.fav){favorites.clear();syncCalcFavorite();render()}
+ if(!labFav&&previous?.labFav)labFavorites.clear();
+ if(!labFav||ok)saveLabFavorites();
+ else labSaveFailed=true;
+ if(labSaveFailed)ok=false;
+ refreshLabFavorites();
+ if(!fav&&previous?.fav){favorites.clear();syncCalcFavorite();render();updateProfileSummary()}
  if(!theme&&previous?.theme)setTheme(false);
  try{
   if(!fav)localStorage.removeItem(key);
@@ -1414,29 +1519,34 @@ function decide(theme,fav,study,profile){
   if(!theme)localStorage.removeItem('alramed-theme');
   else if(document.body.classList.contains('dark'))localStorage.setItem('alramed-theme','dark');
  }catch{ok=false}
- $('storageNote').textContent=ok?(fav?'Favoritos neste navegador.':'Favoritos temporários nesta página.'):'Não foi possível confirmar as alterações no navegador. Verifique os dados do site.';
+ $('storageNote').textContent=ok?(fav?'Calculadoras favoritas neste navegador.':'Calculadoras favoritas temporárias nesta página.'):'Não foi possível confirmar as alterações no navegador. Verifique os dados do site.';
  $('consent').hidden=true;
  $('privacyStatus').textContent='';
  if(returnToStudy){
   returnToStudy=false;
   showStudy();
   studyArea.focus({preventScroll:true});
- }else if(!$('perfil').hidden)navigate('perfil');
+ }else if(!$('laboratorio').hidden)focusSection($('labDetail').hidden?$('labHeading'):$('labTitle'));
+ else if(!$('perfil').hidden)navigate('perfil');
  else if(!$('estudos').hidden)showStudy();
  else $('search').focus();
 }
-$('accept').onclick=()=>decide(true,true,true,true);
-$('deny').onclick=()=>decide(false,false,false,false);
-$('saveChoice').onclick=()=>decide($('allowTheme').checked,$('allowFav').checked,$('allowStudy').checked,$('allowProfile').checked);
+$('accept').onclick=()=>decide(true,true,true,true,true);
+$('deny').onclick=()=>decide(false,false,false,false,false);
+$('saveChoice').onclick=()=>decide($('allowTheme').checked,$('allowFav').checked,$('allowStudy').checked,$('allowProfile').checked,$('allowLabFav').checked);
 $('privacyLink').onclick=()=>{$('privacy').open=true};
 $('clearPreferences').onclick=()=>{
  favorites.clear();
+ labFavorites.clear();
+ saveLabFavorites();
+ refreshLabFavorites();
  setTheme(false);
  syncCalcFavorite();
  render();
  try{
   localStorage.removeItem('alramed-favorites-v1');
   localStorage.removeItem('alramed-theme');
+  if(labSaveFailed)throw new Error();
   $('privacyStatus').textContent='Favoritos e tema apagados neste navegador.';
  }catch{
   $('privacyStatus').textContent='Preferências limpas nesta página. Não foi possível confirmar a remoção no navegador.';

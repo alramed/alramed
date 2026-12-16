@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**16 de dezembro de 2026 · Beta educacional v34 · Piloto 01 publicado**
+**16 de dezembro de 2026 · Beta educacional v35 · Piloto 01 publicado**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Laboratório.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Confira a publicação da rodada 5 do Laboratório e retome a próxima tarefa registrada. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Confira a publicação da v35 e retome a próxima tarefa registrada. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit d581ce1](https://github.com/alramed/alramed/commit/d581ce1e8ce6302528da1918f6734ccf20f00c8d). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v34 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit a4e2b91](https://github.com/alramed/alramed/commit/a4e2b910bedd799d2f47bdc01010e8f9e6407585). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v35 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Produto e decisões vigentes
 
@@ -36,7 +36,7 @@ O GitHub Pages publica a branch main pelo [workflow de qualidade](.github/workfl
 Firebase **alramed-beff0**, domínio autorizado **alramed.github.io**, Firestore em **southamerica-east1**. A configuração pública está em conta/browser.mjs. Consulte o [guia da conta](conta/README.md) e as [regras](conta/firestore.rules). Use apenas identificadores públicos no cliente. Credenciais e tokens ficam fora do Git e das conversas.
 
 - O Firebase Authentication usa memória por padrão e armazenamento de sessão da aba por escolha do usuário. O Google pode manter sua própria sessão.
-- A transferência manual exige permissão local e confirmação para cada cópia. O documento profiles/{uid} contém os quatro campos acadêmicos e listas codificadas de favoritos e estudos. Busca, respostas, resultados e dados de pacientes ficam fora dessas transferências.
+- A transferência manual exige permissão local e confirmação para cada cópia. O documento profiles/{uid} contém os quatro campos acadêmicos e listas codificadas de calculadoras favoritas e estudos. Busca, respostas, resultados e dados de pacientes ficam fora dessas transferências.
 - Os códigos de conta/catalog.mjs são permanentes. Preserve a ordem e a compatibilidade com cópias antigas. Para ampliar a sincronização, teste o formato e as regras no emulador. A publicação de regras no Firebase é independente do GitHub Pages.
 - O login e a retomada após recarregar foram testados no site com a conta da ALRAMED. O teste anterior de transferência de perfil fictício usou duas abas do mesmo navegador. Restam os testes em dois aparelhos físicos e a verificação da exclusão com conta descartável autorizada.
 
@@ -63,13 +63,17 @@ O [roteiro do piloto](PILOTO.md) inclui convite e tabela para consolidar respost
 
 Glicose conforme [KDIGO, Conversion Factors of Metric Units to SI Units](https://kdigo.org/wp-content/uploads/2022/09/KDIGO-2009-Transplant-Recipient-Guideline-English.pdf#page=13). Para os demais, [Diabetes Care 36, p. 1526](https://diabetesjournals.org/care/article-pdf/36/6/1522/616252/1522.pdf#page=5). Dividir pelo mesmo fator na volta. Exibição em até seis algarismos significativos. Entrada decimal sem agrupamento, até 24 caracteres, entre 0 e 999999999. Limites técnicos sem interpretação clínica. Não reutilizar o fator de colesterol para triglicerídeos ou confundir BUN com ureia. Fontes externas exigem internet. Permanecem pendentes a revisão independente e os direitos para divulgação de intervalos. Sem novas permissões de uso assistencial ou comercial.
 
-**Plano de identificadores, ainda sem persistência.** Reservar lab/<id> usando o id estável de cada ficha, independentemente do título e da ordenação. Não renumerar conta/catalog.mjs nem misturar esses identificadores com os índices atuais. Em futura integração, usar listas separadas e versionadas, migrar cópias antigas como listas laboratoriais vazias, validar ids permitidos, consentimento, limites, regras e emulador antes de sincronizar. Nunca incluir entradas ou resultados.
+**Identificadores locais.** Usar `lab/<id>` usando o id estável de cada ficha, independentemente do título e da ordenação. Não renumerar conta/catalog.mjs nem misturar esses identificadores com os índices atuais. Em futura integração, usar listas separadas e versionadas, migrar cópias antigas como listas laboratoriais vazias, validar ids permitidos, consentimento, limites, regras e emulador antes de sincronizar. Nunca incluir entradas ou resultados.
 
 **16/12/2026 · v34.** A [v33 passou nos testes e foi publicada](https://github.com/alramed/alramed/actions/runs/49697655256). As fichas têm retorno à lista no topo e no fim. Após rotação ou recarga, o retorno localiza o botão atual do exame, mesmo quando o navegador recria os resultados. Os filtros permanecem na navegação interna e são limpos ao descarregar a página. A área de toque do filtro de conversores foi ampliada. CSP atualizada e conferida, cache v34.
 
 Sete testes locais do Laboratório passaram no Chromium. Rotação de 320 × 568 para 568 × 320 e recarga offline da ficha de creatinina após preparo do cache. Com cookies opcionais recusados, o valor sintético não apareceu em URL, history.state, armazenamento local ou de sessão e requisições observadas. A recarga descartou o valor e permitiu nova conversão sem rede. Simulações de navegador, sem teste em aparelho físico. O teste de cache da suíte é específico do Chromium. Conferir browser-tests e publish da v34 no GitHub Actions.
 
-**Próxima tarefa proposta.** Encerradas as cinco rodadas do Laboratório. Priorizar problemas reproduzíveis do piloto, se houver. Na ausência de relatos, avaliar favoritos locais de exames conforme o plano de identificadores acima, preservando consentimento, exclusão e compatibilidade dos favoritos de calculadoras. Não ativar sincronização de exames sem revisar o formato e testar as regras. Continuam pendentes testes físicos, revisão clínica e direitos.
+**16/12/2026 · v35 · Exames favoritos.** A [v34 passou nos testes e foi publicada](https://github.com/alramed/alramed/actions/runs/49884537259). As 30 fichas têm estrela. Há filtro Só favoritos no Laboratório, área de exames em Meus favoritos e contagem conjunta no perfil e catálogo. Exames temporários por padrão. A permissão labFav é separada de fav. Escolhas antigas não concedem a nova permissão. A chave alramed-lab-favorites-v1 contém apenas identificadores conhecidos. Sem alterações na conta ou nos códigos das calculadoras. Atualizadas política de privacidade e versão do cache.
+
+CSP conferida. Passaram 22 testes locais de Laboratório, privacidade, perfil e beta no Chromium, incluindo retorno em 320 px simulados, retirada de permissão em duas abas, remoção de favoritos e compatibilidade com preferências antigas. Conferir browser-tests e publish da v35.
+
+**Próxima tarefa proposta.** Integrar fichas de exames a Meus estudos, com identificadores próprios, marcação de revisão, consentimento e exclusão. Preservar a experiência das calculadoras e manter os exames fora das cópias da conta até revisão e testes das regras. Priorizar problemas reproduzíveis do piloto, se houver. Continuam pendentes testes físicos, revisão clínica e direitos.
 
 | Rodada | Entrega proposta |
 |---|---|
