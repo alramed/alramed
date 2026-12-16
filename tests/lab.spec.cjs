@@ -184,7 +184,9 @@ test('favorito temporário no celular, filtro e retorno a Meus favoritos',async(
  await page.locator('#favoriteExamList button').click();
  await expect(page.locator('#labFavorite')).toHaveAttribute('aria-pressed','true');
  await page.locator('#labBackTop').click();
+ await expect(page).toHaveURL(/#favoritos$/);
  await expect(page.locator('#favoriteExams')).toBeVisible();
+ await expect(page.locator('#catalogTitle')).toBeFocused();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(await page.evaluate(key=>localStorage.getItem(key),labKey)).toBeNull();
  await page.reload();
