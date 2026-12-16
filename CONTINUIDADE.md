@@ -1,0 +1,72 @@
+# ALRAMED · Continuidade do projeto
+
+**15 de dezembro de 2026 · Beta educacional v29 · Piloto 01 publicado**
+
+[Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
+
+## Para iniciar um novo chat
+
+Copie o pedido abaixo quando decidir iniciar o Laboratório.
+
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Comece pela rodada 1 do Laboratório se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+
+A base desta revisão é o [commit 07b8db4](https://github.com/alramed/alramed/commit/07b8db4d0d4adcf54aecafb182c3fcf46a839736). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v29 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+
+## Produto e decisões vigentes
+
+- Responsável pelo produto e controlador informado pelo projeto — Caique Neves. Atendimento em **alramed.workspace@gmail.com**.
+- Público inicial — estudantes de medicina e outras áreas da saúde. O beta gratuito permite acesso como visitante e usa exclusivamente casos fictícios. O responsável deseja oferecer consulta em atendimentos reais no futuro. A liberação assistencial e a comercial seguem pendentes.
+- Catálogo — 52 calculadoras disponíveis, 18 especialidades e 20 ferramentas suspensas. Prioridades indicadas pelo responsável incluem Wells, PRAM, Katz e Robson. Preserve as suspensões e a exclusão do STOP-BANG. Consulte a [matriz de aprovação](APPROVAL-MATRIX.md) e a [triagem de licenças](ROUND-79-REVIEW.md) apenas para os itens envolvidos.
+- Preserve fórmulas, referências, unidades, critérios clínicos, valores de corte e decisões de licenciamento previamente validados. Encaminhe alterações científicas ou matemáticas complexas para revisão especializada. Testes de software verificam comportamento técnico. A validação clínica independente tem registro próprio no [protocolo](CLINICAL-VALIDATION-PROTOCOL.md).
+
+## O que já funciona
+
+| Área | Comportamento |
+|---|---|
+| Início e calculadoras | Pesquisa, filtros por especialidade, atalhos, tema, favoritos, navegação móvel e acesso a critérios, resultados e referências. Editar a avaliação exige nova confirmação. Fechar descarta as respostas. |
+| Meus estudos | Listas por disciplina, marcação manual e acesso à próxima revisão pendente. |
+| Meu perfil | Perfil acadêmico local opcional. O login Google abre dentro do perfil. “Manter-me conectado nesta aba” é opcional e permite recarregar. “Sair” encerra a sessão da ALRAMED. |
+| Privacidade | Aceitar, recusar ou personalizar salvamento de tema, favoritos, estudos e perfil. [Política](PRIVACIDADE.md) e [termos](TERMOS-DE-USO.md). |
+| Instalação | O painel verifica os arquivos públicos da cópia offline, oferece nova tentativa e avisa sobre atualizações sem recarregar uma avaliação aberta. A conta, as fontes externas e o roteiro do piloto dependem de conexão. |
+
+## Conta e infraestrutura
+
+O GitHub Pages publica a branch main pelo [workflow de qualidade](.github/workflows/quality.yml). A aplicação principal está em index.html. Os arquivos de instalação são sw.js, manifest.webmanifest e os ícones. O piloto fica em piloto/. Ao incluir novos arquivos públicos, confira a etapa de cópia do workflow.
+
+Firebase **alramed-beff0**, domínio autorizado **alramed.github.io**, Firestore em **southamerica-east1**. A configuração pública está em conta/browser.mjs. Consulte o [guia da conta](conta/README.md) e as [regras](conta/firestore.rules). Use apenas identificadores públicos no cliente. Credenciais e tokens ficam fora do Git e das conversas.
+
+- O Firebase Authentication usa memória por padrão e armazenamento de sessão da aba por escolha do usuário. O Google pode manter sua própria sessão.
+- A transferência manual exige permissão local e confirmação para cada cópia. O documento profiles/{uid} contém os quatro campos acadêmicos e listas codificadas de favoritos e estudos. Busca, respostas, resultados e dados de pacientes ficam fora dessas transferências.
+- Os códigos de conta/catalog.mjs são permanentes. Preserve a ordem e a compatibilidade com cópias antigas. Para ampliar a sincronização, teste o formato e as regras no emulador. A publicação de regras no Firebase é independente do GitHub Pages.
+- O login e a retomada após recarregar foram testados no site com a conta da ALRAMED. O teste anterior de transferência de perfil fictício usou duas abas do mesmo navegador. Restam os testes em dois aparelhos físicos e a verificação da exclusão com conta descartável autorizada.
+
+## Piloto e pendências
+
+O [roteiro do piloto](PILOTO.md) inclui convite e tabela para consolidar respostas. As tarefas são localizar a referência de Wells, encontrar Katz nos favoritos e abrir PRAM nos estudos. A página cria um resumo local com três escolhas. O participante pode copiá-lo ou enviar um e-mail, que revela seu remetente. Até esta revisão, o assistente não enviou convites e não há respostas de estudantes confirmadas no histórico. Compartilhar com destinatários definidos depende de autorização. Registre somente contagens agregadas no projeto.
+
+1. Testar instalação, teclado, rotação, modo avião após preparo e sincronização em iPhone ou iPad e Android físicos. Priorizar dificuldades reproduzíveis relatadas pelos estudantes. Ver [revisão técnica](BETA-TECNICO.md).
+2. Documentar retenção, localização e condições de tratamento do provedor de hospedagem. Confirmar o acompanhamento do canal de atendimento.
+3. Para uso com pacientes ou comercialização, conferir o andamento da consulta de enquadramento e eventuais respostas já recebidas antes de novo envio. Verificar direitos por ferramenta, edição, idioma e distribuição offline. Registrar conclusões clínicas específicas. Ver [decisão comercial](DECISAO-COMERCIAL.md) e [consulta](ANVISA-CONSULTA.md).
+
+## Próxima expansão proposta · Laboratório
+
+**Planejamento inicial, ainda sem implementação.** A proposta é uma aba independente com busca por nome e sigla, categorias, fichas e conversores. O piloto pode prosseguir em paralelo. A seleção dos exames e os intervalos de referência ainda estão em aberto.
+
+| Rodada | Entrega proposta |
+|---|---|
+| 1 | Aba navegável em computador, celular e tablet. Busca, categorias, estado sem resultados, ficha de demonstração e retorno à lista. Testar navegação como visitante e histórico do navegador. |
+| 2 | Primeiras dez fichas com fonte, população, amostra, método, unidades, interferentes, limitações e links pertinentes às calculadoras existentes. Avaliar o modelo antes de ampliar. |
+| 3 | Ampliar para 30 exames no total. Contextualizar os intervalos por método e população quando aplicável. |
+| 4 | Conversores com fatores verificados por analito, testes de ida e volta, precisão e entradas inválidas. Planejar favoritos e estudos com identificadores compatíveis. |
+| 5 | Testes direcionados de integração, privacidade, acesso offline, telas pequenas e publicação. |
+
+Candidatos discutidos para conversores incluem glicose, creatinina, colesterol, hemoglobina, bilirrubina e cálcio. A ficha de creatinina foi sugerida para demonstrar links com CKD-EPI 2021, Cockcroft-Gault e MELD 3.0. Flashcards, painéis laboratoriais e casos fictícios são ideias futuras.
+
+## Protocolo de economia e encerramento
+
+1. Confira a branch, o último commit e as mudanças locais. Leia somente os arquivos ligados à entrega. Reaproveite evidências recentes e evite auditorias integrais repetitivas. Priorize correções pontuais, interface e organização.
+2. Use recursos gratuitos. Evite APIs pagas, créditos adicionais e alterações de plano. Use dados fictícios nos testes.
+3. Siga o [README](README.md) para preparar o ambiente. Use os testes Playwright pertinentes à mudança. Para conta, execute também npm test --prefix conta e npm run build --prefix conta. O arquivo account.js é gerado.
+4. Ao editar CSS ou JavaScript embutido no HTML principal, execute node scripts/update-csp.cjs e confira com node scripts/update-csp.cjs --check. Para nova versão da biblioteca, incremente juntos alramed-version em index.html e VERSION em sw.js. Confira o cache e a publicação dos arquivos novos.
+5. Verifique o resultado de browser-tests e publish quando houver implantação. Diferencie teste local, simulação, verificação real e publicação. Registre as alterações e pendências em [manutenção](MAINTENANCE.md) quando pertinente.
+6. Ao fim de cada rodada importante, atualize este arquivo na mesma entrega. Registre a data, a versão, a alteração, os testes, as pendências e a próxima tarefa. Mantenha a seção inicial pronta para colar em outro chat.
