@@ -1,16 +1,16 @@
 # ALRAMED · Continuidade do projeto
 
-**15 de dezembro de 2026 · Beta educacional v29 · Piloto 01 publicado**
+**15 de dezembro de 2026 · Beta educacional v30 · Piloto 01 publicado**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
 ## Para iniciar um novo chat
 
-Copie o pedido abaixo quando decidir iniciar o Laboratório.
+Copie o pedido abaixo para continuar o Laboratório.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Comece pela rodada 1 do Laboratório se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Comece pela rodada 2 do Laboratório se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 07b8db4](https://github.com/alramed/alramed/commit/07b8db4d0d4adcf54aecafb182c3fcf46a839736). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v29 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 07b8db4](https://github.com/alramed/alramed/commit/07b8db4d0d4adcf54aecafb182c3fcf46a839736). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v30 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Produto e decisões vigentes
 
@@ -48,9 +48,11 @@ O [roteiro do piloto](PILOTO.md) inclui convite e tabela para consolidar respost
 2. Documentar retenção, localização e condições de tratamento do provedor de hospedagem. Confirmar o acompanhamento do canal de atendimento.
 3. Para uso com pacientes ou comercialização, conferir o andamento da consulta de enquadramento e eventuais respostas já recebidas antes de novo envio. Verificar direitos por ferramenta, edição, idioma e distribuição offline. Registrar conclusões clínicas específicas. Ver [decisão comercial](DECISAO-COMERCIAL.md) e [consulta](ANVISA-CONSULTA.md).
 
-## Próxima expansão proposta · Laboratório
+## Laboratório · Rodada 1 concluída
 
-**Planejamento inicial, ainda sem implementação.** A proposta é uma aba independente com busca por nome e sigla, categorias, fichas e conversores. O piloto pode prosseguir em paralelo. A seleção dos exames e os intervalos de referência ainda estão em aberto.
+**15/12/2026 · v30.** Aba Laboratório (Lab na barra móvel), busca por nome ou sigla, categoria Função renal, limpeza de filtros, estado vazio e ficha demonstrativa de creatinina em #laboratorio/creatinina. Filtros em memória. Sem alterações clínicas, de conta ou licenças. CSP recalculada e conferida, cache v30. Playwright local com Chromium em 320, 390, 768 e 1280 px verificou visitante, filtros, ficha, retorno, histórico e link direto. Telas simuladas. Conferir browser-tests e publish do commit da v30 no GitHub Actions antes de retomar.
+
+**Próxima tarefa · rodada 2.** Selecionar dez exames e verificar fontes, direitos e modelo de ficha antes da ampliação. O piloto pode prosseguir em paralelo. A seleção dos exames e os intervalos de referência ainda estão em aberto.
 
 | Rodada | Entrega proposta |
 |---|---|

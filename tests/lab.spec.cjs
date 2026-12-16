@@ -1,0 +1,26 @@
+const {test,expect}=require('@playwright/test');
+test('Laboratório preserva filtros no histórico do visitante',async({page})=>{
+ await page.goto('http://127.0.0.1:4173/');
+ await page.locator('#deny').click();
+ const nav=page.locator('#mobileTabs').filter({visible:true});
+ const menu=await nav.count()?nav:page.locator('#rail');
+ await menu.locator('a[href="#laboratorio"]').click();
+ const query=page.locator('#labQuery');
+ await query.fill('inexistente');
+ await expect(page.locator('#labOpen')).toBeHidden();
+ await expect(page.locator('#labStatus')).toContainText('Nenhum exame');
+ await page.locator('#labClear').click();
+ await query.fill('CR');
+ await page.locator('#labCategory').selectOption({label:'Função renal'});
+ await page.locator('#labOpen').click();
+ await expect(page.locator('#labTitle')).toBeVisible();
+ await page.locator('#labBack').click();
+ await expect(page.locator('#labOpen')).toBeVisible();
+ await expect(query).toHaveValue('CR');
+ await expect(page.locator('#labCategory')).toHaveValue('Função renal');
+ await page.goForward();
+ await expect(page.locator('#labTitle')).toBeVisible();
+ await page.goBack();
+ await page.goBack();
+ await expect(page.locator('#libraryView')).toBeVisible();
+});
