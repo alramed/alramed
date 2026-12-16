@@ -236,3 +236,19 @@ test('favoritos locais de exames ignoram códigos desconhecidos e permitem apaga
  await expect(page.locator('#labFavorite')).toHaveAttribute('aria-pressed','false');
  expect(await page.evaluate(key=>localStorage.getItem(key),labKey)).toBeNull();
 });
+test('histórico nativo entre favoritos e ficha e recarga direta de favoritos',async({page})=>{
+ await page.goto('http://127.0.0.1:4173/#favoritos');
+ await page.locator('#deny').click();
+ await page.reload();
+ await expect(page.locator('#catalogTitle')).toHaveText('Meus favoritos');
+ await page.goto(labHome+'/glicose');
+ await page.locator('#labFavorite').click();
+ await page.goto('http://127.0.0.1:4173/#favoritos');
+ await page.locator('#favoriteExamList button').click();
+ await expect(page.locator('#labTitle')).toContainText('Glicose');
+ await page.goBack();
+ await expect(page.locator('#favoriteExams')).toBeVisible();
+ await page.goForward();
+ await expect(page.locator('#labTitle')).toBeVisible();
+ await expect(page.locator('#labFavorite')).toHaveAttribute('aria-pressed','true');
+});

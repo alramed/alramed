@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I5jTO0NN8NN2ZEdLY9El7FC5UVRG2+wpizUB+KeSw/M='; style-src 'sha256-xBa6kfWQR2QdgKCqItzjwv2BqB6XN+abs9KDR+k80Jg='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="35"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-of8MsFN5yxeEjh4k923Uo3yJfBrZ2T3QF5SHH0pDboo='; style-src 'sha256-xBa6kfWQR2QdgKCqItzjwv2BqB6XN+abs9KDR+k80Jg='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="35"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -559,18 +559,8 @@ let onlyFavorites=false;
 function toggleFavorite(d){if(favorites.has(d.title))favorites.delete(d.title);else favorites.add(d.title);if(choice?.fav&&readChoice()?.fav)try{localStorage.setItem(key,JSON.stringify([...favorites]));$('storageNote').textContent='Calculadoras favoritas salvas neste navegador.'}catch(e){$('storageNote').textContent='Armazenamento indisponível: favoritos válidos apenas nesta sessão.'}render();syncCalcFavorite()}
 function favoriteButton(d){const b=document.createElement('button');b.className='favorite-star';b.type='button';const on=favorites.has(d.title);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',(on?'Remover dos favoritos: ':'Adicionar aos favoritos: ')+d.title);b.onclick=()=>toggleFavorite(d);return b}
 function syncCalcFavorite(){if(!current)return;const on=favorites.has(current.title);$('calcFavorite').textContent=on?'★ Remover favorito':'☆ Favoritar';$('calcFavorite').setAttribute('aria-pressed',String(on))}
-function showFavorites(){
- selectCategory('Todas',false,true);
- closeMenu();
- // A reload may drop temporary favorites and shorten the page. Avoid
- // competing with native scroll restoration while WebKit builds the view.
- if(document.readyState==='complete')focusResults();
- else window.addEventListener('pageshow',()=>{
-  if(location.hash==='#favoritos')requestAnimationFrame(()=>{
-   if(location.hash==='#favoritos')focusResults();
-  });
- },{once:true});
-}
+function showFavorites(){selectCategory('Todas',false,true);closeMenu();focusResults()}
+
 
 const specialties=[['Todas','▦','Biblioteca completa'],['Emergência','✚','Urgências e estratificação'],['Clínica Médica','◎','Avaliação clínica geral'],['Cardiologia','♡','Risco cardiovascular'],['Pneumologia','≈','Doenças respiratórias'],['Angiologia e Cirurgia Vascular','⑂','Doenças vasculares'],['Neurologia','◉','Avaliação neurológica'],['Pediatria','✿','Saúde da criança'],['Cirurgia Geral','✦','Avaliação perioperatória'],['Ginecologia e Obstetrícia','♀','Saúde da mulher'],['Nefrologia','◇','Função renal'],['Gastroenterologia','≋','Sistema digestivo'],['Infectologia','⊕','Infecções'],['Terapia Intensiva','⌁','Paciente crítico'],['Endocrinologia','◈','Metabolismo e hormônios'],['Psiquiatria','☷','Saúde mental'],['Hematologia','◌','Doenças hematológicas'],['Ortopedia','＋','Sistema musculoesquelético'],['Geriatria','◷','Saúde do idoso']];
 $('areaCount').textContent=String(specialties.length-1).padStart(2,'0');$('calcCount').textContent=String(data.length).padStart(2,'0');
@@ -1234,14 +1224,14 @@ $('labClear').onclick=()=>{
  $('labQuery').focus();
 };
 $('labBackTop').onclick=$('labBack').onclick=()=>{
- if(history.state?.fromLab||history.state?.fromFavorites)return history.back();
+ if(history.state?.fromFavorites)return visit('favoritos');
+ if(history.state?.fromLab)return history.back();
  history.replaceState(null,'','#laboratorio');
  navigate('laboratorio');
 };
 const views=['laboratorio',...labRoutes.keys(),'inicio','catalogo','favoritos','estudos','perfil'];
 const viewLinks=document.querySelectorAll('#mobileTabs a,#rail a.navlink:not(#navSearch),.topactions a');
 function setView(view){
- history.scrollRestoration=view==='favoritos'?'manual':'auto';
  clearConversion();
  const item=labRoutes.get(view);
  const lab=view==='laboratorio'||!!item;
