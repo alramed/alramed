@@ -65,3 +65,57 @@ test('busca laboratorial e fontes por tipo de amostra',async({page})=>{
   await expect(page.locator('#labList')).toBeVisible();
  }
 });
+test('conversões específicas por exame em ambos os sentidos',async({page})=>{
+ await page.goto('http://127.0.0.1:4173/#laboratorio');
+ await page.locator('#deny').click();
+ await page.locator('#labOnlyConverters').check();
+ const buttons=page.locator('#labResults button');
+ await expect(buttons).toHaveCount(6);
+ const value=page.locator('#labValue'),result=page.locator('#labConverted');
+ for(const [id,input,expected,unit] of [
+  ['glicose','100','5,551','mmol/L'],['creatinina','1,2','106,08','µmol/L'],
+  ['colesterol-total','200','5,172','mmol/L'],['hemoglobina','13.5','135','g/L'],
+  ['bilirrubina','2','34,2','µmol/L'],['calcio','10','2,495','mmol/L']
+ ]){
+  await page.locator('#lab-'+id).click();
+  await expect(value).toHaveValue('');
+  await expect(page.locator('#labTo')).toHaveText(unit);
+  await value.fill(input);
+  await expect(result).toHaveText(expected);
+  await page.locator('#labDirection').selectOption('reverse');
+  await expect(value).toHaveValue('');
+  await expect(result).toHaveText('—');
+  await value.fill(expected);
+  await expect(result).toHaveText(input.replace('.',','));
+  await page.locator('#labBack').click();
+  await expect(buttons).toHaveCount(6);
+  await expect(value).toHaveValue('');
+ }
+ await page.locator('#labClear').click();
+ await expect(buttons).toHaveCount(30);
+ await page.locator('#lab-triglicerideos').click();
+ await expect(page.locator('#labConverter')).toBeHidden();
+});
+test('conversor apaga resultados inválidos e descarta entradas no histórico',async({page})=>{
+ await page.goto('http://127.0.0.1:4173/#laboratorio/creatinina');
+ await page.locator('#deny').click();
+ const value=page.locator('#labValue'),result=page.locator('#labConverted');
+ await value.fill('0');
+ await expect(result).toHaveText('0');
+ await value.fill('1,234567');
+ await expect(result).toHaveText('109,136');
+ for(const invalid of ['-1','1e3','NaN','Infinity','1.000,5','3 mg','1,','1 000','9999999999']){
+  await value.fill(invalid);
+  await expect(value).toHaveAttribute('aria-invalid','true');
+  await expect(result).toHaveText('—');
+ }
+ await page.locator('#labReset').click();
+ await expect(value).toHaveValue('');
+ await expect(page.locator('#labConversionError')).toBeEmpty();
+ await value.fill('1,13');
+ await page.locator('#labTools button').first().click();
+ await page.goBack();
+ await expect(value).toBeVisible();
+ await expect(value).toHaveValue('');
+ await expect(result).toHaveText('—');
+});

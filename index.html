@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5NozEEkX1yd8fcON3lBZ50JIsY3uvqqxu9JPGxwrlPc='; style-src 'sha256-iPkuG4Z4/bRDrSlXcL7au6gpAt/bRztMN2CinYir/4A='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="32"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-97oRu3Htpla/qabSHP94+txgMkZvSd1fvVNwclxFUsI='; style-src 'sha256-GgSGMNWuyCHJtnNwDMKFedAOnapVYQsLBfHoaSBHIMc='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="33"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -262,6 +262,14 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 #labFilters label:first-child{flex-grow:2}
 #labFilters :is(input,select){display:block;margin-top:8px;width:100%;min-height:48px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px}
 #laboratorio button{min-height:46px}
+#labConverter{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+#labConverter h3{margin:0 0 8px}
+#labConverter label{display:block;font-weight:600;min-width:0}
+#labConverter :is(input,select){display:block;box-sizing:border-box;min-height:48px;width:100%;min-width:0;padding:10px;margin:6px 0 12px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px}
+#labConversionFields{display:grid;gap:6px 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+#labConverter output{display:block;font-size:1.4rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+#labConversionError:empty{display:none}
+#labConversionError{font-weight:600}
 #labResults{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
 #labResults button{text-align:left;padding:18px;line-height:1.6;background:color-mix(in srgb,var(--accent) 6%,var(--panel));overflow-wrap:anywhere}
 #labResults strong{display:block;font-size:18px}
@@ -326,6 +334,7 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 <label>Nome ou sigla<input id="labQuery" type="search" placeholder="Ex. creatinina ou Cr" autocomplete="off"></label>
 <label>Categoria<select id="labCategory"><option value="">Todas</option></select></label>
 </div>
+<label><input type="checkbox" id="labOnlyConverters"> Apenas exames com conversor</label>
 <p id="labStatus" role="status"></p>
 <button id="labClear" type="button" hidden>Limpar filtros</button>
 <div id="labResults"></div>
@@ -333,6 +342,18 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 <article id="labDetail" hidden>
 <h2 id="labTitle" tabindex="-1"></h2>
 <small id="labGroup"></small>
+<section id="labConverter" aria-labelledby="labConverterTitle" hidden>
+<h3 id="labConverterTitle">Converter unidades</h3>
+<p id="labHint">Use valores fictícios. Digite vírgula ou ponto decimal, sem agrupar milhares. Mudar o sentido limpa o valor.</p>
+<div id="labConversionFields">
+<label>Sentido<select id="labDirection" autocomplete="off"></select></label>
+<label>Valor em <span id="labFrom"></span><input id="labValue" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="labHint labConversionError"></label>
+</div>
+<p id="labConversionError" role="alert"></p>
+<output for="labValue labDirection" aria-live="polite"><span id="labConverted">—</span> <span id="labTo"></span></output>
+<p id="labRule"></p>
+<button type="button" id="labReset">Limpar valor</button>
+</section>
 <dl id="labInfo"></dl>
 <p>Use apenas casos fictícios. Métodos e intervalos variam entre laboratórios. Revisão clínica independente pendente.</p>
 <div id="labRelated"><h3>Calculadoras relacionadas</h3><div id="labTools"></div></div>
@@ -974,10 +995,64 @@ function labButton(label,action){
  button.onclick=action;
  return button;
 }
+// Fatores da unidade da ficha para a unidade de destino. A volta usa divisão.
+const labConversions=new Map([
+ ['glicose',['mmol/L',0.05551]],
+ ['creatinina',['µmol/L',88.4]],
+ ['colesterol-total',['mmol/L',0.02586]],
+ ['hemoglobina',['g/L',10]],
+ ['bilirrubina',['µmol/L',17.1]],
+ ['calcio',['mmol/L',0.2495]]
+]);
+const labNumber=new Intl.NumberFormat('pt-BR',{useGrouping:false,maximumSignificantDigits:6});
+function clearConversion(){
+ $('labValue').value='';
+ $('labValue').removeAttribute('aria-invalid');
+ $('labConverted').textContent='—';
+ $('labConversionError').textContent='';
+}
+function convertLabValue(){
+ const field=$('labValue');
+ const raw=field.value.trim();
+ const valid=/^(?:[0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)$/.test(raw);
+ const value=Number(raw.replace(',','.'));
+ const error=raw&&(!valid||value>999999999||raw.length>24)?
+  'Use um número de 0 a 999999999 com até 24 caracteres, sem sinal ou separador de milhar.':'';
+ field.setAttribute('aria-invalid',String(!!error));
+ $('labConversionError').textContent=error;
+ const [,factor]=labConversions.get($('labTitle').dataset.item);
+ const reverse=$('labDirection').value==='reverse';
+ $('labConverted').textContent=raw&&!error?labNumber.format(reverse?value/factor:value*factor):'—';
+}
+function labelConversion(){
+ const item=labs.find(entry=>entry.id===$('labTitle').dataset.item);
+ const [unit,factor]=labConversions.get(item.id);
+ const reverse=$('labDirection').value==='reverse';
+ $('labFrom').textContent=reverse?unit:item.unit;
+ $('labTo').textContent=reverse?item.unit:unit;
+ $('labRule').textContent=(reverse?'Divida':'Multiplique')+' o valor por '+labNumber.format(factor)+'. Resultado arredondado a até seis algarismos significativos.';
+}
+function prepareConversion(item){
+ const spec=labConversions.get(item.id);
+ $('labConverter').hidden=!spec;
+ if(!spec)return;
+ $('labDirection').replaceChildren(new Option(item.unit+' → '+spec[0],'forward'),new Option(spec[0]+' → '+item.unit,'reverse'));
+ labelConversion();
+}
+$('labValue').oninput=convertLabValue;
+$('labDirection').onchange=()=>{
+ clearConversion();
+ labelConversion();
+ $('labValue').focus();
+};
+$('labReset').onclick=()=>{clearConversion();$('labValue').focus()};
+window.addEventListener('pagehide',clearConversion);
+window.addEventListener('pageshow',clearConversion);
 function filterLab(){
+ const onlyConverters=$('labOnlyConverters').checked;
  const query=labText($('labQuery').value);
  const group=$('labCategory').value;
- const matches=labs.filter(item=>(!group||group===item.group)&&
+ const matches=labs.filter(item=>(!onlyConverters||labConversions.has(item.id))&&(!group||group===item.group)&&
   labText([item.name,item.abbr,item.aliases].join(' ')).includes(query));
  $('labResults').replaceChildren(...matches.map(item=>{
   const route='laboratorio/'+item.id;
@@ -988,10 +1063,10 @@ function filterLab(){
   button.id='lab-'+item.id;
   const title=document.createElement('strong');
   title.textContent=item.name+' ('+item.abbr+')';
-  button.append(title,item.group+' · '+item.unit);
+  button.append(title,item.group+' · '+item.unit+(labConversions.has(item.id)?' · Conversor':''));
   return button;
  }));
- $('labClear').hidden=!query&&!group;
+ $('labClear').hidden=!query&&!group&&!onlyConverters;
  $('labStatus').textContent=matches.length===0?'Nenhum exame encontrado. Tente outro nome ou sigla.':
   matches.length===1?'1 exame disponível':matches.length+' exames disponíveis';
 }
@@ -999,6 +1074,7 @@ function showLabItem(item){
  $('labTitle').textContent=item.name+' ('+item.abbr+')';
  $('labTitle').dataset.item=item.id;
  $('labGroup').textContent=item.group;
+ prepareConversion(item);
  const info=$('labInfo');
  info.replaceChildren();
  for(const [label,value] of [['População e amostra',item.group===blood?'Adultos · Sangue total com EDTA':'Adultos · Soro'],['Unidade',item.unit],['Método da fonte',item.method],['Interferentes e fatores de variação',item.context],['Limitações',item.limit],['Como ler a referência',item.group===blood?'Consulte a faixa do laudo para a idade e, quando indicado, o sexo. Verifique se a unidade coincide com a do exercício.':item.group===lipid?'Distinga o intervalo do laboratório das metas de prevenção, que dependem do risco cardiovascular.':'Confira no laudo a faixa para adultos correspondente à amostra, ao método e à unidade. Os pontos de corte das calculadoras têm finalidade própria.']]){
@@ -1021,6 +1097,9 @@ function showLabItem(item){
  else if(item.id!=='cistatina-c')sources.push(['Mayo Clinic Laboratories · Painel CMAMA','https://www.mayocliniclabs.com/api/sitecore/TestCatalog/DownloadTestCatalog?testId=113631']);
  if(item.source)sources.push(['Mayo Clinic Laboratories · '+(item.source===614154?'Cistatina C':item.name),'https://www.mayocliniclabs.com/api/sitecore/TestCatalog/DownloadTestCatalog?testId='+item.source]);
  if(item.extra)sources.push(item.extra);
+ if(labConversions.has(item.id))sources.push(item.id==='glicose'?
+  ['Fator de conversão · KDIGO, p. 13 do PDF','https://kdigo.org/wp-content/uploads/2022/09/KDIGO-2009-Transplant-Recipient-Guideline-English.pdf#page=13']:
+  ['Fator de conversão · Diabetes Care 36, p. 1526','https://diabetesjournals.org/care/article-pdf/36/6/1522/616252/1522.pdf#page=5']);
  $('labSources').replaceChildren(...sources.map(([name,url])=>{
   const a=document.createElement('a');
   a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name+' ↗';
@@ -1030,7 +1109,9 @@ function showLabItem(item){
 }
 $('labQuery').oninput=filterLab;
 $('labCategory').onchange=filterLab;
+$('labOnlyConverters').onchange=filterLab;
 $('labClear').onclick=()=>{
+ $('labOnlyConverters').checked=false;
  $('labQuery').value=$('labCategory').value='';
  filterLab();
  $('labQuery').focus();
@@ -1043,6 +1124,7 @@ $('labBack').onclick=()=>{
 const views=['laboratorio',...labRoutes.keys(),'inicio','catalogo','favoritos','estudos','perfil'];
 const viewLinks=document.querySelectorAll('#mobileTabs a,#rail a.navlink:not(#navSearch),.topactions a');
 function setView(view){
+ clearConversion();
  const item=labRoutes.get(view);
  const lab=view==='laboratorio'||!!item;
  $('laboratorio').hidden=!lab;

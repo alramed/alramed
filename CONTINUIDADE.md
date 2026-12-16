@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**15 de dezembro de 2026 · Beta educacional v32 · Piloto 01 publicado**
+**15 de dezembro de 2026 · Beta educacional v33 · Piloto 01 publicado**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Laboratório.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Comece pela rodada 4 do Laboratório se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Comece pela rodada 5 do Laboratório se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 8794a48](https://github.com/alramed/alramed/commit/8794a48d54827b1ccd373f56860d792e134b3e6f). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v32 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 3e47486](https://github.com/alramed/alramed/commit/3e47486afcd3023e96ed5dbe100f750f82a7aa61). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v33 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Produto e decisões vigentes
 
@@ -48,15 +48,26 @@ O [roteiro do piloto](PILOTO.md) inclui convite e tabela para consolidar respost
 2. Documentar retenção, localização e condições de tratamento do provedor de hospedagem. Confirmar o acompanhamento do canal de atendimento.
 3. Para uso com pacientes ou comercialização, conferir o andamento da consulta de enquadramento e eventuais respostas já recebidas antes de novo envio. Verificar direitos por ferramenta, edição, idioma e distribuição offline. Registrar conclusões clínicas específicas. Ver [decisão comercial](DECISAO-COMERCIAL.md) e [consulta](ANVISA-CONSULTA.md).
 
-## Laboratório · Rodada 3 concluída
+## Laboratório · Rodada 4 concluída
 
-**15/12/2026 · v32.** A [v31 passou nos testes e foi publicada](https://github.com/alramed/alramed/actions/runs/49693606390). Laboratório com 30 fichas para adultos em seis categorias e 19 atalhos sem transferência de dados. Mantidas as dez rotas originais. Inclusão de cloreto, bicarbonato, proteínas totais, ALT, fosfatase alcalina, dez parâmetros do hemograma e cinco do perfil lipídico. Busca por nome, sigla e variantes como HCO3, Na+ e não-HDL. Histórico e filtros em memória.
+**15/12/2026 · v33.** A [v32 passou nos testes e foi publicada](https://github.com/alramed/alramed/actions/runs/49695308965). Mantidas 30 fichas de adultos, seis categorias e 19 atalhos. Novo filtro para seis conversores bidirecionais nas fichas. Os valores ficam na tela e são apagados ao sair, limpar ou mudar o sentido. Sem envio a calculadoras ou à conta.
 
-Fontes externas nas fichas, incluindo Mayo Clinic Laboratories (CMAMA, CSTCE, CBC, LPSC1), MedlinePlus e revisão de interferências de Gulati et al. Sínteses próprias. Sem armazenar documentos ou tabelas de terceiros. O hemograma usa sangue total com EDTA e as demais fichas usam soro. Faixas avaliadas e mantidas fora do beta até revisão científica e de direitos. Distinguir referências por população, método, amostra e unidade de metas e pontos de corte. Sem validação clínica independente. Fórmulas, suspensões, conta e licenças preservadas.
+| Ficha | Origem | Destino | Multiplicador |
+|---|---|---|---|
+| Glicose casual | mg/dL | mmol/L | 0,05551 |
+| Creatinina | mg/dL | µmol/L | 88,4 |
+| Colesterol total | mg/dL | mmol/L | 0,02586 |
+| Hemoglobina | g/dL | g/L | 10 |
+| Bilirrubina total | mg/dL | µmol/L | 17,1 |
+| Cálcio total | mg/dL | mmol/L | 0,2495 |
 
-CSP recalculada e conferida. Três testes Playwright locais passaram no Chromium. Após preparo do cache v32, recarga offline, 30 fichas e 19 atalhos em 320 px. Busca e retorno em 320, 390, 768 e 1280 px simulados. Fontes externas exigem internet. Conferir browser-tests e publish da v32 antes de retomar.
+Glicose conforme [KDIGO, Conversion Factors of Metric Units to SI Units](https://kdigo.org/wp-content/uploads/2022/09/KDIGO-2009-Transplant-Recipient-Guideline-English.pdf#page=13). Para os demais, [Diabetes Care 36, p. 1526](https://diabetesjournals.org/care/article-pdf/36/6/1522/616252/1522.pdf#page=5). Dividir pelo mesmo fator na volta. Exibição em até seis algarismos significativos. Entrada decimal sem agrupamento, até 24 caracteres, entre 0 e 999999999. Limites técnicos sem interpretação clínica. Não reutilizar o fator de colesterol para triglicerídeos ou confundir BUN com ureia. Fontes externas exigem internet. Permanecem pendentes a revisão independente e os direitos para divulgação de intervalos. Sem novas permissões de uso assistencial ou comercial.
 
-**Próxima tarefa · rodada 4.** Conversores por analito com fontes verificadas, unidades inequívocas, validação de entradas, precisão e ida e volta. Distinguir ureia de BUN e colesterol de triglicerídeos. Planejar identificadores compatíveis para favoritos e estudos sem alterar os códigos existentes. O piloto pode prosseguir em paralelo.
+**Plano de identificadores, ainda sem persistência.** Reservar lab/<id> usando o id estável de cada ficha, independentemente do título e da ordenação. Não renumerar conta/catalog.mjs nem misturar esses identificadores com os índices atuais. Em futura integração, usar listas separadas e versionadas, migrar cópias antigas como listas laboratoriais vazias, validar ids permitidos, consentimento, limites, regras e emulador antes de sincronizar. Nunca incluir entradas ou resultados.
+
+CSP e cache v33 conferidos. Cinco testes Playwright locais no Chromium passaram. Após preparo offline, 30 fichas e 19 atalhos em 320 px e seis conversores nos dois sentidos em 320, 390, 768 e 1280 px simulados. Conferir browser-tests e publish da v33 antes de retomar.
+
+**Próxima tarefa · rodada 5.** Testes direcionados de integração, privacidade, offline, telas pequenas e publicação. Aproveitar resultados recentes e priorizar lacunas, incluindo restauração após recarregar e navegação móvel. Aparelhos físicos pendentes.
 
 | Rodada | Entrega proposta |
 |---|---|
