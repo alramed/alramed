@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MxYwyRf1UBzP9N3xQ3/eQ/nwWieYa0OjW9emyQb7ZKU='; style-src 'sha256-+DIOoavucHBgXBL/EUvPwjDYdsCv53XepVNuRe/DsyM='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="30"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-60VY71DMZpLdfOQCzpqch540RBdMzaBhD1FQR4uaDB8='; style-src 'sha256-iPkuG4Z4/bRDrSlXcL7au6gpAt/bRztMN2CinYir/4A='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="31"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -262,9 +262,17 @@ body:has(#estudos:not([hidden])) .nav-specialties .navlink.active{background:tra
 #labFilters label:first-child{flex-grow:2}
 #labFilters :is(input,select){display:block;margin-top:8px;width:100%;min-height:48px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px}
 #laboratorio button{min-height:46px}
-#labOpen{width:100%;text-align:left;padding:18px;line-height:1.7;background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
-#labOpen strong{display:block;font-size:19px}
-#labOpen span{float:right;color:var(--accent)}
+#labResults{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+#labResults button{text-align:left;padding:18px;line-height:1.6;background:color-mix(in srgb,var(--accent) 6%,var(--panel));overflow-wrap:anywhere}
+#labResults strong{display:block;font-size:18px}
+#labResults button:hover,#labTools button:hover{border-color:var(--accent)}
+#labInfo{line-height:1.55;max-width:68ch}
+#labInfo dt{font-weight:700;margin-top:15px;color:var(--accent)}
+#labInfo dd{margin:3px 0}
+#labTools{display:flex;flex-wrap:wrap;gap:8px}
+#labSources a{display:block;color:var(--accent);padding:10px 0;overflow-wrap:anywhere}
+#labBack{margin-top:16px}
+#labDetail{overflow-wrap:anywhere}#labTitle{hyphens:auto}
 #labDetail p{max-width:60ch;line-height:1.6}
 body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background:transparent;color:#d9eeea}
 </style></head><body><aside id="rail"><a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#baf7d9"/><path d="M10 33 22 10h5l11 23M15 25h18M8 25h7l4-7 5 13 4-6h12" fill="none" stroke="#123a3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ALRAMED<small>CLINICAL WORKSPACE</small></span></a><div class="navlabel">ESPAÇO CLÍNICO</div><a class="navlink" href="#inicio">⌂ &nbsp; Visão geral</a><a class="navlink" href="#catalogo">▦ &nbsp; Biblioteca de scores</a><a class="navlink" href="#laboratorio">⚗ &nbsp; Laboratório</a><a class="navlink" href="#estudos" id="navStudy">✓ &nbsp; Meus estudos</a><a class="navlink" href="#perfil" id="navProfile">◯ &nbsp; Meu perfil</a><a class="navlink" href="#favoritos" id="navFavorites">★ &nbsp; Meus favoritos</a><a class="navlink" href="#inicio" id="navSearch">⌕ &nbsp; Pesquisar</a><div class="navlabel">ESPECIALIDADES</div><nav id="navSpecialties" class="nav-specialties" aria-label="Especialidades médicas"></nav><div class="navlabel">PLATAFORMA</div><a class="navlink" href="#sobre">ⓘ &nbsp; Sobre o ALRAMED</a><a class="navlink" href="#standards">Scientific Standards</a><div class="railfoot">ALRAMED / 01<br>Conhecimento em movimento.<br>Versão educacional</div></aside><header><button id="mobileMenu" aria-label="Abrir menu" aria-expanded="false">☰</button><span class="toplabel">Workspace / Visão geral</span><a class="logo" href="./">ALRA<b>MED</b></a><div class="topactions"><a href="#catalogo">Biblioteca</a><button id="theme" aria-label="Alternar tema" aria-pressed="false">◐ Tema</button></div></header>
@@ -316,17 +324,19 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 <div id="labList">
 <div id="labFilters">
 <label>Nome ou sigla<input id="labQuery" type="search" placeholder="Ex. creatinina ou Cr" autocomplete="off"></label>
-<label>Categoria<select id="labCategory"><option value="">Todas</option><option>Função renal</option></select></label>
+<label>Categoria<select id="labCategory"><option value="">Todas</option></select></label>
 </div>
 <p id="labStatus" role="status"></p>
-<button id="labOpen" type="button"><span aria-hidden="true">→</span><strong>Creatinina (Cr)</strong>Função renal · Ficha de demonstração</button>
 <button id="labClear" type="button" hidden>Limpar filtros</button>
+<div id="labResults"></div>
 </div>
 <article id="labDetail" hidden>
-<h2 id="labTitle" tabindex="-1">Creatinina (Cr)</h2>
-<small>FUNÇÃO RENAL · DEMONSTRAÇÃO</small>
-<p>Esta ficha mostra como os exames serão organizados. A versão completa indicará a população, a amostra, o método, as unidades e as fontes consultadas.</p>
-<p>Os intervalos de referência e os conversores ainda estão em revisão. Use apenas casos fictícios.</p>
+<h2 id="labTitle" tabindex="-1"></h2>
+<small id="labGroup"></small>
+<dl id="labInfo"></dl>
+<p>Use apenas casos fictícios. Métodos e intervalos variam entre laboratórios. Revisão clínica independente pendente.</p>
+<div id="labRelated"><h3>Calculadoras relacionadas</h3><div id="labTools"></div></div>
+<h3>Fontes externas</h3><div id="labSources"></div>
 <button id="labBack" type="button">← Voltar à lista</button>
 </article></section>
 <section id="estudos" aria-labelledby="studyHeading" hidden>
@@ -845,13 +855,99 @@ $('studyClear').onclick=()=>{
  renderStudy();
  studyArea.focus();
 };
+const renal='Função renal',ions='Eletrólitos e minerais',liver='Fígado e proteínas';
+const meld='MELD 3.0 — adultos',psi='PSI — etapa por pontos (II–V)',combined='CKD-EPI 2021 — creatinina e cistatina C';
+const labs=[
+ {id:'creatinina',name:'Creatinina',abbr:'Cr',group:renal,unit:'mg/dL',method:'Ensaio enzimático com creatininase e leitura de cor.',
+  context:'A massa muscular influencia a produção de creatinina. No painel citado, hemólise intensa impede a análise.',
+  limit:'A concentração sérica e a estimativa da filtração glomerular têm unidades e significados diferentes.',source:614154,
+  tools:['CKD-EPI 2021 — creatinina',combined,'Cockcroft-Gault',meld]},
+ {id:'cistatina-c',name:'Cistatina C',abbr:'CysC',group:renal,unit:'mg/L',method:'Imunoturbidimetria com partículas de látex.',
+  context:'O ensaio citado rejeita amostras com hemólise ou icterícia intensas.',
+  limit:'A inflamação pode afetar a estimativa da filtração baseada neste marcador.',source:614154,tools:[combined]},
+ {id:'bun',name:'Nitrogênio ureico',abbr:'BUN',aliases:'ureia',group:renal,unit:'mg/dL',method:'Fotometria cinética com urease e glutamato desidrogenase.',
+  context:'A desidratação e o aumento do catabolismo proteico podem elevar o BUN.',
+  limit:'BUN expressa a massa de nitrogênio da ureia. Um resultado de ureia em mg/dL exige conversão antes do uso como BUN.',source:81793,tools:['BISAP',psi]},
+ {id:'sodio',name:'Sódio',abbr:'Na⁺',group:ions,unit:'mmol/L',method:'Potenciometria indireta com eletrodo seletivo de íons.',
+  context:'Concentrações muito altas de lipídios ou proteínas podem produzir um valor falsamente baixo pelo método indireto.',
+  limit:'Antes de comparar com um resultado por eletrodo direto, confira se houve diluição da amostra.',extra:['Aziz et al. · Pseudo-hiponatremia','https://pubmed.ncbi.nlm.nih.gov/37373769/'],tools:[meld,psi]},
+ {id:'potassio',name:'Potássio',abbr:'K⁺',group:ions,unit:'mmol/L',method:'Potenciometria indireta com eletrodo seletivo de íons.',
+  context:'A hemólise libera potássio das células e pode elevar o resultado. O método citado rejeita hemólise intensa.',
+  limit:'A concentração no soro representa o compartimento extracelular. A maior parte do potássio corporal está nas células.',source:602352},
+ {id:'calcio',name:'Cálcio total',abbr:'Ca',group:ions,unit:'mg/dL',method:'Fotometria com NM-BAPTA.',
+  context:'Variações das proteínas séricas podem alterar a concentração total de cálcio.',
+  limit:'O total inclui cálcio livre, ligado a proteínas e em complexos. A fração ionizada requer uma dosagem específica.',source:601514},
+ {id:'glicose',name:'Glicose casual',abbr:'Glu',aliases:'glicemia',group:'Metabolismo',unit:'mg/dL',method:'Fotometria com hexoquinase.',
+  context:'A glicólise após a coleta pode reduzir o resultado se a separação das células demorar.',
+  limit:'O painel descreve uma coleta casual. A interpretação como glicemia de jejum requer confirmação do preparo.',extra:['Penn State · Estabilidade da glicose','https://hhd.psu.edu/sites/default/files/biobehavioral-health-bbh/biomarker-core-lab-bcl-bcl-chem-and-ecl-blood-analyzers-information.pdf#page=14'],tools:[psi]},
+ {id:'albumina',name:'Albumina',abbr:'Alb',group:liver,unit:'g/dL',method:'Colorimetria com verde de bromocresol.',
+  context:'A desidratação pode elevar a concentração sérica por hemoconcentração.',
+  limit:'O resultado isolado depende do estado de hidratação e não permite atribuir uma alteração exclusivamente ao fígado.',source:8436,tools:[meld,'Child-Pugh','AIMS65']},
+ {id:'bilirrubina',name:'Bilirrubina total',abbr:'BT',group:liver,unit:'mg/dL',method:'Colorimetria por reação diazo.',
+  context:'A exposição à luz pode comprometer a dosagem. A fonte especifica proteção da amostra contra a luz.',
+  limit:'A dosagem total não discrimina as frações direta e indireta.',source:81785,tools:[meld,'Child-Pugh']},
+ {id:'ast',name:'Aspartato aminotransferase',abbr:'AST / TGO',group:liver,unit:'U/L',method:'Ensaio cinético fotométrico com leitura do consumo de NADH.',
+  context:'Lesões musculares podem aumentar a atividade de AST. O painel rejeita amostras com hemólise intensa.',
+  limit:'A AST também está presente no músculo e em outros tecidos. Uma elevação isolada não define a origem hepática.',source:8360}
+];
+const labRoutes=new Map(labs.map(item=>['laboratorio/'+item.id,item]));
+for(const group of new Set(labs.map(item=>item.group)))$('labCategory').add(new Option(group,group));
+function labButton(label,action){
+ const button=document.createElement('button');
+ button.type='button';
+ button.textContent=label;
+ button.onclick=action;
+ return button;
+}
 function filterLab(){
- const query=normalize($('labQuery').value.trim());
- const match=normalize($('labOpen').querySelector('strong').textContent).includes(query)&&
-  (!$('labCategory').value||$('labCategory').value==='Função renal');
- $('labOpen').hidden=!match;
- $('labClear').hidden=!query&&!$('labCategory').value;
- $('labStatus').textContent=match?'1 exame disponível':'Nenhum exame encontrado. Tente outro nome ou sigla.';
+ const query=normalize($('labQuery').value.trim()).replaceAll('+','⁺');
+ const group=$('labCategory').value;
+ const matches=labs.filter(item=>(!group||group===item.group)&&
+  normalize([item.name,item.abbr,item.aliases].join(' ')).includes(query));
+ $('labResults').replaceChildren(...matches.map(item=>{
+  const route='laboratorio/'+item.id;
+  const button=labButton('',()=>{
+   history.pushState({fromLab:true},'','#'+route);
+   navigate(route);
+  });
+  button.id='lab-'+item.id;
+  const title=document.createElement('strong');
+  title.textContent=item.name+' ('+item.abbr+')';
+  button.append(title,item.group+' · '+item.unit);
+  return button;
+ }));
+ $('labClear').hidden=!query&&!group;
+ $('labStatus').textContent=matches.length===0?'Nenhum exame encontrado. Tente outro nome ou sigla.':
+  matches.length===1?'1 exame disponível':matches.length+' exames disponíveis';
+}
+function showLabItem(item){
+ $('labTitle').textContent=item.name+' ('+item.abbr+')';
+ $('labTitle').dataset.item=item.id;
+ $('labGroup').textContent=item.group;
+ const info=$('labInfo');
+ info.replaceChildren();
+ for(const [label,value] of [['População e amostra','Adultos · Soro'],['Unidade',item.unit],['Método da fonte',item.method],['Interferentes e fatores de variação',item.context],['Limitações',item.limit]]){
+  const term=document.createElement('dt'),detail=document.createElement('dd');
+  term.textContent=label;
+  detail.textContent=value;
+  info.append(term,detail);
+ }
+ const tools=(item.tools||[]).map(title=>data.find(d=>d.title===title)).filter(Boolean);
+ $('labRelated').hidden=!tools.length;
+ $('labTools').replaceChildren(...tools.map(tool=>labButton(tool.title,()=>{
+  visit('catalogo');
+  openCalc(tool);
+ })));
+ const sources=[];
+ if(item.id!=='cistatina-c')sources.push(['Mayo Clinic Laboratories · Painel CMAMA','https://www.mayocliniclabs.com/api/sitecore/TestCatalog/DownloadTestCatalog?testId=113631']);
+ if(item.source)sources.push(['Mayo Clinic Laboratories · '+(item.source===614154?'Cistatina C':item.name),'https://www.mayocliniclabs.com/api/sitecore/TestCatalog/DownloadTestCatalog?testId='+item.source]);
+ if(item.extra)sources.push(item.extra);
+ $('labSources').replaceChildren(...sources.map(([name,url])=>{
+  const a=document.createElement('a');
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name+' ↗';
+  a.setAttribute('aria-label',name+' (abre em nova aba)');
+  return a;
+ }));
 }
 $('labQuery').oninput=filterLab;
 $('labCategory').onchange=filterLab;
@@ -860,25 +956,22 @@ $('labClear').onclick=()=>{
  filterLab();
  $('labQuery').focus();
 };
-const labCard='laboratorio/creatinina';
-$('labOpen').onclick=()=>{
- history.pushState({fromLab:true},'','#'+labCard);
- navigate(labCard);
-};
 $('labBack').onclick=()=>{
  if(history.state?.fromLab)return history.back();
  history.replaceState(null,'','#laboratorio');
  navigate('laboratorio');
 };
-const views=['laboratorio',labCard,'inicio','catalogo','favoritos','estudos','perfil'];
+const views=['laboratorio',...labRoutes.keys(),'inicio','catalogo','favoritos','estudos','perfil'];
 const viewLinks=document.querySelectorAll('#mobileTabs a,#rail a.navlink:not(#navSearch),.topactions a');
 function setView(view){
- const lab=view==='laboratorio'||view===labCard;
+ const item=labRoutes.get(view);
+ const lab=view==='laboratorio'||!!item;
  $('laboratorio').hidden=!lab;
  if(lab){
-  $('labList').hidden=view===labCard;
-  $('labDetail').hidden=view!==labCard;
-  filterLab();
+  $('labList').hidden=!!item;
+  $('labDetail').hidden=!item;
+  if(item)showLabItem(item);
+  else filterLab();
   view='laboratorio';
  }
  const studying=view==='estudos';
@@ -901,7 +994,10 @@ function navigate(view){
  setView(view);
  if(!$('laboratorio').hidden){
   $('laboratorio').scrollIntoView();
-  $(view===labCard?'labTitle':returning&&!$('labOpen').hidden?'labOpen':'labHeading').focus({preventScroll:true});
+  const backTarget=returning&&$('lab-'+$('labTitle').dataset.item);
+  const target=labRoutes.has(view)?$('labTitle'):backTarget||$('labHeading');
+  target.focus({preventScroll:true});
+  if(target===backTarget)target.scrollIntoView({block:'center'});
  }else if(view==='perfil'){
   try{
    if(!accountFrame && sessionStorage.getItem('alramed-tab-auth')==='1')accountPanel.open=true;

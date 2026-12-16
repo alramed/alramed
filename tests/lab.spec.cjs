@@ -7,15 +7,15 @@ test('Laboratório preserva filtros no histórico do visitante',async({page})=>{
  await menu.locator('a[href="#laboratorio"]').click();
  const query=page.locator('#labQuery');
  await query.fill('inexistente');
- await expect(page.locator('#labOpen')).toBeHidden();
+ await expect(page.locator('#lab-creatinina')).toBeHidden();
  await expect(page.locator('#labStatus')).toContainText('Nenhum exame');
  await page.locator('#labClear').click();
  await query.fill('CR');
  await page.locator('#labCategory').selectOption({label:'Função renal'});
- await page.locator('#labOpen').click();
+ await page.locator('#lab-creatinina').click();
  await expect(page.locator('#labTitle')).toBeVisible();
  await page.locator('#labBack').click();
- await expect(page.locator('#labOpen')).toBeVisible();
+ await expect(page.locator('#lab-creatinina')).toBeVisible();
  await expect(query).toHaveValue('CR');
  await expect(page.locator('#labCategory')).toHaveValue('Função renal');
  await page.goForward();
@@ -23,4 +23,33 @@ test('Laboratório preserva filtros no histórico do visitante',async({page})=>{
  await page.goBack();
  await page.goBack();
  await expect(page.locator('#libraryView')).toBeVisible();
+});
+test('dez fichas com fontes e atalhos para ferramentas disponíveis',async({page})=>{
+ await page.goto('http://127.0.0.1:4173/#laboratorio');
+ await page.locator('#deny').click();
+ const results=page.locator('#labResults button');
+ await expect(results).toHaveCount(10);
+ await page.locator('#labQuery').fill('sodio');
+ await expect(results).toHaveCount(1);
+ await expect(results).toContainText('Sódio');
+ await page.locator('#labClear').click();
+ let count=0;
+ for(let i=0;i<10;i++){
+  const name=await results.nth(i).locator('strong').textContent();
+  await results.nth(i).click();
+  await expect(page.locator('#labTitle')).toHaveText(name);
+  await expect(page.locator('#labInfo dd')).toHaveCount(5);
+  await expect(page.locator('#labSources a').first()).toHaveAttribute('href',/^https:/);
+  const tools=page.locator('#labTools button');
+  count+=await tools.count();
+  await page.locator('#labBack').click();
+  await expect(results.first()).toBeVisible();
+ }
+ expect(count).toBe(15);
+ await page.locator('#lab-creatinina').click();
+ await page.locator('#labTools button').first().click();
+ await expect(page.locator('#calcTitle')).toBeVisible();
+ await expect(page.locator('#calcTitle')).toHaveText('CKD-EPI 2021 — creatinina');
+ await page.goBack();
+ await expect(page.locator('#labTitle')).toHaveText('Creatinina (Cr)');
 });

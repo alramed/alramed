@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**15 de dezembro de 2026 · Beta educacional v30 · Piloto 01 publicado**
+**15 de dezembro de 2026 · Beta educacional v31 · Piloto 01 publicado**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Laboratório.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Comece pela rodada 2 do Laboratório se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Comece pela rodada 3 do Laboratório se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 07b8db4](https://github.com/alramed/alramed/commit/07b8db4d0d4adcf54aecafb182c3fcf46a839736). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v30 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 07b8db4](https://github.com/alramed/alramed/commit/07b8db4d0d4adcf54aecafb182c3fcf46a839736). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v31 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Produto e decisões vigentes
 
@@ -48,11 +48,15 @@ O [roteiro do piloto](PILOTO.md) inclui convite e tabela para consolidar respost
 2. Documentar retenção, localização e condições de tratamento do provedor de hospedagem. Confirmar o acompanhamento do canal de atendimento.
 3. Para uso com pacientes ou comercialização, conferir o andamento da consulta de enquadramento e eventuais respostas já recebidas antes de novo envio. Verificar direitos por ferramenta, edição, idioma e distribuição offline. Registrar conclusões clínicas específicas. Ver [decisão comercial](DECISAO-COMERCIAL.md) e [consulta](ANVISA-CONSULTA.md).
 
-## Laboratório · Rodada 1 concluída
+## Laboratório · Rodada 2 concluída
 
-**15/12/2026 · v30.** Aba Laboratório (Lab na barra móvel), busca por nome ou sigla, categoria Função renal, limpeza de filtros, estado vazio e ficha demonstrativa de creatinina em #laboratorio/creatinina. Filtros em memória. Sem alterações clínicas, de conta ou licenças. CSP recalculada e conferida, cache v30. Playwright local com Chromium em 320, 390, 768 e 1280 px verificou visitante, filtros, ficha, retorno, histórico e link direto. Telas simuladas. Conferir browser-tests e publish do commit da v30 no GitHub Actions antes de retomar.
+**15/12/2026 · v31.** A [v30 passou nos testes e foi publicada](https://github.com/alramed/alramed/actions/runs/49691147576). A v31 amplia a aba Laboratório (Lab no celular) para dez fichas de adultos em quatro categorias, com busca, histórico, fontes e 15 atalhos sem transferência de resultados. Creatinina, cistatina C, nitrogênio ureico, sódio, potássio, cálcio total, glicose casual, albumina, bilirrubina total e AST. Rotas em #laboratorio/creatinina e equivalentes.
 
-**Próxima tarefa · rodada 2.** Selecionar dez exames e verificar fontes, direitos e modelo de ficha antes da ampliação. O piloto pode prosseguir em paralelo. A seleção dos exames e os intervalos de referência ainda estão em aberto.
+Sínteses próprias com métodos e unidades de exemplo, principalmente do catálogo Mayo Clinic Laboratories (CMAMA e CSTCE). Links externos nas fichas, sem armazenar os documentos ou tabelas dos provedores. Não assumir licença de redistribuição. Sem intervalos, conversores ou validação clínica independente. Fórmulas, suspensões, conta e licenças preservadas.
+
+Localmente, CSP atualizada e conferida. Dois testes Playwright do Laboratório passaram no Chromium. Navegação em 320, 390, 768 e 1280 px simulados. Após preparar o cache v31, recarga offline, dez fichas e 15 atalhos testados em 320 px, com ajuste de quebra no título da AST. Conferir browser-tests e publish da v31 antes de retomar.
+
+**Próxima tarefa · rodada 3.** Ampliar para 30 exames. Manter fontes específicas por método e população. Só incluir intervalos contextualizados após verificar pertinência, direitos e revisão científica. Preservar rotas, atualizar as contagens dos testes e evitar duplicar atalhos. O piloto pode prosseguir em paralelo.
 
 | Rodada | Entrega proposta |
 |---|---|
