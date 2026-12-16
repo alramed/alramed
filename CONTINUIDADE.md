@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**15 de dezembro de 2026 · Beta educacional v33 · Piloto 01 publicado**
+**16 de dezembro de 2026 · Beta educacional v34 · Piloto 01 publicado**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Laboratório.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Comece pela rodada 5 do Laboratório se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Confira a publicação da rodada 5 do Laboratório e retome a próxima tarefa registrada. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 3e47486](https://github.com/alramed/alramed/commit/3e47486afcd3023e96ed5dbe100f750f82a7aa61). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v33 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit d581ce1](https://github.com/alramed/alramed/commit/d581ce1e8ce6302528da1918f6734ccf20f00c8d). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v34 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Produto e decisões vigentes
 
@@ -48,7 +48,7 @@ O [roteiro do piloto](PILOTO.md) inclui convite e tabela para consolidar respost
 2. Documentar retenção, localização e condições de tratamento do provedor de hospedagem. Confirmar o acompanhamento do canal de atendimento.
 3. Para uso com pacientes ou comercialização, conferir o andamento da consulta de enquadramento e eventuais respostas já recebidas antes de novo envio. Verificar direitos por ferramenta, edição, idioma e distribuição offline. Registrar conclusões clínicas específicas. Ver [decisão comercial](DECISAO-COMERCIAL.md) e [consulta](ANVISA-CONSULTA.md).
 
-## Laboratório · Rodada 4 concluída
+## Laboratório · Rodada 5 concluída
 
 **15/12/2026 · v33.** A [v32 passou nos testes e foi publicada](https://github.com/alramed/alramed/actions/runs/49695308965). Mantidas 30 fichas de adultos, seis categorias e 19 atalhos. Novo filtro para seis conversores bidirecionais nas fichas. Os valores ficam na tela e são apagados ao sair, limpar ou mudar o sentido. Sem envio a calculadoras ou à conta.
 
@@ -65,9 +65,11 @@ Glicose conforme [KDIGO, Conversion Factors of Metric Units to SI Units](https:/
 
 **Plano de identificadores, ainda sem persistência.** Reservar lab/<id> usando o id estável de cada ficha, independentemente do título e da ordenação. Não renumerar conta/catalog.mjs nem misturar esses identificadores com os índices atuais. Em futura integração, usar listas separadas e versionadas, migrar cópias antigas como listas laboratoriais vazias, validar ids permitidos, consentimento, limites, regras e emulador antes de sincronizar. Nunca incluir entradas ou resultados.
 
-CSP e cache v33 conferidos. Cinco testes Playwright locais no Chromium passaram. Após preparo offline, 30 fichas e 19 atalhos em 320 px e seis conversores nos dois sentidos em 320, 390, 768 e 1280 px simulados. Conferir browser-tests e publish da v33 antes de retomar.
+**16/12/2026 · v34.** A [v33 passou nos testes e foi publicada](https://github.com/alramed/alramed/actions/runs/49697655256). As fichas têm retorno à lista no topo e no fim. Após rotação ou recarga, o retorno localiza o botão atual do exame, mesmo quando o navegador recria os resultados. Os filtros permanecem na navegação interna e são limpos ao descarregar a página. A área de toque do filtro de conversores foi ampliada. CSP atualizada e conferida, cache v34.
 
-**Próxima tarefa · rodada 5.** Testes direcionados de integração, privacidade, offline, telas pequenas e publicação. Aproveitar resultados recentes e priorizar lacunas, incluindo restauração após recarregar e navegação móvel. Aparelhos físicos pendentes.
+Sete testes locais do Laboratório passaram no Chromium. Rotação de 320 × 568 para 568 × 320 e recarga offline da ficha de creatinina após preparo do cache. Com cookies opcionais recusados, o valor sintético não apareceu em URL, history.state, armazenamento local ou de sessão e requisições observadas. A recarga descartou o valor e permitiu nova conversão sem rede. Simulações de navegador, sem teste em aparelho físico. O teste de cache da suíte é específico do Chromium. Conferir browser-tests e publish da v34 no GitHub Actions.
+
+**Próxima tarefa proposta.** Encerradas as cinco rodadas do Laboratório. Priorizar problemas reproduzíveis do piloto, se houver. Na ausência de relatos, avaliar favoritos locais de exames conforme o plano de identificadores acima, preservando consentimento, exclusão e compatibilidade dos favoritos de calculadoras. Não ativar sincronização de exames sem revisar o formato e testar as regras. Continuam pendentes testes físicos, revisão clínica e direitos.
 
 | Rodada | Entrega proposta |
 |---|---|

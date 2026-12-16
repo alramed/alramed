@@ -119,3 +119,52 @@ test('conversor apaga resultados inválidos e descarta entradas no histórico',a
  await expect(value).toHaveValue('');
  await expect(result).toHaveText('—');
 });
+test('retorno no topo da ficha e rotação preservam a busca na sessão',async({page})=>{
+ await page.setViewportSize({width:320,height:568});
+ await page.goto('http://127.0.0.1:4173/');
+ await page.locator('#deny').click();
+ await page.locator('#mobileTabs a[href="#laboratorio"]').click();
+ await page.locator('#labQuery').fill('creat');
+ await page.locator('#lab-creatinina').click();
+ const top=page.locator('#labBackTop');
+ await expect(top).toBeInViewport({ratio:1});
+ await page.setViewportSize({width:568,height:320});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await top.click();
+ await expect(page.locator('#labQuery')).toHaveValue('creat');
+ await expect(page.locator('#lab-creatinina')).toBeInViewport();
+ await expect(page.locator('#labResults button')).toHaveCount(1);
+});
+test('sem armazenamento opcional, recarga offline descarta valores e restaura o exame na lista',async({page,context,browserName})=>{
+ test.skip(browserName!=='chromium','Ciclo do cache offline no Chromium');
+ await page.setViewportSize({width:320,height:568});
+ await page.goto('http://127.0.0.1:4173/#laboratorio');
+ await page.locator('#deny').click();
+ await expect(page.locator('#offlineStatus')).toContainText('Disponível offline');
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const sent=[];
+ page.on('request',req=>sent.push(req.url(),req.postData()||''));
+ await page.locator('#labQuery').fill('creat');
+ await page.locator('#lab-creatinina').click();
+ await page.locator('#labDirection').selectOption('reverse');
+ await page.locator('#labValue').fill('54321,876');
+ await expect(page.locator('#labConverted')).not.toHaveText('—');
+ const snapshot=await page.evaluate(()=>JSON.stringify([location.href,history.state,localStorage,sessionStorage]));
+ expect(snapshot).not.toMatch(/54321|["']creat["']/);
+ await context.setOffline(true);
+ try{
+  await page.reload();
+  await expect(page.locator('#labTitle')).toHaveText('Creatinina (Cr)');
+  await expect(page.locator('#labValue')).toHaveValue('');
+  await expect(page.locator('#labDirection')).toHaveValue('forward');
+  await expect(page.locator('#labConverted')).toHaveText('—');
+  await page.locator('#labBackTop').click();
+  await expect(page.locator('#labQuery')).toHaveValue('');
+  await expect(page.locator('#labResults button')).toHaveCount(30);
+  await expect(page.locator('#lab-creatinina')).toBeInViewport({ratio:1});
+  await page.locator('#lab-creatinina').click();
+  await page.locator('#labValue').fill('1');
+  await expect(page.locator('#labConverted')).toHaveText('88,4');
+  expect(sent.join(' ')).not.toContain('54321');
+ }finally{await context.setOffline(false)}
+});
