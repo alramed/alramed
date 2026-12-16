@@ -1,16 +1,22 @@
 # ALRAMED · Continuidade do projeto
 
-**16 de dezembro de 2026 · Beta educacional v35 · Piloto 01 publicado**
+**16 de dezembro de 2026 · Beta educacional v35 · Workspace Clínico em desenvolvimento**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
 ## Para iniciar um novo chat
 
-Copie o pedido abaixo para continuar o Laboratório.
+Copie o pedido abaixo para continuar o Workspace Clínico.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Confira a publicação da v35 e retome a próxima tarefa registrada. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e prossiga pela etapa 2 do Workspace Clínico se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit a4e2b91](https://github.com/alramed/alramed/commit/a4e2b910bedd799d2f47bdc01010e8f9e6407585). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v35 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 60070a6](https://github.com/alramed/alramed/commit/60070a6246bdb2a29f68ab0d353f8adec2e5618f). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v35 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+
+## Prioridade atual · Workspace Clínico
+
+**16/12/2026 · Etapa 1 de 12 concluída internamente.** [Plano, decisões e critérios de entrega](workspace/README.md). O núcleo em workspace/session.mjs trabalha em memória com um roteiro fictício, dois modos, revisão, descarte e seleção de competências para estudo. Sete testes locais com Node passaram. Sem interface pública, armazenamento da consulta, IA, pagamento, integração com a conta ou gravação em Meus Estudos. O [site v35](https://github.com/alramed/alramed/actions/runs/49907064622) permanece publicado sem alterações.
+
+**Próxima etapa 2 · Interface.** Implementar acesso como visitante ao Workspace, Clínica Médica como primeiro modelo, modos guiado e livre, navegação entre etapas, progresso e saída segura. Reutilizar o núcleo e os critérios de teste da pasta workspace. Manter o foco na entrega 1.0 até anamnese, exame físico e PDF. As questões de residência, comunidade e expansão quantitativa do catálogo ficam para depois. Preservar manutenção e revisões científicas.
 
 ## Produto e decisões vigentes
 
@@ -71,9 +77,9 @@ Sete testes locais do Laboratório passaram no Chromium. Rotação de 320 × 568
 
 **16/12/2026 · v35 · Exames favoritos.** A [v34 passou nos testes e foi publicada](https://github.com/alramed/alramed/actions/runs/49884537259). As 30 fichas têm estrela. Há filtro Só favoritos no Laboratório, área de exames em Meus favoritos e contagem conjunta no perfil e catálogo. Exames temporários por padrão. A permissão labFav é separada de fav. Escolhas antigas não concedem a nova permissão. A chave alramed-lab-favorites-v1 contém apenas identificadores conhecidos. Sem alterações na conta ou nos códigos das calculadoras. Atualizadas política de privacidade e versão do cache.
 
-CSP conferida. Passaram 22 testes locais de Laboratório, privacidade, perfil e beta no Chromium, incluindo retorno em 320 px simulados, retirada de permissão em duas abas, remoção de favoritos e compatibilidade com preferências antigas. A primeira execução da v35 falhou na recarga do WebKit móvel. A revisão evita reconstruir o catálogo ao descarregar a página e renderiza apenas os favoritos ao entrar na seção. Repetidos os 22 testes locais. Conferir browser-tests e publish do commit mais recente da v35.
+CSP conferida. Passaram 22 testes locais de Laboratório, privacidade, perfil e beta no Chromium, incluindo retorno em 320 px simulados, retirada de permissão em duas abas, remoção de favoritos e compatibilidade com preferências antigas. A primeira execução da v35 falhou na recarga do WebKit móvel. A revisão evita reconstruir o catálogo ao descarregar a página e renderiza apenas os favoritos ao entrar na seção. Repetidos os 22 testes locais. O ajuste final separou o atalho de retorno do histórico nativo. A v35 foi publicada após 578 testes aprovados.
 
-**Próxima tarefa proposta.** Integrar fichas de exames a Meus estudos, com identificadores próprios, marcação de revisão, consentimento e exclusão. Preservar a experiência das calculadoras e manter os exames fora das cópias da conta até revisão e testes das regras. Priorizar problemas reproduzíveis do piloto, se houver. Continuam pendentes testes físicos, revisão clínica e direitos.
+**Proposta adiada enquanto o Workspace Clínico é prioritário.** Integrar fichas de exames a Meus estudos, com identificadores próprios, marcação de revisão, consentimento e exclusão. Preservar a experiência das calculadoras e manter os exames fora das cópias da conta até revisão e testes das regras. Priorizar problemas reproduzíveis do piloto, se houver. Continuam pendentes testes físicos, revisão clínica e direitos.
 
 | Rodada | Entrega proposta |
 |---|---|

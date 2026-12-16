@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {startSession,template,sections} from './session.mjs';
+
+test('campos únicos, seções conhecidas e caso fictício controlado',()=>{
+ assert.equal(new Set(template.map(f=>f.id)).size,template.length);
+ assert.ok(template.every(f=>Object.hasOwn(sections,f.section)));
+ assert.throws(()=>startSession({caseId:'outro'}));
+ assert.throws(()=>startSession({mode:'desconhecido'}));
+});
+test('trocar o modo mantém registros e a prévia não altera a sessão',()=>{
+ const s=startSession();
+ s.record('historia.inicio','registrado','Ontem');
+ s.changeMode('livre');
+ assert.equal(s.mode,'livre');
+ const row=()=>s.preview().find(f=>f.id==='historia.inicio');
+ row().text='Alterado';
+ assert.equal(row().text,'Ontem');
+ s.remove('historia.inicio');
+ assert.equal(row().status,'pendente');
+});
+test('exame pendente nunca vira normal e não realizado é preservado',()=>{
+ const s=startSession();
+ const exam=()=>s.preview().find(f=>f.id==='exame.geral');
+ assert.equal(exam().status,'pendente');
+ assert.throws(()=>s.record('exame.geral','registrado','x'));
+ assert.throws(()=>s.record('exame.geral','com-alteracoes',' '));
+ assert.throws(()=>s.record('motivo.principal','sem-alteracoes'));
+ assert.throws(()=>s.record('outro','registrado','x'));
+ s.record('exame.geral','nao-realizado');
+ assert.equal(exam().status,'nao-realizado');
+ s.review();
+ assert.deepEqual(s.finish().suggestions,[]);
+});
+test('pendência, desconhecimento e inaplicabilidade não viram erros',()=>{
+ const s=startSession();
+ s.record('motivo.principal','registrado','Exemplo');
+ s.record('historia.inicio','nao-informado');
+ s.record('historia.evolucao','nao-aplicavel');
+ assert.deepEqual(s.review(),{total:4,recorded:1,pending:['medicamentos.alergias'],
+  omitted:[],unknown:['historia.inicio'],excluded:['historia.evolucao']});
+ assert.deepEqual(s.finish().suggestions,[]);
+});
+test('revisão obrigatória e correção antes de concluir',()=>{
+ const s=startSession();
+ assert.throws(()=>s.finish());
+ assert.throws(()=>s.studyItems([]));
+ s.record('medicamentos.alergias','nao-investigado');
+ assert.equal(s.review().omitted.length,1);
+ assert.throws(()=>s.remove('medicamentos.alergias'));
+ s.edit();
+ s.record('medicamentos.alergias','registrado','Relato fictício');
+ s.review();
+ assert.deepEqual(s.finish().suggestions,[]);
+ assert.throws(()=>s.edit());
+ assert.throws(()=>s.finish());
+});
+test('duas omissões geram uma competência e só a seleção explícita sai para estudo',()=>{
+ const s=startSession();
+ s.record('motivo.principal','registrado','TEXTO PRIVADO FICTÍCIO');
+ for(const id of ['historia.inicio','historia.evolucao'])s.record(id,'nao-investigado');
+ s.record('medicamentos.uso','nao-investigado');
+ s.review();
+ const result=s.finish();
+ assert.equal(result.suggestions.length,1);
+ assert.ok(!JSON.stringify(result).includes('TEXTO PRIVADO'));
+ assert.deepEqual(s.studyItems([]),[]);
+ const id='entrevista.cronologia';
+ assert.deepEqual(s.studyItems([id,id]),[{version:1,id:'workspace/'+id,reviewed:false}]);
+ assert.throws(()=>s.studyItems(['entrevista.medicamentos']));
+});
+test('descartar encerra o acesso sem afetar outra sessão',()=>{
+ const a=startSession(),b=startSession();
+ a.record('motivo.principal','registrado','A');
+ assert.equal(b.preview()[0].status,'pendente');
+ a.discard();
+ assert.throws(()=>a.preview());
+ assert.throws(()=>a.record('motivo.principal','registrado','B'));
+ assert.throws(()=>a.review());
+ assert.throws(()=>a.studyItems([]));
+});
