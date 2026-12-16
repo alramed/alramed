@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**15 de dezembro de 2026 · Beta educacional v31 · Piloto 01 publicado**
+**15 de dezembro de 2026 · Beta educacional v32 · Piloto 01 publicado**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Laboratório.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Comece pela rodada 3 do Laboratório se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Comece pela rodada 4 do Laboratório se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 07b8db4](https://github.com/alramed/alramed/commit/07b8db4d0d4adcf54aecafb182c3fcf46a839736). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v31 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 8794a48](https://github.com/alramed/alramed/commit/8794a48d54827b1ccd373f56860d792e134b3e6f). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v32 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Produto e decisões vigentes
 
@@ -48,15 +48,15 @@ O [roteiro do piloto](PILOTO.md) inclui convite e tabela para consolidar respost
 2. Documentar retenção, localização e condições de tratamento do provedor de hospedagem. Confirmar o acompanhamento do canal de atendimento.
 3. Para uso com pacientes ou comercialização, conferir o andamento da consulta de enquadramento e eventuais respostas já recebidas antes de novo envio. Verificar direitos por ferramenta, edição, idioma e distribuição offline. Registrar conclusões clínicas específicas. Ver [decisão comercial](DECISAO-COMERCIAL.md) e [consulta](ANVISA-CONSULTA.md).
 
-## Laboratório · Rodada 2 concluída
+## Laboratório · Rodada 3 concluída
 
-**15/12/2026 · v31.** A [v30 passou nos testes e foi publicada](https://github.com/alramed/alramed/actions/runs/49691147576). A v31 amplia a aba Laboratório (Lab no celular) para dez fichas de adultos em quatro categorias, com busca, histórico, fontes e 15 atalhos sem transferência de resultados. Creatinina, cistatina C, nitrogênio ureico, sódio, potássio, cálcio total, glicose casual, albumina, bilirrubina total e AST. Rotas em #laboratorio/creatinina e equivalentes.
+**15/12/2026 · v32.** A [v31 passou nos testes e foi publicada](https://github.com/alramed/alramed/actions/runs/49693606390). Laboratório com 30 fichas para adultos em seis categorias e 19 atalhos sem transferência de dados. Mantidas as dez rotas originais. Inclusão de cloreto, bicarbonato, proteínas totais, ALT, fosfatase alcalina, dez parâmetros do hemograma e cinco do perfil lipídico. Busca por nome, sigla e variantes como HCO3, Na+ e não-HDL. Histórico e filtros em memória.
 
-Sínteses próprias com métodos e unidades de exemplo, principalmente do catálogo Mayo Clinic Laboratories (CMAMA e CSTCE). Links externos nas fichas, sem armazenar os documentos ou tabelas dos provedores. Não assumir licença de redistribuição. Sem intervalos, conversores ou validação clínica independente. Fórmulas, suspensões, conta e licenças preservadas.
+Fontes externas nas fichas, incluindo Mayo Clinic Laboratories (CMAMA, CSTCE, CBC, LPSC1), MedlinePlus e revisão de interferências de Gulati et al. Sínteses próprias. Sem armazenar documentos ou tabelas de terceiros. O hemograma usa sangue total com EDTA e as demais fichas usam soro. Faixas avaliadas e mantidas fora do beta até revisão científica e de direitos. Distinguir referências por população, método, amostra e unidade de metas e pontos de corte. Sem validação clínica independente. Fórmulas, suspensões, conta e licenças preservadas.
 
-Localmente, CSP atualizada e conferida. Dois testes Playwright do Laboratório passaram no Chromium. Navegação em 320, 390, 768 e 1280 px simulados. Após preparar o cache v31, recarga offline, dez fichas e 15 atalhos testados em 320 px, com ajuste de quebra no título da AST. Conferir browser-tests e publish da v31 antes de retomar.
+CSP recalculada e conferida. Três testes Playwright locais passaram no Chromium. Após preparo do cache v32, recarga offline, 30 fichas e 19 atalhos em 320 px. Busca e retorno em 320, 390, 768 e 1280 px simulados. Fontes externas exigem internet. Conferir browser-tests e publish da v32 antes de retomar.
 
-**Próxima tarefa · rodada 3.** Ampliar para 30 exames. Manter fontes específicas por método e população. Só incluir intervalos contextualizados após verificar pertinência, direitos e revisão científica. Preservar rotas, atualizar as contagens dos testes e evitar duplicar atalhos. O piloto pode prosseguir em paralelo.
+**Próxima tarefa · rodada 4.** Conversores por analito com fontes verificadas, unidades inequívocas, validação de entradas, precisão e ida e volta. Distinguir ureia de BUN e colesterol de triglicerídeos. Planejar identificadores compatíveis para favoritos e estudos sem alterar os códigos existentes. O piloto pode prosseguir em paralelo.
 
 | Rodada | Entrega proposta |
 |---|---|

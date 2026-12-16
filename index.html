@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-60VY71DMZpLdfOQCzpqch540RBdMzaBhD1FQR4uaDB8='; style-src 'sha256-iPkuG4Z4/bRDrSlXcL7au6gpAt/bRztMN2CinYir/4A='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="31"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5NozEEkX1yd8fcON3lBZ50JIsY3uvqqxu9JPGxwrlPc='; style-src 'sha256-iPkuG4Z4/bRDrSlXcL7au6gpAt/bRztMN2CinYir/4A='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="32"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -890,6 +890,81 @@ const labs=[
   context:'Lesões musculares podem aumentar a atividade de AST. O painel rejeita amostras com hemólise intensa.',
   limit:'A AST também está presente no músculo e em outros tecidos. Uma elevação isolada não define a origem hepática.',source:8360}
 ];
+const blood='Hemograma',lipid='Perfil lipídico';
+const medline=(name,path)=>['MedlinePlus · '+name,'https://medlineplus.gov/lab-tests/'+path+'/'];
+const differential='Contagem diferencial por citometria de fluxo com laser.';
+const cells='×10⁹/L';
+const chemistry=[
+ {id:'cloreto',name:'Cloreto',abbr:'Cl⁻',aliases:'cloro',group:ions,unit:'mmol/L',method:'Eletrodo seletivo de íons com potenciometria indireta.',
+  context:'A hidratação e alguns medicamentos podem modificar o cloreto sérico.',
+  limit:'Para estudar o equilíbrio hidroeletrolítico, compare com os demais eletrólitos do mesmo painel.',extra:medline('Cloreto','chloride-blood-test')},
+ {id:'bicarbonato',name:'Bicarbonato',abbr:'HCO₃⁻',aliases:'HCO3 CO2 total',group:ions,unit:'mmol/L',method:'Fotometria enzimática com fosfoenolpiruvato carboxilase.',
+  context:'A exposição da amostra ao ar permite a perda de CO₂ e pode reduzir o resultado.',
+  limit:'A dosagem sérica inclui CO₂ dissolvido. Verifique a origem do valor ao comparar com o bicarbonato calculado na gasometria.',extra:['Mayo Clinic Laboratories · Bicarbonato','https://www.mayocliniclabs.com/test-catalog/overview/876']},
+ {id:'proteinas-totais',name:'Proteínas totais',abbr:'PT',group:liver,unit:'g/dL',method:'Colorimetria pela reação do biureto.',
+  context:'A desidratação pode aumentar a concentração medida.',
+  limit:'Albumina e globulinas contribuem para o total. Alterações em sentidos opostos podem se compensar.',extra:medline('Proteínas totais','total-protein-and-albumin-globulin-a-g-ratio')},
+ {id:'alt',name:'Alanina aminotransferase',abbr:'ALT / TGP',group:liver,unit:'U/L',method:'Fotometria cinética com reação acoplada à lactato desidrogenase.',
+  context:'Alguns analgésicos e medicamentos para o colesterol podem alterar a atividade da ALT.',
+  limit:'Uma elevação isolada não identifica a causa da alteração hepática.',extra:medline('ALT','alt-blood-test')},
+ {id:'fosfatase-alcalina',name:'Fosfatase alcalina',abbr:'FA / ALP',group:liver,unit:'U/L',method:'Leitura colorimétrica da hidrólise do p-nitrofenilfosfato.',
+  context:'A atividade óssea influencia o resultado. A faixa pediátrica pode diferir da adulta durante o crescimento.',
+  limit:'A atividade total inclui diferentes tecidos. O resultado isolado não distingue a contribuição óssea da hepática.',extra:medline('Fosfatase alcalina','alkaline-phosphatase')}
+];
+const hematology=[
+ {id:'hemacias',name:'Hemácias',abbr:'RBC',aliases:'eritrócitos glóbulos vermelhos',unit:'×10¹²/L',method:'Contagem por impedância com foco hidrodinâmico.',
+  context:'A aglutinação das hemácias pode reduzir artificialmente a contagem.',
+  limit:'A contagem indica quantas células há por volume de sangue. O tamanho médio é descrito pelo VCM.'},
+ {id:'hemoglobina',name:'Hemoglobina',abbr:'Hb / HGB',unit:'g/dL',method:'Dosagem com lauril sulfato de sódio (SLS).',
+  context:'A turbidez de uma amostra lipêmica pode elevar artificialmente a leitura.',
+  limit:'Confira a faixa de idade e sexo indicada no laudo. A concentração isolada não identifica a causa de uma anemia.',tools:['Glasgow-Blatchford']},
+ {id:'hematocrito',name:'Hematócrito',abbr:'Ht / HCT',unit:'%',method:'Avaliação automatizada do volume das hemácias por impedância.',
+  context:'O armazenamento prolongado à temperatura ambiente pode aumentar o volume das células e elevar a leitura.',
+  limit:'Expressa a fração do volume de sangue ocupada pelas hemácias. Não equivale à concentração de hemoglobina.',tools:[psi]},
+ {id:'vcm',name:'Volume corpuscular médio',abbr:'VCM / MCV',unit:'fL',method:'Índice de volume das hemácias obtido pelo analisador hematológico.',
+  context:'Aglutinados de hemácias podem gerar um VCM falsamente alto.',
+  limit:'Uma média pode ocultar populações de tamanhos diferentes. O RDW ajuda a avaliar essa variação.'},
+ {id:'rdw',name:'Amplitude de distribuição das hemácias',abbr:'RDW-CV',aliases:'anisocitose',unit:'%',method:'Coeficiente de variação do volume das hemácias no hemograma automatizado.',
+  context:'Mudanças na distribuição dos volumes das hemácias alteram o índice.',
+  limit:'Confira a unidade. O painel citado informa a dispersão em porcentagem. O VCM informa o volume médio em fL.'},
+ {id:'leucocitos',name:'Leucócitos totais',abbr:'WBC',aliases:'glóbulos brancos',unit:cells,method:'Contagem automatizada por citometria de fluxo.',
+  context:'Agregados de leucócitos podem escapar da contagem e reduzir o resultado.',
+  limit:'O total reúne diferentes tipos celulares. Consulte o diferencial para identificar qual população variou.',tools:['SIRS','AIR — apendicite']},
+ {id:'neutrofilos',name:'Neutrófilos absolutos',abbr:'ANC',unit:cells,method:differential,
+  context:'A diluição da amostra por fluido de infusão pode reduzir a contagem por volume.',
+  limit:'A contagem absoluta e a porcentagem de neutrófilos têm unidades diferentes. Confira qual delas o exercício solicita.'},
+ {id:'linfocitos',name:'Linfócitos absolutos',abbr:'ALC',unit:cells,method:differential,
+  context:'Agregados de leucócitos podem comprometer a contagem diferencial.',
+  limit:'A proporção de linfócitos pode mudar com a contagem das demais células, mesmo quando o número absoluto permanece estável.'},
+ {id:'eosinofilos',name:'Eosinófilos absolutos',abbr:'AEC',unit:cells,method:differential,
+  context:'Um coágulo compromete a contagem celular. O laboratório citado rejeita a amostra nessa condição.',
+  limit:'Uma porcentagem de eosinófilos só permite obter o valor absoluto quando se conhece o total de leucócitos.'},
+ {id:'plaquetas',name:'Plaquetas',abbr:'PLT',aliases:'trombócitos',unit:cells,method:'Contagem automatizada por impedância com foco hidrodinâmico.',
+  context:'A agregação das plaquetas no tubo pode produzir uma contagem falsamente baixa.',
+  limit:'O número de plaquetas por volume de sangue não mede sua função.'}
+];
+const lipids=[
+ {id:'colesterol-total',name:'Colesterol total',abbr:'CT / TC',method:'Colorimetria enzimática.',
+  context:'O painel de referência rejeita amostras com hemólise intensa.',
+  limit:'O total reúne colesterol de várias lipoproteínas. Valores iguais podem corresponder a distribuições diferentes entre frações.'},
+ {id:'hdl',name:'Colesterol HDL',abbr:'HDL-C',method:'Dosagem colorimétrica seletiva para colesterol da HDL.',
+  context:'Hemólise intensa é critério de rejeição no painel citado.',
+  limit:'A dosagem expressa o colesterol transportado pela HDL. A concentração isolada não define o risco cardiovascular.'},
+ {id:'ldl',name:'Colesterol LDL calculado',abbr:'LDL-C',aliases:'Sampson NIH',method:'Estimativa pela equação NIH a partir de colesterol total, HDL e triglicerídeos.',
+  context:'Triglicerídeos muito elevados limitam a aplicabilidade da equação. Confira as restrições da fonte.',
+  limit:'Identifique a equação no laudo antes de comparar séries históricas com dosagens diretas ou outras estimativas.'},
+ {id:'nao-hdl',name:'Colesterol não HDL',abbr:'não HDL-C',aliases:'non HDL',method:'Diferença entre colesterol total e colesterol HDL.',
+  context:'Erros em qualquer uma das duas dosagens afetam o resultado calculado.',
+  limit:'Inclui o colesterol de outras lipoproteínas além da LDL. As metas para cada indicador são distintas.'},
+ {id:'triglicerideos',name:'Triglicerídeos',abbr:'TG',aliases:'triglicérides',method:'Colorimetria enzimática após hidrólise por lipase.',
+  context:'Uma refeição recente ou o consumo de álcool pode aumentar a concentração.',
+  limit:'Confira a condição de jejum registrada ao comparar resultados ou interpretar um LDL calculado.'}
+];
+labs.push(...chemistry,...hematology.map(item=>({...item,group:blood})),...lipids.map(item=>({...item,group:lipid,unit:'mg/dL'})));
+labs.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+function labText(value){
+ return normalize(value).replaceAll('₃','3').replaceAll('⁺','+').replace(/[⁻–-]/g,' ').replace(/\s+/g,' ').trim();
+}
 const labRoutes=new Map(labs.map(item=>['laboratorio/'+item.id,item]));
 for(const group of new Set(labs.map(item=>item.group)))$('labCategory').add(new Option(group,group));
 function labButton(label,action){
@@ -900,10 +975,10 @@ function labButton(label,action){
  return button;
 }
 function filterLab(){
- const query=normalize($('labQuery').value.trim()).replaceAll('+','⁺');
+ const query=labText($('labQuery').value);
  const group=$('labCategory').value;
  const matches=labs.filter(item=>(!group||group===item.group)&&
-  normalize([item.name,item.abbr,item.aliases].join(' ')).includes(query));
+  labText([item.name,item.abbr,item.aliases].join(' ')).includes(query));
  $('labResults').replaceChildren(...matches.map(item=>{
   const route='laboratorio/'+item.id;
   const button=labButton('',()=>{
@@ -926,7 +1001,7 @@ function showLabItem(item){
  $('labGroup').textContent=item.group;
  const info=$('labInfo');
  info.replaceChildren();
- for(const [label,value] of [['População e amostra','Adultos · Soro'],['Unidade',item.unit],['Método da fonte',item.method],['Interferentes e fatores de variação',item.context],['Limitações',item.limit]]){
+ for(const [label,value] of [['População e amostra',item.group===blood?'Adultos · Sangue total com EDTA':'Adultos · Soro'],['Unidade',item.unit],['Método da fonte',item.method],['Interferentes e fatores de variação',item.context],['Limitações',item.limit],['Como ler a referência',item.group===blood?'Consulte a faixa do laudo para a idade e, quando indicado, o sexo. Verifique se a unidade coincide com a do exercício.':item.group===lipid?'Distinga o intervalo do laboratório das metas de prevenção, que dependem do risco cardiovascular.':'Confira no laudo a faixa para adultos correspondente à amostra, ao método e à unidade. Os pontos de corte das calculadoras têm finalidade própria.']]){
   const term=document.createElement('dt'),detail=document.createElement('dd');
   term.textContent=label;
   detail.textContent=value;
@@ -939,7 +1014,11 @@ function showLabItem(item){
   openCalc(tool);
  })));
  const sources=[];
- if(item.id!=='cistatina-c')sources.push(['Mayo Clinic Laboratories · Painel CMAMA','https://www.mayocliniclabs.com/api/sitecore/TestCatalog/DownloadTestCatalog?testId=113631']);
+ if(item.group===blood){
+  sources.push(['Mayo Clinic Laboratories · Hemograma CBC','https://www.mayocliniclabs.com/api/sitecore/TestCatalog/DownloadTestCatalog?testId=9109'],
+   ['Gulati et al. · Interferências no hemograma automatizado','https://pmc.ncbi.nlm.nih.gov/articles/PMC9057813/']);
+ }else if(item.group===lipid)sources.push(['Mayo Clinic Laboratories · Perfil lipídico LPSC1','https://www.mayocliniclabs.com/api/sitecore/TestCatalog/DownloadTestCatalog?testId=616696']);
+ else if(item.id!=='cistatina-c')sources.push(['Mayo Clinic Laboratories · Painel CMAMA','https://www.mayocliniclabs.com/api/sitecore/TestCatalog/DownloadTestCatalog?testId=113631']);
  if(item.source)sources.push(['Mayo Clinic Laboratories · '+(item.source===614154?'Cistatina C':item.name),'https://www.mayocliniclabs.com/api/sitecore/TestCatalog/DownloadTestCatalog?testId='+item.source]);
  if(item.extra)sources.push(item.extra);
  $('labSources').replaceChildren(...sources.map(([name,url])=>{
