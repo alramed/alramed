@@ -148,3 +148,15 @@ details.entry[open]{border-color:var(--accent)}
 .followUp{margin-top:12px}
 .entry{scroll-margin-top:12px}
 #jumpPending{max-width:100%;white-space:normal}
+#organizer{width:min(94%,860px);max-height:90vh;overflow:auto;overflow-wrap:anywhere}
+#organizer h2{margin:0}
+#organizer textarea,#organizer select{min-width:0;max-width:100%}
+#organizer button{max-width:100%}
+#noteMessage{color:var(--accent);font-weight:650}
+.noteCard{border-top:1px solid var(--line);padding:18px 0}
+.notePair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px}
+.notePair>div{min-width:0}
+.noteSource{background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap}
+.noteCard label{display:block;margin-top:8px}
+.noteCard small{display:block;margin:10px 0;color:var(--muted)}
+#openNotes{width:100%}

@@ -1,4 +1,4 @@
-import {incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
+import {organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
@@ -539,7 +539,148 @@ function finish(){
  $('finish').textContent='Encerrar e limpar';
  focusTitle();
 }
+function clearNotes(){
+ $('rawNotes').value='';
+ $('noteCards').replaceChildren();
+ $('gapList').replaceChildren();
+ $('noteGaps').hidden=true;
+ $('noteGaps').open=false;
+ $('noteMessage').textContent='';
+ $('noteInput').hidden=false;
+ $('noteActions').hidden=true;
+}
+function discardNotes(){
+ if(!$('rawNotes').value.trim()||($('noteInput').hidden&&!$('noteCards').childElementCount))return true;
+ return window.confirm('Descartar as anotações ainda não aplicadas? Os campos já confirmados serão mantidos.');
+}
+function closeNotes(){
+ if(!discardNotes())return;
+ clearNotes();
+ $('organizer').close();
+ showStep(step);
+ $('openNotes').focus();
+}
+$('openNotes').onclick=()=>{
+ $('organizer').showModal();
+ $('organizer').scrollTop=0;
+ $('rawNotes').focus();
+};
+$('organizer').oncancel=event=>{event.preventDefault();closeNotes()};
+$('closeNotes').onclick=$('doneNotes').onclick=closeNotes;
+$('newNotes').onclick=()=>{
+ if(!discardNotes())return;
+ clearNotes();
+ $('rawNotes').focus();
+};
+function previewNotes(){
+ let lines;
+ try{lines=organizeNotes($('rawNotes').value,template)}
+ catch(error){$('noteMessage').textContent=error.message;return}
+ const fields=template.filter(f=>f.kind==='relato');
+ const message=$('noteMessage');
+ const cards=$('noteCards');
+ const proposals=new Set();
+ let applied=0;
+ function updateGaps(){
+  const gaps=fields.filter(field=>incomplete(field,drafts.get(field.id)));
+  message.textContent='Aplicadas · '+applied+' de '+lines.length+'   /   Campos de texto a completar · '+gaps.length;
+  $('noteGaps').hidden=!gaps.length;
+  $('gapList').replaceChildren();
+  for(const group of groups){
+   const labels=gaps.filter(f=>f.section===group).map(f=>f.label);
+   if(labels.length)$('gapList').append(element('strong',sections[group]),element('p',labels.join(' · ')));
+  }
+ }
+ function refresh(){
+  for(const item of proposals){
+   const {target,area,warning,apply,current}=item;
+   const field=fields.find(f=>f.id===target.value);
+   const draft=drafts.get(target.value);
+   const issue=noteConflict(field,draft,area.value);
+   const repeated=field&&[...proposals].some(other=>other!==item&&other.target.value===field.id);
+   warning.textContent=issue||(repeated?'Mais de uma linha aponta para este campo. Compare antes de aplicar. Só uma poderá ser aceita.':'');
+   current.textContent=draft&&(draft.status!=='pendente'||draft.text)?'Na ficha · '+labels[draft.status]+' '+draft.text:'';
+   apply.disabled=!!issue;
+  }
+ }
+ function remove(item){
+  proposals.delete(item);
+  item.box.remove();
+  refresh();
+  if(!proposals.size)$('rawNotes').value='';
+  const next=proposals.values().next().value;
+  (next?.target||$('doneNotes')).focus();
+ }
+ for(const [index,line] of lines.entries()){
+  const box=element('section','');
+  box.className='noteCard';
+  const pair=element('div','');
+  pair.className='notePair';
+  const source=element('div','');
+  const editor=element('div','');
+  const current=element('p','');
+  source.append(element('strong','Original · '+(index+1)),element('p',line.original),current);
+  source.className='noteSource';
+  function control(tag,title){
+   const input=document.createElement(tag);
+   const label=element('label',title);
+   input.id='proposal-'+index+'-'+editor.childElementCount;
+   input.autocomplete='off';
+   label.htmlFor=input.id;
+   editor.append(label,input);
+   return input;
+  }
+  const target=control('select','Campo de destino');
+  target.add(new Option('Escolha um campo',''));
+  for(const group of groups){
+   const options=document.createElement('optgroup');
+   options.label=sections[group];
+   for(const field of fields.filter(f=>f.section===group))options.append(new Option(field.label,field.id));
+   if(options.childElementCount)target.append(options);
+  }
+  target.value=line.target;
+  const state=control('select','Situação');
+  for(const value of statesFor(fields[0]))state.add(new Option(labels[value],value));
+  const area=control('textarea','Texto para a ficha');
+  area.rows=3;
+  area.spellcheck=false;
+  area.value=line.text;
+  const warning=element('small','');
+  warning.setAttribute('role','status');
+  const actions=element('div','');
+  actions.className='row';
+  const apply=element('button','Aplicar à ficha');
+  apply.className='primary';
+  const skip=element('button','Ignorar linha');
+  const item={target,area,apply,warning,box,current};
+  proposals.add(item);
+  target.onchange=area.oninput=refresh;
+  apply.onclick=()=>{
+   const field=fields.find(f=>f.id===target.value);
+   const draft=drafts.get(target.value);
+   if(noteConflict(field,draft,area.value)||!statesFor(field).includes(state.value))return refresh();
+   drafts.set(field.id,{status:state.value,text:area.value.trim()});
+   applied++;
+   updateGaps();
+   remove(item);
+  };
+  skip.onclick=()=>remove(item);
+  actions.append(skip,apply);
+  editor.append(warning,actions);
+  pair.append(source,editor);
+  box.append(pair);
+  cards.append(box);
+ }
+ $('noteInput').hidden=true;
+ $('noteActions').hidden=false;
+ updateGaps();
+ refresh();
+ message.focus();
+}
+$('parseNotes').onclick=previewNotes;
 function reset(){
+ clearNotes();
+ if($('organizer').open)$('organizer').close();
  closeDocument();
  $('format').selectedIndex=0;
  session?.discard();
@@ -598,6 +739,7 @@ for(const link of [$('home'),$('brand')])link.onclick=e=>{
  requestExit(true);
 };
 window.addEventListener('popstate',()=>{
+ if($('organizer').open){history.pushState(null,'','#treino');closeNotes();return}
  if(!$('documents').hidden){history.pushState(null,'','#treino');$('backReview').click();return}
  if(session){
   history.pushState(null,'','#treino');

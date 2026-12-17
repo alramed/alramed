@@ -339,3 +339,38 @@ export function guidance(field,drafts){
  const target=related[field.id]?.find(id=>drafts.get(id)?.status==='pendente');
  return target?{target}:null;
 }
+
+// Somente rótulos explícitos. Preservar o texto, inclusive negativas e incertezas.
+const noteLabels={
+ 'perfil':'contexto.perfil','fonte':'contexto.fonte','qp':'motivo.principal','queixa':'motivo.principal',
+ 'queixa principal':'motivo.principal','inicio':'historia.inicio','evolucao':'historia.evolucao',
+ 'frequencia':'historia.padrao','associados':'historia.associados','impacto':'historia.impacto',
+ 'antecedentes':'antecedentes.pessoais','familia':'antecedentes.familia','medicamentos':'medicamentos.uso',
+ 'alergia':'medicamentos.alergias','alergias':'medicamentos.alergias','sono':'habitos.sono',
+ 'cafeina':'habitos.estimulantes','sintese':'sintese.resumo','duvidas':'sintese.lacunas'
+};
+function normalizeLabel(value){
+ return value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
+}
+export function organizeNotes(raw,fields){
+ const lines=raw.split(/\r\n?|\n/).map(line=>line.trim()).filter(Boolean);
+ if(!lines.length)throw new Error('Digite pelo menos uma anotação fictícia.');
+ if(lines.length>20||raw.length>12000)throw new Error('Divida as anotações em blocos de até 20 linhas e 12.000 caracteres.');
+ const allowed=fields.filter(f=>f.kind==='relato');
+ const names=new Map(allowed.map(f=>[normalizeLabel(f.label),f.id]));
+ return lines.map(original=>{
+  const split=original.indexOf(':');
+  const label=split>0?normalizeLabel(original.slice(0,split)):'';
+  const id=names.get(label)||(Object.hasOwn(noteLabels,label)?noteLabels[label]:'');
+  const target=allowed.some(f=>f.id===id)?id:'';
+  const text=target?original.slice(split+1).trim():original;
+  return {original,target,text};
+ });
+}
+export function noteConflict(field,draft,text){
+ if(field?.kind!=='relato'||!draft)return 'Escolha um campo da ficha.';
+ if(draft.status!=='pendente'||draft.text)return 'Este campo já tem um registro. Escolha outro destino ou edite a ficha manualmente.';
+ if(!text.trim())return 'Inclua uma anotação antes de confirmar.';
+ if(text.length>3000)return 'Reduza o texto para até 3.000 caracteres.';
+ return '';
+}

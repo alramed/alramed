@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Etapa 6 de 12 · Cardiologia · 17 de dezembro de 2026 · Workspace 1.0 educacional**
+**Etapa 8 em protótipo · 17 de dezembro de 2026 · Beta educacional v45**
 
 O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. O primeiro marco funcional é o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
 
@@ -131,3 +131,17 @@ Etapa 7 implementada em Clínica Médica e Cardiologia. No modo guiado, 16 campo
 O seletor **Campos a completar** aparece nos dois modos e na revisão antes da conclusão. Agrupa pendências por seção e inclui medidas com formato inválido e anotações obrigatórias vazias. Os atalhos abrem o item e posicionam o foco. Permanecem fora dos documentos e dos dados de estudo.
 
 Para conferir, registre o início da queixa em Cardiologia. O modo guiado sugere início e término de cada episódio. Ao definir esse item, a sugestão passa à evolução se estiver pendente. Em Clínica Médica, a pergunta específica de Cardiologia não aparece. Verifique a troca de modo, o retorno pela revisão e a preservação dos dados. A validação clínica da etapa 6 continua separada.
+
+## Organizador de anotações · etapa 8 · v45
+
+Durante o preenchimento, abra **Organizar anotações**. Use apenas o caso fictício. Exemplo de bloco para Clínica Médica
+
+```text
+Queixa: cansaço há três dias
+Início: gradual
+Alergias: não sabe informar
+```
+
+A prévia reconhece o nome do campo ou um rótulo previsto antes de dois-pontos. Compara o original com o texto editável e permite mudar o campo e a situação. Para o exemplo de alergias, selecione “Paciente não soube informar”. Cada aplicação é individual. Um campo que já contenha texto ou situação definida fica protegido. Linhas com o mesmo destino geram aviso e exigem escolha. Sem rótulo reconhecido, a linha inteira permanece disponível para classificação manual. Medidas e achados são exclusivos da seção de exame.
+
+Limites de 20 linhas não vazias e 12.000 caracteres por bloco, até 3.000 por anotação. Lacunas correspondem a campos de texto ainda incompletos. A lista não mede qualidade ou suficiência clínica. As regras locais não interpretam frases, não geram diagnósticos e não usam modelos de IA. Não há envio ao servidor, persistência das notas ou acréscimo de serviços. Ignorar descarta uma linha. Voltar à ficha mantém os itens aplicados e pede confirmação antes de descartar os restantes.

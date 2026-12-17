@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
+import {organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
 
 test('campos únicos, seções conhecidas e caso fictício controlado',()=>{
  assert.equal(new Set(template.map(f=>f.id)).size,template.length);
@@ -192,4 +192,26 @@ test('orientações respeitam o roteiro e ignoram destinos definidos',()=>{
   drafts.get('sintese.lacunas').status='registrado';
   assert.equal(guidance(field,drafts).target,null);
  }
+});
+
+test('organizador mantém negativas, horários, rótulos desconhecidos e limites do roteiro',()=>{
+ const input='  QP: Não sinto dor\r\nINÍCIO: às 12:30\n\nCafeína: duas xícaras\nSem rótulo\nPulso radial: 88\nconstructor: texto';
+ const lines=organizeNotes(input,template);
+ assert.deepEqual(lines.map(x=>x.target),['motivo.principal','historia.inicio','','','','']);
+ assert.equal(lines[0].text,'Não sinto dor');
+ assert.equal(lines[1].text,'às 12:30');
+ for(const row of lines.slice(2))assert.equal(row.text,row.original);
+ assert.equal(organizeNotes(input,startSession({caseId:'cardio-01'}).fields)[2].target,'habitos.estimulantes');
+ assert.throws(()=>organizeNotes(' \n ',template));
+ assert.throws(()=>organizeNotes('x\n'.repeat(21),template));
+ assert.throws(()=>organizeNotes('x'.repeat(12001),template));
+});
+test('o organizador preserva campos definidos, rascunhos e exame físico',()=>{
+ const field=template[0],empty={status:'pendente',text:''};
+ assert.equal(noteConflict(field,empty,'abc'),'');
+ assert.ok(noteConflict(field,empty,'   '));
+ assert.ok(noteConflict(field,empty,'x'.repeat(3001)));
+ assert.ok(noteConflict(field,{...empty,text:'preservar'},'abc'));
+ assert.ok(noteConflict(field,{...empty,status:'nao-descrito'},'abc'));
+ assert.ok(noteConflict(template.find(f=>f.kind==='exame'),empty,'abc'));
 });

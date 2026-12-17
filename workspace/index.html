@@ -62,6 +62,7 @@
 <details id="transcript" hidden><summary>Consultar o restante do caso</summary></details>
 <label for="mode">Modo</label>
 <select id="mode" autocomplete="off"><option value="guiado">Guiado</option><option value="livre">Livre</option></select>
+<button id="openNotes">Organizar anotações</button>
 <p id="sectionCount"></p>
 <div id="shortcuts" hidden>
 <label id="pendingLabel" for="pendingField">Campos a completar</label>
@@ -100,4 +101,18 @@ Roteiro em revisão · <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK5342
 <p>Confira a prévia. Para guardar uma cópia, escolha Salvar como PDF na impressão, se disponível. O arquivo ficará fora da sessão e não será apagado ao encerrar o treino.</p>
 <article id="paper" tabindex="-1"></article>
 </section>
+<dialog id="organizer" aria-labelledby="organizerTitle">
+<div class="row"><h2 id="organizerTitle">Organizar anotações</h2><button id="closeNotes">Voltar à ficha</button></div>
+<p>Use apenas o caso fictício. O organizador usa regras locais, sem IA generativa. Não envia suas notas nem interpreta o conteúdo clínico.</p>
+<div id="noteInput">
+<label for="rawNotes">Uma anotação por linha · até 20 linhas</label>
+<textarea id="rawNotes" rows="6" autocomplete="off" spellcheck="false" placeholder="Queixa: cansaço há três dias&#10;Início: gradual&#10;Alergias: não sabe informar"></textarea>
+<p>Use o nome do campo seguido de dois-pontos. Para linhas sem rótulo, escolha o destino na prévia. Registre medidas e achados diretamente no exame físico.</p>
+<button class="primary" id="parseNotes">Conferir sugestões</button>
+</div>
+<p id="noteMessage" role="status" tabindex="-1"></p>
+<details id="noteGaps" hidden><summary>Ver lacunas por seção</summary><div id="gapList"></div></details>
+<div id="noteCards"></div>
+<div class="row" id="noteActions" hidden><button id="newNotes">Novo bloco</button><button id="doneNotes">Voltar à ficha</button></div>
+</dialog>
 </body></html>
