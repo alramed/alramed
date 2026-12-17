@@ -237,3 +237,44 @@ test('Cardiologia mantém caso, objetivos e documentos separados da Clínica Mé
  await expect(page.locator('#transcript')).toContainText('padaria');
  await expect(page.locator('textarea').first()).toHaveValue('');
 });
+
+test('autorrevisão separa relato, registro e exame sem alterar os documentos',async({page})=>{
+ await page.setViewportSize({width:320,height:720});
+ await page.goto(url);
+ for(const [specialty,count] of [['Cardiologia',6],['Clínica Médica',4]]){
+  await page.selectOption('#specialty',specialty);
+  await page.locator('input[value=livre]').check();
+  await page.click('#start');
+  if(count===6){
+   await page.locator('#steps button').nth(2).click();
+   await page.locator('summary').filter({hasText:'Ritmo percebido'}).click();
+   await page.locator('[id="note-historia.caracteristicas"]').fill('Registro <b>784</b>');
+  }
+  await page.click('#reviewNow');
+  await expect(page.locator('#feedback')).toBeEmpty();
+  await page.click('#finish');
+  const items=page.locator('.comparison');
+  await expect(items).toHaveCount(count);
+  for(const item of await items.all()){
+   await item.locator('summary').first().click();
+   const panel=item.locator('details');
+   await expect(panel.locator('p').last()).toBeHidden();
+   await panel.locator('summary').click();
+   await expect(panel.locator('p').last()).toHaveText(/.{30,}/);
+  }
+  if(count===6){
+   await expect(items.first()).toContainText('Registro <b>784</b>');
+   await expect(items.first().locator('b')).toHaveCount(0);
+   await expect(items.last()).toContainText('Exame entre episódios');
+   await expect(items.last()).toContainText('bulhas normofonéticas');
+   await expect(items.last()).not.toContainText('Não medi o pulso');
+  }else await expect(page.locator('#feedback')).not.toContainText('Registro <b>784</b>');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.click('#preview');
+  await expect(page.locator('#paper')).not.toContainText('bulhas normofonéticas');
+  await expect(page.locator('#paper')).not.toContainText('Para conferir');
+  await page.click('#backReview');
+  await page.click('#finish');
+  await expect(page.locator('#feedback')).toBeEmpty();
+ }
+});

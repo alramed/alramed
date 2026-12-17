@@ -88,3 +88,22 @@ Seis objetivos específicos abrangem ritmo percebido, frequência e duração, s
 Referências de organização consultadas em 17/12/2026 no Manual MSD profissional — [Palpitação](https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/sintomas-de-doen%C3%A7as-cardiovasculares/palpita%C3%A7%C3%A3o) e [Introdução ao paciente cardíaco](https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/abordagem-do-paciente-card%C3%ADaco/introdu%C3%A7%C3%A3o-ao-paciente-card%C3%ADaco). Revisão clínica independente pendente.
 
 Verificar os dois modos, a troca de caso após descarte, a revisão de objetivos e os quatro documentos. Antes de expandir, conferir a coerência do relato, os itens não examinados e as sugestões com um revisor clínico.
+
+## Autorrevisão do treino · v41 · 17/12/2026
+
+Após concluir, abra um objetivo e use **Conferir com o caso**. A primeira abertura mostra o registro e uma pergunta de apoio. A segunda revela a fonte do caso e pontos de comparação. Nos dois modos, a ficha e os PDFs continuam independentes das explicações. Os dez objetivos têm comentários autorais. O estudante faz a comparação. A interface não infere acertos, não atribui nota e não encaminha texto para análise.
+
+### Roteiro para revisão clínica independente de cardio-01
+
+**Situação pendente.** Versão do caso 1, comentários v41. Conferência interna em 17/12/2026 com o [Manual MSD sobre palpitação](https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/sintomas-de-doen%C3%A7as-cardiovasculares/palpita%C3%A7%C3%A3o), relato e campos do piloto. O revisor deve avaliar a relevância das perguntas e a fidelidade da devolutiva, apontar lacunas e registrar divergências em cada linha.
+
+| Objetivo | Comparação a verificar | Parecer |
+|---|---|---|
+| Ritmo percebido | Descrição subjetiva durante a crise e pulso medido em repouso permanecem separados | Pendente |
+| Frequência e duração | Três episódios em duas semanas, cerca de dois minutos cada, último ontem | Pendente |
+| Sintomas associados | Tontura no último episódio, negativas de síncope, dor torácica e dispneia | Pendente |
+| Família | Tratamento paterno desde os 60 anos, tipo de arritmia desconhecido, sem morte súbita conhecida | Pendente |
+| Estimulantes | Aumento do consumo de café há um mês, negativa de energéticos, sem atribuir causa | Pendente |
+| Ausculta | Achados limitados ao intervalo entre episódios, sem inferir o ritmo da crise | Pendente |
+
+Verificar também a inspeção jugular não realizada, a distinção entre ausência de informação e omissão, e a sugestão única gerada ao omitir os dois primeiros objetivos. Repetir em modo livre e guiado. Registrar versão, commit, dispositivo, resultado observado, divergências, gravidade, correção, reteste e parecer datado e assinado conforme o [protocolo](../CLINICAL-VALIDATION-PROTOCOL.md). Não usar dados reais.

@@ -247,17 +247,39 @@ function review(){
  }));
  focusTitle();
 }
+// Self-review stays separate from the record and from study suggestions.
+function compareObjective(field,row){
+ const comparison=element('details','');
+ comparison.className='comparison';
+ const heading=element('summary',field.label);
+ heading.append(element('span',labels[row.status]));
+ comparison.append(heading,element('strong','Seu registro'),
+  element('p',row.text||labels[row.status]));
+ const source=element('details','');
+ source.append(element('summary','Conferir com o caso'));
+ const exam=field.kind==='exame';
+ source.append(element('strong',exam?'Exame entre episódios':'Relato da pessoa'),
+  element('p',exam?field.finding:[$('quote').textContent,details[field.section]].join(' ')),
+  element('strong','Para conferir'),element('p',scenarios[specialty].checks[field.id]));
+ comparison.append(element('p',field.hint),source);
+ return comparison;
+}
 function finish(){
  const report=session.finish();
  for(const button of $('summary').querySelectorAll('button'))button.remove();
  $('title').textContent='Treino concluído';
  $('reviewNote').textContent='O treino considera '+report.total+' objetivos do caso. As demais informações compõem o registro, sem nota.';
  const targets=element('ul','');
+ targets.className='objectives';
  for(const row of session.preview().filter(row=>report.objectives.includes(row.id))){
   const field=template.find(field=>field.id===row.id);
-  targets.append(element('li',field.label+' · '+labels[row.status]));
+  const item=element('li','');
+  item.append(compareObjective(field,row));
+  targets.append(item);
  }
- $('feedback').replaceChildren(element('h3','Objetivos do caso'),targets,element('h3','Para a próxima entrevista'));
+ $('feedback').replaceChildren(element('h3','Objetivos do caso'),
+  element('p','Abra cada objetivo e tente recordar os detalhes antes de conferir. A comparação é sua. O sistema não corrige o texto.'),
+  targets,element('h3','Para o próximo treino'));
  for(const suggestion of report.suggestions)$('feedback').append(element('p',suggestion.label));
  if(!report.suggestions.length)$('feedback').append(element('p','Nenhuma omissão declarada nos objetivos. Campos pendentes não contam como acertos.'));
  $('edit').hidden=true;
@@ -335,10 +357,24 @@ window.addEventListener('pageshow',()=>{
 const scenarios={
  'Clínica Médica':{
   id:'demo-01',number:'01',title:'Anamnese geral',details:generalDetails,
+  checks:{
+   'motivo.principal':'A queixa foi cansaço há três dias, com piora ontem. A preocupação era o impacto no trabalho.',
+   'historia.inicio':'O início foi gradual, após a mudança de turno. O relato indica uma sequência temporal, sem estabelecer a causa.',
+   'historia.evolucao':'O cansaço é maior no fim do expediente. Ontem foram necessárias duas pausas. O repouso trouxe alívio parcial.',
+   'medicamentos.alergias':'A pessoa não sabe se já teve reação alérgica. Não há confirmação de ausência de alergias.'
+  },
   quote:document.querySelector('blockquote').textContent
  },
  'Cardiologia':{
   id:'cardio-01',number:'02',title:'Palpitações intermitentes',
+  checks:{
+   'historia.caracteristicas':'A pessoa percebeu batimentos rápidos e ritmados. Não mediu o pulso durante as crises. A medida de hoje foi feita em repouso.',
+   'historia.padrao':'Foram três episódios em duas semanas, com cerca de dois minutos cada. O último foi ontem.',
+   'historia.associados':'Houve tontura no último episódio. A pessoa negou desmaio, dor no peito e falta de ar.',
+   'antecedentes.familia':'O pai trata uma arritmia desde os 60 anos. O tipo é desconhecido. A pessoa não conhece casos de morte súbita na família.',
+   'habitos.estimulantes':'O consumo passou de uma para quatro xícaras por dia há um mês. A pessoa negou energéticos. A sequência temporal não comprova causalidade.',
+   'exame.cardio':'A ausculta descreve o momento da consulta. O ritmo durante as palpitações não foi documentado por esse exame.'
+  },
   quote:'“Há duas semanas meu coração dispara de vez em quando. Agora não estou sentindo nada.”',
   details:{
    contexto:'Consulta ambulatorial de uma pessoa de 42 anos que trabalha em uma biblioteca e relata a própria história.',
