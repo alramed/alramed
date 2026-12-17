@@ -114,3 +114,24 @@ test('o cenário não preenche o exame nem permite declarar achados em sistemas 
  s.record('exame.pele','com-alteracoes','Escoriação');
  assert.equal(s.preview().find(row=>row.id==='exame.pele').text,'Escoriação');
 });
+
+test('Cardiologia isola campos e agrupa omissões sem pontuar pendências',()=>{
+ const cardio=startSession({caseId:'cardio-01'});
+ const clinic=startSession();
+ assert.equal(cardio.fields.length,61);
+ assert.equal(new Set(cardio.fields.map(f=>f.id)).size,61);
+ assert.equal(clinic.fields.length,58);
+ assert.throws(()=>clinic.record('habitos.estimulantes','registrado','Café'));
+ assert.throws(()=>cardio.record('exame.cabeca','sem-alteracoes',''));
+ for(const id of ['historia.caracteristicas','historia.padrao'])cardio.record(id,'nao-investigado','');
+ cardio.record('exame.cardio','nao-realizado','');
+ cardio.record('antecedentes.familia','nao-informado','');
+ cardio.review();
+ const result=cardio.finish();
+ assert.equal(result.total,6);
+ assert.equal(result.pending.length,2);
+ assert.equal(result.unknown.length,1);
+ assert.equal(result.omitted.length,3);
+ assert.deepEqual(result.suggestions.map(s=>s.skill),['cardio.episodios','cardio.ausculta']);
+ assert.ok(clinic.preview().every(row=>row.status==='pendente'));
+});

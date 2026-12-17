@@ -1,14 +1,14 @@
-import {startSession,sections,template,statesFor,measurementError} from './session.mjs';
+import {startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
-const groups=[...new Set(template.map(field=>field.section))];
+const groups=Object.keys(sections);
 const labels={
  medido:'Valor registrado',pendente:'Pendente',registrado:'Informação registrada','nao-investigado':'Não investigado',
  'nao-informado':'Paciente não soube informar','nao-descrito':'Não consta no caso','nao-aplicavel':'Não se aplica',
  'nao-realizado':'Não realizado','sem-alteracoes':'Realizado sem alterações',
  'com-alteracoes':'Realizado com alterações'
 };
-const details={
+const generalDetails={
  contexto:'Na primeira consulta ambulatorial, uma pessoa de 34 anos que trabalha em uma padaria conta a própria história.',
  motivo:'“Estou preocupado com o cansaço no trabalho. Quero entender o que mudou.”',
  historia:'“Começou aos poucos, depois de uma mudança de turno. Sinto mais no fim do expediente. Ontem precisei fazer duas pausas. Descansar ajuda um pouco. Nunca tive isso antes e não tentei nenhum remédio.”',
@@ -210,7 +210,7 @@ function review(){
  }
  session.review();
  $('title').textContent='Revisão do treino';
- $('stage').textContent='Clínica Médica';
+ $('stage').textContent=specialty;
  $('editor').hidden=$('steps').hidden=true;
  $('review').hidden=false;
  $('reviewNote').textContent='Confira o que foi registrado. O progresso indica preenchimento, sem avaliar a qualidade clínica.';
@@ -251,7 +251,7 @@ function finish(){
  const report=session.finish();
  for(const button of $('summary').querySelectorAll('button'))button.remove();
  $('title').textContent='Treino concluído';
- $('reviewNote').textContent='O treino considera '+report.total+' objetivos de entrevista. As demais informações compõem o registro, sem nota.';
+ $('reviewNote').textContent='O treino considera '+report.total+' objetivos do caso. As demais informações compõem o registro, sem nota.';
  const targets=element('ul','');
  for(const row of session.preview().filter(row=>report.objectives.includes(row.id))){
   const field=template.find(field=>field.id===row.id);
@@ -292,7 +292,7 @@ function requestExit(home=false){
  else leave();
 }
 $('start').onclick=()=>{
- session=startSession({mode:document.querySelector('[name=mode]:checked').value});
+ prepareCase();
  for(const f of template)drafts.set(f.id,{status:'pendente',text:''});
  $('mode').value=session.mode;
  $('welcome').hidden=true;
@@ -329,12 +329,51 @@ window.addEventListener('popstate',()=>{
 });
 window.addEventListener('pagehide',reset);
 window.addEventListener('pageshow',()=>{
+ if(!session)updateBrief();
  if(!session&&location.hash)history.replaceState(null,'',location.pathname);
 });
-$('quote').textContent=document.querySelector('blockquote').textContent;
-for(const key of groups.slice(0,-1)){
- const paragraph=element('p',details[key]);
- $('transcript').append(element('strong',sections[key]),paragraph);
+const scenarios={
+ 'Clínica Médica':{
+  id:'demo-01',number:'01',title:'Anamnese geral',details:generalDetails,
+  quote:document.querySelector('blockquote').textContent
+ },
+ 'Cardiologia':{
+  id:'cardio-01',number:'02',title:'Palpitações intermitentes',
+  quote:'“Há duas semanas meu coração dispara de vez em quando. Agora não estou sentindo nada.”',
+  details:{
+   contexto:'Consulta ambulatorial de uma pessoa de 42 anos que trabalha em uma biblioteca e relata a própria história.',
+   motivo:'“Quero entender por que isso acontece. Tenho medo de sentir de novo no trabalho.”',
+   historia:'“Aconteceu três vezes, a última ontem. Começa e para de repente. Parece rápido e ritmado, dura uns dois minutos. Eu estava sentada nas três vezes. Não medi o pulso. Ontem fiquei um pouco tonta, sem desmaio, dor no peito ou falta de ar. Parei de ler e passou sozinho. Nunca tinha acontecido antes.”',
+   sistemas:'“Entre as crises subo escadas como antes, deito sem falta de ar e não percebi inchaço nas pernas. Meu peso não mudou.”',
+   antecedentes:'“Nunca recebi diagnóstico de doença do coração ou da tireoide. Meu pai trata uma arritmia desde os 60 anos, não sei qual. Não conheço casos de morte súbita na família.”',
+   medicamentos:'“Não tomo remédio de uso contínuo. Não usei descongestionantes nem suplementos. Não sei se tenho alergia a medicamentos.”',
+   habitos:'“Há um mês passei de uma para quatro xícaras de café por dia. Não tomo energéticos, não fumo nem bebo álcool. Durmo umas seis horas por noite.”',
+   exame:'Exame simulado em repouso, entre episódios. Distinga o pulso observado hoje dos batimentos descritos durante as crises.',
+   sintese:'Resuma os episódios e separe os sintomas relatados dos achados de hoje. Indique o que falta esclarecer.'
+  }
+ }
+};
+let specialty,template,details;
+function updateBrief(){
+ const scenario=scenarios[$('specialty').value];
+ document.querySelector('.brief h2').textContent=scenario.title;
+ document.querySelector('blockquote').textContent=scenario.quote;
+ document.querySelector('.hero small').textContent='SEMIOLOGIA  /  TREINO '+scenario.number;
+}
+$('specialty').onchange=updateBrief;
+function prepareCase(){
+ specialty=$('specialty').value;
+ const scenario=scenarios[specialty];
+ details=scenario.details;
+ session=startSession({caseId:scenario.id,mode:document.querySelector('[name=mode]:checked').value});
+ template=session.fields;
+ $('caseLabel').textContent=specialty.toUpperCase()+' · TREINO '+scenario.number;
+ $('quote').textContent=scenario.quote;
+ const transcript=$('transcript');
+ transcript.replaceChildren(transcript.querySelector('summary'));
+ for(const key of groups.slice(0,-1)){
+  transcript.append(element('strong',sections[key]),element('p',details[key]));
+ }
 }
 $('start').disabled=false;
 
@@ -346,7 +385,7 @@ function previewDocument(){
  const paper=$('paper');
  paper.dataset.format=format;
  const rows=blank?null:new Map(session.preview().map(row=>[row.id,row]));
- paper.replaceChildren(element('strong','ALRAMED  /  Clínica Médica · Exercício fictício'),
+ paper.replaceChildren(element('strong','ALRAMED  /  '+specialty+' · Exercício fictício'),
   element('h1',$('format').selectedOptions[0].textContent),
   element('p','Uso educacional · Sem validade assistencial'));
  if(brief){

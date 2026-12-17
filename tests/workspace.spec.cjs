@@ -195,3 +195,45 @@ test('documentos isolam o checklist, mantêm pendências e refletem edições',a
  await page.locator('#finish').click();
  await expect(paper).toBeEmpty();
 });
+
+test('Cardiologia mantém caso, objetivos e documentos separados da Clínica Médica',async({page})=>{
+ await page.setViewportSize({width:320,height:720});
+ await page.goto(url);
+ await page.selectOption('#specialty','Cardiologia');
+ await expect(page.locator('blockquote')).toContainText('coração dispara');
+ await page.click('#start');
+ await page.locator('textarea').first().fill('Marcador 846');
+ await expect(page.locator('#count')).toContainText('1 de 61');
+ const steps=page.locator('#steps button');
+ await steps.nth(2).click();
+ await page.locator('summary').filter({hasText:'Ritmo percebido'}).click();
+ await page.locator('[id="state-historia.caracteristicas"]').selectOption('nao-investigado');
+ await steps.nth(7).click();
+ await expect(page.locator('#fields')).toContainText('122 mmHg');
+ await expect(page.locator('#fields')).toContainText('palpação do precórdio');
+ await expect(page.locator('#fields')).not.toContainText('escoriação');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await steps.nth(8).click();
+ await expect(page.locator('#transcript')).toContainText('biblioteca');
+ await expect(page.locator('#transcript')).not.toContainText('padaria');
+ await page.click('#next');
+ for(const format of ['full','brief','soap','blank']){
+  await page.selectOption('#format',format);
+  await page.click('#preview');
+  const paper=page.locator('#paper');
+  await expect(paper).toContainText('Cardiologia');
+  if(format!=='brief')await expect(paper).toContainText('Cafeína e energéticos');
+  if(format==='blank')await expect(paper).not.toContainText('Marcador 846');
+  else await expect(paper).toContainText('Marcador 846');
+  await page.click('#backReview');
+ }
+ await page.click('#finish');
+ await expect(page.locator('#feedback')).toContainText('Caracterizar o ritmo');
+ await page.click('#finish');
+ await page.selectOption('#specialty','Clínica Médica');
+ await page.click('#start');
+ await expect(page.locator('#count')).toContainText('0 de 58');
+ await expect(page.locator('#transcript')).not.toContainText('biblioteca');
+ await expect(page.locator('#transcript')).toContainText('padaria');
+ await expect(page.locator('textarea').first()).toHaveValue('');
+});

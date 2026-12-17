@@ -1,4 +1,4 @@
-const VERSION=39;
+const VERSION=40;
 const CACHE='alramed-shell-v'+VERSION;
 const ROOT=new URL('./',self.location.href);
 const HOME=new URL('index.html',ROOT).href;

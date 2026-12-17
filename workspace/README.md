@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Etapa 5 de 12 · 17 de dezembro de 2026 · Workspace 1.0 educacional**
+**Etapa 6 de 12 · Cardiologia · 17 de dezembro de 2026 · Workspace 1.0 educacional**
 
 O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. O primeiro marco funcional é o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
 
@@ -21,7 +21,7 @@ O estudante pode corrigir o registro antes de concluir. Ao concluir, pode escolh
 
 - **Sessão.** Uma consulta por vez em memória. O caso piloto é demo-01, sintético e limitado a quatro objetivos de entrevista. O estudante inicia o rascunho, revisa, pode voltar a editar, conclui e descarta. A conclusão bloqueia edições. O descarte encerra o acesso pelo módulo. A futura tela deve remover também sua prévia e os campos do DOM.
 - **Modos.** Guiado mostra as perguntas e a explicação de cada etapa. Livre reduz as instruções. Os dois utilizam os mesmos registros e identificadores. Alternar o modo não apaga o trabalho.
-- **Modelo comum.** Contexto fictício, queixa, história, revisão de sistemas, antecedentes, medicamentos e alergias, hábitos e contexto social, exame e síntese. A interface apresenta 58 campos, incluindo seis medidas e 12 itens de exame físico. Nenhum dado pessoal real ou identificador de paciente é solicitado.
+- **Modelo comum.** Contexto fictício, queixa, história, revisão de sistemas, antecedentes, medicamentos e alergias, hábitos e contexto social, exame e síntese. A ficha de Clínica Médica apresenta 58 campos, incluindo seis medidas e 12 itens de exame físico. Nenhum dado pessoal real ou identificador de paciente é solicitado.
 - **Especialidades.** Começar por Clínica Médica. Cada extensão poderá acrescentar campos, objetivos e orientações com fonte, versão e revisão própria. Manter identificadores estáveis independentemente do texto, idioma ou posição. A expansão prevista inclui Cardiologia, Neurologia, Pediatria, Ginecologia e Obstetrícia, Medicina de Família e Comunidade, Psiquiatria, Gastroenterologia, Pneumologia e Urgência e Emergência.
 - **Qualidade do registro.** A revisão mostra documentados, pendentes, omitidos, não informados e não aplicáveis em grupos distintos. O total se refere aos objetivos do caso. Preenchimento não mede qualidade clínica. Sem nota, diagnóstico ou inferência automática sobre a competência do estudante.
 - **Estudos.** Cada campo pode apontar para uma competência. Só os objetivos omitidos explicitamente geram sugestões. Eliminar duplicatas. A seleção é voluntária. O formato proposto é `{version:1,id:"workspace/entrevista.cronologia",reviewed:false}`. Manter separado de `alramed-study-v1`, dos identificadores `lab/` e dos índices da conta. Na futura integração, prever consentimento, exclusão e um novo exercício de reavaliação. Não copiar o relato ou o exame para o histórico.
@@ -52,7 +52,7 @@ A revisão de conteúdo acompanha cada entrega. O piloto educacional não libera
 
 Na raiz do repositório, execute `node --test workspace/session.test.mjs` com Node 24. O módulo não requer instalação. Os testes são de software e não validam conteúdo médico.
 
-A interface da etapa 5 fica em `workspace/`. Faça o teste de integração com `npm test -- tests/workspace.spec.cjs`. A página utiliza o núcleo diretamente. O roteiro inclui 58 campos em nove seções e a revisão de quatro objetivos de entrevista. As sugestões são temporárias. Somente HTML, CSS e os módulos de interface e sessão entram no pacote público do Workspace. A atualização do cache é verificada pelos testes de PWA.
+A interface da etapa 6 fica em `workspace/`. Faça o teste de integração com `npm test -- tests/workspace.spec.cjs`. A página utiliza o núcleo diretamente. O roteiro de Clínica Médica inclui 58 campos em nove seções e a revisão de quatro objetivos de entrevista. As sugestões são temporárias. Somente HTML, CSS e os módulos de interface e sessão entram no pacote público do Workspace. A atualização do cache é verificada pelos testes de PWA.
 
 ## Fontes e limites da anamnese geral
 
@@ -78,3 +78,13 @@ Na revisão ou após concluir o treino, escolha um modelo e abra a prévia. O bo
 - Checklist usa apenas os rótulos e unidades do modelo, sem ler as respostas.
 
 Conferir um marcador fictício antes e depois de editar, verificar que ele não aparece no checklist, imprimir em A4 e testar saída e descarte. As anotações entram como texto literal. Nenhum serviço de geração de PDF é usado.
+
+## Cardiologia · etapa 6 · versão 1 · 17/12/2026
+
+O caso autoral fictício cardio-01 aborda palpitações intermitentes em adulto. Selecionar Cardiologia antes de iniciar. O modelo tem 61 campos nas nove seções. Retoma a estrutura geral e direciona perguntas e observações. Os três campos adicionais abordam início e término de cada episódio, estimulantes e exame do precórdio. Os valores simulados são do intervalo entre episódios.
+
+Seis objetivos específicos abrangem ritmo percebido, frequência e duração, sintomas associados, história familiar, estimulantes e ausculta. Os dois primeiros compartilham uma sugestão de estudo. Apenas omissões explícitas nos objetivos geram sugestões. O sistema não avalia a correção do texto, não determina causa ou urgência e não recomenda condutas.
+
+Referências de organização consultadas em 17/12/2026 no Manual MSD profissional — [Palpitação](https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/sintomas-de-doen%C3%A7as-cardiovasculares/palpita%C3%A7%C3%A3o) e [Introdução ao paciente cardíaco](https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/abordagem-do-paciente-card%C3%ADaco/introdu%C3%A7%C3%A3o-ao-paciente-card%C3%ADaco). Revisão clínica independente pendente.
+
+Verificar os dois modos, a troca de caso após descarte, a revisão de objetivos e os quatro documentos. Antes de expandir, conferir a coerência do relato, os itens não examinados e as sugestões com um revisor clínico.

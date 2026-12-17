@@ -30,7 +30,7 @@
 <section class="panel">
 <h2>Prepare sua consulta</h2>
 <label for="specialty">Especialidade</label>
-<select id="specialty"><option>Clínica Médica</option></select>
+<select id="specialty"><option>Clínica Médica</option><option>Cardiologia</option></select>
 <fieldset><legend>Modo de preenchimento</legend>
 <label class="choice"><input type="radio" name="mode" value="guiado" checked><span>Guiado<em>Veja perguntas de apoio em cada etapa.</em></span></label>
 <label class="choice"><input type="radio" name="mode" value="livre"><span>Livre<em>Registre o caso sem pistas. Você pode mudar de modo.</em></span></label>
@@ -50,7 +50,7 @@
 </section></div>
 </section>
 <section id="session" hidden>
-<div class="row"><small>CLÍNICA MÉDICA · TREINO 01</small><button id="exit">Encerrar</button></div>
+<div class="row"><small id="caseLabel">CLÍNICA MÉDICA · TREINO 01</small><button id="exit">Encerrar</button></div>
 <h1 id="title" tabindex="-1"></h1>
 <div class="row"><span id="count"></span><span id="stage"></span></div>
 <progress id="progress" aria-label="Campos com estado definido" value="0" max="58"></progress>
@@ -84,7 +84,7 @@
 </div>
 </section>
 <footer>Beta educacional · Apenas para casos fictícios<br>
-Roteiro em revisão · <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK534249/" target="_blank" rel="noopener noreferrer">Anamnese ↗</a> · <a href="https://medlineplus.gov/ency/article/002341.htm" target="_blank" rel="noopener noreferrer">Sinais vitais ↗</a> · <a href="https://medlineplus.gov/lab-tests/pulse-oximetry/" target="_blank" rel="noopener noreferrer">Oximetria ↗</a></footer>
+Roteiro em revisão · <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK534249/" target="_blank" rel="noopener noreferrer">Anamnese ↗</a> · <a href="https://medlineplus.gov/ency/article/002341.htm" target="_blank" rel="noopener noreferrer">Sinais vitais ↗</a> · <a href="https://medlineplus.gov/lab-tests/pulse-oximetry/" target="_blank" rel="noopener noreferrer">Oximetria ↗</a> · <a href="https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/sintomas-de-doen%C3%A7as-cardiovasculares/palpita%C3%A7%C3%A3o" target="_blank" rel="noopener noreferrer">Palpitações ↗</a></footer>
 </main>
 <dialog id="confirmExit" aria-labelledby="exitTitle"><h2 id="exitTitle">Descartar este treino?</h2>
 <p>Ao sair, você perderá os registros desta sessão.</p>

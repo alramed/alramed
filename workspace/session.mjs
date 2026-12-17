@@ -97,10 +97,44 @@ const interviewFields=general.map(([id,label,hint,skill])=>
 export const template=Object.freeze(Object.keys(sections).flatMap(section=>
  section==='exame'?examFields:interviewFields.filter(f=>f.section===section)
 ));
-// Somente roteiro de teste. A lista de objetivos pertence ao caso, não à especialidade.
-const cases = new Map([['demo-01', new Set([
-  'motivo.principal','historia.inicio','historia.evolucao','medicamentos.alergias'
-])]]);
+const cardioSkills={
+ 'cardio.episodios':'Caracterizar o ritmo percebido e a duração dos episódios',
+ 'cardio.associados':'Investigar sintomas que acompanham a palpitação',
+ 'cardio.familia':'Esclarecer antecedentes cardíacos na família',
+ 'cardio.exposicoes':'Rever o consumo de estimulantes',
+ 'cardio.ausculta':'Documentar os achados da ausculta cardíaca'
+};
+Object.assign(skills,cardioSkills);
+const focused={
+ 'historia.caracteristicas':{label:'Ritmo percebido',hint:'Como a pessoa descreve os batimentos? Separe a percepção do ritmo de uma medida objetiva.',skill:'cardio.episodios'},
+ 'historia.padrao':{label:'Frequência e duração das palpitações',hint:'Quantos episódios ocorreram? Quanto durou cada um?',skill:'cardio.episodios'},
+ 'historia.fatores':{label:'Esforço, posição e repouso',hint:'O que fazia quando começou? Houve relação com esforço ou mudança de posição?'},
+ 'historia.associados':{label:'Dor torácica, dispneia e síncope',hint:'Investigue dor no peito, falta de ar, tontura e perda de consciência durante os episódios.',skill:'cardio.associados'},
+ 'sistemas.cardio':{label:'Sintomas cardiovasculares entre episódios',hint:'Pergunte sobre tolerância ao esforço, falta de ar ao deitar e inchaço.'},
+ 'antecedentes.pessoais':{label:'Antecedentes cardíacos e tireoidianos',hint:'Há história de arritmia, cardiopatia ou doença da tireoide?'},
+ 'antecedentes.familia':{label:'Arritmia e morte súbita na família',hint:'Que eventos foram relatados? Registre parentesco, idade e incertezas.',skill:'cardio.familia'},
+ 'medicamentos.outros':{label:'Descongestionantes e suplementos',hint:'Investigue também medicamentos sem receita e suplementos para treino.'},
+ 'exame.pas':{example:'122'},'exame.pad':{example:'74'},'exame.pulso':{example:'82'},
+ 'exame.pele':{finding:'Pele corada, sem sudorese visível. Mucosas não examinadas.',hint:'Delimite as observações à pele examinada.'},
+ 'exame.cabeca':{label:'Inspeção jugular',finding:null,hint:'Houve avaliação das jugulares? Diferencie ausência de exame e ausência de alteração.'},
+ 'exame.cardio':{label:'Ritmo, bulhas e sopros',finding:'Ritmo regular em dois tempos, bulhas normofonéticas. Sem sopro audível neste exame entre episódios.',hint:'Descreva ritmo, bulhas e sopros apenas no momento examinado.',skill:'cardio.ausculta'},
+ 'exame.periferico':{label:'Regularidade e simetria dos pulsos',finding:'Pulsos radiais regulares, de amplitude semelhante nos dois lados.',hint:'Quais pulsos foram palpados? Descreva regularidade e simetria.'},
+ 'exame.membros':{label:'Edema de membros inferiores',finding:'Sem edema à palpação dos tornozelos em ambos os lados.'}
+};
+const additions={
+ 'historia.inicio':{id:'historia.limites',label:'Início e término de cada episódio',hint:'As palpitações começam e cessam aos poucos ou de repente?'},
+ 'habitos.sono':{id:'habitos.estimulantes',label:'Cafeína e energéticos',hint:'Registre quantidade e mudanças recentes sem presumir causalidade.',skill:'cardio.exposicoes'},
+ 'exame.pulmonar':{id:'exame.precordio',label:'Inspeção e palpação do precórdio',finding:'Sem impulsões visíveis ou frêmitos palpáveis. Ictus não localizado.',hint:'Diferencie inspeção e palpação. O que foi possível localizar?'}
+};
+const cardioTemplate=Object.freeze(template.flatMap(field=>{
+ const current=focused[field.id]?Object.freeze({...field,...focused[field.id]}):field;
+ const extra=additions[field.id];
+ return extra?[current,Object.freeze({kind:field.kind,section:field.section,...extra})]:[current];
+}));
+const cases=new Map([
+ ['demo-01',{fields:template,targets:new Set(['motivo.principal','historia.inicio','historia.evolucao','medicamentos.alergias'])}],
+ ['cardio-01',{fields:cardioTemplate,targets:new Set(cardioTemplate.filter(f=>Object.hasOwn(cardioSkills,f.skill)).map(f=>f.id))}]
+]);
 const physical = ['nao-realizado','sem-alteracoes','com-alteracoes','nao-aplicavel'];
 const interview = ['registrado','nao-investigado','nao-informado','nao-descrito','nao-aplicavel'];
 
@@ -123,7 +157,7 @@ export function measurementError(field,value){
 
 export function startSession({caseId='demo-01',mode='guiado'}={}){
   if(!cases.has(caseId)||!['guiado','livre'].includes(mode))throw new RangeError('Caso ou modo indisponível');
-  const targets=cases.get(caseId);
+  const {fields:template,targets}=cases.get(caseId);
   const entries=new Map();
   let phase='rascunho';
   function requirePhase(...allowed){
@@ -146,6 +180,7 @@ export function startSession({caseId='demo-01',mode='guiado'}={}){
     return new Set(template.filter(f=>f.skill&&omitted.includes(f.id)).map(f=>f.skill));
   }
   return Object.freeze({
+    fields:template,
     get phase(){return phase},
     get mode(){return mode},
     changeMode(next){

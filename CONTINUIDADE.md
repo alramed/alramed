@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**17 de dezembro de 2026 · Beta educacional v39 · Workspace Clínico 1.0 · Documentos**
+**17 de dezembro de 2026 · Beta educacional v40 · Workspace Clínico · Cardiologia**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Workspace Clínico.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e prossiga pela etapa 6 do Workspace Clínico se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e retome a etapa 6 a partir do piloto de Cardiologia, verificando a revisão pendente antes de ampliar as especialidades. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit c1c4f84](https://github.com/alramed/alramed/commit/c1c4f849e62b448ed4f215e41272a672f7d0b896). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v39 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit c9cf84c](https://github.com/alramed/alramed/commit/c9cf84cdcbdb53b934b1f832fa0e5a879ffbdd75). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v40 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -24,7 +24,9 @@ A base desta revisão é o [commit c1c4f84](https://github.com/alramed/alramed/c
 
 **17/12/2026 · Etapa 5 · v39 · Workspace 1.0 educacional.** [Publicação da v38 confirmada](https://github.com/alramed/alramed/actions/runs/49959705921). Prévia na revisão e na conclusão. Impressão local e opção de salvar PDF conforme o navegador. Completo, resumo com contagem de pendências, SOAP com plano de estudo e checklist sem respostas. Sem envio ou persistência. Passaram 10 testes do núcleo e 16 testes locais no Chromium. Conferidos quatro PDFs de teste em A4, isolamento do checklist e texto longo. Conferir browser-tests e publish do último commit. Pendentes testes em aparelhos físicos e revisão clínica independente.
 
-**Próxima etapa 6 · Especialidades.** Começar por Cardiologia com caso fictício e roteiro direcionado de anamnese e exame físico. Preservar Clínica Médica, revisão, documentos e descarte. Validar o primeiro modelo antes de expandir para outras áreas.
+**17/12/2026 · Etapa 6 em andamento · v40.** [Publicação da v39 confirmada](https://github.com/alramed/alramed/actions/runs/50069686242). Primeiro modelo direcionado de Cardiologia, caso fictício de palpitações, 61 campos e seis objetivos. Clínica Médica preservada com 58 campos. Revisão, sugestões temporárias e quatro modelos de documento por caso. Referências e limites em workspace/README.md. Passaram 11 testes de núcleo e 17 testes locais no Chromium. Conferidos os quatro PDFs de Cardiologia e as nove seções em 320, 390, 768 e 1280 px simulados. Conferir browser-tests e publish da v40.
+
+**Continuação da etapa 6.** Revisão clínica independente do piloto e teste em aparelhos físicos pendentes. Antes de replicar, verificar o relato, os campos dirigidos, a distinção entre exame e sintomas, os objetivos e a devolutiva. Depois da validação do modelo, seguir para Neurologia e Medicina de Família e Comunidade. Preservar os casos anteriores e o caráter educacional.
 
 ## Produto e decisões vigentes
 
