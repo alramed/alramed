@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-of8MsFN5yxeEjh4k923Uo3yJfBrZ2T3QF5SHH0pDboo='; style-src 'sha256-gcD6/O+YbPlQeyd+1te9/HL4dyo+1G1fNLU91IHw5S0='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="42"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-biOCaTnzRtyPqkfaKHume/zTSS6RjhizwUaVQhoEblU='; style-src 'sha256-gcD6/O+YbPlQeyd+1te9/HL4dyo+1G1fNLU91IHw5S0='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="43"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -313,7 +313,7 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 <label><input type="checkbox" id="allowTheme"> Lembrar tema claro ou escuro</label>
 <label><input type="checkbox" id="allowFav"> Salvar calculadoras favoritas</label>
 <label><input type="checkbox" id="allowLabFav"> Salvar exames favoritos apenas neste navegador</label>
-<label><input type="checkbox" id="allowStudy"> Salvar listas e progresso de estudos</label>
+<label><input type="checkbox" id="allowStudy"> Salvar listas e progresso de estudos, incluindo temas do Workspace</label>
 <label><input type="checkbox" id="allowProfile"> Lembrar perfil acadêmico neste navegador</label>
 <button id="saveChoice">Salvar escolhas</button></div></section><section id="perfil" hidden aria-labelledby="profileHeading">
 <div class="study-heading"><h1 id="profileHeading" tabindex="-1">Meu perfil</h1>
@@ -383,6 +383,7 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 <section id="estudos" aria-labelledby="studyHeading" hidden>
 <div class="study-heading"><h1 id="studyHeading" tabindex="-1">Meus estudos</h1><small id="studyTotal">Monte sua lista de revisão</small></div>
 <div class="study-content">
+<a id="workspaceStudies" href="./workspace/#savedReviews" hidden>Revisar temas salvos do Workspace Clínico →</a>
 <div class="study-top">
 <div><label for="studyArea">Disciplina</label><select id="studyArea"></select></div>
 <div><strong id="studyCount" role="status"></strong><progress id="studyProgress" aria-label="Progresso da disciplina" value="0" max="1"></progress><button id="studyNext" type="button" hidden>Revisar próxima pendência</button></div>
@@ -472,7 +473,7 @@ body:has(#laboratorio:not([hidden])) .nav-specialties .navlink.active{background
 </tr>
 </tbody>
 </table>
-<p>O perfil acadêmico é opcional. Por padrão, fica neste navegador. Nome ou apelido, curso, etapa e instituição personalizam a área de estudos. Com sua permissão, ficam no navegador até você excluir o perfil, retirar a permissão ou limpar os dados do site. Sem permissão, o perfil é temporário. A exclusão do perfil local preserva listas e favoritos. Em Meus estudos, a opção de salvar permite guardar disciplinas, títulos e marcações de revisão neste navegador. Esses dados permanecem até você apagá-los ou retirar a permissão. Sem autorização, as listas duram apenas nesta página. Use “Apagar todas as listas” para remover os estudos. O progresso não inclui respostas ou resultados das calculadoras.</p>
+<p>O perfil acadêmico é opcional. Por padrão, fica neste navegador. Nome ou apelido, curso, etapa e instituição personalizam a área de estudos. Com sua permissão, ficam no navegador até você excluir o perfil, retirar a permissão ou limpar os dados do site. Sem permissão, o perfil é temporário. A exclusão do perfil local preserva listas e favoritos. Em Meus estudos, a opção de salvar permite guardar disciplinas, títulos e marcações de revisão neste navegador. Esses dados permanecem até você apagá-los ou retirar a permissão. Sem autorização, as listas duram apenas nesta página. Use “Apagar todas as listas” para remover os estudos. O progresso não inclui respostas ou resultados das calculadoras. No Workspace Clínico, somente os temas que você escolher salvar e suas marcações de revisão ficam neste navegador. Eles ficam fora da conta online. As respostas da consulta são descartadas ao sair. Você pode excluir um tema no Workspace ou apagar todas as listas em Meus estudos.</p>
 <p>A conta online é opcional. Ao entrar com Google, o Firebase Authentication recebe o identificador da conta, nome, e-mail e foto disponível para autenticação. O serviço pode processar dados técnicos de conexão e usar cookies próprios. A sessão continua ao recolher o painel ou mudar de seção. Por padrão, recarregar encerra a sessão. Se marcar “Manter-me conectado nesta aba”, o Firebase guarda a autenticação no armazenamento de sessão do navegador para retomá-la ao abrir o perfil. O painel mostra nome e e-mail e pode carregar sua foto do Google. Em aparelhos compartilhados, deixe a opção desmarcada. Use “Sair” antes de deixar o aparelho. A sessão Google pode continuar aberta. Após sua confirmação, o Cloud Firestore em São Paulo recebe a cópia escolhida, associada à sua conta. As opções são os quatro campos do perfil, os códigos das calculadoras favoritas e os códigos de ferramentas e disciplinas com as marcações de revisão. Esses códigos permitem identificar interesses de saúde. Cada transferência é manual. É possível apagar cada lista online em Conta gratuita. Buscas, respostas e cálculos ficam fora da conta. Nunca inclua dados de pacientes. Você pode substituir o perfil online ou excluir a conta ALRAMED no painel da conta. A exclusão local e a retirada da permissão do navegador não apagam a cópia online, que permanece até ser substituída ou excluída. Sair ou excluir a conta não apaga o perfil local. <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer" target="_blank">Privacidade do Firebase</a>.</p>
 <p>O beta não utiliza publicidade comportamental ou ferramentas de audiência. Links para referências clínicas levam a sites com políticas próprias. Em dispositivo compartilhado, os títulos salvos podem indicar interesses de saúde. Você pode usar todas as calculadoras com as preferências opcionais recusadas.</p>
 <h2 id="direitos-e-atendimento">Direitos e atendimento</h2>
@@ -752,9 +753,13 @@ for(const shortcut of document.querySelectorAll('.shortcuts button')){
 }
 $('favoriteTools').onclick=()=>visit('favoritos');$('allTools').onclick=()=>selectCategory('Todas',true);$('calcFavorite').onclick=()=>{if(current)toggleFavorite(current)};$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('catalogTitle').focus({preventScroll:true});$('results').scrollIntoView({block:'start'})}});function invalidateResult(e){if(e.target.id!=='confirmed')$('confirmed').checked=false;update()}$('form').addEventListener('input',invalidateResult);$('form').addEventListener('change',invalidateResult);$('form').addEventListener('reset',()=>setTimeout(update,0));$('form').addEventListener('submit',e=>e.preventDefault());
 window.addEventListener('pagehide',()=>{discardEvaluation();$('search').value=''});
-window.addEventListener('pageshow',event=>{if(event.persisted)render()});
+window.addEventListener('pageshow',event=>{if(event.persisted){render();updateProgress()}});
 // Only catalogue titles and self-reported review status belong in a study list.
 const studyKey='alramed-study-v1';
+const workspaceStudyKey='alramed-workspace-study-v1';
+function hasWorkspaceStudies(){
+ try{return readChoice()?.study===true&&!!localStorage.getItem(workspaceStudyKey)}catch{return false}
+}
 const studyPlan=new Map();
 let openedFromStudy=false;
 let studyTitle='';
@@ -813,7 +818,9 @@ function updateProgress(){
  const tool=next && data.find(item=>item.title===next[0] && item.cats.includes(studyArea.value));
  $('studyNext').hidden=!tool;
  $('studyNext').onclick=tool?()=>startReview(tool):null;
- $('studyClear').hidden=!entries.length;
+ const savedTopics=hasWorkspaceStudies();
+ $('workspaceStudies').hidden=!savedTopics;
+ $('studyClear').hidden=!entries.length&&!savedTopics;
 }
 function startReview(tool){
  studyTitle=tool.title;
@@ -895,10 +902,13 @@ $('studyAdd').onclick=()=>{
  $('studyList').lastElementChild.querySelector('input').focus();
 };
 $('studyClear').onclick=()=>{
- if(!confirm('Apagar as listas e o progresso de todas as disciplinas?'))return;
+ if(!confirm('Apagar todas as listas, incluindo os temas do Workspace Clínico e o progresso neste navegador?'))return;
+ let cleared=true;
+ try{localStorage.removeItem(workspaceStudyKey)}catch{cleared=false}
  studyPlan.clear();
  saveStudy();
  renderStudy();
+ if(!cleared)$('studyNotice').textContent='Não foi possível apagar os temas do Workspace neste navegador.';
  studyArea.focus();
 };
 const renal='Função renal',ions='Eletrólitos e minerais',liver='Fígado e proteínas';
@@ -1316,6 +1326,7 @@ function refreshStudy(){
 }
 refreshStudy();
 window.addEventListener('storage',event=>{
+ if(event.key===workspaceStudyKey)updateProgress();
  const priorLab=choice?.labFav===true;
  const studyChanged=event.key===choiceKey && Boolean(choice?.study)!==(readChoice()?.study===true);
  if(event.key===key||event.key===null||event.key===choiceKey){
@@ -1509,6 +1520,7 @@ function decide(theme,fav,study,profile,labFav){
  if(!profile&&previous?.profile)resetProfile();
  else if(profile&&localProfile)persistProfile();
  else profileHint();
+ if(!study)try{localStorage.removeItem(workspaceStudyKey)}catch{ok=false}
  if(!study&&previous?.study)studyPlan.clear();
  saveStudy();
  renderStudy();

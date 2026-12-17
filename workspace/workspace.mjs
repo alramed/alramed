@@ -1,4 +1,4 @@
-import {practice,startSession,sections,statesFor,measurementError} from './session.mjs';
+import {reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
@@ -264,6 +264,106 @@ function compareObjective(field,row){
  comparison.append(element('p',field.hint),source);
  return comparison;
 }
+const reviewKey='alramed-workspace-study-v1';
+const consentKey='alramed-consent-v1';
+function studiesAllowed(){
+ try{
+  const choice=JSON.parse(localStorage.getItem(consentKey));
+  return choice?.study===true&&typeof choice.theme==='boolean'&&typeof choice.fav==='boolean';
+ }catch{return false}
+}
+function readReviews(){
+ return validReviews(JSON.parse(localStorage.getItem(reviewKey)||'[]'));
+}
+function updateReviews(change,status){
+ if(!studiesAllowed()){
+  status.textContent='Ative o salvamento de estudos nas preferências e tente novamente.';
+  return false;
+ }
+ try{
+  const rows=readReviews();
+  change(rows);
+  if(rows.size)localStorage.setItem(reviewKey,JSON.stringify([...rows.values()]));
+  else localStorage.removeItem(reviewKey);
+ }catch{
+  status.textContent='Não foi possível atualizar os temas neste navegador.';
+  return false;
+ }
+ return true;
+}
+function renderReviews(){
+ const panel=$('savedReviews');
+ panel.replaceChildren();
+ panel.hidden=true;
+ if(!studiesAllowed())return;
+ let rows;
+ try{rows=readReviews()}catch{
+  panel.hidden=false;
+  panel.append(element('p','Não foi possível ler os temas. Confira as preferências em Meus estudos.'));
+  return;
+ }
+ if(!rows.size)return;
+ panel.hidden=false;
+ const count=[...rows.values()].filter(r=>r.reviewed).length;
+ const status=element('p','');
+ status.setAttribute('role','status');
+ const heading=element('h2','Temas salvos · '+count+' de '+rows.size+' revisados');
+ heading.tabIndex=-1;
+ panel.append(heading,element('p','Pratique com outro caso fictício. A marcação é sua e fica só neste navegador.'),status);
+ for(const {id,reviewed} of rows.values()){
+  const topic=reviewTopics.get(id);
+  const box=element('details','');
+  box.className='comparison';
+  const title=element('summary',topic.label);
+  title.append(element('span',reviewed?'Revisado':'Pendente'));
+  const solution=element('details','');
+  const toggle=element('button',reviewed?'Marcar como pendente':'Marcar como revisado');
+  solution.append(element('summary','Conferir resposta'),element('p',topic.answer),toggle);
+  const remove=element('button','Excluir tema');
+  function apply(change){
+   if(!updateReviews(change,status))return;
+   renderReviews();
+   if(panel.hidden)$('specialty').focus();
+   else panel.querySelector('h2')?.focus();
+  }
+  toggle.onclick=()=>apply(list=>{if(list.has(id))list.get(id).reviewed=!reviewed});
+  remove.onclick=()=>apply(list=>list.delete(id));
+  box.append(title,element('p',topic.question),solution,remove);
+  panel.append(box);
+ }
+}
+function saveControl(selected){
+ const container=element('div','');
+ container.id='saveTopics';
+ const save=element('button','Salvar temas selecionados');
+ const status=element('p','');
+ status.setAttribute('role','status');
+ const settings=element('a','Meus estudos · Preferências de privacidade ↗');
+ settings.href='../#estudos';
+ settings.target='_blank';
+ settings.rel='noopener noreferrer';
+ const help=element('p','Para retomar depois, habilite “Salvar listas e progresso de estudos” em Meus estudos. A consulta continua nesta aba.');
+ function refresh(){
+  const allowed=studiesAllowed();
+  save.hidden=!allowed;
+  save.disabled=!selected().length;
+  settings.hidden=help.hidden=allowed;
+ }
+ save.onclick=()=>{
+  const items=session.studyItems(selected());
+  if(items.length&&updateReviews(list=>{
+   for(const item of items)if(!list.has(item.id))list.set(item.id,item);
+  },status))status.textContent='Temas salvos. Acesse pelo Workspace ou por Meus estudos após encerrar o treino.';
+ };
+ container.append(element('p','Só os temas escolhidos e o estado de revisão podem ficar neste navegador. A ficha não é salva.'),save,help,settings,status);
+ refresh();
+ return {container,refresh,status};
+}
+window.addEventListener('storage',event=>{
+ if(event.key!==null&&![consentKey,reviewKey].includes(event.key))return;
+ if(!session)renderReviews();
+ else $('practice')?.dispatchEvent(new Event('refreshStudies'));
+});
 function practicePanel(suggestions){
  const panel=element('section','');
  panel.id='practice';
@@ -276,6 +376,8 @@ function practicePanel(suggestions){
  card.className='exercise';
  card.hidden=true;
  const selected=()=>Array.from(choices.querySelectorAll('input:checked'),input=>input.value);
+ const storage=saveControl(selected);
+ panel.addEventListener('refreshStudies',()=>{storage.status.textContent='';storage.refresh()});
  for(const {skill,label} of suggestions){
   const option=element('label','');
   option.className='choice';
@@ -283,11 +385,11 @@ function practicePanel(suggestions){
   input.type='checkbox';
   input.value=skill;
   input.autocomplete='off';
-  input.onchange=()=>{start.disabled=!selected().length};
+  input.onchange=()=>{start.disabled=!selected().length;storage.status.textContent='';storage.refresh()};
   option.append(input,element('span',label));
   choices.append(option);
  }
- choices.append(start);
+ choices.append(start,storage.container);
  panel.append(element('p','Só entram aqui os objetivos marcados como não investigados ou não realizados. A revisão é opcional e termina ao sair.'),choices,card);
  function action(label,handler){
   const button=element('button',label);
@@ -377,6 +479,7 @@ function reset(){
  $('count').textContent=$('stage').textContent=$('error').textContent='';
  $('session').hidden=true;
  $('welcome').hidden=false;
+ renderReviews();
  if($('confirmExit').open)$('confirmExit').close();
 }
 function leave(){
@@ -431,7 +534,11 @@ window.addEventListener('popstate',()=>{
 });
 window.addEventListener('pagehide',reset);
 window.addEventListener('pageshow',()=>{
- if(!session)updateBrief();
+ if(!session){
+  updateBrief();
+  renderReviews();
+  if(location.hash==='#savedReviews'&&!$('savedReviews').hidden)$('savedReviews').scrollIntoView();
+ }
  if(!session&&location.hash)history.replaceState(null,'',location.pathname);
 });
 const scenarios={

@@ -277,3 +277,27 @@ export const practice=Object.freeze({
   answer:'Na entrevista, registrar a percepção de irregularidade ontem. No exame, registrar ritmo regular durante a ausculta de hoje. O ritmo de ontem não foi medido no relato.'
  }
 });
+
+// Exercícios de retorno independentes das respostas do treino.
+const followUps={
+ 'entrevista.motivo':['“Vim por dor no joelho há dois dias. Acho que é do futebol.” Como resumir a queixa?', 'Dor no joelho há dois dias. A associação com o futebol é uma hipótese da pessoa.'],
+ 'entrevista.cronologia':['“Hoje melhorei. Na sexta começou a tosse. No sábado ficou mais forte.” Reconstrua a ordem.', 'Tosse iniciada na sexta, com piora no sábado e melhora hoje.'],
+ 'entrevista.alergias':['“Minha mãe tem alergia a um remédio. Não sei se eu tenho.” O que registrar sobre a pessoa?', 'A pessoa não sabe informar se tem alergias. A reação relatada é da mãe.'],
+ 'cardio.episodios':['“Foram quatro vezes em um mês, sempre por um minuto. Parecia rápido.” O que ficou sem medida?', 'Foram quatro episódios de cerca de um minuto no mês. A rapidez foi percebida, sem medida da frequência cardíaca.'],
+ 'cardio.associados':['“Durante as palpitações senti falta de ar. Não tive tontura.” O que foi afirmado e negado?', 'Relatou falta de ar e negou tontura. O relato não informa se houve desmaio ou dor no peito.'],
+ 'cardio.familia':['“Minha tia começou tratamento aos 50 anos. Não sei qual doença do coração ela tem.” O que permanece desconhecido?', 'O diagnóstico e a idade de início da doença. Os 50 anos se referem ao início do tratamento da tia.'],
+ 'cardio.exposicoes':['“Tive palpitações no domingo. Na segunda comecei a tomar café à noite.” Organize os eventos.', 'As palpitações de domingo antecederam o início do consumo noturno de café na segunda.'],
+ 'cardio.ausculta':['“Senti o coração disparar de manhã.” À tarde, o ritmo estava regular à ausculta. Em que parte da ficha entra cada dado?', 'A percepção matinal pertence à história. A ausculta da tarde pertence ao exame e descreve apenas aquele momento.']
+};
+export const reviewTopics=new Map(Object.entries(followUps).map(([skill,[question,answer]])=>
+ ['workspace/'+skill,{label:skills[skill],question,answer}]
+));
+export function validReviews(input){
+ const result=new Map();
+ if(Array.isArray(input))for(const row of input){
+  if(row?.version===1&&reviewTopics.has(row.id)&&typeof row.reviewed==='boolean'){
+   result.set(row.id,{version:1,id:row.id,reviewed:row.reviewed});
+  }
+ }
+ return result;
+}

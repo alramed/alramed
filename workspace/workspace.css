@@ -138,3 +138,7 @@ details.entry[open]{border-color:var(--accent)}
 .exercise h4{margin:0;color:var(--accent)}
 .exercise>button{margin-right:8px}
 .exercise [tabindex]{scroll-margin:20px}
+#savedReviews{margin-top:20px;background:var(--soft)}
+#savedReviews button{margin:0 0 14px}
+#saveTopics{border-top:1px solid var(--line);margin-top:18px;overflow-wrap:anywhere}
+#saveTopics p:empty,#savedReviews p:empty{display:none}

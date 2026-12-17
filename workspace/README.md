@@ -15,7 +15,7 @@ Em um exercício de entrevista, o estudante registra o motivo da consulta. Na re
 | Alergias não informadas pelo paciente | Informação indisponível, sem penalização |
 | Exame físico em branco | Pendente, sem presumir normalidade |
 
-O estudante pode corrigir o registro antes de concluir. Ao concluir, pode escolher a sugestão “Organizar a evolução temporal”. O núcleo pode devolver somente o identificador da competência, a versão do formato e o estado inicial de revisão. A integração com Meus Estudos virá depois. Nenhuma questão de prova é necessária para este fluxo.
+O estudante pode corrigir o registro antes de concluir. Ao concluir, pode escolher a sugestão “Organizar a evolução temporal”. O núcleo pode devolver somente o identificador da competência, a versão do formato e o estado inicial de revisão. A retomada opcional fica em Meus estudos neste navegador. Nenhuma questão de prova é necessária para este fluxo.
 
 ## Decisões de arquitetura
 
@@ -24,7 +24,7 @@ O estudante pode corrigir o registro antes de concluir. Ao concluir, pode escolh
 - **Modelo comum.** Contexto fictício, queixa, história, revisão de sistemas, antecedentes, medicamentos e alergias, hábitos e contexto social, exame e síntese. A ficha de Clínica Médica apresenta 58 campos, incluindo seis medidas e 12 itens de exame físico. Nenhum dado pessoal real ou identificador de paciente é solicitado.
 - **Especialidades.** Começar por Clínica Médica. Cada extensão poderá acrescentar campos, objetivos e orientações com fonte, versão e revisão própria. Manter identificadores estáveis independentemente do texto, idioma ou posição. A expansão prevista inclui Cardiologia, Neurologia, Pediatria, Ginecologia e Obstetrícia, Medicina de Família e Comunidade, Psiquiatria, Gastroenterologia, Pneumologia e Urgência e Emergência.
 - **Qualidade do registro.** A revisão mostra documentados, pendentes, omitidos, não informados e não aplicáveis em grupos distintos. O total se refere aos objetivos do caso. Preenchimento não mede qualidade clínica. Sem nota, diagnóstico ou inferência automática sobre a competência do estudante.
-- **Estudos.** Cada campo pode apontar para uma competência. Só os objetivos omitidos explicitamente geram sugestões. Eliminar duplicatas. A seleção é voluntária. O formato proposto é `{version:1,id:"workspace/entrevista.cronologia",reviewed:false}`. Manter separado de `alramed-study-v1`, dos identificadores `lab/` e dos índices da conta. Na futura integração, prever consentimento, exclusão e um novo exercício de reavaliação. Não copiar o relato ou o exame para o histórico.
+- **Estudos.** Cada campo pode apontar para uma competência. Só os objetivos omitidos explicitamente geram sugestões. Eliminar duplicatas. A seleção é voluntária. O formato proposto é `{version:1,id:"workspace/entrevista.cronologia",reviewed:false}`. Manter separado de `alramed-study-v1`, dos identificadores `lab/` e dos índices da conta. A integração local exige permissão e ação de salvar, com exclusão e exercício de retorno. Não copiar o relato ou o exame para o histórico.
 - **Documentos.** A prévia e o PDF devem usar apenas o registro confirmado, identificar o exercício fictício e preservar ausências de informação. O PDF gerado pelo usuário é uma cópia externa à sessão. Modelos em branco não devem carregar respostas anteriores.
 - **Privacidade.** Nada de texto da consulta em URL, logs, análises, armazenamento, cache offline ou conta. Inicialmente sem recuperação ao recarregar. Avisar antes de iniciar. Dentro da aplicação, pedir confirmação antes de abandonar um rascunho preenchido. Limpar campos ao descarregar e verificar a restauração do navegador.
 - **IA futura.** O núcleo permanece independente de provedor. Uma futura chamada opcional deverá usar um servidor, sem credenciais no cliente. Limitar o envio a dados fictícios selecionados, explicitar o custo e permitir recusa. Mostrar sugestões lado a lado com o original e exigir confirmação de cada mudança. Uma falha do serviço deve preservar a edição manual. Não há integração externa nesta versão.
@@ -112,6 +112,14 @@ Verificar também a inspeção jugular não realizada, a distinção entre ausê
 
 Na conclusão do treino, apenas os objetivos com omissões explícitas geram temas selecionáveis. O estudante escolhe um ou mais temas, tenta responder mentalmente a uma situação inédita em relação à ficha e confere uma resposta de referência. Pode marcar o tema como revisado ou repetir o mesmo exercício no fim da rodada. A indicação de revisão é pessoal e não representa uma nota.
 
-Oito exercícios autorais curtos cobrem três competências de Clínica Médica e cinco de Cardiologia. O vínculo usa o identificador devolvido por studyItems. O exercício não recebe as respostas da consulta. A seleção, o progresso e as repetições ficam na sessão e não entram nos documentos, na conta nem em Meus Estudos. Voltar aos temas reinicia a rodada. Sem agendamento ou banco de provas.
+Oito exercícios autorais curtos cobrem três competências de Clínica Médica e cinco de Cardiologia. O vínculo usa o identificador devolvido por studyItems. O exercício não recebe as respostas da consulta. A rodada imediata fica na sessão. A v43 permite salvar os temas por ação separada. Voltar aos temas reinicia a rodada. Sem agendamento ou banco de provas.
 
 Teste manual em Clínica Médica — marque início e evolução da queixa como não investigados, conclua e confirme que há uma única opção sobre cronologia. Confira a resposta e escolha repetir. Ao repetir e marcar como revisado, não deve restar nenhuma pendência na rodada. Confira a prévia da ficha e encerre. No próximo treino, todos os campos devem começar pendentes.
+
+## Retomada opcional em Meus estudos · v43 · 17/12/2026
+
+Na conclusão, marque os temas desejados e escolha **Salvar temas selecionados**. O botão só aparece se a opção de salvar listas de estudos estiver ativa. O link de preferências abre em outra aba para preservar a consulta. Iniciar ou concluir a revisão imediata não grava temas.
+
+A chave local `alramed-workspace-study-v1` contém apenas a versão do formato, o identificador permitido da competência e a marcação booleana de revisão. Há oito temas possíveis. Repetir o salvamento preserva a marcação anterior. Não há sincronização com a conta. Em navegadores compartilhados, outros usuários do mesmo perfil podem ver os temas.
+
+Acesse o Workspace ou use o atalho em Meus estudos para uma segunda situação fictícia por competência. Abra a resposta e marque a revisão manualmente. A exclusão individual preserva as calculadoras. Apagar todas as listas ou revogar a permissão também remove os temas do Workspace. Testar revogação entre abas, recarga, seleção voluntária e exclusão. A contagem de calculadoras continua separada.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {startSession,template,sections,practice} from './session.mjs';
+import {startSession,template,sections,practice,reviewTopics,validReviews} from './session.mjs';
 
 test('campos únicos, seções conhecidas e caso fictício controlado',()=>{
  assert.equal(new Set(template.map(f=>f.id)).size,template.length);
@@ -158,4 +158,15 @@ test('cada competência sugerida tem exercício próprio sem copiar registros',(
   assert.throws(()=>session.studyItems(selected));
  }
  assert.deepEqual(ids.sort(),Object.keys(practice).sort());
+});
+
+test('retomada aceita só temas conhecidos e remove conteúdo alheio ao progresso',()=>{
+ assert.deepEqual([...reviewTopics.keys()].sort(),Object.keys(practice).sort());
+ for(const [id,topic] of reviewTopics){
+  assert.ok(topic.label&&topic.answer&&topic.question!==practice[id].question);
+  const row={version:1,id,reviewed:true};
+  const rows=validReviews([null,{...row,id:'outro'},{...row,version:2},{...row,reviewed:'true'},row,{...row,text:'privado'}]);
+  assert.deepEqual([...rows.values()],[row]);
+ }
+ assert.equal(validReviews({}).size,0);
 });
