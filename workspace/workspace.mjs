@@ -1,9 +1,9 @@
-import {startSession,sections,template} from './session.mjs';
+import {startSession,sections,template,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=[...new Set(template.map(field=>field.section))];
 const labels={
- pendente:'Pendente',registrado:'Informação registrada','nao-investigado':'Não investigado',
+ medido:'Valor registrado',pendente:'Pendente',registrado:'Informação registrada','nao-investigado':'Não investigado',
  'nao-informado':'Paciente não soube informar','nao-descrito':'Não consta no caso','nao-aplicavel':'Não se aplica',
  'nao-realizado':'Não realizado','sem-alteracoes':'Realizado sem alterações',
  'com-alteracoes':'Realizado com alterações'
@@ -16,7 +16,7 @@ const details={
  antecedentes:'“Nunca fiquei internado nem fiz cirurgia. Minha mãe tem hipertensão. Não trouxe a carteira de vacinação.”',
  medicamentos:'“Não uso remédios, nem vitaminas ou suplementos. Não sei dizer se já tive alguma reação alérgica.”',
  habitos:'“Moro com um amigo. Desde que passei para o turno da madrugada, durmo cinco horas em vez de oito. Vou a pé ao trabalho. Não fumo.”',
- exame:'O exercício é de entrevista. Nenhum exame físico foi realizado.',
+ exame:'Após a entrevista, foram simuladas medidas em repouso e observações de alguns sistemas. Os dados do caso aparecem em cada item. Não há interpretação automática.',
  sintese:'Recupere a sequência do relato e sinalize as informações que ainda precisam ser esclarecidas.'
 };
 const drafts=new Map();
@@ -35,7 +35,7 @@ function progress(){
  let count=0;
  for(const field of template){
   const row=drafts.get(field.id);
-  if(row.status==='pendente'||(needsText(row.status)&&!row.text.trim()))continue;
+  if((row.status==='medido'&&measurementError(field,row.text))||row.status==='pendente'||(needsText(row.status)&&!row.text.trim()))continue;
   count++;
   counts.set(field.section,counts.get(field.section)+1);
  }
@@ -52,6 +52,59 @@ function progress(){
  $('progress').value=count;
 }
 function needsText(status){return status==='registrado'||status==='com-alteracoes'}
+function measureControl(field){
+ const draft=drafts.get(field.id);
+ const box=element('div','');
+ box.className='entry measure';
+ const label=element('label',field.label+' ('+field.unit+')');
+ const input=document.createElement('input');
+ input.type='text';
+ input.inputMode=field.id==='exame.temperatura'?'decimal':'numeric';
+ input.autocomplete='off';
+ input.id='note-'+field.id;
+ label.htmlFor=input.id;
+ const source=element('div','Caso fictício · '+field.example+' '+field.unit);
+ source.className='source';
+ const tip=element('p',field.hint);
+ tip.hidden=session.mode==='livre';
+ const status=element('label','');
+ const skip=document.createElement('input');
+ skip.type='checkbox';
+ skip.autocomplete='off';
+ skip.checked=draft.status==='nao-realizado';
+ status.append(skip,' Não aferido');
+ status.className='skip';
+ const warning=element('div','');
+ warning.className='warning';
+ warning.id='warning-'+field.id;
+ warning.setAttribute('aria-live','polite');
+ input.setAttribute('aria-describedby',warning.id);
+ input.value=draft.text;
+ function update(){
+  input.disabled=skip.checked;
+  if(skip.checked)input.value='';
+  draft.text=input.value;
+  draft.status=skip.checked?'nao-realizado':input.value.trim()?'medido':'pendente';
+  const error=draft.status==='medido'?measurementError(field,input.value):'';
+  input.setAttribute('aria-invalid',String(!!error));
+  warning.textContent=error;
+  $('error').textContent='';
+  progress();
+ }
+ input.oninput=update;
+ skip.onchange=update;
+ update();
+ box.append(label,source,tip,input,status,warning);
+ return box;
+}
+function renderExam(fields){
+ const grid=element('div','');
+ grid.className='measures';
+ grid.append(...fields.filter(f=>f.kind==='medida').map(measureControl));
+ const list=fields.filter(f=>f.kind==='exame').map(fieldControl);
+ $('fields').replaceChildren(element('h3','Sinais vitais e oximetria'),grid,
+  element('h3','Exame por sistemas'),element('p','Abra cada item e registre a situação. Um achado descrito vale apenas para a área observada.'),...list);
+}
 function fieldControl(field){
  const draft=drafts.get(field.id);
  const compact=template.filter(f=>f.section===field.section).length>=4;
@@ -74,8 +127,7 @@ function fieldControl(field){
  area.rows=3;
  area.maxLength=3000;
  area.spellcheck=false;
- const states=field.kind==='exame'?['nao-realizado','sem-alteracoes','com-alteracoes']:['registrado','nao-investigado','nao-informado','nao-descrito'];
- for(const state of ['pendente',...states,'nao-aplicavel'])select.add(new Option(labels[state],state));
+ for(const state of ['pendente',...statesFor(field)])select.add(new Option(labels[state],state));
  select.value=draft.status;
  area.value=draft.text;
  function update(){
@@ -94,7 +146,14 @@ function fieldControl(field){
   update();
  };
  update();
- box.append(heading,tip,statusLabel,select,textLabel,area);
+ box.append(heading);
+ if(field.kind==='exame'){
+  const source=element('div',field.finding??'Não realizado neste caso fictício.');
+  source.className='source';
+  heading.prepend(element('span',field.finding?'Observado · ':'Não realizado · '));
+  box.append(source);
+ }
+ box.append(tip,statusLabel,select,textLabel,area);
  return box;
 }
 function showStep(index){
@@ -117,7 +176,9 @@ function showStep(index){
   button.onclick=()=>showStep(i);
   return button;
  }));
- $('fields').replaceChildren(...template.filter(f=>f.section===group).map(fieldControl));
+ const fields=template.filter(f=>f.section===group);
+ if(group==='exame')renderExam(fields);
+ else $('fields').replaceChildren(...fields.map(fieldControl));
  const first=$('fields').querySelector('details.entry');
  if(first)first.open=true;
  $('prev').disabled=step===0;
@@ -128,6 +189,11 @@ function showStep(index){
 function review(){
  for(const field of template){
   const {status,text}=drafts.get(field.id);
+  if(status==='medido'&&measurementError(field,text)){
+   showStep(groups.indexOf('exame'));
+   $('note-'+field.id).focus();
+   return;
+  }
   if((needsText(status)&&!text.trim())||(status==='pendente'&&text.trim())){
    showStep(groups.indexOf(field.section));
    $('error').textContent=field.label+' — '+(status==='pendente'?'selecione a situação do registro.':'inclua uma anotação ou mude a situação.');
@@ -166,7 +232,10 @@ function review(){
    const item=element('div','');
    item.className='summaryRow';
    item.append(element('strong',field.label),element('p',labels[row.status]));
-   if(row.text)item.append(element('p',row.text));
+   if(row.text)item.append(element('p',row.text+(field.unit?' '+field.unit:'')));
+   if(row.status==='medido'&&Number(row.text.replace(',','.'))!==Number(field.example.replace(',','.'))){
+    item.append(element('strong','Confira a transcrição. O caso informa '+field.example+' '+field.unit+'.'));
+   }
    part.append(item);
   }
   if(pending.length){

@@ -81,13 +81,36 @@ test('descartar encerra o acesso sem afetar outra sessão',()=>{
 });
 test('o modelo completo cobre as nove seções e preserva cada estado',()=>{
  assert.deepEqual([...new Set(template.map(f=>f.section))],Object.keys(sections));
- assert.equal(template.length,41);
+ assert.equal(template.length,58);
  const s=startSession();
  for(const f of template){
   assert.ok(f.label&&f.hint);
-  s.record(f.id,f.kind==='exame'?'nao-realizado':'nao-descrito');
+  s.record(f.id,f.section==='exame'?'nao-realizado':'nao-descrito');
  }
  assert.equal(s.review().unknown.length,4);
  assert.equal(s.finish().suggestions.length,0);
  assert.equal(s.preview().filter(r=>r.status==='nao-descrito').length,40);
+});
+test('medidas aceitam unidades próprias, preservam vírgula e rejeitam valores malformados',()=>{
+ const s=startSession();
+ for(const v of ['','-4','120/80','x','1e2','36.6'])assert.throws(()=>s.record('exame.pas','medido',v));
+ assert.throws(()=>s.record('exame.spo2','medido','101'));
+ assert.throws(()=>s.record('exame.pulso','nao-realizado','72'));
+ assert.throws(()=>s.record('exame.temperatura','sem-alteracoes'));
+ s.record('exame.temperatura','medido','36.6');
+ assert.equal(s.preview().find(f=>f.id==='exame.temperatura').text,'36,6');
+});
+test('o cenário não preenche o exame nem permite declarar achados em sistemas não examinados',()=>{
+ const s=startSession();
+ const exam=template.filter(f=>f.section==='exame');
+ assert.equal(exam.filter(f=>f.kind==='medida').length,6);
+ assert.equal(exam.filter(f=>f.kind==='exame').length,12);
+ assert.ok(s.preview().every(row=>row.status==='pendente'&&!row.text));
+ for(const f of exam.filter(f=>f.finding===null)){
+  assert.throws(()=>s.record(f.id,'sem-alteracoes'));
+  assert.throws(()=>s.record(f.id,'com-alteracoes','Teste'));
+  s.record(f.id,'nao-realizado');
+ }
+ s.record('exame.pele','com-alteracoes','Escoriação');
+ assert.equal(s.preview().find(row=>row.id==='exame.pele').text,'Escoriação');
 });

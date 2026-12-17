@@ -84,3 +84,12 @@ details.entry[open]{border-color:var(--accent)}
 #editor,#review,#steps,.entry{min-width:0}
 @media(min-width:741px) and (min-height:740px){#steps{position:sticky;top:10px}}
 @media(min-width:520px) and (max-width:740px){#steps{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0 26px}
+.entry.measure{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;display:flex;flex-direction:column}
+.measure input[type=text]{width:100%;height:46px;min-height:46px;margin:auto 0 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.measure input:disabled{opacity:.45;background:var(--soft)}
+.source{color:var(--accent);background:var(--soft);padding:10px;border-radius:10px;margin:10px 0;font-size:.95rem;font-weight:600}
+.entry summary span{font-weight:500;color:var(--muted)}
+.skip{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:500;cursor:pointer}
+.warning{color:#af3434;font-size:.9rem}
+@media(prefers-color-scheme:dark){.warning{color:#ffad9e}}

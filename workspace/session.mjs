@@ -21,6 +21,34 @@ const skills = {
   'sintese.relato': 'Resumir as informações obtidas'
 };
 // Estrutura própria. Referências educacionais e limites em README.md.
+// Cenário fictício. Os números são exemplos para transcrição, sem faixas clínicas.
+const measures=[
+ ['pas','Pressão sistólica','mmHg','118','Registre o primeiro valor da pressão arterial.'],
+ ['pad','Pressão diastólica','mmHg','76','Registre o segundo valor da pressão arterial.'],
+ ['pulso','Pulso radial','bpm','78','Registre a frequência do pulso por minuto.'],
+ ['respiracao','Frequência respiratória','irpm','16','Registre o número de incursões respiratórias por minuto.'],
+ ['temperatura','Temperatura axilar','°C','36,6','Use vírgula ou ponto decimal.'],
+ ['spo2','Saturação periférica de oxigênio','%','98','O caso apresenta a leitura do oxímetro em ar ambiente.']
+];
+const observations=[
+ ['geral','Estado geral','Pessoa alerta, conversa espontaneamente e está confortável em repouso.','Descreva o estado de consciência e o aspecto geral.'],
+ ['pele','Pele e mucosas','Pequena escoriação superficial no antebraço esquerdo. Mucosas não avaliadas.','Descreva o aspecto e a localização do achado. Não generalize para áreas não examinadas.'],
+ ['cabeca','Cabeça e pescoço',null,'Diferencie áreas examinadas de áreas sem avaliação.'],
+ ['torax','Inspeção do tórax','Expansão simétrica, sem esforço respiratório aparente.','Observe a simetria e o esforço descritos.'],
+ ['pulmonar','Ausculta pulmonar','Sons respiratórios presentes bilateralmente, sem ruídos adicionais descritos.','Registre apenas o que foi descrito na ausculta.'],
+ ['cardio','Ausculta cardíaca','Ritmo regular, sem sopros identificados na simulação.','Registre ritmo e sons descritos no caso.'],
+ ['periferico','Circulação periférica','Pulsos radiais palpáveis e simétricos.','Indique quais pulsos foram comparados.'],
+ ['abdome','Abdome',null,'Identifique se houve inspeção, ausculta, percussão ou palpação.'],
+ ['locomotor','Musculoesquelético',null,'Delimite os segmentos e os movimentos avaliados.'],
+ ['neurologico','Avaliação neurológica dirigida',null,'Uma observação geral não equivale a um exame neurológico completo.'],
+ ['membros','Membros inferiores','Sem edema visível nos tornozelos.','Especifique o local observado sem extrapolar para outros segmentos.'],
+ ['urinario','Geniturinário',null,'Não atribua achados físicos a partir de sintomas da entrevista.']
+];
+const examFields=[
+ ...measures.map(([key,label,unit,example,hint])=>({id:'exame.'+key,label,unit,example,hint,kind:'medida'})),
+ ...observations.map(([key,label,finding,hint])=>({id:'exame.'+key,label,finding,hint,kind:'exame'}))
+].map(field=>Object.freeze({...field,section:'exame'}));
+
 const general = [
  ['contexto.perfil','Perfil fictício','Qual a idade e a ocupação da personagem? Não inclua nome, documento ou endereço.'],
  ['contexto.fonte','Fonte da história','Quem forneceu o relato? Há alguma limitação para obter a história?'],
@@ -60,20 +88,38 @@ const general = [
  ['habitos.substancias','Tabaco, álcool e outras substâncias','Explore uso atual e anterior, frequência e quantidade sem julgamento.'],
  ['habitos.trabalho','Trabalho e exposições','Há turnos, viagens ou exposições ambientais relevantes?'],
  ['habitos.social','Moradia, apoio e acesso a cuidados','Como é a rede de apoio? Existem barreiras para receber cuidados?'],
- ['exame.geral','Observação geral','O roteiro não inclui exame físico. Não presuma achados normais.','exame.observacao'],
  ['sintese.resumo','Síntese clínica','Integre contexto, queixa, evolução e antecedentes relevantes, sem inventar achados.','sintese.relato'],
  ['sintese.lacunas','Pontos a esclarecer','Quais perguntas ficaram em aberto? Separe dúvidas de fatos documentados.']
 ];
-export const template = Object.freeze(general.map(([id,label,hint,skill])=>{
- const section=id.split('.')[0];
- return Object.freeze({id,section,label,hint,skill,kind:section==='exame'?'exame':'relato'});
-}));
+const interviewFields=general.map(([id,label,hint,skill])=>
+ Object.freeze({id,section:id.split('.')[0],label,hint,skill,kind:'relato'})
+);
+export const template=Object.freeze(Object.keys(sections).flatMap(section=>
+ section==='exame'?examFields:interviewFields.filter(f=>f.section===section)
+));
 // Somente roteiro de teste. A lista de objetivos pertence ao caso, não à especialidade.
 const cases = new Map([['demo-01', new Set([
   'motivo.principal','historia.inicio','historia.evolucao','medicamentos.alergias'
 ])]]);
 const physical = ['nao-realizado','sem-alteracoes','com-alteracoes','nao-aplicavel'];
 const interview = ['registrado','nao-investigado','nao-informado','nao-descrito','nao-aplicavel'];
+
+export function statesFor(field){
+ if(field.kind==='medida')return ['medido','nao-realizado'];
+ if(field.kind==='exame')return field.finding===null?['nao-realizado','nao-aplicavel']:[...physical];
+ return [...interview];
+}
+
+// Validação de formato e de porcentagem. Não interpreta normalidade.
+export function measurementError(field,value){
+ const raw=value.trim();
+ if(field.id==='exame.temperatura'){
+  return /^\d{1,2}([.,]\d{1,2})?$/.test(raw)?'':'Digite a temperatura em °C, com até duas casas decimais.';
+ }
+ if(!/^\d{1,3}$/.test(raw))return 'Digite de um a três algarismos, sem a unidade.';
+ if(field.id==='exame.spo2'&&Number(raw)>100)return 'Use uma porcentagem de 0 a 100.';
+ return '';
+}
 
 export function startSession({caseId='demo-01',mode='guiado'}={}){
   if(!cases.has(caseId)||!['guiado','livre'].includes(mode))throw new RangeError('Caso ou modo indisponível');
@@ -111,9 +157,14 @@ export function startSession({caseId='demo-01',mode='guiado'}={}){
       requirePhase('rascunho');
       const field=template.find(item=>item.id===id);
       if(!field||typeof text!=='string')throw new TypeError('Campo ou texto inválido');
-      const allowed=field.kind==='exame'?physical:interview;
+      const allowed=statesFor(field);
       if(!allowed.includes(status))throw new RangeError('Estado incompatível com o campo');
       if(['registrado','com-alteracoes'].includes(status)&&!text.trim())throw new Error('Descreva o registro');
+      if(field.kind==='medida'){
+        if(status==='nao-realizado'&&text.trim())throw new Error('Uma medida não realizada não pode conter valor');
+        if(status==='medido'&&measurementError(field,text))throw new Error(measurementError(field,text));
+        text=text.replace('.',',');
+      }
       entries.set(id,{status,text:text.trim()});
     },
     remove(id){
