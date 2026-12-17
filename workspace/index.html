@@ -63,6 +63,10 @@
 <label for="mode">Modo</label>
 <select id="mode" autocomplete="off"><option value="guiado">Guiado</option><option value="livre">Livre</option></select>
 <p id="sectionCount"></p>
+<div id="shortcuts" hidden>
+<label id="pendingLabel" for="pendingField">Campos a completar</label>
+<div class="row"><select id="pendingField" autocomplete="off"></select><button id="jumpPending">Ir ao campo</button></div>
+</div>
 <div id="fields"></div>
 <button id="reviewNow">Revisar agora</button>
 <p id="error" role="alert"></p>

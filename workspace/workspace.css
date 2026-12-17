@@ -142,3 +142,9 @@ details.entry[open]{border-color:var(--accent)}
 #savedReviews button{margin:0 0 14px}
 #saveTopics{border-top:1px solid var(--line);margin-top:18px;overflow-wrap:anywhere}
 #saveTopics p:empty,#savedReviews p:empty{display:none}
+#shortcuts,.followUp{padding:14px;background:var(--soft);border-radius:12px;overflow-wrap:anywhere}
+#pendingField{flex:1 1 200px;min-width:0;max-width:100%;margin:0}
+#shortcuts .row,.followUp button{margin-top:10px}
+.followUp{margin-top:12px}
+.entry{scroll-margin-top:12px}
+#jumpPending{max-width:100%;white-space:normal}

@@ -123,3 +123,11 @@ Na conclusão, marque os temas desejados e escolha **Salvar temas selecionados**
 A chave local `alramed-workspace-study-v1` contém apenas a versão do formato, o identificador permitido da competência e a marcação booleana de revisão. Há oito temas possíveis. Repetir o salvamento preserva a marcação anterior. Não há sincronização com a conta. Em navegadores compartilhados, outros usuários do mesmo perfil podem ver os temas.
 
 Acesse o Workspace ou use o atalho em Meus estudos para uma segunda situação fictícia por competência. Abra a resposta e marque a revisão manualmente. A exclusão individual preserva as calculadoras. Apagar todas as listas ou revogar a permissão também remove os temas do Workspace. Testar revogação entre abas, recarga, seleção voluntária e exclusão. A contagem de calculadoras continua separada.
+
+## Formulários inteligentes · v44 · 17/12/2026
+
+Etapa 7 implementada em Clínica Médica e Cardiologia. No modo guiado, 16 campos de origem têm ligações com perguntas relacionadas. Após registrar uma informação, a ficha sugere o primeiro destino ainda pendente que pertence ao roteiro selecionado. Uma informação desconhecida ou ausente no relato permite ir aos pontos a esclarecer. Há lembretes para omissões e achados alterados sem descrição. As regras consideram a situação escolhida e a presença de texto, sem análise semântica ou preenchimento automático dos destinos.
+
+O seletor **Campos a completar** aparece nos dois modos e na revisão antes da conclusão. Agrupa pendências por seção e inclui medidas com formato inválido e anotações obrigatórias vazias. Os atalhos abrem o item e posicionam o foco. Permanecem fora dos documentos e dos dados de estudo.
+
+Para conferir, registre o início da queixa em Cardiologia. O modo guiado sugere início e término de cada episódio. Ao definir esse item, a sugestão passa à evolução se estiver pendente. Em Clínica Médica, a pergunta específica de Cardiologia não aparece. Verifique a troca de modo, o retorno pela revisão e a preservação dos dados. A validação clínica da etapa 6 continua separada.

@@ -1,4 +1,4 @@
-import {reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
+import {incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
@@ -30,12 +30,71 @@ function focusTitle(){
  $('title').focus({preventScroll:true});
  window.scrollTo(0,0);
 }
+function jumpTo(id){
+ const field=template.find(f=>f.id===id);
+ if(!field)return;
+ if(session.phase==='revisao')session.edit();
+ const index=groups.indexOf(field.section);
+ if(index!==step||$('editor').hidden)showStep(index);
+ const input=$((field.kind==='medida'||needsText(drafts.get(id).status)?'note-':'state-')+id);
+ const box=input.closest('.entry');
+ if(box.matches('details'))box.open=true;
+ input.focus({preventScroll:true});
+ box.scrollIntoView({block:'start'});
+}
+function updateShortcuts(){
+ const picker=$('pendingField');
+ const pending=template.filter(field=>incomplete(field,drafts.get(field.id)));
+ const key=pending.map(field=>field.id).join('|');
+ if(picker.dataset.list!==key){
+  picker.dataset.list=key;
+  const previous=picker.value;
+  picker.replaceChildren();
+  for(const group of groups){
+   const fields=pending.filter(f=>f.section===group);
+   if(!fields.length)continue;
+   const options=document.createElement('optgroup');
+   options.label=sections[group];
+   for(const field of fields)options.append(new Option(field.label,field.id));
+   picker.append(options);
+  }
+  const preferred=pending.find(f=>f.id===previous)||pending.find(f=>f.section===groups[step])||pending[0];
+  if(preferred)picker.value=preferred.id;
+ }
+ updateJumpLabel();
+ $('shortcuts').hidden=!pending.length;
+ $('pendingLabel').textContent='Campos a completar ('+pending.length+')';
+ for(const slot of $('fields').querySelectorAll('.followUp')){
+  const field=template.find(f=>f.id===slot.dataset.field);
+  const advice=session.mode==='guiado'?guidance(field,drafts):null;
+  const signature=JSON.stringify(advice);
+  if(slot.dataset.signature===signature)continue;
+  slot.dataset.signature=signature;
+  slot.hidden=!advice;
+  slot.replaceChildren();
+  if(!advice)continue;
+  const target=template.find(f=>f.id===advice.target);
+  slot.append(element('div',advice.prompt||target.hint));
+  if(target){
+   const button=element('button','Ir para '+target.label);
+   button.onclick=()=>jumpTo(target.id);
+   slot.append(button);
+  }
+ }
+}
+function updateJumpLabel(){
+ const selected=$('pendingField').selectedOptions[0];
+ const label=selected?'Ir para '+selected.textContent:'Ir ao campo';
+ if($('jumpPending').textContent!==label)$('jumpPending').textContent=label;
+}
+$('pendingField').onchange=updateJumpLabel;
+$('jumpPending').onclick=()=>jumpTo($('pendingField').value);
 function progress(){
  const counts=new Map(groups.map(group=>[group,0]));
  let count=0;
  for(const field of template){
   const row=drafts.get(field.id);
-  if((row.status==='medido'&&measurementError(field,row.text))||row.status==='pendente'||(needsText(row.status)&&!row.text.trim()))continue;
+  if(incomplete(field,row))continue;
   count++;
   counts.set(field.section,counts.get(field.section)+1);
  }
@@ -50,6 +109,7 @@ function progress(){
  $('count').textContent=count+' de '+template.length+' campos definidos';
  $('progress').max=template.length;
  $('progress').value=count;
+ updateShortcuts();
 }
 function needsText(status){return status==='registrado'||status==='com-alteracoes'}
 function measureControl(field){
@@ -89,7 +149,7 @@ function measureControl(field){
   input.setAttribute('aria-invalid',String(!!error));
   warning.textContent=error;
   $('error').textContent='';
-  progress();
+  if(box.isConnected)progress();
  }
  input.oninput=update;
  skip.onchange=update;
@@ -138,7 +198,7 @@ function fieldControl(field){
   textLabel.textContent=needsText(draft.status)?'Anotações obrigatórias':'Anotações opcionais';
   $('error').textContent='';
   area.removeAttribute('aria-invalid');
-  progress();
+  if(box.isConnected)progress();
  }
  select.onchange=update;
  area.oninput=()=>{
@@ -153,7 +213,12 @@ function fieldControl(field){
   heading.prepend(element('span',field.finding?'Observado · ':'Não realizado · '));
   box.append(source);
  }
- box.append(tip,statusLabel,select,textLabel,area);
+ const slot=element('div','');
+ slot.className='followUp';
+ slot.dataset.field=field.id;
+ slot.hidden=true;
+ slot.setAttribute('aria-live','polite');
+ box.append(tip,statusLabel,select,textLabel,area,slot);
  return box;
 }
 function showStep(index){
@@ -179,6 +244,10 @@ function showStep(index){
  const fields=template.filter(f=>f.section===group);
  if(group==='exame')renderExam(fields);
  else $('fields').replaceChildren(...fields.map(fieldControl));
+ $('fields').before($('shortcuts'));
+ delete $('pendingField').dataset.list;
+ $('pendingField').replaceChildren();
+ progress();
  const first=$('fields').querySelector('details.entry');
  if(first)first.open=true;
  $('prev').disabled=step===0;
@@ -209,6 +278,7 @@ function review(){
   else session.record(field.id,status,text);
  }
  session.review();
+ $('reviewNote').after($('shortcuts'));
  $('title').textContent='Revisão do treino';
  $('stage').textContent=specialty;
  $('editor').hidden=$('steps').hidden=true;
@@ -448,6 +518,7 @@ function practicePanel(suggestions){
 }
 function finish(){
  const report=session.finish();
+ $('shortcuts').hidden=true;
  for(const button of $('summary').querySelectorAll('button'))button.remove();
  $('title').textContent='Treino concluído';
  $('reviewNote').textContent='O treino considera '+report.total+' objetivos do caso. As demais informações compõem o registro, sem nota.';
@@ -474,7 +545,7 @@ function reset(){
  session?.discard();
  session=null;
  drafts.clear();
- for(const id of ['fields','steps','summary','feedback'])$(id).replaceChildren();
+ for(const id of ['fields','steps','summary','feedback','pendingField'])$(id).replaceChildren();
  $('progress').value=0;
  $('count').textContent=$('stage').textContent=$('error').textContent='';
  $('session').hidden=true;
@@ -510,6 +581,7 @@ $('start').onclick=()=>{
 };
 $('mode').onchange=()=>{
  session.changeMode($('mode').value);
+ updateShortcuts();
  for(const tip of document.querySelectorAll('.entry p'))tip.hidden=session.mode==='livre';
 };
 $('reviewNow').onclick=review;

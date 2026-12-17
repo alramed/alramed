@@ -301,3 +301,41 @@ export function validReviews(input){
  }
  return result;
 }
+
+// Rotas pedagógicas. As sugestões usam o estado dos campos, sem interpretar texto livre.
+const related={
+ 'contexto.perfil':['contexto.fonte','contexto.atendimento'],
+ 'motivo.principal':['historia.inicio','historia.evolucao','motivo.expectativas'],
+ 'historia.inicio':['historia.limites','historia.evolucao','historia.padrao'],
+ 'historia.limites':['historia.padrao','historia.fatores'],
+ 'historia.evolucao':['historia.impacto','historia.tentativas'],
+ 'historia.caracteristicas':['historia.padrao','historia.associados'],
+ 'historia.padrao':['historia.fatores','historia.associados'],
+ 'historia.associados':['sistemas.cardio','historia.impacto'],
+ 'sistemas.cardio':['antecedentes.pessoais','antecedentes.familia'],
+ 'antecedentes.pessoais':['antecedentes.familia','medicamentos.uso'],
+ 'medicamentos.uso':['medicamentos.outros','medicamentos.alergias'],
+ 'medicamentos.outros':['medicamentos.alergias','habitos.estimulantes'],
+ 'habitos.sono':['habitos.estimulantes','habitos.trabalho'],
+ 'exame.precordio':['exame.cardio'],
+ 'exame.cardio':['exame.periferico','exame.membros'],
+ 'sintese.resumo':['sintese.lacunas']
+};
+export function incomplete(field,row){
+ return row.status==='pendente'||(row.status==='medido'&&!!measurementError(field,row.text))
+  ||(['registrado','com-alteracoes'].includes(row.status)&&!row.text.trim());
+}
+export function guidance(field,drafts){
+ const row=drafts.get(field.id);
+ if(row.status==='pendente')return null;
+ if(row.status==='com-alteracoes'&&!row.text.trim())return {prompt:'Qual alteração foi observada? Descreva o achado antes de continuar.'};
+ if(row.status==='nao-informado'||row.status==='nao-descrito'){
+  const prompt=row.status==='nao-informado'?'O que a pessoa não soube informar?':'Que informação ficou de fora do relato?';
+  return {prompt,target:field.section!=='sintese'&&drafts.get('sintese.lacunas')?.status==='pendente'?'sintese.lacunas':null};
+ }
+ if(row.status==='nao-investigado')return {prompt:'Que pergunta você faria para investigar este ponto em outra entrevista?'};
+ if(row.status==='nao-realizado')return {prompt:'Quais partes do exame ficaram sem avaliação? Evite atribuir achados a elas.'};
+ if(incomplete(field,row)||row.status==='nao-aplicavel')return null;
+ const target=related[field.id]?.find(id=>drafts.get(id)?.status==='pendente');
+ return target?{target}:null;
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {startSession,template,sections,practice,reviewTopics,validReviews} from './session.mjs';
+import {startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
 
 test('campos únicos, seções conhecidas e caso fictício controlado',()=>{
  assert.equal(new Set(template.map(f=>f.id)).size,template.length);
@@ -169,4 +169,27 @@ test('retomada aceita só temas conhecidos e remove conteúdo alheio ao progress
   assert.deepEqual([...rows.values()],[row]);
  }
  assert.equal(validReviews({}).size,0);
+});
+
+test('orientações respeitam o roteiro e ignoram destinos definidos',()=>{
+ for(const caseId of ['demo-01','cardio-01']){
+  const {fields}=startSession({caseId});
+  const drafts=new Map(fields.map(f=>[f.id,{status:'pendente',text:''}]));
+  const field=fields.find(f=>f.id==='historia.inicio');
+  const row=drafts.get(field.id);
+  assert.equal(guidance(field,drafts),null);
+  row.status='registrado';
+  assert.equal(incomplete(field,row),true);
+  assert.equal(guidance(field,drafts),null);
+  row.text='Exemplo';
+  assert.equal(guidance(field,drafts).target,caseId==='demo-01'?'historia.evolucao':'historia.limites');
+  for(const id of ['historia.limites','historia.evolucao','historia.padrao']){
+   if(drafts.has(id))drafts.get(id).status='nao-investigado';
+  }
+  assert.equal(guidance(field,drafts),null);
+  row.status='nao-informado';
+  assert.equal(guidance(field,drafts).target,'sintese.lacunas');
+  drafts.get('sintese.lacunas').status='registrado';
+  assert.equal(guidance(field,drafts).target,null);
+ }
 });
