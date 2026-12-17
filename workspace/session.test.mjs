@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {startSession,template,sections} from './session.mjs';
+import {startSession,template,sections,practice} from './session.mjs';
 
 test('campos únicos, seções conhecidas e caso fictício controlado',()=>{
  assert.equal(new Set(template.map(f=>f.id)).size,template.length);
@@ -134,4 +134,28 @@ test('Cardiologia isola campos e agrupa omissões sem pontuar pendências',()=>{
  assert.equal(result.omitted.length,3);
  assert.deepEqual(result.suggestions.map(s=>s.skill),['cardio.episodios','cardio.ausculta']);
  assert.ok(clinic.preview().every(row=>row.status==='pendente'));
+});
+
+test('cada competência sugerida tem exercício próprio sem copiar registros',()=>{
+ const ids=[];
+ for(const caseId of ['demo-01','cardio-01']){
+  const session=startSession({caseId});
+  session.record('contexto.perfil','registrado','Texto exclusivo 3486');
+  for(const field of session.fields.filter(f=>f.skill)){
+   session.record(field.id,field.kind==='exame'?'nao-realizado':'nao-investigado','');
+  }
+  session.review();
+  const {suggestions}=session.finish();
+  const selected=suggestions.map(s=>s.skill);
+  const items=session.studyItems([...selected,...selected]);
+  assert.equal(items.length,caseId==='demo-01'?3:5);
+  for(const item of items){
+   ids.push(item.id);
+   assert.ok(practice[item.id].question && practice[item.id].answer);
+   assert.ok(!JSON.stringify([item,practice[item.id]]).includes('3486'));
+  }
+  session.discard();
+  assert.throws(()=>session.studyItems(selected));
+ }
+ assert.deepEqual(ids.sort(),Object.keys(practice).sort());
 });

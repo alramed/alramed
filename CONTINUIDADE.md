@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**17 de dezembro de 2026 · Beta educacional v41 · Workspace Clínico · Autorrevisão**
+**17 de dezembro de 2026 · Beta educacional v42 · Workspace Clínico · Prática dirigida**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e retome a etapa 6 a partir do piloto de Cardiologia, verificando a revisão pendente antes de ampliar as especialidades. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit fc98f25](https://github.com/alramed/alramed/commit/fc98f25fcfce99a59f7f991d06aa35e2e6144f2f). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v41 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit f2c0ab4](https://github.com/alramed/alramed/commit/f2c0ab438e5f575c0f298e9267439baf874267d2). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v42 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -27,6 +27,8 @@ A base desta revisão é o [commit fc98f25](https://github.com/alramed/alramed/c
 **17/12/2026 · Etapa 6 em andamento · v40.** [Publicação da v39 confirmada](https://github.com/alramed/alramed/actions/runs/50069686242). Primeiro modelo direcionado de Cardiologia, caso fictício de palpitações, 61 campos e seis objetivos. Clínica Médica preservada com 58 campos. Revisão, sugestões temporárias e quatro modelos de documento por caso. Referências e limites em workspace/README.md. Passaram 11 testes de núcleo e 17 testes locais no Chromium. Conferidos os quatro PDFs de Cardiologia e as nove seções em 320, 390, 768 e 1280 px simulados. Conferir browser-tests e publish da v40.
 
 **17/12/2026 · Etapa 6 em andamento · v41.** [Publicação da v40 confirmada](https://github.com/alramed/alramed/actions/runs/50093346173). Autorrevisão dos seis objetivos de Cardiologia e quatro de Clínica Médica. Ao concluir, abrir o objetivo e escolher Conferir com o caso. Relato e exame separados, explicações fora dos documentos, sem avaliação automática. Passaram 11 testes do núcleo e 18 testes locais no Chromium, incluindo modo livre em 320 px simulados e descarte. Verificar browser-tests e publish da v41.
+
+**17/12/2026 · v42 · Prática dirigida nos dois pilotos.** [Publicação da v41 confirmada](https://github.com/alramed/alramed/actions/runs/50110817003). A partir de omissões explícitas, o estudante pode escolher competências e praticar com oito exercícios autorais, conferir respostas e repetir pendências da rodada. Sem nota, persistência, integração com a conta ou alteração dos documentos. Passaram 12 testes de núcleo e 19 locais no Chromium, incluindo repetição seletiva em 320 px simulados. CSP conferida. Conferir browser-tests e publish da v42.
 
 **Continuação da etapa 6.** Roteiro de revisão de cardio-01 em workspace/README.md. Pendentes parecer clínico independente e testes em aparelhos físicos. Incorporar achados do revisor e retestar antes de ampliar o piloto para Neurologia e Medicina de Família e Comunidade. Preservar os casos anteriores e o caráter educacional.
 

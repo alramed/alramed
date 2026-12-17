@@ -132,3 +132,9 @@ details.entry[open]{border-color:var(--accent)}
 .comparison details{border-top:1px solid var(--line);color:var(--ink)}
 .comparison details summary{color:var(--accent)}
 .comparison details[open]{padding-bottom:4px}
+#practice fieldset{min-width:0}
+#practice button{margin-top:12px}
+.exercise{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow-wrap:anywhere}
+.exercise h4{margin:0;color:var(--accent)}
+.exercise>button{margin-right:8px}
+.exercise [tabindex]{scroll-margin:20px}

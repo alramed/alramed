@@ -1,4 +1,4 @@
-import {startSession,sections,statesFor,measurementError} from './session.mjs';
+import {practice,startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
@@ -264,6 +264,86 @@ function compareObjective(field,row){
  comparison.append(element('p',field.hint),source);
  return comparison;
 }
+function practicePanel(suggestions){
+ const panel=element('section','');
+ panel.id='practice';
+ const choices=element('fieldset','');
+ choices.append(element('legend','Escolha o que praticar agora'));
+ const start=element('button','Iniciar revisão');
+ start.className='primary';
+ start.disabled=true;
+ const card=element('div','');
+ card.className='exercise';
+ card.hidden=true;
+ const selected=()=>Array.from(choices.querySelectorAll('input:checked'),input=>input.value);
+ for(const {skill,label} of suggestions){
+  const option=element('label','');
+  option.className='choice';
+  const input=document.createElement('input');
+  input.type='checkbox';
+  input.value=skill;
+  input.autocomplete='off';
+  input.onchange=()=>{start.disabled=!selected().length};
+  option.append(input,element('span',label));
+  choices.append(option);
+ }
+ choices.append(start);
+ panel.append(element('p','Só entram aqui os objetivos marcados como não investigados ou não realizados. A revisão é opcional e termina ao sair.'),choices,card);
+ function action(label,handler){
+  const button=element('button',label);
+  button.onclick=handler;
+  return button;
+ }
+ function choose(){
+  card.replaceChildren();
+  card.hidden=true;
+  choices.hidden=false;
+  choices.querySelector('input').focus();
+ }
+ function show(title,...content){
+  const heading=element('h4',title);
+  heading.tabIndex=-1;
+  card.replaceChildren(heading,...content);
+  heading.focus();
+ }
+ function round(items){
+  let index=0;
+  function next(){
+   if(index===items.length){
+    const again=items.filter(item=>!item.reviewed);
+    const actions=element('div','');
+    actions.className='row';
+    if(again.length)actions.append(action('Repetir pendentes',()=>round(again)));
+    actions.append(action('Escolher temas',choose));
+    show('Rodada concluída',element('p','Revisados nesta rodada · '+(items.length-again.length)+' de '+items.length),
+     element('p',again.length?'Para repetir · '+again.map(item=>item.label).join(' · '):'Você marcou todos os temas desta rodada como revisados.'),actions);
+    return;
+   }
+   const item=items[index++];
+   const {question,answer}=practice[item.id];
+   const reveal=action('Conferir resposta',()=>{
+    const solution=element('p',answer);
+    solution.tabIndex=-1;
+    const actions=element('div','');
+    actions.className='row';
+    actions.append(action('Repetir depois',next),action('Marcar como revisado',()=>{item.reviewed=true;next()}));
+    reveal.replaceWith(solution,actions);
+    solution.focus();
+   });
+   show(index+' de '+items.length+' · '+item.label,element('p','Novo caso fictício · Responda mentalmente antes de conferir.'),
+    element('p',question),reveal,action('Voltar aos temas',choose));
+  }
+  next();
+ }
+ start.onclick=()=>{
+  const items=session.studyItems(selected());
+  if(!items.length)return;
+  choices.hidden=true;
+  card.hidden=false;
+  round(items.map(item=>({...item,label:suggestions.find(s=>'workspace/'+s.skill===item.id).label})));
+ };
+ return panel;
+}
 function finish(){
  const report=session.finish();
  for(const button of $('summary').querySelectorAll('button'))button.remove();
@@ -280,7 +360,7 @@ function finish(){
  $('feedback').replaceChildren(element('h3','Objetivos do caso'),
   element('p','Abra cada objetivo e tente recordar os detalhes antes de conferir. A comparação é sua. O sistema não corrige o texto.'),
   targets,element('h3','Para o próximo treino'));
- for(const suggestion of report.suggestions)$('feedback').append(element('p',suggestion.label));
+ if(report.suggestions.length)$('feedback').append(practicePanel(report.suggestions));
  if(!report.suggestions.length)$('feedback').append(element('p','Nenhuma omissão declarada nos objetivos. Campos pendentes não contam como acertos.'));
  $('edit').hidden=true;
  $('finish').textContent='Encerrar e limpar';

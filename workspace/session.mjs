@@ -241,3 +241,39 @@ export function startSession({caseId='demo-01',mode='guiado'}={}){
     }
   });
 }
+
+// Exercícios independentes da ficha. O identificador da competência é o único vínculo.
+export const practice=Object.freeze({
+ 'workspace/entrevista.motivo':{
+  question:'“Marquei porque estou cansado há cinco dias. Minha irmã acha que é anemia.” Como registrar a queixa sem assumir uma causa?',
+  answer:'Cansaço há cinco dias. A hipótese de anemia foi levantada pela irmã e não foi confirmada no relato.'
+ },
+ 'workspace/entrevista.cronologia':{
+  question:'“Hoje precisei parar duas vezes. Comecei a cansar na segunda. Ontem parei uma vez.” Reconstrua a sequência sem acrescentar datas.',
+  answer:'O cansaço começou na segunda. Ontem a pessoa fez uma pausa e hoje fez duas.'
+ },
+ 'workspace/entrevista.alergias':{
+  question:'“Tive uma reação quando era criança, mas não lembro qual remédio tomei.” Que informação continua em aberto?',
+  answer:'A pessoa relata uma reação na infância. O medicamento e a descrição da reação permanecem desconhecidos. Não há confirmação de alergia nem de sua ausência.'
+ },
+ 'workspace/cardio.episodios':{
+  question:'“Senti o coração acelerar duas vezes nesta semana, por uns cinco minutos. Não contei os batimentos.” O que você consegue registrar sobre frequência e duração?',
+  answer:'Dois episódios na semana, com duração aproximada de cinco minutos cada. A frequência cardíaca não foi medida e a regularidade não foi descrita.'
+ },
+ 'workspace/cardio.associados':{
+  question:'“Fiquei tonta junto com as palpitações, mas não desmaiei.” Separe o que foi sentido, o que foi negado e o que falta perguntar.',
+  answer:'A pessoa sentiu tontura e negou desmaio. O relato ainda não esclarece se houve dor no peito ou falta de ar.'
+ },
+ 'workspace/cardio.familia':{
+  question:'“Meu irmão começou a tratar uma arritmia aos 35 anos. Não sei o nome dela.” Quais dados familiares estão disponíveis?',
+  answer:'O irmão começou o tratamento aos 35 anos. O tipo de arritmia e a idade de início dos sintomas não foram informados.'
+ },
+ 'workspace/cardio.exposicoes':{
+  question:'“Passei a tomar dois energéticos por dia há um mês. As palpitações começaram semana passada.” Como registrar a sequência sem concluir a causa?',
+  answer:'Consumo de dois energéticos por dia há um mês. Início das palpitações na semana passada. O relato informa a ordem dos eventos, sem confirmar relação causal.'
+ },
+ 'workspace/cardio.ausculta':{
+  question:'A pessoa relata batimentos irregulares ontem. Hoje, sem sintomas, a ausculta revelou ritmo regular. Como separar entrevista e exame?',
+  answer:'Na entrevista, registrar a percepção de irregularidade ontem. No exame, registrar ritmo regular durante a ausculta de hoje. O ritmo de ontem não foi medido no relato.'
+ }
+});

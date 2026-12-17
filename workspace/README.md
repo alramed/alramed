@@ -107,3 +107,11 @@ Após concluir, abra um objetivo e use **Conferir com o caso**. A primeira abert
 | Ausculta | Achados limitados ao intervalo entre episódios, sem inferir o ritmo da crise | Pendente |
 
 Verificar também a inspeção jugular não realizada, a distinção entre ausência de informação e omissão, e a sugestão única gerada ao omitir os dois primeiros objetivos. Repetir em modo livre e guiado. Registrar versão, commit, dispositivo, resultado observado, divergências, gravidade, correção, reteste e parecer datado e assinado conforme o [protocolo](../CLINICAL-VALIDATION-PROTOCOL.md). Não usar dados reais.
+
+## Prática dirigida · v42 · 17/12/2026
+
+Na conclusão do treino, apenas os objetivos com omissões explícitas geram temas selecionáveis. O estudante escolhe um ou mais temas, tenta responder mentalmente a uma situação inédita em relação à ficha e confere uma resposta de referência. Pode marcar o tema como revisado ou repetir o mesmo exercício no fim da rodada. A indicação de revisão é pessoal e não representa uma nota.
+
+Oito exercícios autorais curtos cobrem três competências de Clínica Médica e cinco de Cardiologia. O vínculo usa o identificador devolvido por studyItems. O exercício não recebe as respostas da consulta. A seleção, o progresso e as repetições ficam na sessão e não entram nos documentos, na conta nem em Meus Estudos. Voltar aos temas reinicia a rodada. Sem agendamento ou banco de provas.
+
+Teste manual em Clínica Médica — marque início e evolução da queixa como não investigados, conclua e confirme que há uma única opção sobre cronologia. Confira a resposta e escolha repetir. Ao repetir e marcar como revisado, não deve restar nenhuma pendência na rodada. Confira a prévia da ficha e encerre. No próximo treino, todos os campos devem começar pendentes.
