@@ -1,0 +1,70 @@
+:root{color-scheme:light;--ink:#12383c;--muted:#496468;--accent:#066953;--line:#d5e3df;--surface:white;--soft:#edf8f3;--bg:#f5f8f7}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#ebf5f1;--muted:#b1ccc5;--accent:#8ee4c2;--line:#34504f;--surface:#142e30;--soft:#1b3e3c;--bg:#0e2225}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(1056px,92%);margin:auto}
+header{background:var(--surface);border-bottom:1px solid var(--line);margin-bottom:30px}
+header .row{min-height:70px}
+a{color:var(--accent);font-weight:650;text-decoration:none;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.08em;font-weight:800;color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero{background:linear-gradient(115deg,#102f38,#10564f);color:white;display:flex;align-items:center;justify-content:space-between;border-radius:24px;padding:clamp(24px,4vw,46px)}
+.hero svg{width:24%;flex:none}
+small{font-weight:750;color:var(--accent);font-size:.77rem;letter-spacing:.1em}
+.hero small{color:#a6f4d1}
+h1,h2,h3{margin:12px 0;letter-spacing:-.035em;line-height:1.15;overflow-wrap:anywhere}
+h1{font-size:clamp(28px,4.5vw,48px);scroll-margin:18px}
+h2{font-size:1.48rem;margin:0 0 20px}
+p,em,#count,#stage{color:var(--muted)}
+.hero p{max-width:54ch;color:#ddf1eb;font-size:1.08rem;margin:0}
+.setup,.layout{display:grid;gap:22px;align-items:start;grid-template-columns:1.16fr 1fr;margin-top:22px}
+.layout{grid-template-columns:minmax(215px,28%) minmax(0,1fr)}
+#review{grid-column:1/-1}
+.panel,dialog{padding:clamp(18px,3vw,32px);border-radius:20px;background:var(--surface);border:1px solid var(--line);min-width:0;color:var(--ink)}
+dialog{width:min(92%,470px)}
+dialog::backdrop{background:#071f29aa}
+.brief h2{margin:12px 0}
+blockquote{margin:22px 0 18px;border-left:3px solid var(--accent);padding-left:18px;font-size:1.23rem;line-height:1.55}
+hr,.entry,.summaryRow{border:0;border-top:1px solid var(--line);margin:22px 0;padding-top:18px}
+label,legend,summary{font-weight:650}
+button,select,textarea{font:inherit;color:var(--ink);border-radius:12px;background:var(--surface);border:1px solid var(--line);min-height:46px;min-width:0;padding:10px 14px}
+button,summary,.choice{cursor:pointer}
+button{font-weight:650;overflow-wrap:anywhere}
+button:hover,.choice:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #298cc2;outline-offset:3px}
+h1:focus{outline:0}
+.primary{color:white;background:#076c56;border-color:#076c56}
+#start,textarea,select{width:100%}
+textarea{display:block;resize:vertical;margin-top:6px}
+select{display:block;margin:6px 0 12px}
+fieldset{border:0;padding:0;min-width:0;margin:18px 0 24px}
+.choice{border:1px solid var(--line);display:flex;gap:10px;align-items:start;border-radius:14px;padding:14px;margin-top:10px}
+.choice:has(:checked),#steps [aria-current]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+input,progress{accent-color:var(--accent)}
+input{width:18px;height:18px;flex:none}
+em{display:block;font-size:.9rem;font-style:normal;font-weight:400}
+progress{width:100%;height:12px}
+#steps{display:grid;gap:8px}
+#steps button{text-align:left}
+details{background:var(--soft);padding:14px;border-radius:14px;margin-bottom:16px}
+details p{margin-bottom:0}
+.entry p{margin:6px 0 12px}
+.entry h3{margin-top:0}
+.summaryRow p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+#error,#discard{color:#b23231}
+@media(prefers-color-scheme:dark){#error,#discard{color:#ffad9e}}
+.actions{margin-top:18px}
+footer{text-align:center;color:var(--muted);padding:28px 0;font-size:.86rem}
+@media(max-width:740px){
+ .layout,.setup{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+ .hero svg{display:none}
+ header{margin-bottom:16px}
+ #steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #steps span{display:none}
+ #steps button{text-align:center;padding:5px}
+ .actions button{flex:1 1 auto}
+ #session small{font-size:.68rem}
+ .brand{font-size:.94rem}
+}

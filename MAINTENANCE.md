@@ -115,3 +115,7 @@ O painel diferencia instalação, acesso offline e disponibilidade de versão no
 Ao publicar alterações na interface ou no catálogo, incrementar juntos VERSION em sw.js e alramed-version no HTML. O worker recusa uma página com versão divergente. Manter os arquivos de instalação na lista pública do workflow.
 
 Passaram 38 testes locais de instalação, atualização, distribuição, busca, conta e privacidade. Em Chromium, simulamos perda de arquivo e troca de versão com avaliação fictícia, seguida de reabertura offline. A instalação pelo sistema operacional em aparelhos físicos continua pendente.
+
+## Workspace Clínico · v36
+
+Em 16/12/2026, a etapa 2 adicionou a interface educacional de Clínica Médica. Executar `node --test workspace/session.test.mjs` e os testes Playwright de Workspace e PWA ao alterar o módulo. Manter a lista pública de arquivos de workspace/ no workflow e em sw.js compatível com os servidores de teste. Excluir testes e documentação do cache. Nunca armazenar rascunhos no service worker.

@@ -7,7 +7,7 @@ test('synthetic assessment stays local and is discarded on close',async({page})=
  const unexpected=[];
  page.on('request',r=>{
   const u=new URL(r.url());
-  if(u.origin!==new URL(base).origin||u.search||r.method()!=='GET'||r.postData()||!['/','/index.html','/manifest.webmanifest','/icon.svg','/icon-180.png','/icon-192.png','/icon-512.png','/favicon.ico','/sw.js'].includes(u.pathname))unexpected.push(r.url());
+  if(u.origin!==new URL(base).origin||u.search||r.method()!=='GET'||r.postData()||!['/','/index.html','/manifest.webmanifest','/icon.svg','/icon-180.png','/icon-192.png','/icon-512.png','/workspace/index.html','/workspace/workspace.css','/workspace/workspace.mjs','/workspace/session.mjs','/favicon.ico','/sw.js'].includes(u.pathname))unexpected.push(r.url());
  });
  await page.goto(base);
  await page.locator('#search').fill('PHQ-9');

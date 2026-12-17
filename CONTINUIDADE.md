@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**16 de dezembro de 2026 · Beta educacional v35 · Workspace Clínico em desenvolvimento**
+**16 de dezembro de 2026 · Beta educacional v36 · Workspace Clínico · Interface de treinamento**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,15 +8,17 @@
 
 Copie o pedido abaixo para continuar o Workspace Clínico.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e prossiga pela etapa 2 do Workspace Clínico se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e prossiga pela etapa 3 do Workspace Clínico se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 60070a6](https://github.com/alramed/alramed/commit/60070a6246bdb2a29f68ab0d353f8adec2e5618f). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v35 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 32f4be0](https://github.com/alramed/alramed/commit/32f4be0d68eb976e7e88d7049058929ca54ae9c5). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v36 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
 **16/12/2026 · Etapa 1 de 12 concluída internamente.** [Plano, decisões e critérios de entrega](workspace/README.md). O núcleo em workspace/session.mjs trabalha em memória com um roteiro fictício, dois modos, revisão, descarte e seleção de competências para estudo. Sete testes locais com Node passaram. Sem interface pública, armazenamento da consulta, IA, pagamento, integração com a conta ou gravação em Meus Estudos. O [site v35](https://github.com/alramed/alramed/actions/runs/49907064622) permanece publicado sem alterações.
 
-**Próxima etapa 2 · Interface.** Implementar acesso como visitante ao Workspace, Clínica Médica como primeiro modelo, modos guiado e livre, navegação entre etapas, progresso e saída segura. Reutilizar o núcleo e os critérios de teste da pasta workspace. Manter o foco na entrega 1.0 até anamnese, exame físico e PDF. As questões de residência, comunidade e expansão quantitativa do catálogo ficam para depois. Preservar manutenção e revisões científicas.
+**16/12/2026 · Etapa 2 · v36.** [Workspace Clínico](https://alramed.github.io/alramed/workspace/) acessível pela página inicial e menu lateral, sem cadastro. Clínica Médica, caso fictício, dois modos, cinco etapas com sete campos, revisão e sugestões temporárias. O progresso mede campos definidos. Sem persistência da consulta. Confirmar saída no aplicativo quando o treino tiver registros. A recarga descarta os dados. CSP conferida e cache v36. Sete testes de núcleo e 33 testes locais no Chromium passaram, incluindo recarga offline após preparo, rotação simulada, histórico e descarte. Verificar browser-tests e publish do último commit. Testes físicos pendentes.
+
+**Próxima etapa 3 · Anamnese geral.** Completar os campos e seções do modelo comum, incluindo contexto fictício, revisão de sistemas, antecedentes, hábitos e história social. Preservar revisão, modos e descarte. Não confundir falta de informação com erro. Exame físico detalhado na etapa 4 e PDF na 5. Questões de residência, comunidade, integração ao histórico e expansão quantitativa do catálogo ficam para depois.
 
 ## Produto e decisões vigentes
 

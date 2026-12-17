@@ -4,7 +4,7 @@ Versão de 16 de dezembro de 2026. O controlador dos dados e responsável pela A
 
 ## O que acontece durante uma consulta
 
-O beta funciona sem cadastro. Pesquisas, critérios selecionados, valores e resultados são processados no navegador. A aplicação não mantém histórico de pacientes nem envia as respostas a uma API de cálculo. Use casos fictícios. Evite inserir nomes, prontuários, documentos ou relatos que identifiquem pessoas. Fechar a calculadora descarta a avaliação e preserva a busca enquanto a página estiver aberta.
+O beta funciona sem cadastro. Pesquisas, critérios selecionados, valores e resultados são processados no navegador. A aplicação não mantém histórico de pacientes nem envia as respostas a uma API de cálculo. Use casos fictícios. Evite inserir nomes, prontuários, documentos ou relatos que identifiquem pessoas. Fechar a calculadora descarta a avaliação e preserva a busca enquanto a página estiver aberta. No Workspace Clínico, as anotações do treino fictício ficam na memória da página. Encerrar, sair ou recarregar descarta a sessão. As respostas não integram a cópia da conta.
 
 | Recurso | O que guarda e para quê | Como controlar |
 |---|---|---|

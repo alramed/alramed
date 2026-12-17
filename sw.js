@@ -1,8 +1,8 @@
-const VERSION=35;
+const VERSION=36;
 const CACHE='alramed-shell-v'+VERSION;
 const ROOT=new URL('./',self.location.href);
 const HOME=new URL('index.html',ROOT).href;
-const ASSETS=['manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png']
+const ASSETS=['manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','workspace/index.html','workspace/workspace.css','workspace/workspace.mjs','workspace/session.mjs']
  .map(path=>new URL(path,ROOT).href);
 
 async function prepare(){
@@ -60,6 +60,9 @@ self.addEventListener('fetch',event=>{
  const path=new URL(req.url).pathname;
  if(req.mode==='navigate'&&(path===ROOT.pathname||path===new URL(HOME).pathname)){
   event.respondWith(navigate());
+ }else if(req.mode==='navigate'&&path===new URL('workspace/',ROOT).pathname){
+  const file=new URL('workspace/index.html',ROOT).href;
+  event.respondWith(caches.match(file,{cacheName:CACHE}).then(saved=>saved||fetch(req)));
  }else if(ASSETS.includes(req.url)){
   event.respondWith(caches.match(req.url,{cacheName:CACHE}).catch(()=>null).then(saved=>saved||fetch(req)));
  }

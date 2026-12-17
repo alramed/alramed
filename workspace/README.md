@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Etapa 1 de 12 · 16 de dezembro de 2026 · Protótipo interno**
+**Etapa 2 de 12 · 16 de dezembro de 2026 · Interface de treinamento**
 
 O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. A primeira entrega pública completa será o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
 
@@ -15,13 +15,13 @@ Em um exercício de entrevista, o estudante registra o motivo da consulta. Na re
 | Alergias não informadas pelo paciente | Informação indisponível, sem penalização |
 | Exame físico em branco | Pendente, sem presumir normalidade |
 
-O estudante pode corrigir o registro antes de concluir. Ao concluir, pode escolher a sugestão “Organizar a evolução temporal”. O protótipo devolve somente o identificador da competência, a versão do formato e o estado inicial de revisão. A integração com Meus Estudos virá depois. Nenhuma questão de prova é necessária para este fluxo.
+O estudante pode corrigir o registro antes de concluir. Ao concluir, pode escolher a sugestão “Organizar a evolução temporal”. O núcleo pode devolver somente o identificador da competência, a versão do formato e o estado inicial de revisão. A integração com Meus Estudos virá depois. Nenhuma questão de prova é necessária para este fluxo.
 
 ## Decisões de arquitetura
 
 - **Sessão.** Uma consulta por vez em memória. O caso piloto é demo-01, sintético e limitado a quatro objetivos de entrevista. O estudante inicia o rascunho, revisa, pode voltar a editar, conclui e descarta. A conclusão bloqueia edições. O descarte encerra o acesso pelo módulo. A futura tela deve remover também sua prévia e os campos do DOM.
 - **Modos.** Guiado mostra as perguntas e a explicação de cada etapa. Livre reduz as instruções. Os dois utilizam os mesmos registros e identificadores. Alternar o modo não apaga o trabalho.
-- **Modelo comum.** Contexto fictício, queixa, história, revisão de sistemas, antecedentes, medicamentos e alergias, hábitos e contexto social, exame e síntese. O protótipo exercita sete campos. As seções sem campos serão preenchidas nas etapas 3 e 4. Nenhum dado pessoal real ou identificador de paciente é solicitado.
+- **Modelo comum.** Contexto fictício, queixa, história, revisão de sistemas, antecedentes, medicamentos e alergias, hábitos e contexto social, exame e síntese. A interface exercita sete campos. As seções sem campos serão preenchidas nas etapas 3 e 4. Nenhum dado pessoal real ou identificador de paciente é solicitado.
 - **Especialidades.** Começar por Clínica Médica. Cada extensão poderá acrescentar campos, objetivos e orientações com fonte, versão e revisão própria. Manter identificadores estáveis independentemente do texto, idioma ou posição. A expansão prevista inclui Cardiologia, Neurologia, Pediatria, Ginecologia e Obstetrícia, Medicina de Família e Comunidade, Psiquiatria, Gastroenterologia, Pneumologia e Urgência e Emergência.
 - **Qualidade do registro.** A revisão mostra documentados, pendentes, omitidos, não informados e não aplicáveis em grupos distintos. O total se refere aos objetivos do caso. Preenchimento não mede qualidade clínica. Sem nota, diagnóstico ou inferência automática sobre a competência do estudante.
 - **Estudos.** Cada campo pode apontar para uma competência. Só os objetivos omitidos explicitamente geram sugestões. Eliminar duplicatas. A seleção é voluntária. O formato proposto é `{version:1,id:"workspace/entrevista.cronologia",reviewed:false}`. Manter separado de `alramed-study-v1`, dos identificadores `lab/` e dos índices da conta. Na futura integração, prever consentimento, exclusão e um novo exercício de reavaliação. Não copiar o relato ou o exame para o histórico.
@@ -52,4 +52,4 @@ A revisão de conteúdo acompanha cada entrega. O piloto educacional não libera
 
 Na raiz do repositório, execute `node --test workspace/session.test.mjs` com Node 24. O módulo não requer instalação. Os testes são de software e não validam conteúdo médico.
 
-A etapa 1 fica fora do pacote público do GitHub Pages. Para a etapa 2, usar uma página independente em `workspace/` com link na navegação da ALRAMED. Preservar a navegação móvel, sem comprimir os seis atalhos. Incluir apenas os recursos públicos necessários na cópia do workflow e no cache, atualizar as versões em conjunto e verificar CSP. Nunca publicar arquivos de teste. Testar abertura, mudança de modo, saída, recarga, rotação, histórico e retorno ao início.
+A interface da etapa 2 fica em `workspace/`. Faça o teste de integração com `npm test -- tests/workspace.spec.cjs`. A página utiliza o núcleo diretamente. O roteiro inicial inclui sete campos em cinco etapas e a revisão de quatro objetivos de entrevista. As sugestões são temporárias. Somente HTML, CSS e os módulos de interface e sessão entram no pacote público do Workspace. A atualização do cache é verificada pelos testes de PWA.

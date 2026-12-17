@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Workspace Clínico · ALRAMED</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="workspace.css">
+<script type="module" src="workspace.mjs"></script>
+</head>
+<body>
+<header><div class="row wrap"><a href="../" class="brand" id="brand"><img src="../icon.svg" alt="" width="34" height="34"> ALRAMED</a>
+<a href="../" id="home">← Início</a></div></header>
+<main class="wrap">
+<section id="welcome">
+<div class="hero">
+<div><small>SEMIOLOGIA &nbsp; / &nbsp; TREINO 01</small>
+<h1 tabindex="-1">Workspace Clínico</h1>
+<p>Pratique a entrevista, organize o relato e identifique o que revisar na próxima consulta simulada.</p></div>
+<svg viewBox="0 0 220 180" aria-hidden="true" fill="none" stroke="#a6f4d1" stroke-width="6" stroke-linecap="round">
+<circle cx="113" cy="90" r="81" stroke-width="1" opacity=".24"/>
+<circle cx="113" cy="90" r="66" stroke-width="1" opacity=".2"/>
+<path d="M59 32H49q-10 0-9 11l5 34a36 36 0 0 0 72 0l5-34q1-11-9-11h-9M81 113v9a35 35 0 0 0 70 0v-20"/>
+<path d="M59 28v9m45-9v9" stroke-width="10"/>
+<circle cx="151" cy="81" r="19"/><circle cx="151" cy="81" r="6" fill="#a6f4d1"/>
+</svg></div>
+<div class="setup">
+<section class="panel">
+<h2>Prepare sua consulta</h2>
+<label for="specialty">Especialidade</label>
+<select id="specialty"><option>Clínica Médica</option></select>
+<fieldset><legend>Modo de preenchimento</legend>
+<label class="choice"><input type="radio" name="mode" value="guiado" checked><span>Guiado<em>Veja perguntas de apoio em cada etapa.</em></span></label>
+<label class="choice"><input type="radio" name="mode" value="livre"><span>Livre<em>Registre o caso sem pistas. Você pode mudar de modo.</em></span></label>
+</fieldset>
+<button id="start" class="primary" disabled>Iniciar consulta →</button>
+<noscript>Ative o JavaScript para iniciar o treino.</noscript>
+</section>
+<section class="panel brief">
+<small>CASO FICTÍCIO</small>
+<h2>Primeira entrevista</h2>
+<blockquote>“Vim porque estou com cansaço há três dias. Piorou ontem. Não uso medicamentos e não sei se tenho alergias.”</blockquote>
+<p>Organize esse relato em cinco etapas. O caso não traz achados de exame físico.</p>
+<hr>
+<strong>Treino sem cadastro</strong>
+<p>Use apenas informações fictícias. As respostas ficam nesta página e são apagadas ao sair ou recarregar.</p>
+</section></div>
+</section>
+<section id="session" hidden>
+<div class="row"><small>CLÍNICA MÉDICA · TREINO 01</small><button id="exit">Encerrar</button></div>
+<h1 id="title" tabindex="-1"></h1>
+<div class="row"><span id="count"></span><span id="stage"></span></div>
+<progress id="progress" aria-label="Campos com estado definido" value="0" max="7"></progress>
+<div class="layout">
+<nav id="steps" aria-label="Etapas da consulta"></nav>
+<section class="panel" id="editor">
+<details open id="case"><summary>Relato fictício</summary><p id="quote"></p></details>
+<label for="mode">Modo</label>
+<select id="mode" autocomplete="off"><option value="guiado">Guiado</option><option value="livre">Livre</option></select>
+<div id="fields"></div>
+<p id="error" role="alert"></p>
+<div class="row actions"><button id="prev">Anterior</button><button id="next" class="primary">Próxima →</button></div>
+</section>
+<section id="review" class="panel" hidden>
+<p id="reviewNote"></p><div id="summary"></div><div id="feedback"></div>
+<div class="row actions"><button id="edit">Editar</button><button class="primary" id="finish">Concluir treino</button></div>
+</section>
+</div>
+</section>
+<footer>Beta educacional · Apenas para casos fictícios</footer>
+</main>
+<dialog id="confirmExit" aria-labelledby="exitTitle"><h2 id="exitTitle">Descartar este treino?</h2>
+<p>Ao sair, você perderá os registros desta sessão.</p>
+<div class="row actions"><button id="cancel" autofocus>Continuar treino</button><button id="discard">Descartar e sair</button></div></dialog>
+</body></html>
