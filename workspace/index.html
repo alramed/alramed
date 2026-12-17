@@ -35,14 +35,15 @@
 <label class="choice"><input type="radio" name="mode" value="guiado" checked><span>Guiado<em>Veja perguntas de apoio em cada etapa.</em></span></label>
 <label class="choice"><input type="radio" name="mode" value="livre"><span>Livre<em>Registre o caso sem pistas. Você pode mudar de modo.</em></span></label>
 </fieldset>
+<p class="notice">Use apenas o caso fictício. Sair ou recarregar apaga as respostas.</p>
 <button id="start" class="primary" disabled>Iniciar consulta →</button>
 <noscript>Ative o JavaScript para iniciar o treino.</noscript>
 </section>
 <section class="panel brief">
 <small>CASO FICTÍCIO</small>
-<h2>Primeira entrevista</h2>
+<h2>Anamnese geral</h2>
 <blockquote>“Vim porque estou com cansaço há três dias. Piorou ontem. Não uso medicamentos e não sei se tenho alergias.”</blockquote>
-<p>Organize esse relato em cinco etapas. O caso não traz achados de exame físico.</p>
+<p>Percorra nove seções. A cada etapa, consulte o trecho do caso e registre o que foi informado. Não há achados de exame físico.</p>
 <hr>
 <strong>Treino sem cadastro</strong>
 <p>Use apenas informações fictícias. As respostas ficam nesta página e são apagadas ao sair ou recarregar.</p>
@@ -52,24 +53,28 @@
 <div class="row"><small>CLÍNICA MÉDICA · TREINO 01</small><button id="exit">Encerrar</button></div>
 <h1 id="title" tabindex="-1"></h1>
 <div class="row"><span id="count"></span><span id="stage"></span></div>
-<progress id="progress" aria-label="Campos com estado definido" value="0" max="7"></progress>
+<progress id="progress" aria-label="Campos com estado definido" value="0" max="41"></progress>
 <div class="layout">
 <nav id="steps" aria-label="Etapas da consulta"></nav>
 <section class="panel" id="editor">
-<details open id="case"><summary>Relato fictício</summary><p id="quote"></p></details>
+<details open id="case"><summary>Relato fictício</summary><p id="quote"></p><p id="detail"></p></details>
+<details id="transcript" hidden><summary>Consultar o restante do caso</summary></details>
 <label for="mode">Modo</label>
 <select id="mode" autocomplete="off"><option value="guiado">Guiado</option><option value="livre">Livre</option></select>
+<p id="sectionCount"></p>
 <div id="fields"></div>
+<button id="reviewNow">Revisar agora</button>
 <p id="error" role="alert"></p>
 <div class="row actions"><button id="prev">Anterior</button><button id="next" class="primary">Próxima →</button></div>
 </section>
 <section id="review" class="panel" hidden>
-<p id="reviewNote"></p><div id="summary"></div><div id="feedback"></div>
+<p id="reviewNote"></p><div id="feedback"></div><div id="summary"></div>
 <div class="row actions"><button id="edit">Editar</button><button class="primary" id="finish">Concluir treino</button></div>
 </section>
 </div>
 </section>
-<footer>Beta educacional · Apenas para casos fictícios</footer>
+<footer>Beta educacional · Apenas para casos fictícios<br>
+Roteiro em revisão · <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK534249/" target="_blank" rel="noopener noreferrer">Referência de anamnese ↗</a></footer>
 </main>
 <dialog id="confirmExit" aria-labelledby="exitTitle"><h2 id="exitTitle">Descartar este treino?</h2>
 <p>Ao sair, você perderá os registros desta sessão.</p>

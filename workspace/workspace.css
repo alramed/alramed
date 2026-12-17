@@ -61,10 +61,26 @@ footer{text-align:center;color:var(--muted);padding:28px 0;font-size:.86rem}
  .layout,.setup{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
  .hero svg{display:none}
  header{margin-bottom:16px}
- #steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #steps{grid-template-columns:repeat(3,minmax(0,1fr))}
  #steps span{display:none}
  #steps button{text-align:center;padding:5px}
  .actions button{flex:1 1 auto}
  #session small{font-size:.68rem}
  .brand{font-size:.94rem}
 }
+
+#sectionCount,.notice{font-size:.93rem;color:var(--muted)}
+#steps .done::after{content:" ✓";color:var(--accent)}
+#steps button{overflow-wrap:anywhere}
+details.entry{background:var(--surface);border:1px solid var(--line);padding:14px;margin:10px 0}
+details.entry[open]{border-color:var(--accent)}
+.entry summary em{padding-left:18px;color:var(--accent)}
+.reviewGroup{border-top:1px solid var(--line);padding-top:16px;margin-top:24px;overflow-wrap:anywhere}
+.reviewGroup details{margin-top:12px}
+.reviewGroup h3{min-width:0}
+#feedback{background:var(--soft);border-radius:14px;padding:16px}
+#feedback:empty{display:none}
+#reviewNow{margin-top:16px;width:100%}
+#editor,#review,#steps,.entry{min-width:0}
+@media(min-width:741px) and (min-height:740px){#steps{position:sticky;top:10px}}
+@media(min-width:520px) and (max-width:740px){#steps{grid-template-columns:repeat(9,minmax(0,1fr))}}

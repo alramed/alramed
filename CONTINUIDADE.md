@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**16 de dezembro de 2026 · Beta educacional v36 · Workspace Clínico · Interface de treinamento**
+**16 de dezembro de 2026 · Beta educacional v37 · Workspace Clínico · Anamnese geral**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Workspace Clínico.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e prossiga pela etapa 3 do Workspace Clínico se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e prossiga pela etapa 4 do Workspace Clínico se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 32f4be0](https://github.com/alramed/alramed/commit/32f4be0d68eb976e7e88d7049058929ca54ae9c5). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v36 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 85b20fd](https://github.com/alramed/alramed/commit/85b20fd8d7b99b4808b8623f5a6f86ec4cbca581). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v37 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -18,7 +18,9 @@ A base desta revisão é o [commit 32f4be0](https://github.com/alramed/alramed/c
 
 **16/12/2026 · Etapa 2 · v36.** [Workspace Clínico](https://alramed.github.io/alramed/workspace/) acessível pela página inicial e menu lateral, sem cadastro. Clínica Médica, caso fictício, dois modos, cinco etapas com sete campos, revisão e sugestões temporárias. O progresso mede campos definidos. Sem persistência da consulta. Confirmar saída no aplicativo quando o treino tiver registros. A recarga descarta os dados. CSP conferida e cache v36. Sete testes de núcleo e 33 testes locais no Chromium passaram, incluindo recarga offline após preparo, rotação simulada, histórico e descarte. Verificar browser-tests e publish do último commit. Testes físicos pendentes.
 
-**Próxima etapa 3 · Anamnese geral.** Completar os campos e seções do modelo comum, incluindo contexto fictício, revisão de sistemas, antecedentes, hábitos e história social. Preservar revisão, modos e descarte. Não confundir falta de informação com erro. Exame físico detalhado na etapa 4 e PDF na 5. Questões de residência, comunidade, integração ao histórico e expansão quantitativa do catálogo ficam para depois.
+**16/12/2026 · Etapa 3 · v37.** [Publicação da v36 confirmada](https://github.com/alramed/alramed/actions/runs/49938395093). Modelo de anamnese geral para caso fictício de adulto, com 41 campos em nove seções, incluindo 12 itens de revisão de sistemas e um campo geral de exame físico. Relato por seção, revisão antecipada, edição direta e devolutiva dos quatro objetivos de entrevista sem pontuação. Distinguir omissão declarada, pendência, desconhecimento e dado ausente no caso. Referências e limites em workspace/README.md. Sem persistência. Passaram oito testes do núcleo e 14 testes locais Playwright no Chromium. Verificação das nove seções em 320 px simulados. Cache v37. Conferir browser-tests e publish da versão mais recente.
+
+**Próxima etapa 4 · Exame físico interativo.** Ampliar o campo de observação geral com roteiro por sistemas e sinais vitais. Manter estados explícitos e nunca presumir normalidade. Criar dados exclusivamente fictícios e separar achados disponíveis no caso de itens não examinados. Preservar revisão, modos, descarte e privacidade. PDF na etapa 5. Revisão clínica e testes físicos pendentes.
 
 ## Produto e decisões vigentes
 

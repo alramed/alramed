@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Etapa 2 de 12 · 16 de dezembro de 2026 · Interface de treinamento**
+**Etapa 3 de 12 · 16 de dezembro de 2026 · Interface de treinamento**
 
 O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. A primeira entrega pública completa será o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
 
@@ -21,7 +21,7 @@ O estudante pode corrigir o registro antes de concluir. Ao concluir, pode escolh
 
 - **Sessão.** Uma consulta por vez em memória. O caso piloto é demo-01, sintético e limitado a quatro objetivos de entrevista. O estudante inicia o rascunho, revisa, pode voltar a editar, conclui e descarta. A conclusão bloqueia edições. O descarte encerra o acesso pelo módulo. A futura tela deve remover também sua prévia e os campos do DOM.
 - **Modos.** Guiado mostra as perguntas e a explicação de cada etapa. Livre reduz as instruções. Os dois utilizam os mesmos registros e identificadores. Alternar o modo não apaga o trabalho.
-- **Modelo comum.** Contexto fictício, queixa, história, revisão de sistemas, antecedentes, medicamentos e alergias, hábitos e contexto social, exame e síntese. A interface exercita sete campos. As seções sem campos serão preenchidas nas etapas 3 e 4. Nenhum dado pessoal real ou identificador de paciente é solicitado.
+- **Modelo comum.** Contexto fictício, queixa, história, revisão de sistemas, antecedentes, medicamentos e alergias, hábitos e contexto social, exame e síntese. A interface apresenta 41 campos. Um deles é a observação geral do exame físico, a ser expandida na etapa 4. Nenhum dado pessoal real ou identificador de paciente é solicitado.
 - **Especialidades.** Começar por Clínica Médica. Cada extensão poderá acrescentar campos, objetivos e orientações com fonte, versão e revisão própria. Manter identificadores estáveis independentemente do texto, idioma ou posição. A expansão prevista inclui Cardiologia, Neurologia, Pediatria, Ginecologia e Obstetrícia, Medicina de Família e Comunidade, Psiquiatria, Gastroenterologia, Pneumologia e Urgência e Emergência.
 - **Qualidade do registro.** A revisão mostra documentados, pendentes, omitidos, não informados e não aplicáveis em grupos distintos. O total se refere aos objetivos do caso. Preenchimento não mede qualidade clínica. Sem nota, diagnóstico ou inferência automática sobre a competência do estudante.
 - **Estudos.** Cada campo pode apontar para uma competência. Só os objetivos omitidos explicitamente geram sugestões. Eliminar duplicatas. A seleção é voluntária. O formato proposto é `{version:1,id:"workspace/entrevista.cronologia",reviewed:false}`. Manter separado de `alramed-study-v1`, dos identificadores `lab/` e dos índices da conta. Na futura integração, prever consentimento, exclusão e um novo exercício de reavaliação. Não copiar o relato ou o exame para o histórico.
@@ -52,4 +52,10 @@ A revisão de conteúdo acompanha cada entrega. O piloto educacional não libera
 
 Na raiz do repositório, execute `node --test workspace/session.test.mjs` com Node 24. O módulo não requer instalação. Os testes são de software e não validam conteúdo médico.
 
-A interface da etapa 2 fica em `workspace/`. Faça o teste de integração com `npm test -- tests/workspace.spec.cjs`. A página utiliza o núcleo diretamente. O roteiro inicial inclui sete campos em cinco etapas e a revisão de quatro objetivos de entrevista. As sugestões são temporárias. Somente HTML, CSS e os módulos de interface e sessão entram no pacote público do Workspace. A atualização do cache é verificada pelos testes de PWA.
+A interface da etapa 3 fica em `workspace/`. Faça o teste de integração com `npm test -- tests/workspace.spec.cjs`. A página utiliza o núcleo diretamente. O roteiro inclui 41 campos em nove seções e a revisão de quatro objetivos de entrevista. As sugestões são temporárias. Somente HTML, CSS e os módulos de interface e sessão entram no pacote público do Workspace. A atualização do cache é verificada pelos testes de PWA.
+
+## Fontes e limites da anamnese geral
+
+A estrutura e as perguntas são próprias. Referências de organização da história e dos sistemas consultadas em 16/12/2026 incluem [Medical History, StatPearls](https://www.ncbi.nlm.nih.gov/sites/books/NBK534249/), [FMUSP, anamnese e cronologia](https://www.fm.usp.br/neurologia/disciplinas-regulares/exame-neurologico-para-aulas) e [Washington University, exemplo de revisão de sistemas](https://fertility.wustl.edu/app/uploads/2020/03/NewPatientPacket3.13_Couple.pdf#page=12). Não foram incorporados documentos, escalas ou questões de terceiros. Roteiro introdutório para exercício fictício de adultos, sujeito a revisão clínica independente.
+
+A entrevista distingue informação ausente no caso de informação desconhecida pelo paciente. O registro preserva ambos os estados. Os dois ficam fora das sugestões de omissão. A revisão mostra itens pendentes por seção e permite editar diretamente antes da conclusão. A devolutiva identifica os quatro objetivos específicos do caso demo-01. O contador de campos definidos não é uma medida de competência.

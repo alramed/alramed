@@ -15,8 +15,11 @@ test('visitante inicia, alterna modos, revisa e limpa o treino',async({page})=>{
  await page.locator('#next').click();
  await page.locator('#mode').selectOption('guiado');
  await expect(page.locator('.entry p').first()).toBeVisible();
- for(const select of await page.locator('.entry select').all())await select.selectOption('nao-investigado');
- await expect(page.locator('#count')).toContainText('3 de 7');
+ await page.locator('#next').click();
+ await page.locator('[id="state-historia.inicio"]').selectOption('nao-investigado');
+ await page.locator('.entry summary').nth(1).click();
+ await page.locator('[id="state-historia.evolucao"]').selectOption('nao-investigado');
+ await expect(page.locator('#count')).toContainText('3 de 41');
  await page.locator('#steps button').last().click();
  await page.locator('#next').click();
  await expect(page.locator('#summary')).toContainText('73491');
@@ -38,11 +41,11 @@ test('saída segura, histórico e rotação sem perda ao cancelar',async({page})
  await page.locator('input[value="livre"]').check();
  await page.locator('#start').click();
  await expect(page.locator('#mode')).toHaveValue('livre');
- await page.locator('textarea').fill('Caso de teste');
+ await page.locator('textarea').first().fill('Caso de teste');
  await page.goBack();
  await expect(page.locator('#confirmExit')).toBeVisible();
  await page.locator('#cancel').click();
- await expect(page.locator('textarea')).toHaveValue('Caso de teste');
+ await expect(page.locator('textarea').first()).toHaveValue('Caso de teste');
  for(const [width,height] of [[320,568],[568,320],[768,1024]]){
   await page.setViewportSize({width,height});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -56,7 +59,7 @@ test('nenhuma anotação enviada ou recuperada após recarregar',async({page})=>
  const sent=[];
  page.on('request',r=>sent.push(r.url(),r.postData()||''));
  await page.locator('#start').click();
- await page.locator('#steps button').nth(3).click();
+ await page.locator('#steps button').nth(7).click();
  await page.locator('textarea').fill('SINTETICO-1937');
  await page.locator('#next').click();
  await page.locator('#next').click();
@@ -64,7 +67,7 @@ test('nenhuma anotação enviada ou recuperada após recarregar',async({page})=>
  await page.reload();
  await expect(page.locator('#welcome')).toBeVisible();
  await page.locator('#start').click();
- await page.locator('#steps button').nth(3).click();
+ await page.locator('#steps button').nth(7).click();
  await expect(page.locator('textarea')).toHaveValue('');
  await expect(page.locator('.entry select')).toHaveValue('pendente');
  expect(sent.join(' ')).not.toContain('SINTETICO-1937');
@@ -81,6 +84,31 @@ test('treino abre e recarrega offline após preparo do aplicativo',async({page,c
   await page.locator('#start').click();
   await page.reload();
   await page.locator('#start').click();
-  await expect(page.locator('#title')).toHaveText('Queixa principal');
+  await expect(page.locator('#title')).toHaveText('Identificação fictícia e contexto');
  }finally{await context.setOffline(false)}
+});
+test('revisão direta por seção preserva o relato e separa incertezas de omissões',async({page})=>{
+ await page.setViewportSize({width:320,height:640});
+ await page.goto(url);
+ await page.locator('#start').click();
+ await expect(page.locator('#steps button')).toHaveCount(9);
+ await page.locator('#steps button').nth(3).click();
+ await expect(page.locator('details.entry')).toHaveCount(12);
+ await page.locator('[id="state-sistemas.geral"]').selectOption('nao-descrito');
+ await page.locator('#steps button').nth(5).click();
+ await page.locator('[id="state-medicamentos.alergias"]').selectOption('nao-informado');
+ await page.locator('#reviewNow').click();
+ await expect(page.locator('#summary')).toContainText('Não consta no caso');
+ await expect(page.locator('#summary')).toContainText('Paciente não soube informar');
+ await page.locator('.reviewGroup button').nth(6).click();
+ await page.locator('[id="note-habitos.rotina"]').fill('Caminhada até o trabalho');
+ await page.locator('#reviewNow').click();
+ await expect(page.locator('#summary')).toContainText('Caminhada até o trabalho');
+ await expect(page.locator('#summary')).toContainText('Não consta no caso');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.locator('#finish').click();
+ await expect(page.locator('#feedback li')).toHaveCount(4);
+ await expect(page.locator('#feedback')).toContainText('Paciente não soube informar');
+ await expect(page.locator('#feedback')).toContainText('Nenhuma omissão declarada');
+ await expect(page.locator('.reviewGroup button')).toHaveCount(0);
 });

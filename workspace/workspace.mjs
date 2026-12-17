@@ -4,18 +4,20 @@ const $=id=>document.getElementById(id);
 const groups=[...new Set(template.map(field=>field.section))];
 const labels={
  pendente:'Pendente',registrado:'Informação registrada','nao-investigado':'Não investigado',
- 'nao-informado':'Paciente não soube informar','nao-aplicavel':'Não se aplica',
+ 'nao-informado':'Paciente não soube informar','nao-descrito':'Não consta no caso','nao-aplicavel':'Não se aplica',
  'nao-realizado':'Não realizado','sem-alteracoes':'Realizado sem alterações',
  'com-alteracoes':'Realizado com alterações'
 };
-const hints={
- 'motivo.principal':'O que motivou a procura por atendimento?',
- 'historia.inicio':'Quando a queixa começou?',
- 'historia.evolucao':'O que mudou desde o início?',
- 'medicamentos.uso':'O que a pessoa relatou sobre medicamentos em uso?',
- 'medicamentos.alergias':'Diferencie uma alergia negada de uma informação desconhecida.',
- 'exame.geral':'O caso não descreve um exame. Evite presumir achados normais.',
- 'sintese.resumo':'Resuma o relato em uma frase, preservando as incertezas.'
+const details={
+ contexto:'Na primeira consulta ambulatorial, uma pessoa de 34 anos que trabalha em uma padaria conta a própria história.',
+ motivo:'“Estou preocupado com o cansaço no trabalho. Quero entender o que mudou.”',
+ historia:'“Começou aos poucos, depois de uma mudança de turno. Sinto mais no fim do expediente. Ontem precisei fazer duas pausas. Descansar ajuda um pouco. Nunca tive isso antes e não tentei nenhum remédio.”',
+ sistemas:'“Meu apetite segue igual. Não tive febre, tosse, falta de ar nem dor no peito. Não percebi mudança no intestino. Senti dificuldade de concentração ontem.”',
+ antecedentes:'“Nunca fiquei internado nem fiz cirurgia. Minha mãe tem hipertensão. Não trouxe a carteira de vacinação.”',
+ medicamentos:'“Não uso remédios, nem vitaminas ou suplementos. Não sei dizer se já tive alguma reação alérgica.”',
+ habitos:'“Moro com um amigo. Desde que passei para o turno da madrugada, durmo cinco horas em vez de oito. Vou a pé ao trabalho. Não fumo.”',
+ exame:'O exercício é de entrevista. Nenhum exame físico foi realizado.',
+ sintese:'Recupere a sequência do relato e sinalize as informações que ainda precisam ser esclarecidas.'
 };
 const drafts=new Map();
 let session,step=0,leaveHome=false;
@@ -29,8 +31,22 @@ function focusTitle(){
  window.scrollTo(0,0);
 }
 function progress(){
+ const counts=new Map(groups.map(group=>[group,0]));
  let count=0;
- for(const row of drafts.values())if(row.status!=='pendente'&&(!needsText(row.status)||row.text.trim()))count++;
+ for(const field of template){
+  const row=drafts.get(field.id);
+  if(row.status==='pendente'||(needsText(row.status)&&!row.text.trim()))continue;
+  count++;
+  counts.set(field.section,counts.get(field.section)+1);
+ }
+ const group=groups[step];
+ $('sectionCount').textContent=counts.get(group)+' de '+template.filter(f=>f.section===group).length+' definidos nesta seção';
+ for(const [i,button] of [...$('steps').children].entries()){
+  const key=groups[i];
+  const total=template.filter(f=>f.section===key).length;
+  button.classList.toggle('done',counts.get(key)===total);
+  button.setAttribute('aria-label',(i+1)+' · '+sections[key]+' · '+counts.get(key)+' de '+total);
+ }
  $('count').textContent=count+' de '+template.length+' campos definidos';
  $('progress').max=template.length;
  $('progress').value=count;
@@ -38,10 +54,13 @@ function progress(){
 function needsText(status){return status==='registrado'||status==='com-alteracoes'}
 function fieldControl(field){
  const draft=drafts.get(field.id);
- const box=document.createElement('div');
+ const compact=template.filter(f=>f.section===field.section).length>=4;
+ const box=document.createElement(compact?'details':'div');
  box.className='entry';
- const heading=element('h3',field.label);
- const tip=element('p',hints[field.id]);
+ const heading=element(compact?'summary':'h3',field.label);
+ const badge=element('em','');
+ if(compact)heading.append(badge);
+ const tip=element('p',field.hint);
  tip.hidden=session.mode==='livre';
  const select=document.createElement('select'),area=document.createElement('textarea');
  const statusLabel=element('label','Situação'),textLabel=element('label','Anotações');
@@ -55,13 +74,15 @@ function fieldControl(field){
  area.rows=3;
  area.maxLength=3000;
  area.spellcheck=false;
- const states=field.kind==='exame'?['nao-realizado','sem-alteracoes','com-alteracoes']:['registrado','nao-investigado','nao-informado'];
+ const states=field.kind==='exame'?['nao-realizado','sem-alteracoes','com-alteracoes']:['registrado','nao-investigado','nao-informado','nao-descrito'];
  for(const state of ['pendente',...states,'nao-aplicavel'])select.add(new Option(labels[state],state));
  select.value=draft.status;
  area.value=draft.text;
  function update(){
   draft.status=select.value;
   draft.text=area.value;
+  badge.textContent=labels[draft.status];
+  select.removeAttribute('aria-invalid');
   textLabel.textContent=needsText(draft.status)?'Anotações obrigatórias':'Anotações opcionais';
   $('error').textContent='';
   area.removeAttribute('aria-invalid');
@@ -80,6 +101,10 @@ function showStep(index){
  step=index;
  const group=groups[step];
  $('title').textContent=sections[group];
+ $('detail').textContent=details[group];
+ $('case').open=true;
+ $('transcript').hidden=group!=='sintese';
+ $('transcript').open=false;
  $('stage').textContent='Etapa '+(step+1)+' de '+groups.length;
  $('editor').hidden=false;
  $('review').hidden=true;
@@ -93,7 +118,10 @@ function showStep(index){
   return button;
  }));
  $('fields').replaceChildren(...template.filter(f=>f.section===group).map(fieldControl));
+ const first=$('fields').querySelector('details.entry');
+ if(first)first.open=true;
  $('prev').disabled=step===0;
+ $('reviewNow').hidden=step===groups.length-1;
  $('next').textContent=step===groups.length-1?'Revisar →':'Próxima →';
  focusTitle();
 }
@@ -104,7 +132,10 @@ function review(){
    showStep(groups.indexOf(field.section));
    $('error').textContent=field.label+' — '+(status==='pendente'?'selecione a situação do registro.':'inclua uma anotação ou mude a situação.');
    const input=$((status==='pendente'?'state-':'note-')+field.id);
+   const entry=input.closest('details.entry');
+   if(entry)entry.open=true;
    input.setAttribute('aria-invalid','true');
+   input.setAttribute('aria-describedby','error');
    input.focus();
    return;
   }
@@ -117,22 +148,49 @@ function review(){
  $('editor').hidden=$('steps').hidden=true;
  $('review').hidden=false;
  $('reviewNote').textContent='Confira o que foi registrado. O progresso indica preenchimento, sem avaliar a qualidade clínica.';
- $('summary').replaceChildren(...session.preview().map((row,i)=>{
-  const item=document.createElement('div');
-  item.className='summaryRow';
-  item.append(element('strong',template[i].label),element('p',labels[row.status]));
-  if(row.text)item.append(element('p',row.text));
-  return item;
+ const rows=new Map(session.preview().map(row=>[row.id,row]));
+ $('summary').replaceChildren(...groups.map((group,index)=>{
+  const part=document.createElement('section');
+  part.className='reviewGroup';
+  const header=element('div','');
+  header.className='row';
+  const edit=element('button','Editar seção');
+  edit.setAttribute('aria-label','Editar '+sections[group]);
+  edit.onclick=()=>{session.edit();showStep(index)};
+  header.append(element('h3',sections[group]),edit);
+  part.append(header);
+  const pending=[];
+  for(const field of template.filter(f=>f.section===group)){
+   const row=rows.get(field.id);
+   if(row.status==='pendente'){pending.push(field.label);continue}
+   const item=element('div','');
+   item.className='summaryRow';
+   item.append(element('strong',field.label),element('p',labels[row.status]));
+   if(row.text)item.append(element('p',row.text));
+   part.append(item);
+  }
+  if(pending.length){
+   const left=document.createElement('details');
+   left.append(element('summary','Pendentes nesta seção ('+pending.length+')'),element('p',pending.join(' · ')));
+   part.append(left);
+  }
+  return part;
  }));
  focusTitle();
 }
 function finish(){
  const report=session.finish();
+ for(const button of $('summary').querySelectorAll('button'))button.remove();
  $('title').textContent='Treino concluído';
- $('reviewNote').textContent='Quatro objetivos de entrevista foram considerados neste exercício. A revisão é temporária.';
- $('feedback').replaceChildren(element('h3','Para a próxima entrevista'));
+ $('reviewNote').textContent='O treino considera '+report.total+' objetivos de entrevista. As demais informações compõem o registro, sem nota.';
+ const targets=element('ul','');
+ for(const row of session.preview().filter(row=>report.objectives.includes(row.id))){
+  const field=template.find(field=>field.id===row.id);
+  targets.append(element('li',field.label+' · '+labels[row.status]));
+ }
+ $('feedback').replaceChildren(element('h3','Objetivos do caso'),targets,element('h3','Para a próxima entrevista'));
  for(const suggestion of report.suggestions)$('feedback').append(element('p',suggestion.label));
- if(!report.suggestions.length)$('feedback').append(element('p','Nenhuma omissão declarada nos quatro objetivos. Campos pendentes não contam como acertos.'));
+ if(!report.suggestions.length)$('feedback').append(element('p','Nenhuma omissão declarada nos objetivos. Campos pendentes não contam como acertos.'));
  $('edit').hidden=true;
  $('finish').textContent='Encerrar e limpar';
  focusTitle();
@@ -178,6 +236,7 @@ $('mode').onchange=()=>{
  session.changeMode($('mode').value);
  for(const tip of document.querySelectorAll('.entry p'))tip.hidden=session.mode==='livre';
 };
+$('reviewNow').onclick=review;
 $('prev').onclick=()=>showStep(step-1);
 $('next').onclick=()=>step===groups.length-1?review():showStep(step+1);
 $('edit').onclick=()=>{session.edit();showStep(0)};
@@ -201,4 +260,8 @@ window.addEventListener('pageshow',()=>{
  if(!session&&location.hash)history.replaceState(null,'',location.pathname);
 });
 $('quote').textContent=document.querySelector('blockquote').textContent;
+for(const key of groups.slice(0,-1)){
+ const paragraph=element('p',details[key]);
+ $('transcript').append(element('strong',sections[key]),paragraph);
+}
 $('start').disabled=false;

@@ -79,3 +79,15 @@ test('descartar encerra o acesso sem afetar outra sessão',()=>{
  assert.throws(()=>a.review());
  assert.throws(()=>a.studyItems([]));
 });
+test('o modelo completo cobre as nove seções e preserva cada estado',()=>{
+ assert.deepEqual([...new Set(template.map(f=>f.section))],Object.keys(sections));
+ assert.equal(template.length,41);
+ const s=startSession();
+ for(const f of template){
+  assert.ok(f.label&&f.hint);
+  s.record(f.id,f.kind==='exame'?'nao-realizado':'nao-descrito');
+ }
+ assert.equal(s.review().unknown.length,4);
+ assert.equal(s.finish().suggestions.length,0);
+ assert.equal(s.preview().filter(r=>r.status==='nao-descrito').length,40);
+});
