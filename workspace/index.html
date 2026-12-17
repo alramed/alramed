@@ -68,7 +68,17 @@
 <div class="row actions"><button id="prev">Anterior</button><button id="next" class="primary">Próxima →</button></div>
 </section>
 <section id="review" class="panel" hidden>
-<p id="reviewNote"></p><div id="feedback"></div><div id="summary"></div>
+<p id="reviewNote"></p><div id="feedback"></div><div class="documents">
+<label for="format">Modelo do documento</label>
+<select id="format">
+<option value="full">Anamnese e exame físico</option>
+<option value="brief">Resumo clínico</option>
+<option value="soap">SOAP educacional</option>
+<option value="blank">Checklist em branco</option>
+</select>
+<button id="preview">Prévia e impressão</button>
+</div>
+<div id="summary"></div>
 <div class="row actions"><button id="edit">Editar</button><button class="primary" id="finish">Concluir treino</button></div>
 </section>
 </div>
@@ -79,4 +89,10 @@ Roteiro em revisão · <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK5342
 <dialog id="confirmExit" aria-labelledby="exitTitle"><h2 id="exitTitle">Descartar este treino?</h2>
 <p>Ao sair, você perderá os registros desta sessão.</p>
 <div class="row actions"><button id="cancel" autofocus>Continuar treino</button><button id="discard">Descartar e sair</button></div></dialog>
+<section id="documents" class="wrap" hidden aria-label="Prévia do documento">
+<div class="row"><button id="backReview">← Voltar à revisão</button>
+<button id="print" class="primary">Imprimir ou salvar PDF</button></div>
+<p>Confira a prévia. Para guardar uma cópia, escolha Salvar como PDF na impressão, se disponível. O arquivo ficará fora da sessão e não será apagado ao encerrar o treino.</p>
+<article id="paper" tabindex="-1"></article>
+</section>
 </body></html>

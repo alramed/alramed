@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**16 de dezembro de 2026 · Beta educacional v38 · Workspace Clínico · Exame físico**
+**17 de dezembro de 2026 · Beta educacional v39 · Workspace Clínico 1.0 · Documentos**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Workspace Clínico.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e prossiga pela etapa 5 do Workspace Clínico se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e prossiga pela etapa 6 do Workspace Clínico se ainda estiver pendente. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit e6cf6ea](https://github.com/alramed/alramed/commit/e6cf6ea62e20bb4a24dc2099046dadef7341218a). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v38 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit c1c4f84](https://github.com/alramed/alramed/commit/c1c4f849e62b448ed4f215e41272a672f7d0b896). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v39 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -22,7 +22,9 @@ A base desta revisão é o [commit e6cf6ea](https://github.com/alramed/alramed/c
 
 **16/12/2026 · Etapa 4 · v38.** [Publicação da v37 confirmada](https://github.com/alramed/alramed/actions/runs/49945021890). Exame físico interativo na oitava seção. São 58 campos no total, incluindo seis medidas e 12 itens de exame. O caso fictício separa achados disponíveis e itens não examinados. Revisão de transcrição, sem presumir normalidade ou interpretar valores. Sessão em memória. Passaram 10 testes do núcleo e 15 testes locais no Chromium (Workspace, privacidade e PWA). CSP verificada. Conferir browser-tests e publish do último commit.
 
-**Próxima etapa 5 · Documentos e marco 1.0.** Prévia e impressão local para salvar PDF completo, resumido, SOAP e checklist em branco. Usar apenas respostas confirmadas, preservar pendências e identificar o exercício fictício. Garantir que o checklist em branco não inclua dados da sessão. Sem IA ou envio externo. Revisão clínica independente e testes em aparelhos físicos pendentes.
+**17/12/2026 · Etapa 5 · v39 · Workspace 1.0 educacional.** [Publicação da v38 confirmada](https://github.com/alramed/alramed/actions/runs/49959705921). Prévia na revisão e na conclusão. Impressão local e opção de salvar PDF conforme o navegador. Completo, resumo com contagem de pendências, SOAP com plano de estudo e checklist sem respostas. Sem envio ou persistência. Passaram 10 testes do núcleo e 16 testes locais no Chromium. Conferidos quatro PDFs de teste em A4, isolamento do checklist e texto longo. Conferir browser-tests e publish do último commit. Pendentes testes em aparelhos físicos e revisão clínica independente.
+
+**Próxima etapa 6 · Especialidades.** Começar por Cardiologia com caso fictício e roteiro direcionado de anamnese e exame físico. Preservar Clínica Médica, revisão, documentos e descarte. Validar o primeiro modelo antes de expandir para outras áreas.
 
 ## Produto e decisões vigentes
 

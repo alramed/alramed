@@ -265,6 +265,8 @@ function finish(){
  focusTitle();
 }
 function reset(){
+ closeDocument();
+ $('format').selectedIndex=0;
  session?.discard();
  session=null;
  drafts.clear();
@@ -319,6 +321,7 @@ for(const link of [$('home'),$('brand')])link.onclick=e=>{
  requestExit(true);
 };
 window.addEventListener('popstate',()=>{
+ if(!$('documents').hidden){history.pushState(null,'','#treino');$('backReview').click();return}
  if(session){
   history.pushState(null,'','#treino');
   requestExit();
@@ -334,3 +337,63 @@ for(const key of groups.slice(0,-1)){
  $('transcript').append(element('strong',sections[key]),paragraph);
 }
 $('start').disabled=false;
+
+// Build a separate print surface. The blank form reads only the template.
+function previewDocument(){
+ const format=$('format').value;
+ const blank=format==='blank';
+ const brief=format==='brief';
+ const paper=$('paper');
+ paper.dataset.format=format;
+ const rows=blank?null:new Map(session.preview().map(row=>[row.id,row]));
+ paper.replaceChildren(element('strong','ALRAMED  /  Clínica Médica · Exercício fictício'),
+  element('h1',$('format').selectedOptions[0].textContent),
+  element('p','Uso educacional · Sem validade assistencial'));
+ if(brief){
+  const pending=[...rows.values()].filter(row=>row.status==='pendente').length;
+  paper.append(element('p','Somente itens preenchidos · '+pending+' de '+template.length+' campos pendentes.'));
+ }
+ function block(title,fields){
+  const part=element('section','');
+  part.append(element('h2',title));
+  const pending=[];
+  for(const field of fields){
+   const row=rows?.get(field.id);
+   if(row?.status==='pendente'){pending.push(field.label);continue}
+   const item=element('div','');
+   item.className='paperRow';
+   item.append(element('b',field.label+(blank&&field.unit?' ('+field.unit+')':'')));
+   if(!blank){
+    const value=row.text+(field.unit&&row.text?' '+field.unit:'');
+    const state=['registrado','medido'].includes(row.status)?'':labels[row.status];
+    const mismatch=row.status==='medido'&&Number(row.text.replace(',','.'))!==Number(field.example.replace(',','.'));
+    item.append(element('span',[state,value,mismatch?'Conferir transcrição':''].filter(Boolean).join(' · ')));
+   }
+   part.append(item);
+  }
+  if(pending.length&&!brief)part.append(element('p','Pendente — '+pending.join(' · ')));
+  if(part.children.length>1)paper.append(part);
+ }
+ if(format==='soap'){
+  block('S · Subjetivo',template.filter(f=>!['exame','sintese'].includes(f.section)));
+  block('O · Objetivo',template.filter(f=>f.section==='exame'));
+  block('A · Avaliação do estudante',template.filter(f=>f.id==='sintese.resumo'));
+  block('P · Plano de estudo',template.filter(f=>f.id==='sintese.lacunas'));
+ }else{
+  for(const group of groups)block(sections[group],template.filter(f=>f.section===group));
+ }
+ $('documents').hidden=false;
+ document.querySelector('main').hidden=true;
+ document.querySelector('header').hidden=true;
+ window.scrollTo(0,0);
+ paper.focus({preventScroll:true});
+}
+function closeDocument(){
+ $('documents').hidden=true;
+ $('paper').replaceChildren();
+ document.querySelector('main').hidden=false;
+ document.querySelector('header').hidden=false;
+}
+$('preview').onclick=previewDocument;
+$('backReview').onclick=()=>{closeDocument();$('preview').focus()};
+$('print').onclick=()=>window.print();

@@ -1,8 +1,8 @@
 # Workspace Clínico
 
-**Etapa 4 de 12 · 16 de dezembro de 2026 · Interface de treinamento**
+**Etapa 5 de 12 · 17 de dezembro de 2026 · Workspace 1.0 educacional**
 
-O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. A primeira entrega pública completa será o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
+O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. O primeiro marco funcional é o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
 
 ## Uma consulta de exemplo
 
@@ -52,7 +52,7 @@ A revisão de conteúdo acompanha cada entrega. O piloto educacional não libera
 
 Na raiz do repositório, execute `node --test workspace/session.test.mjs` com Node 24. O módulo não requer instalação. Os testes são de software e não validam conteúdo médico.
 
-A interface da etapa 4 fica em `workspace/`. Faça o teste de integração com `npm test -- tests/workspace.spec.cjs`. A página utiliza o núcleo diretamente. O roteiro inclui 58 campos em nove seções e a revisão de quatro objetivos de entrevista. As sugestões são temporárias. Somente HTML, CSS e os módulos de interface e sessão entram no pacote público do Workspace. A atualização do cache é verificada pelos testes de PWA.
+A interface da etapa 5 fica em `workspace/`. Faça o teste de integração com `npm test -- tests/workspace.spec.cjs`. A página utiliza o núcleo diretamente. O roteiro inclui 58 campos em nove seções e a revisão de quatro objetivos de entrevista. As sugestões são temporárias. Somente HTML, CSS e os módulos de interface e sessão entram no pacote público do Workspace. A atualização do cache é verificada pelos testes de PWA.
 
 ## Fontes e limites da anamnese geral
 
@@ -67,3 +67,14 @@ O estudante transcreve as seis medidas do caso ou indica que não as aferiu. A r
 Para testar, abra a oitava seção, altere um valor em relação ao caso e revise. Volte ao campo, corrija a transcrição e confira se o aviso desaparece. Verifique que um item não examinado permanece distinto de um item pendente e que o descarte remove os registros.
 
 Referências de organização e unidades consultadas em 16/12/2026 incluem [MedlinePlus, sinais vitais](https://medlineplus.gov/ency/article/002341.htm), [oximetria](https://medlineplus.gov/lab-tests/pulse-oximetry/), [roteiros da UFSJ](https://ufsj.edu.br/portal2-repositorio/File/comed/Manual%20de%20Roteiros%20das%20Atividades%20Praticas%202026%20compressed.pdf#page=189) e materiais da UC San Diego sobre [exame geral](https://meded.ucsd.edu/clinicalmed/assets/docs/Vital%20Signs%20and%20Introduction%20to%20the%20Exam.pdf#page=51), [pulmonar](https://meded.ucsd.edu/clinicalmed/assets/docs/Pulmonary%20Exam%20Skills%20Check%20List.pdf) e [cardíaco](https://meded.ucsd.edu/clinicalmed/assets/docs/Cardiolovascular%20Exam.pdf#page=40). Valores e relatos criados para o exercício.
+
+## Documentos · etapa 5
+
+Na revisão ou após concluir o treino, escolha um modelo e abra a prévia. O botão de impressão usa a função do navegador. A disponibilidade da opção de salvar PDF e a paginação dependem do dispositivo. A cópia externa permanece após limpar o treino.
+
+- Completo organiza os registros por seção e identifica campos pendentes.
+- Resumo reúne apenas itens preenchidos e informa o total pendente.
+- SOAP educacional agrupa entrevista, exame, síntese do estudante e dúvidas para estudo. Não gera diagnóstico ou conduta.
+- Checklist usa apenas os rótulos e unidades do modelo, sem ler as respostas.
+
+Conferir um marcador fictício antes e depois de editar, verificar que ele não aparece no checklist, imprimir em A4 e testar saída e descarte. As anotações entram como texto literal. Nenhum serviço de geração de PDF é usado.

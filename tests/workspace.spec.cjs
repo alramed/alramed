@@ -151,3 +151,47 @@ test('exame físico em tela pequena mantém dados do caso separados das resposta
  await expect(page.locator('.measure')).toHaveCount(0);
  await expect(page.locator('body')).not.toContainText('Escoriação simulada');
 });
+
+test('documentos isolam o checklist, mantêm pendências e refletem edições',async({page})=>{
+ await page.setViewportSize({width:320,height:700});
+ await page.goto(url);
+ await page.locator('#start').click();
+ const note=page.locator('textarea').first();
+ await note.fill('Relato <em>875</em>');
+ await page.locator('#reviewNow').click();
+ const paper=page.locator('#paper');
+ await page.evaluate(()=>{window.print=()=>{window.printRequested=true}});
+ for(const format of ['full','brief','soap','blank']){
+  await page.locator('#format').selectOption(format);
+  await page.locator('#preview').click();
+  await expect(paper).toContainText('Exercício fictício');
+  await expect(paper).not.toContainText('padaria');
+  await expect(paper.locator('em')).toHaveCount(0);
+  if(format==='blank'){
+   await expect(paper.locator('.paperRow')).toHaveCount(58);
+   await expect(paper).not.toContainText('875');
+   await expect(paper).not.toContainText('Pendente');
+  }else{
+   await expect(paper).toContainText('Relato <em>875</em>');
+   if(format==='brief')await expect(paper).toContainText('57 de 58');
+   else await expect(paper).toContainText('Pendente');
+   if(format==='soap')await expect(paper.locator('h2')).toHaveCount(4);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.locator('#print').click();
+  expect(await page.evaluate(()=>window.printRequested)).toBe(true);
+  await page.locator('#backReview').click();
+  await expect(paper).toBeEmpty();
+ }
+ await page.locator('#edit').click();
+ await note.fill('Revisado');
+ await page.locator('#reviewNow').click();
+ await page.locator('#finish').click();
+ await page.locator('#format').selectOption('full');
+ await page.locator('#preview').click();
+ await expect(paper).toContainText('Revisado');
+ await expect(paper).not.toContainText('875');
+ await page.locator('#backReview').click();
+ await page.locator('#finish').click();
+ await expect(paper).toBeEmpty();
+});
