@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**17 de dezembro de 2026 · Beta educacional v45 · Workspace Clínico · Organizador local**
+**18 de dezembro de 2026 · Beta educacional v46 · Workspace Clínico · Conferência do registro**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. Na ausência de parecer, avance no protótipo local da etapa 8. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 6cc6bbe](https://github.com/alramed/alramed/commit/6cc6bbe4b9f570ee3dc03427a95bb51ab6507e94). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v45 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 1e09a07](https://github.com/alramed/alramed/commit/1e09a07d0c57a3060dfb91b918769a06c109d288). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v46 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -36,7 +36,9 @@ A base desta revisão é o [commit 6cc6bbe](https://github.com/alramed/alramed/c
 
 **17/12/2026 · v45 · Etapa 8 em protótipo.** [Publicação da v44 confirmada](https://github.com/alramed/alramed/actions/runs/50172938279). Organizador local com rótulos explícitos, original e edição, classificação manual, lacunas por seção, alertas de destino repetido e proteção de respostas. Aplicação individual apenas em campos de texto da história e síntese. Sem IA generativa, inferência clínica, persistência ou envio. Passaram 16 testes de núcleo e 27 testes locais no Chromium, incluindo revisão e descarte. Verificação visual em 320, 390, 768 e 1280 px simulados. CSP conferida. Verificar browser-tests e publish da v45.
 
-**Próxima frente técnica · Etapa 8.** Testar revisão estruturada de divergências entre situações marcadas e anotações, com rastreabilidade, edição e opção de desfazer. Preservar a ficha original e o modo manual. Sem contratação de API ou envio de dados. Distinguir regras locais de IA generativa.
+**18/12/2026 · v46 · Etapa 8 em protótipo.** [Publicação da v45 confirmada](https://github.com/alramed/alramed/actions/runs/50176913541). Conferência antes da conclusão, alertas de preenchimento, comparação da linha de origem com a aplicação e o registro atual. Desfazer por campo com confirmação e proteção de edição manual. Histórico em memória, descartado ao concluir ou sair. Sem IA generativa. Passaram 18 testes do núcleo e 28 locais no Chromium. Conferidos quatro PDFs e larguras simuladas de 320, 390, 768 e 1280 px. CSP verificada. Conferir browser-tests e publish da v46.
+
+**Próxima frente técnica · Etapa 8.** Testar a organização de anotações sem rótulos em casos fictícios com exemplos autorais e ambíguos. Medir erros de classificação e preservar escolha manual e recusa quando houver dúvida. Manter confirmação individual, descarte e edição manual. Sem contratação de API ou transmissão de dados.
 
 **Continuação da etapa 6.** Roteiro de revisão de cardio-01 em workspace/README.md. Pendentes parecer clínico independente e testes em aparelhos físicos. Incorporar achados do revisor e retestar antes de ampliar o piloto para Neurologia e Medicina de Família e Comunidade. Preservar os casos anteriores e o caráter educacional.
 

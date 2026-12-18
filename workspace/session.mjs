@@ -374,3 +374,26 @@ export function noteConflict(field,draft,text){
  if(text.length>3000)return 'Reduza o texto para até 3.000 caracteres.';
  return '';
 }
+
+// Sinais de preenchimento para revisão humana. Não classificam o conteúdo clínico.
+export function transcriptionMismatch(field,row){
+ return row.status==='medido'&&Number(row.text.replace(',','.'))!==Number(field.example.replace(',','.'));
+}
+export function checkRecord(field,row){
+ if(transcriptionMismatch(field,row))return 'A medida difere do caso fictício ('+field.example+' '+field.unit+'). Confira a transcrição.';
+ const text=normalizeLabel(row.text).replace(/[.!?]+$/,'').trim();
+ if(!text)return '';
+ if(['nao-investigado','nao-realizado','nao-aplicavel','nao-descrito'].includes(row.status)){
+  return 'Há uma anotação junto desta situação. Confira se o texto apenas explica a escolha ou se a situação precisa mudar.';
+ }
+ if(row.status==='registrado'&&['nao sabe','nao sabe informar','nao informado','nao consta no caso','nao investigado','nao se aplica'].includes(text)){
+  return 'O texto indica falta de informação. Confira se a situação escolhida representa o relato.';
+ }
+ if(row.status==='com-alteracoes'&&['sem alteracoes','sem alteracao','normal'].includes(text)){
+  return 'O texto não descreve a alteração marcada. Confira o registro do exame.';
+ }
+ return '';
+}
+export function canUndoNote(trace,row){
+ return !!trace&&!trace.edited&&row.status===trace.applied.status&&row.text===trace.applied.text;
+}

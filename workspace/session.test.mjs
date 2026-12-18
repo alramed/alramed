@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
+import {checkRecord,canUndoNote,organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
 
 test('campos únicos, seções conhecidas e caso fictício controlado',()=>{
  assert.equal(new Set(template.map(f=>f.id)).size,template.length);
@@ -214,4 +214,25 @@ test('o organizador preserva campos definidos, rascunhos e exame físico',()=>{
  assert.ok(noteConflict(field,{...empty,text:'preservar'},'abc'));
  assert.ok(noteConflict(field,{...empty,status:'nao-descrito'},'abc'));
  assert.ok(noteConflict(template.find(f=>f.kind==='exame'),empty,'abc'));
+});
+
+test('conferência limitada a situações explícitas e medidas transcritas',()=>{
+ const field=template[0];
+ for(const status of ['nao-investigado','nao-aplicavel','nao-descrito','nao-realizado']){
+  assert.ok(checkRecord(field,{status,text:'Anotação'}));
+  assert.equal(checkRecord(field,{status,text:''}),'');
+ }
+ assert.ok(checkRecord(field,{status:'registrado',text:'  NÃO  sabe informar. '}));
+ assert.equal(checkRecord(field,{status:'registrado',text:'Não sabe informar o horário, mas lembra o dia.'}),'');
+ assert.ok(checkRecord(field,{status:'com-alteracoes',text:'Sem alterações'}));
+ const temp=template.find(f=>f.id==='exame.temperatura');
+ assert.equal(checkRecord(temp,{status:'medido',text:'36.60'}),'');
+ assert.ok(checkRecord(temp,{status:'medido',text:'36,7'}));
+});
+test('desfazer fica restrito ao registro original sem edição posterior',()=>{
+ const applied={status:'registrado',text:'Teste'};
+ assert.ok(canUndoNote({applied},applied));
+ assert.ok(!canUndoNote({applied,edited:true},applied));
+ assert.ok(!canUndoNote({applied},{...applied,text:'Outro'}));
+ assert.ok(!canUndoNote({applied},{...applied,status:'nao-descrito'}));
 });

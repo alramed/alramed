@@ -1,4 +1,4 @@
-import {organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
+import {checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
@@ -20,6 +20,7 @@ const generalDetails={
  sintese:'Recupere a sequência do relato e sinalize as informações que ainda precisam ser esclarecidas.'
 };
 const drafts=new Map();
+const noteTrace=new Map();
 let session,step=0,leaveHome=false;
 const element=(tag,text)=>{
  const node=document.createElement(tag);
@@ -191,6 +192,8 @@ function fieldControl(field){
  select.value=draft.status;
  area.value=draft.text;
  function update(){
+  const trace=noteTrace.get(field.id);
+  if(box.isConnected&&trace&&(draft.status!==select.value||draft.text!==area.value))trace.edited=true;
   draft.status=select.value;
   draft.text=area.value;
   badge.textContent=labels[draft.status];
@@ -255,6 +258,62 @@ function showStep(index){
  $('next').textContent=step===groups.length-1?'Revisar →':'Próxima →';
  focusTitle();
 }
+function clearChecks(){
+ $('recordChecks').hidden=true;
+ $('recordChecks').replaceChildren();
+}
+function renderChecks(rows){
+ clearChecks();
+ const panel=$('recordChecks');
+ const list=element('div','');
+ let warnings=0;
+ for(const field of template){
+  const row=rows.get(field.id);
+  const trace=noteTrace.get(field.id);
+  const warning=checkRecord(field,row);
+  if(!trace&&!warning)continue;
+  if(warning)warnings++;
+  const box=element('details','');
+  box.className='comparison';
+  const heading=element('summary',field.label);
+  heading.append(element('span',warning?'Conferir situação e registro':'Aplicação do organizador'));
+  box.append(heading);
+  if(warning)box.append(element('p',warning));
+  if(trace){
+   box.append(element('strong','Linha original'),element('p',trace.original),
+    element('strong','Aplicado pelo organizador'),element('p',labels[trace.applied.status]+' · '+trace.applied.text));
+  }
+  box.append(element('strong','Na ficha agora'),element('p',[labels[row.status],row.text+(field.unit?' '+field.unit:'')].filter(Boolean).join(' · ')));
+  const actions=element('div','');
+  actions.className='row';
+  const edit=element('button','Editar campo');
+  edit.onclick=()=>jumpTo(field.id);
+  actions.append(edit);
+  if(trace&&canUndoNote(trace,drafts.get(field.id))){
+   const undo=element('button','Desfazer aplicação');
+   undo.onclick=()=>{
+    if(session.phase!=='revisao'||noteTrace.get(field.id)!==trace||!canUndoNote(trace,drafts.get(field.id)))return;
+    if(!window.confirm('Desfazer a aplicação em “'+field.label+'”? O campo voltará a ficar pendente.'))return;
+    session.edit();
+    drafts.set(field.id,{...trace.before});
+    noteTrace.delete(field.id);
+    showStep(step);
+    review();
+    $('reviewNote').textContent='Aplicação desfeita em “'+field.label+'”. O campo voltou a ficar pendente.';
+   };
+   actions.append(undo);
+  }else if(trace){
+   box.append(element('p','Este campo foi editado depois da aplicação. Para preservar a edição, o desfazer automático foi desativado.'));
+  }
+  box.append(actions);
+  list.append(box);
+ }
+ if(!list.childElementCount)return;
+ panel.hidden=false;
+ panel.append(element('h3','Conferência do registro'),
+  element('p','Avisos · '+warnings+'   /   Aplicações do organizador · '+noteTrace.size),
+  element('p','Abra um campo para comparar ou editar. São verificações de preenchimento, sem avaliação clínica. O histórico é apagado ao concluir e fica fora dos documentos.'),list);
+}
 function review(){
  for(const field of template){
   const {status,text}=drafts.get(field.id);
@@ -285,6 +344,7 @@ function review(){
  $('review').hidden=false;
  $('reviewNote').textContent='Confira o que foi registrado. O progresso indica preenchimento, sem avaliar a qualidade clínica.';
  const rows=new Map(session.preview().map(row=>[row.id,row]));
+ renderChecks(rows);
  $('summary').replaceChildren(...groups.map((group,index)=>{
   const part=document.createElement('section');
   part.className='reviewGroup';
@@ -303,7 +363,7 @@ function review(){
    item.className='summaryRow';
    item.append(element('strong',field.label),element('p',labels[row.status]));
    if(row.text)item.append(element('p',row.text+(field.unit?' '+field.unit:'')));
-   if(row.status==='medido'&&Number(row.text.replace(',','.'))!==Number(field.example.replace(',','.'))){
+   if(transcriptionMismatch(field,row)){
     item.append(element('strong','Confira a transcrição. O caso informa '+field.example+' '+field.unit+'.'));
    }
    part.append(item);
@@ -518,6 +578,8 @@ function practicePanel(suggestions){
 }
 function finish(){
  const report=session.finish();
+ noteTrace.clear();
+ clearChecks();
  $('shortcuts').hidden=true;
  for(const button of $('summary').querySelectorAll('button'))button.remove();
  $('title').textContent='Treino concluído';
@@ -598,7 +660,8 @@ function previewNotes(){
    const draft=drafts.get(target.value);
    const issue=noteConflict(field,draft,area.value);
    const repeated=field&&[...proposals].some(other=>other!==item&&other.target.value===field.id);
-   warning.textContent=issue||(repeated?'Mais de uma linha aponta para este campo. Compare antes de aplicar. Só uma poderá ser aceita.':'');
+   const reminder=issue?'':checkRecord(field,{status:item.state.value,text:area.value});
+   warning.textContent=issue||[repeated?'Mais de uma linha aponta para este campo. Compare antes de aplicar. Só uma poderá ser aceita.':'',reminder].filter(Boolean).join(' ');
    current.textContent=draft&&(draft.status!=='pendente'||draft.text)?'Na ficha · '+labels[draft.status]+' '+draft.text:'';
    apply.disabled=!!issue;
   }
@@ -652,14 +715,16 @@ function previewNotes(){
   const apply=element('button','Aplicar à ficha');
   apply.className='primary';
   const skip=element('button','Ignorar linha');
-  const item={target,area,apply,warning,box,current};
+  const item={target,state,area,apply,warning,box,current};
   proposals.add(item);
-  target.onchange=area.oninput=refresh;
+  target.onchange=state.onchange=area.oninput=refresh;
   apply.onclick=()=>{
    const field=fields.find(f=>f.id===target.value);
    const draft=drafts.get(target.value);
    if(noteConflict(field,draft,area.value)||!statesFor(field).includes(state.value))return refresh();
-   drafts.set(field.id,{status:state.value,text:area.value.trim()});
+   const accepted={status:state.value,text:area.value.trim()};
+   noteTrace.set(field.id,{original:line.original,before:{...draft},applied:{...accepted},edited:false});
+   drafts.set(field.id,accepted);
    applied++;
    updateGaps();
    remove(item);
@@ -686,6 +751,8 @@ function reset(){
  session?.discard();
  session=null;
  drafts.clear();
+ noteTrace.clear();
+ clearChecks();
  for(const id of ['fields','steps','summary','feedback','pendingField'])$(id).replaceChildren();
  $('progress').value=0;
  $('count').textContent=$('stage').textContent=$('error').textContent='';
@@ -842,7 +909,7 @@ function previewDocument(){
    if(!blank){
     const value=row.text+(field.unit&&row.text?' '+field.unit:'');
     const state=['registrado','medido'].includes(row.status)?'':labels[row.status];
-    const mismatch=row.status==='medido'&&Number(row.text.replace(',','.'))!==Number(field.example.replace(',','.'));
+    const mismatch=transcriptionMismatch(field,row);
     item.append(element('span',[state,value,mismatch?'Conferir transcrição':''].filter(Boolean).join(' · ')));
    }
    part.append(item);

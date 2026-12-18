@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Etapa 8 em protótipo · 17 de dezembro de 2026 · Beta educacional v45**
+**Etapa 8 em protótipo · 18 de dezembro de 2026 · Beta educacional v46**
 
 O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. O primeiro marco funcional é o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
 
@@ -145,3 +145,9 @@ Alergias: não sabe informar
 A prévia reconhece o nome do campo ou um rótulo previsto antes de dois-pontos. Compara o original com o texto editável e permite mudar o campo e a situação. Para o exemplo de alergias, selecione “Paciente não soube informar”. Cada aplicação é individual. Um campo que já contenha texto ou situação definida fica protegido. Linhas com o mesmo destino geram aviso e exigem escolha. Sem rótulo reconhecido, a linha inteira permanece disponível para classificação manual. Medidas e achados são exclusivos da seção de exame.
 
 Limites de 20 linhas não vazias e 12.000 caracteres por bloco, até 3.000 por anotação. Lacunas correspondem a campos de texto ainda incompletos. A lista não mede qualidade ou suficiência clínica. As regras locais não interpretam frases, não geram diagnósticos e não usam modelos de IA. Não há envio ao servidor, persistência das notas ou acréscimo de serviços. Ignorar descarta uma linha. Voltar à ficha mantém os itens aplicados e pede confirmação antes de descartar os restantes.
+
+## Conferência do registro · etapa 8 · v46 · 18/12/2026
+
+Na revisão, abra **Conferência do registro** antes de concluir o treino. Cada aplicação do organizador mostra a linha de origem, a versão aceita e o valor atual. **Editar campo** retorna à ficha. **Desfazer aplicação** pede confirmação e restaura apenas o campo escolhido, que volta a ficar pendente. Uma edição manual posterior de texto ou situação bloqueia a reversão automática daquele campo. Não há histórico geral das edições manuais.
+
+Os avisos locais convidam à conferência de texto associado a situação de ausência, de expressões isoladas como “não sabe informar” registradas como informação obtida, de alteração marcada com descrição “sem alterações” e de medidas diferentes do caso. São regras de preenchimento sujeitas a omissões e falsos alertas. Não alteram a ficha, não impedem exportação e não interpretam contradições clínicas. A origem e as versões anteriores permanecem apenas na memória da sessão, fora dos documentos e das listas de estudo. Concluir ou descartar apaga o histórico.
