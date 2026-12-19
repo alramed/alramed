@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {checkRecord,canUndoNote,organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
+import {splitNote,checkRecord,canUndoNote,organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
 
 test('campos únicos, seções conhecidas e caso fictício controlado',()=>{
  assert.equal(new Set(template.map(f=>f.id)).size,template.length);
@@ -296,5 +296,20 @@ test('segunda amostra de texto livre evita encaminhamentos incorretos',()=>{
    }
   }
   assert.ok(correct>=8);
+ }
+});
+
+test('divisão manual só muda espaços e respeita o limite do bloco',()=>{
+ const source='Não uso medicamentos. Durmo seis horas. Início: às 12:30';
+ const divided='Não uso medicamentos.\r\nDurmo seis horas.\n\nInício: às 12:30';
+ const parts=splitNote(source,divided,template,true,18);
+ assert.deepEqual(parts.map(p=>p.target),['medicamentos.uso','habitos.sono','historia.inicio']);
+ assert.equal(parts[0].text,'Não uso medicamentos.');
+ assert.equal(parts[2].text,'às 12:30');
+ assert.deepEqual(splitNote(source,divided,template,false,1).map(p=>p.target),['','','historia.inicio']);
+ assert.throws(()=>splitNote(source,divided,template,true,19),/20 trechos/);
+ assert.throws(()=>splitNote(source,source,template,true,1),/Enter/);
+ for(const bad of [divided.slice(4),divided.replace('Não','Sim'),divided.replace('12:30','12:31'),divided.replace('uso','u\nso')]){
+  assert.throws(()=>splitNote(source,bad,template,true,1),/palavras/);
  }
 });

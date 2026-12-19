@@ -426,3 +426,15 @@ export function checkRecord(field,row){
 export function canUndoNote(trace,row){
  return !!trace&&!trace.edited&&row.status===trace.applied.status&&row.text===trace.applied.text;
 }
+
+// Separação voluntária. Só o espaço entre palavras pode virar quebra de linha.
+export function splitNote(source,divided,fields,suggest,total){
+ const clean=value=>value.trim().replace(/\s+/gu,' ');
+ if(clean(source)!==clean(divided)){
+  throw new Error('Mantenha as palavras e a pontuação. Troque apenas os espaços por quebras de linha. Você poderá editar cada trecho depois.');
+ }
+ const parts=divided.split(/\r\n?|\n/).map(part=>part.trim()).filter(Boolean);
+ if(parts.length<2)throw new Error('Pressione Enter entre duas ideias para criar pelo menos dois trechos.');
+ if(total-1+parts.length>20)throw new Error('O bloco pode ter até 20 trechos. Use menos divisões ou comece outro bloco.');
+ return organizeNotes(parts.join('\n'),fields,suggest);
+}

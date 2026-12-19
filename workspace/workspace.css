@@ -165,3 +165,7 @@ details.entry[open]{border-color:var(--accent)}
 #recordChecks .row{padding-bottom:14px}
 #recordChecks button{max-width:100%}
 #parseNotes{margin-top:16px}.noteSource>div{font-size:.94rem;font-weight:600;color:var(--accent)}
+.divideNote{width:100%;margin-top:12px}
+.splitTool{padding:14px;border-radius:14px;background:var(--soft)}
+.splitTool .row button{flex:1 1 160px}
+.noteSource details{margin:12px 0}

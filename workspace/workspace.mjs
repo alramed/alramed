@@ -1,4 +1,4 @@
-import {checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
+import {splitNote,checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
@@ -280,8 +280,9 @@ function renderChecks(rows){
   box.append(heading);
   if(warning)box.append(element('p',warning));
   if(trace){
-   box.append(element('strong','Linha original'),element('p',trace.original),
-    element('strong','Aplicado pelo organizador'),element('p',labels[trace.applied.status]+' · '+trace.applied.text));
+   box.append(element('strong','Linha original'),element('p',trace.original));
+   if(trace.fragment!==trace.original)box.append(element('strong','Trecho selecionado'),element('p',trace.fragment));
+   box.append(element('strong','Aplicado pelo organizador'),element('p',labels[trace.applied.status]+' · '+trace.applied.text));
   }
   box.append(element('strong','Na ficha agora'),element('p',[labels[row.status],row.text+(field.unit?' '+field.unit:'')].filter(Boolean).join(' · ')));
   const actions=element('div','');
@@ -642,10 +643,10 @@ function previewNotes(){
  const message=$('noteMessage');
  const cards=$('noteCards');
  const proposals=new Set();
- let applied=0;
+ let applied=0,total=lines.length,serial=0;
  function updateGaps(){
   const gaps=fields.filter(field=>incomplete(field,drafts.get(field.id)));
-  message.textContent='Aplicadas · '+applied+' de '+lines.length+'   /   Campos de texto a completar · '+gaps.length;
+  message.textContent='Aplicadas · '+applied+' de '+total+'   /   Campos de texto a completar · '+gaps.length;
   $('noteGaps').hidden=!gaps.length;
   $('gapList').replaceChildren();
   for(const group of groups){
@@ -671,10 +672,10 @@ function previewNotes(){
   item.box.remove();
   refresh();
   if(!proposals.size)$('rawNotes').value='';
-  const next=proposals.values().next().value;
-  (next?.target||$('doneNotes')).focus();
+  (cards.querySelector('.splitTool textarea, .notePair:not([hidden]) select')||$('doneNotes')).focus();
  }
- for(const [index,line] of lines.entries()){
+ function buildCard(line,number,origin){
+  const index=serial++;
   const box=element('section','');
   box.className='noteCard';
   const pair=element('div','');
@@ -682,7 +683,12 @@ function previewNotes(){
   const source=element('div','');
   const editor=element('div','');
   const current=element('p','');
-  source.append(element('strong','Original · '+(index+1)),element('p',line.original),current);
+  source.append(element('strong',(origin===line.original?'Original · ':'Trecho · ')+number),element('p',line.original),current);
+  if(origin!==line.original){
+   const original=element('details','');
+   original.append(element('summary','Ver linha original'),element('p',origin));
+   source.append(original);
+  }
   source.className='noteSource';
   function control(tag,title){
    const input=document.createElement(tag);
@@ -726,7 +732,7 @@ function previewNotes(){
    const draft=drafts.get(target.value);
    if(noteConflict(field,draft,area.value)||!statesFor(field).includes(state.value))return refresh();
    const accepted={status:state.value,text:area.value.trim()};
-   noteTrace.set(field.id,{original:line.original,before:{...draft},applied:{...accepted},edited:false});
+   noteTrace.set(field.id,{original:origin,fragment:line.original,before:{...draft},applied:{...accepted},edited:false});
    drafts.set(field.id,accepted);
    applied++;
    updateGaps();
@@ -734,11 +740,68 @@ function previewNotes(){
   };
   skip.onclick=()=>remove(item);
   actions.append(skip,apply);
-  editor.append(warning,actions);
+  const divide=element('button','Separar trechos');
+  divide.className='divideNote';
+  divide.onclick=()=>{
+   const base=area.value===line.text?line.original:area.value;
+   const tool=element('div','');
+   tool.className='splitTool';
+   const input=document.createElement('textarea');
+   input.id='split-'+index;
+   input.rows=6;
+   input.value=base;
+   input.spellcheck=false;
+   input.autocomplete='off';
+   const label=element('label','Pressione Enter entre as ideias');
+   label.htmlFor=input.id;
+   const alert=element('p','');
+   alert.setAttribute('role','status');
+   const cancel=element('button','Cancelar divisão');
+   const confirm=element('button','Criar trechos');
+   confirm.className='primary';
+   const controls=element('div','');
+   controls.className='row';
+   controls.append(cancel,confirm);
+   tool.append(label,element('p','Mantenha as negativas junto do que foi negado. Confira o campo e a situação de cada trecho após a divisão. Nada será aplicado à ficha agora.'),input,alert,controls);
+   pair.hidden=true;
+   box.append(tool);
+   cancel.onclick=()=>{
+    tool.remove();
+    pair.hidden=false;
+    divide.focus();
+   };
+   let parts;
+   function validate(){
+    try{
+     parts=splitNote(base,input.value,template,$('suggestNotes').checked,total);
+     alert.textContent=parts.length+' trechos para conferir. A divisão substitui os destinos e situações desta proposta.';
+     confirm.disabled=false;
+    }catch(error){
+     alert.textContent=error.message;
+     confirm.disabled=true;
+    }
+   }
+   confirm.onclick=()=>{
+    validate();
+    if(confirm.disabled)return;
+    total+=parts.length-1;
+    proposals.delete(item);
+    const children=parts.map((part,i)=>buildCard(part,number+'.'+(i+1),origin));
+    box.replaceWith(...children);
+    updateGaps();
+    refresh();
+    children[0].querySelector('select').focus();
+   };
+   input.oninput=validate;
+   validate();
+   input.focus();
+  };
+  editor.append(warning,actions,divide);
   pair.append(source,editor);
   box.append(pair);
-  cards.append(box);
+  return box;
  }
+ lines.forEach((line,i)=>cards.append(buildCard(line,String(i+1),line.original)));
  $('noteInput').hidden=true;
  $('noteActions').hidden=false;
  updateGaps();

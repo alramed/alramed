@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Etapa 8 em protótipo · 18 de dezembro de 2026 · Beta educacional v47**
+**Etapa 8 em protótipo · 19 de dezembro de 2026 · Beta educacional v48**
 
 O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. O primeiro marco funcional é o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
 
@@ -170,3 +170,12 @@ Os padrões incluem queixa, início, evolução, frequência de episódios, medi
 Em 18/12/2026, 40 frases autorais de regressão foram aplicadas aos dois roteiros em workspace/session.test.mjs. Clínica Médica teve 20 sugestões esperadas e 20 escolhas manuais. Cardiologia teve 22 sugestões esperadas e 18 escolhas manuais. Não houve destino divergente na amostra final. A amostra foi usada durante o desenvolvimento e não mede desempenho em anotações inéditas.
 
 Uma segunda amostra de 16 frases autorais foi executada sem reajustar os padrões. Por roteiro, houve oito destinos corretos entre dez frases com campo previsto. “A fadiga começou depois do plantão” e “Tenho dormido pouco ultimamente” exigiram escolha manual. As seis frases sem destino previsto não geraram sugestão. Ambas as amostras ficaram nos testes de regressão e não substituem avaliação externa.
+
+## Separação manual · etapa 8 · v48
+
+Na prévia de **Organizar anotações**, escolha **Separar trechos**. Posicione o cursor no espaço entre duas ideias, pressione Enter e use **Criar trechos**. É possível cancelar a divisão antes de criar os trechos. Não há divisão automática. Use apenas dados fictícios.
+
+- A separação preserva as palavras, a pontuação e a ordem. Se o texto da proposta já foi editado, a divisão parte dessa versão e mantém a linha original para comparação. Mantenha negativas e qualificadores junto da informação correspondente.
+- Cada trecho passa por nova sugestão de campo conforme a opção escolhida. Confira o destino e a situação novamente. Aceite ou ignore cada trecho. As outras propostas continuam intactas. O limite de 20 itens por bloco inclui as divisões.
+- A conferência mostra a linha original, o trecho, a versão aplicada e o registro atual. Desfazer um campo preserva os demais. A linha original completa permanece no histórico temporário dos trechos aceitos até concluir ou descartar, inclusive se outro trecho foi ignorado. Apenas o conteúdo confirmado entra nos documentos preenchidos.
+- Teste com “Tomo café. Durmo seis horas. Nunca fumei.” em Cardiologia. Separe em três, aplique os dois primeiros e ignore o último. Confira o histórico e os documentos. Teste também sem conexão após preparar o aplicativo.
