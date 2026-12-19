@@ -628,7 +628,13 @@ test('divisão preserva a linha inteira e permite desfazer só um dos trechos',a
  await expect(first.locator('select').first()).toHaveValue('medicamentos.uso');
  await expect(cards.nth(1).locator('select').first()).toHaveValue('habitos.sono');
  await expect(cards.nth(2).locator('select').first()).toHaveValue('habitos.substancias');
- expect(await page.locator('#organizer').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+ const layout=await page.locator('#organizer').evaluate(dialog=>{
+  const right=dialog.getBoundingClientRect().left+dialog.clientLeft+dialog.clientWidth;
+  const outside=[...dialog.querySelectorAll('*')].filter(el=>el.getBoundingClientRect().right>right+1);
+  return {scroll:dialog.scrollWidth,width:dialog.clientWidth,outside:outside.map(el=>el.tagName+'.'+el.className)};
+ });
+ expect(layout.scroll,JSON.stringify(layout)).toBeLessThanOrEqual(layout.width);
+ expect(layout.outside).toEqual([]);
  await first.locator('button.primary').click();
  await first.locator('button.primary').click();
  await first.getByText('Ignorar linha').click();
