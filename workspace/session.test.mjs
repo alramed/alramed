@@ -236,3 +236,65 @@ test('desfazer fica restrito ao registro original sem edição posterior',()=>{
  assert.ok(!canUndoNote({applied},{...applied,text:'Outro'}));
  assert.ok(!canUndoNote({applied},{...applied,status:'nao-descrito'}));
 });
+
+test('texto livre · amostra autoral para os dois roteiros',()=>{
+ const examples=[
+  ['motivo.principal','Vim por cansaço há três dias.','Minha queixa principal é fadiga.'],
+  ['historia.inicio','Começou aos poucos.','As palpitações começaram ontem.'],
+  ['historia.evolucao','O cansaço piorou nos últimos dias.','Melhorou hoje.'],
+  ['historia.padrao','Tive três episódios em duas semanas.','Foram 2 episódios na semana.'],
+  ['medicamentos.uso','Não uso medicamentos.','Nega uso de remédios.'],
+  ['medicamentos.alergias','NÃO TENHO ALERGIAS.','É alérgico a poeira.'],
+  ['habitos.sono','Durmo seis horas por noite.','Dorme cerca de 7h.'],
+  ['habitos.substancias','Nunca fumei.','Nega tabagismo.'],
+  ['antecedentes.procedimentos','Nunca fui internada.','Nega cirurgias prévias.'],
+  ['antecedentes.familia','Meu pai trata uma arritmia.','Minha mãe tem hipertensão.'],
+  ['habitos.estimulantes','Tomo quatro xícaras de café por dia.','Não consumo energéticos.'],
+  ['','Não sei se tenho alergias.','Nega alergias e usa medicamentos.','Começou ontem, mas não sei quando.','Meu pai tem arritmia e eu tenho tontura.','Cansaço.','Não uso medicamentos para minha mãe.','Pulso de 80 bpm.','Durmo 6h; não fumo.','Alergias?','Só quando trabalho.','Sem informações','Vim por falta de ar. Não fumo.','Exame: sem alterações','Não uso medicamentos?','Em uso de suplementos.','Ele disse que a mãe não fuma.','Faço uso de óculos.','Alergia ou irritação?']
+ ];
+ for(const caseId of ['demo-01','cardio-01']){
+  const {fields}=startSession({caseId});
+  for(const [id,...phrases] of examples)for(const phrase of phrases){
+   const [suggestion]=organizeNotes(phrase,fields);
+   const expected=id==='habitos.estimulantes'&&caseId==='demo-01'?'':id;
+   assert.equal(suggestion.target,expected,phrase);
+   assert.equal(suggestion.method,expected?'frase':'manual');
+   assert.equal(suggestion.text,phrase);
+   assert.equal(organizeNotes(phrase,fields,false)[0].target,'');
+  }
+  assert.equal(organizeNotes('Queixa: Vim por cansaço.',fields,false)[0].target,'motivo.principal');
+ }
+});
+
+test('segunda amostra de texto livre evita encaminhamentos incorretos',()=>{
+ const examples=[
+["historia.inicio","Os sintomas surgiram na terça-feira."],
+["historia.inicio","A fadiga começou depois do plantão."],
+["historia.evolucao","A dor piorou ontem à noite."],
+["medicamentos.uso","Não tomo nenhuma medicação."],
+["medicamentos.alergias","Nega alergias conhecidas."],
+["antecedentes.familia","Meu irmão faz tratamento para hipertensão."],
+["habitos.sono","Tenho dormido pouco ultimamente."],
+["habitos.sono","Costumo dormir sete horas."],
+["habitos.substancias","Nunca fumou."],
+["motivo.principal","Procurei atendimento por tontura."],
+["","Minha irmã refere alergia a um medicamento."],
+["","Uso de rotina não esclarecido."],
+["","Acordei cansado e senti palpitações."],
+["","Minha mãe me trouxe ao atendimento."],
+["","A pressão deu 122 por 74."],
+["","Uso óculos há dois anos."]
+];
+ for(const caseId of ['demo-01','cardio-01']){
+  const {fields}=startSession({caseId});
+  let correct=0;
+  for(const [expected,line] of examples){
+   const [result]=organizeNotes(line,fields);
+   if(result.target){
+    assert.equal(result.target,expected,line);
+    correct++;
+   }
+  }
+  assert.ok(correct>=8);
+ }
+});

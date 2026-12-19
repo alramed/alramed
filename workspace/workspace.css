@@ -164,3 +164,4 @@ details.entry[open]{border-color:var(--accent)}
 #recordChecks h3{margin-top:0}
 #recordChecks .row{padding-bottom:14px}
 #recordChecks button{max-width:100%}
+#parseNotes{margin-top:16px}.noteSource>div{font-size:.94rem;font-weight:600;color:var(--accent)}

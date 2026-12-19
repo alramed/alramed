@@ -352,7 +352,33 @@ const noteLabels={
 function normalizeLabel(value){
  return value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
 }
-export function organizeNotes(raw,fields){
+// Aceitar apenas uma ideia curta por linha. As expressões são usadas para
+// escolher um campo, nunca para reescrever o relato ou deduzir a situação.
+const freeRoutes=[
+ ['motivo.principal',/^(?:vim (?:por|porque|para) |procurei (?:atendimento|a consulta) por |queixa-se de |minha queixa (?:principal )?e )\S/],
+ ['historia.inicio',/^(?:(?:o cansaco|a queixa|as palpitacoes|os sintomas|a dor) )?(?:comecou|comecaram|surgiu|surgiram|teve inicio) (?:ha |ontem|hoje|de repente|aos poucos|gradualmente|apos |na |no |pela |em |as )/],
+ ['historia.evolucao',/^(?:(?:o cansaco|a queixa|as palpitacoes|os sintomas|a dor) )?(?:piorou|melhorou|pioraram|melhoraram) (?:ontem|hoje|desde |ao longo |nos ultimos |nas ultimas |gradualmente)/],
+ ['historia.padrao',/^(?:foram|tive|relata|teve) (?:\d+|um|dois|tres|quatro|cinco|seis) episodios?(?: de | em | na | no | por |$)/],
+ ['medicamentos.uso',/^(?:(?:nao )?(?:uso|tomo|utilizo|usa|toma)|nego|nega|sem|(?:faco|faz|em) uso (?:continuo |diario )?de) (?:o uso de |uso de )?(?:nenhum |nenhuma )?(?:remedios?|medicamentos?|medicacao|medicacoes)\b/],
+ ['medicamentos.alergias',/^(?:nega alergias?|nego alergias?|nao (?:tenho|tem) alergias?|(?:sou|e) alergic[oa] a |(?:tenho|tem|refere|relata) alergia a |sem alergias? conhecidas)/],
+ ['habitos.sono',/^(?:durmo|dorme|costumo dormir|costuma dormir) (?:cerca de |em media |aproximadamente )?(?:\d{1,2}|uma|duas|tres|quatro|cinco|seis|sete|oito|nove|dez) ?(?:h|horas?)\b/],
+ ['habitos.substancias',/^(?:nao fum[oa]|nunca fum(?:ei|ou)|fum[oa] \d+ cigarros?|nega tabagismo|nao beb[eo] alcool|ex-fumante|nao fumante)\b/],
+ ['habitos.estimulantes',/^(?:(?:nao )?(?:tom[oa]|beb[eo]|consum[oe]) (?:(?:\d+|uma|duas|tres|quatro|cinco) (?:xicaras? de )?)?(?:cafe|energeticos?)|nega consumo de (?:cafe|energeticos?))\b/],
+ ['antecedentes.procedimentos',/^(?:nunca (?:fui|foi) internad[oa]|nunca (?:fiz|fez) cirurgia|nega (?:cirurgias|internacoes) (?:anteriores|previas))\b/],
+ ['antecedentes.familia',/^(?:(?:meu|minha) )?(?:mae|pai|irmao|irma|avo) (?:tem|teve|trata|faz tratamento para|foi diagnosticad[oa] com) /]
+];
+function freeDestination(line){
+ if(line.length>220||/[<>{}]/.test(line))return '';
+ const text=normalizeLabel(line).replace(/[.!]$/,'');
+ if(/(?:^|\s)e(?:\s|$)/iu.test(line.normalize("NFC"))||/[;:,.!?/]|\b(?:mas|porem|tambem|ou|nem|talvez|exceto|apesar|acho|nao sei|nao sabe|incerto|exame fisico|ausculta|mmhg|bpm)\b/.test(text))return '';
+ const hits=freeRoutes.filter(([,pattern])=>pattern.test(text));
+ if(hits.length!==1)return '';
+ const [id]=hits[0];
+ if(id!=='antecedentes.familia'&&/\b(?:mae|pai|irmao|irma|avo|filho|filha|tio|tia|familiar|familia|esposa|marido)\b/.test(text))return '';
+ if(id==='medicamentos.uso'&&/\b(?:alergias?|cafe|energeticos?|suplementos?|vitaminas?|tabaco|alcool)\b/.test(text))return '';
+ return id;
+}
+export function organizeNotes(raw,fields,suggest=true){
  const lines=raw.split(/\r\n?|\n/).map(line=>line.trim()).filter(Boolean);
  if(!lines.length)throw new Error('Digite pelo menos uma anotação fictícia.');
  if(lines.length>20||raw.length>12000)throw new Error('Divida as anotações em blocos de até 20 linhas e 12.000 caracteres.');
@@ -362,9 +388,12 @@ export function organizeNotes(raw,fields){
   const split=original.indexOf(':');
   const label=split>0?normalizeLabel(original.slice(0,split)):'';
   const id=names.get(label)||(Object.hasOwn(noteLabels,label)?noteLabels[label]:'');
-  const target=allowed.some(f=>f.id===id)?id:'';
-  const text=target?original.slice(split+1).trim():original;
-  return {original,target,text};
+  const inferred=split===-1&&suggest?freeDestination(original):'';
+  const field=allowed.find(f=>f.id===(id||inferred));
+  const target=field?.id||'';
+  const text=target&&id?original.slice(split+1).trim():original;
+  const method=target?(inferred?'frase':'rotulo'):'manual';
+  return {original,target,text,method};
  });
 }
 export function noteConflict(field,draft,text){

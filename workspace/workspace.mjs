@@ -636,7 +636,7 @@ $('newNotes').onclick=()=>{
 };
 function previewNotes(){
  let lines;
- try{lines=organizeNotes($('rawNotes').value,template)}
+ try{lines=organizeNotes($('rawNotes').value,template,$('suggestNotes').checked)}
  catch(error){$('noteMessage').textContent=error.message;return}
  const fields=template.filter(f=>f.kind==='relato');
  const message=$('noteMessage');
@@ -702,6 +702,9 @@ function previewNotes(){
    if(options.childElementCount)target.append(options);
   }
   target.value=line.target;
+  const method=element('div',line.method==='manual'?'Sem sugestão. Se houver mais de um assunto, separe as informações antes de aplicar.':
+   (line.method==='frase'?'Sugestão pela frase · ':'Rótulo reconhecido · ')+target.selectedOptions[0].textContent);
+  source.append(method);
   const state=control('select','Situação');
   for(const value of statesFor(fields[0]))state.add(new Option(labels[value],value));
   const area=control('textarea','Texto para a ficha');
@@ -744,6 +747,7 @@ function previewNotes(){
 }
 $('parseNotes').onclick=previewNotes;
 function reset(){
+ $('suggestNotes').checked=true;
  clearNotes();
  if($('organizer').open)$('organizer').close();
  closeDocument();

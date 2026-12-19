@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Etapa 8 em protótipo · 18 de dezembro de 2026 · Beta educacional v46**
+**Etapa 8 em protótipo · 18 de dezembro de 2026 · Beta educacional v47**
 
 O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. O primeiro marco funcional é o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
 
@@ -151,3 +151,22 @@ Limites de 20 linhas não vazias e 12.000 caracteres por bloco, até 3.000 por a
 Na revisão, abra **Conferência do registro** antes de concluir o treino. Cada aplicação do organizador mostra a linha de origem, a versão aceita e o valor atual. **Editar campo** retorna à ficha. **Desfazer aplicação** pede confirmação e restaura apenas o campo escolhido, que volta a ficar pendente. Uma edição manual posterior de texto ou situação bloqueia a reversão automática daquele campo. Não há histórico geral das edições manuais.
 
 Os avisos locais convidam à conferência de texto associado a situação de ausência, de expressões isoladas como “não sabe informar” registradas como informação obtida, de alteração marcada com descrição “sem alterações” e de medidas diferentes do caso. São regras de preenchimento sujeitas a omissões e falsos alertas. Não alteram a ficha, não impedem exportação e não interpretam contradições clínicas. A origem e as versões anteriores permanecem apenas na memória da sessão, fora dos documentos e das listas de estudo. Concluir ou descartar apaga o histórico.
+
+## Frases sem rótulo · etapa 8 · v47
+
+Em **Organizar anotações**, use uma ideia fictícia por linha. Exemplos para os dois casos
+
+```text
+Vim por cansaço há três dias.
+Começou aos poucos.
+Não uso medicamentos.
+Minha mãe tem hipertensão.
+```
+
+O organizador reconhece rótulos explícitos primeiro. Com a opção de sugestões ligada, também compara frases curtas de até 220 caracteres com padrões locais. A prévia indica se a proposta veio da frase ou do rótulo. Para sugestões por frase, o texto da linha é preservado, inclusive negativas. O estudante pode trocar o campo e a situação, editar, ignorar a linha ou desativar sugestões. Apenas a confirmação de cada item modifica a ficha. A opção não é gravada.
+
+Os padrões incluem queixa, início, evolução, frequência de episódios, medicamentos, alergias, sono, tabaco ou álcool, internação ou cirurgia, história familiar e, em Cardiologia, cafeína ou energéticos. Há filtros para frases com vários assuntos ou incerteza. Sem correspondência, o destino fica em branco. Esses filtros não detectam toda ambiguidade. Não há interpretação clínica, divisão automática de parágrafos, IA generativa ou transmissão das notas.
+
+Em 18/12/2026, 40 frases autorais de regressão foram aplicadas aos dois roteiros em workspace/session.test.mjs. Clínica Médica teve 20 sugestões esperadas e 20 escolhas manuais. Cardiologia teve 22 sugestões esperadas e 18 escolhas manuais. Não houve destino divergente na amostra final. A amostra foi usada durante o desenvolvimento e não mede desempenho em anotações inéditas.
+
+Uma segunda amostra de 16 frases autorais foi executada sem reajustar os padrões. Por roteiro, houve oito destinos corretos entre dez frases com campo previsto. “A fadiga começou depois do plantão” e “Tenho dormido pouco ultimamente” exigiram escolha manual. As seis frases sem destino previsto não geraram sugestão. Ambas as amostras ficaram nos testes de regressão e não substituem avaliação externa.

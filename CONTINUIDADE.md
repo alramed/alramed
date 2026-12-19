@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**18 de dezembro de 2026 · Beta educacional v46 · Workspace Clínico · Conferência do registro**
+**18 de dezembro de 2026 · Beta educacional v47 · Workspace Clínico · Frases sem rótulo**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. Na ausência de parecer, avance no protótipo local da etapa 8. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 1e09a07](https://github.com/alramed/alramed/commit/1e09a07d0c57a3060dfb91b918769a06c109d288). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v46 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 0143a15](https://github.com/alramed/alramed/commit/0143a1579f1fb7d8498105acc2f7f02341cd306d). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v47 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -38,7 +38,9 @@ A base desta revisão é o [commit 1e09a07](https://github.com/alramed/alramed/c
 
 **18/12/2026 · v46 · Etapa 8 em protótipo.** [Publicação da v45 confirmada](https://github.com/alramed/alramed/actions/runs/50176913541). Conferência antes da conclusão, alertas de preenchimento, comparação da linha de origem com a aplicação e o registro atual. Desfazer por campo com confirmação e proteção de edição manual. Histórico em memória, descartado ao concluir ou sair. Sem IA generativa. Passaram 18 testes do núcleo e 28 locais no Chromium. Conferidos quatro PDFs e larguras simuladas de 320, 390, 768 e 1280 px. CSP verificada. Conferir browser-tests e publish da v46.
 
-**Próxima frente técnica · Etapa 8.** Testar a organização de anotações sem rótulos em casos fictícios com exemplos autorais e ambíguos. Medir erros de classificação e preservar escolha manual e recusa quando houver dúvida. Manter confirmação individual, descarte e edição manual. Sem contratação de API ou transmissão de dados.
+**18/12/2026 · v47 · Etapa 8 em protótipo.** [Publicação da v46 confirmada](https://github.com/alramed/alramed/actions/runs/50412339053). Sugestões opcionais por frase sem rótulo, uma ideia por linha. Regras locais, indicação da origem, recusa e edição manual. Sem IA generativa ou envio. Amostra de desenvolvimento com 40 frases por roteiro, 42 sugestões esperadas e 38 escolhas manuais, sem divergências após ajustes. Segunda amostra de 16 frases por roteiro sem reajuste das regras, com oito sugestões corretas e oito escolhas manuais por roteiro, incluindo duas frases não reconhecidas. Passaram 20 testes do núcleo e 29 locais no Chromium. Sem validação independente. CSP verificada. Conferir browser-tests e publish da v47.
+
+**Próxima frente técnica · Etapa 8.** Testar separação manual de linhas com múltiplas informações sem perder o original. Preservar confirmação individual, desfazer, descarte e uso offline. Sem contratação de API ou transmissão de dados.
 
 **Continuação da etapa 6.** Roteiro de revisão de cardio-01 em workspace/README.md. Pendentes parecer clínico independente e testes em aparelhos físicos. Incorporar achados do revisor e retestar antes de ampliar o piloto para Neurologia e Medicina de Família e Comunidade. Preservar os casos anteriores e o caráter educacional.
 
