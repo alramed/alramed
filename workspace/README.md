@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Etapa 8 em protótipo · 19 de dezembro de 2026 · Beta educacional v49**
+**Etapa 9 em protótipo · 20 de dezembro de 2026 · Beta educacional v50**
 
 O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. O primeiro marco funcional é o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
 
@@ -185,3 +185,13 @@ Na prévia de **Organizar anotações**, escolha **Separar trechos**. Posicione 
 Em **Revisar agora**, escolha **Anamnese em texto corrido** em **Modelo do documento** e abra **Prévia e impressão**. Cada seção reúne em um parágrafo os registros manuais e os trechos já aplicados à ficha. Os nomes dos campos preservam o contexto de respostas curtas. As pendências entram apenas na contagem. A organização local por regras preserva incertezas explícitas, unidades e avisos de transcrição. Não há IA generativa nem envio das anotações.
 
 Use **Conferir ou editar campos** para comparar o parágrafo com as entradas e corrigir a ficha. Reabra a prévia após editar. Depois da conclusão, a consulta aos campos é somente leitura. A impressão omite os controles e exige ao menos um registro para habilitar o botão. Use apenas casos fictícios. O descarte da sessão não remove PDFs já salvos no dispositivo.
+
+## Entrevista com paciente virtual · etapa 9 · v50
+
+Escolha Clínica Médica ou Cardiologia, marque **Entrevistar paciente virtual** e inicie a consulta. A opção é independente dos modos Guiado e Livre. Com a opção desligada, continua disponível o relato por seção.
+
+Nas sete primeiras seções há 16 perguntas em Clínica Médica e 17 em Cardiologia, ao todo. O paciente responde por escrito, segundo um roteiro autoral fixo. Cada pergunta entra uma vez em **Consultar conversa**, na ordem em que foi feita. Repeti-la reapresenta a resposta. O estudante pode voltar às seções durante o exame e a síntese. Registre apenas o que julgar pertinente na ficha. A conversa não preenche campos e não integra os documentos.
+
+Ao concluir, **Revisão da entrevista** separa perguntas feitas e temas para praticar por seção. Compare seu registro com os objetivos do caso. A contagem não avalia a qualidade da entrevista ou a correção clínica e não alimenta a lista de estudos. O histórico da conversa fica em memória até o descarte ou recarga.
+
+A etapa 8 foi testada nos dois pilotos com organização local por regras e revisão humana. Não há IA generativa nem interpretação livre das respostas. Na v50, a conferência no Chromium abrangeu as 33 perguntas em largura simulada de 320 px e os cinco modelos de documento antes e depois da conclusão nos dois casos. As 20 prévias e respectivos PDFs excluíram trechos recusados, desfeitos, substituídos e o diálogo. Permanecem pendentes testes em aparelhos físicos e revisão clínica independente de Cardiologia.

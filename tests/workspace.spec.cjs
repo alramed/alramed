@@ -83,7 +83,10 @@ test('treino abre e recarrega offline após preparo do aplicativo',async({page,c
   await page.locator('#workspaceLink').click();
   await page.locator('#start').click();
   await page.reload();
+  await page.check('#simulate');
   await page.locator('#start').click();
+  await page.click('#interview button');
+  await expect(page.locator('#interview [role=status]')).toContainText('padaria');
   await expect(page.locator('#title')).toHaveText('Identificação fictícia e contexto');
   await page.click('#openNotes');
   await page.fill('#rawNotes','Não uso medicamentos. Nunca fumei.');
@@ -720,3 +723,59 @@ test('anamnese em texto corrido permite corrigir a origem e não imprime os cont
  await page.click('#finish');
  await expect(paper).toBeEmpty();
 });
+
+for(const [specialty,first,other,total] of [
+ ['Clínica Médica','mudança de turno','Descansar ajuda',4],
+ ['Cardiologia','Aconteceu três vezes','Não medi o pulso',6]
+]){
+ test('paciente virtual em '+specialty+' separa conversa, registro e revisão',async({page})=>{
+  await page.setViewportSize({width:320,height:740});
+  await page.goto(url);
+  await page.selectOption('#specialty',specialty);
+  await page.check('#simulate');
+  await page.click('#start');
+  const steps=page.locator('#steps button');
+  const log=page.locator('#transcript');
+  await steps.nth(2).click();
+  const questions=page.locator('#interview button');
+  await expect(questions).toHaveCount(total);
+  await expect(page.locator('#editor')).not.toContainText(first);
+  await questions.first().click();
+  await expect(page.locator('#interview [role=status]')).toContainText(first);
+  await questions.first().click();
+  await expect(log.locator('strong')).toHaveCount(1);
+  await expect(page.locator('#count')).toContainText('0 de');
+  await page.click('#exit');
+  await page.click('#cancel');
+  await steps.nth(8).click();
+  await log.locator('summary').click();
+  await expect(log).toContainText(first);
+  await expect(log).not.toContainText(other);
+  await steps.nth(2).click();
+  await expect(questions.first()).toHaveAttribute('data-asked','true');
+  await page.selectOption('#mode','livre');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.fill('[id="note-historia.inicio"]','Registro fictício 781');
+  await page.click('#reviewNow');
+  await page.click('#finish');
+  const feedback=page.locator('#feedback');
+  await expect(feedback).toContainText('1 de '+total+' perguntas feitas');
+  await expect(feedback).toContainText('Para praticar');
+  await expect(feedback).toContainText(other);
+  for(const model of ['full','narrative','brief','soap','blank']){
+   await page.selectOption('#format',model);
+   await page.click('#preview');
+   const paper=page.locator('#paper');
+   await expect(paper).not.toContainText(first);
+   await expect(paper).not.toContainText(other);
+   if(model==='narrative')await expect(paper).toContainText('Registro fictício 781');
+   await page.click('#backReview');
+  }
+  await page.click('#finish');
+  await page.click('#start');
+  await expect(log).toBeHidden();
+  await expect(log.locator('strong')).toHaveCount(0);
+  await expect(page.locator('#feedback')).toBeEmpty();
+  await expect(page.locator('#session')).not.toContainText('781');
+ });
+}

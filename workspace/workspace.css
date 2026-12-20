@@ -191,3 +191,9 @@ details.entry[open]{border-color:var(--accent)}
  .narrativeSources{display:none!important}
  #paper .narrative{line-height:1.5}
 }
+#interview{display:grid;gap:8px;margin-top:12px}
+#interview button{text-align:left}
+#interview [data-asked=true]{color:var(--accent);border-color:var(--accent)}
+#interview [data-asked=true]::before{content:"✓ "}
+#interview [role=status]{margin:4px 0 0;padding:12px;background:var(--surface);border-radius:12px}
+#transcript strong,#feedback details>strong{display:block;margin-top:12px}

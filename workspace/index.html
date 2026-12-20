@@ -36,6 +36,7 @@
 <label class="choice"><input type="radio" name="mode" value="guiado" checked><span>Guiado<em>Veja perguntas de apoio em cada etapa.</em></span></label>
 <label class="choice"><input type="radio" name="mode" value="livre"><span>Livre<em>Registre o caso sem pistas. Você pode mudar de modo.</em></span></label>
 </fieldset>
+<label class="choice"><input type="checkbox" id="simulate" autocomplete="off"><span>Entrevistar paciente virtual<em>Escolha perguntas por seção. Leia as respostas e registre o que descobriu.</em></span></label>
 <p class="notice">Use apenas o caso fictício. Sair ou recarregar apaga as respostas.</p>
 <button id="start" class="primary" disabled>Iniciar consulta →</button>
 <noscript>Ative o JavaScript para iniciar o treino.</noscript>
@@ -43,8 +44,8 @@
 <section class="panel brief">
 <small>CASO FICTÍCIO</small>
 <h2>Anamnese geral</h2>
-<blockquote>“Vim porque estou com cansaço há três dias. Piorou ontem. Não uso medicamentos e não sei se tenho alergias.”</blockquote>
-<p>Percorra nove seções. A cada etapa, consulte o trecho do caso e registre o que foi informado. Na seção 8, pratique o registro de sinais vitais e achados simulados.</p>
+<blockquote>“Vim porque estou com cansaço há três dias.”</blockquote>
+<p id="instructions">Percorra nove seções. A cada etapa, consulte o trecho do caso e registre o que foi informado. Na seção 8, pratique o registro de sinais vitais e achados simulados.</p>
 <hr>
 <strong>Treino sem cadastro</strong>
 <p>Use apenas informações fictícias. As respostas ficam nesta página e são apagadas ao sair ou recarregar.</p>
@@ -58,7 +59,7 @@
 <div class="layout">
 <nav id="steps" aria-label="Etapas da consulta"></nav>
 <section class="panel" id="editor">
-<details open id="case"><summary>Relato fictício</summary><p id="quote"></p><p id="detail"></p></details>
+<details open id="case"><summary>Relato fictício</summary><p id="quote"></p><p id="detail"></p><div id="interview" hidden></div></details>
 <details id="transcript" hidden><summary>Consultar o restante do caso</summary></details>
 <label for="mode">Modo</label>
 <select id="mode" autocomplete="off"><option value="guiado">Guiado</option><option value="livre">Livre</option></select>

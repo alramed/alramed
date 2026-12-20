@@ -2,14 +2,80 @@ import {labels,narrativeSections,splitNote,checkRecord,canUndoNote,transcription
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
+const story=turns=>'“'+turns.map(([,answer])=>answer).join(' ')+'”';
+const generalInterview={
+ contexto:[
+  ['Qual é a sua idade e onde você trabalha?','Tenho 34 anos e trabalho em uma padaria. É minha primeira consulta aqui.'],
+ ],
+ motivo:[
+  ['O que mais preocupa você?','Estou preocupado com o cansaço no trabalho. Quero entender o que mudou.'],
+ ],
+ historia:[
+  ['Como começou o cansaço?','Começou aos poucos, depois de uma mudança de turno.'],
+  ['Em que momento piora? Como afetou seu trabalho?','Sinto mais no fim do expediente. Ontem precisei fazer duas pausas.'],
+  ['O que ajuda a aliviar?','Descansar ajuda um pouco.'],
+  ['Isso já aconteceu antes? Tentou algum remédio?','Nunca tive isso antes e não tentei nenhum remédio.'],
+ ],
+ sistemas:[
+  ['E o apetite? Teve outros sintomas físicos?','Meu apetite segue igual. Não tive febre, tosse, falta de ar nem dor no peito. Não percebi mudança no intestino.'],
+  ['Como está sua concentração?','Senti dificuldade de concentração ontem.'],
+ ],
+ antecedentes:[
+  ['Já precisou de internação ou cirurgia?','Nunca fiquei internado nem fiz cirurgia.'],
+  ['Alguém na família tem algum problema de saúde?','Minha mãe tem hipertensão.'],
+  ['Trouxe a carteira de vacinação?','Não trouxe a carteira de vacinação.'],
+ ],
+ medicamentos:[
+  ['Usa algum medicamento ou suplemento?','Não uso remédios, nem vitaminas ou suplementos.'],
+  ['Já teve alguma reação alérgica?','Não sei dizer se já tive alguma reação alérgica.'],
+ ],
+ habitos:[
+  ['Com quem você mora?','Moro com um amigo.'],
+  ['Mudou alguma coisa no seu sono?','Desde que passei para o turno da madrugada, durmo cinco horas em vez de oito.'],
+  ['Como vai ao trabalho? Você fuma?','Vou a pé ao trabalho. Não fumo.'],
+ ],
+};
+const cardioInterview={
+ contexto:[
+  ['Qual é a sua idade e onde você trabalha?','Tenho 42 anos e trabalho em uma biblioteca.'],
+ ],
+ motivo:[
+  ['O que mais preocupa você?','Quero entender por que isso acontece. Tenho medo de sentir de novo no trabalho.'],
+ ],
+ historia:[
+  ['Quantas vezes aconteceu? Quando foi a última?','Aconteceu três vezes, a última ontem.'],
+  ['Como começam e terminam os episódios?','Começa e para de repente.'],
+  ['Como sente as batidas e quanto tempo duram?','Parece rápido e ritmado, dura uns dois minutos.'],
+  ['O que fazia nas crises? Mediu o pulso?','Eu estava sentada nas três vezes. Não medi o pulso.'],
+  ['Sentiu mais alguma coisa junto?','Ontem fiquei um pouco tonta, sem desmaio, dor no peito ou falta de ar.'],
+  ['Como passou? Já havia acontecido antes?','Parei de ler e passou sozinho. Nunca tinha acontecido antes.'],
+ ],
+ sistemas:[
+  ['Como fica entre as crises?','Entre as crises subo escadas como antes, deito sem falta de ar e não percebi inchaço nas pernas.'],
+  ['Seu peso mudou?','Meu peso não mudou.'],
+ ],
+ antecedentes:[
+  ['Já teve algum diagnóstico de doença do coração ou da tireoide?','Nunca recebi diagnóstico de doença do coração ou da tireoide.'],
+  ['Há casos de arritmia ou morte súbita na família?','Meu pai trata uma arritmia desde os 60 anos, não sei qual. Não conheço casos de morte súbita na família.'],
+ ],
+ medicamentos:[
+  ['Usa remédios ou suplementos?','Não tomo remédio de uso contínuo. Não usei descongestionantes nem suplementos.'],
+  ['Tem alergia a medicamentos?','Não sei se tenho alergia a medicamentos.'],
+ ],
+ habitos:[
+  ['Quanto café costuma tomar? Isso mudou?','Há um mês passei de uma para quatro xícaras de café por dia.'],
+  ['Usa energéticos, cigarro ou álcool?','Não tomo energéticos, não fumo nem bebo álcool.'],
+  ['Quantas horas dorme por noite?','Durmo umas seis horas por noite.'],
+ ],
+};
 const generalDetails={
  contexto:'Na primeira consulta ambulatorial, uma pessoa de 34 anos que trabalha em uma padaria conta a própria história.',
- motivo:'“Estou preocupado com o cansaço no trabalho. Quero entender o que mudou.”',
- historia:'“Começou aos poucos, depois de uma mudança de turno. Sinto mais no fim do expediente. Ontem precisei fazer duas pausas. Descansar ajuda um pouco. Nunca tive isso antes e não tentei nenhum remédio.”',
- sistemas:'“Meu apetite segue igual. Não tive febre, tosse, falta de ar nem dor no peito. Não percebi mudança no intestino. Senti dificuldade de concentração ontem.”',
- antecedentes:'“Nunca fiquei internado nem fiz cirurgia. Minha mãe tem hipertensão. Não trouxe a carteira de vacinação.”',
- medicamentos:'“Não uso remédios, nem vitaminas ou suplementos. Não sei dizer se já tive alguma reação alérgica.”',
- habitos:'“Moro com um amigo. Desde que passei para o turno da madrugada, durmo cinco horas em vez de oito. Vou a pé ao trabalho. Não fumo.”',
+ motivo:story(generalInterview.motivo),
+ historia:story(generalInterview.historia),
+ sistemas:story(generalInterview.sistemas),
+ antecedentes:story(generalInterview.antecedentes),
+ medicamentos:story(generalInterview.medicamentos),
+ habitos:story(generalInterview.habitos),
  exame:'Após a entrevista, foram simuladas medidas em repouso e observações de alguns sistemas. Os dados do caso aparecem em cada item. Não há interpretação automática.',
  sintese:'Recupere a sequência do relato e sinalize as informações que ainda precisam ser esclarecidas.'
 };
@@ -219,13 +285,67 @@ function fieldControl(field){
  box.append(tip,statusLabel,select,textLabel,area,slot);
  return box;
 }
+// Each turn belongs to one scenario and keeps its identity across section changes.
+let interview=null;
+const asked=new Set();
+function refreshConversation(){
+ const log=$('transcript');
+ const summary=log.querySelector('summary');
+ summary.textContent='Consultar conversa ('+asked.size+')';
+ log.replaceChildren(summary);
+ for(const [question,answer] of asked){
+  log.append(element('strong',question),element('p',answer));
+ }
+ log.hidden=!asked.size;
+}
+function renderInterview(group){
+ const panel=$('interview');
+ const turns=interview?.[group];
+ panel.replaceChildren();
+ panel.hidden=!turns;
+ $('detail').textContent=turns?'':details[group];
+ $('detail').hidden=!!turns;
+ $('case').querySelector('summary').textContent=turns?'Paciente virtual · perguntas':'Relato fictício';
+ if(!interview)return;
+ refreshConversation();
+ if(!turns)return;
+ const reply=element('p','Escolha uma pergunta e registre a resposta com suas palavras.');
+ reply.setAttribute('role','status');
+ for(const turn of turns){
+  const button=element('button',turn[0]);
+  button.dataset.asked=String(asked.has(turn));
+  button.onclick=()=>{
+   asked.add(turn);
+   button.dataset.asked='true';
+   reply.textContent='“'+turn[1]+'”';
+   refreshConversation();
+  };
+  panel.append(button);
+ }
+ panel.append(reply);
+}
+function interviewFeedback(){
+ const box=element('section','');
+ box.append(element('h3','Revisão da entrevista'),
+  element('p','Confira os temas que abordou. Uma pergunta feita não comprova que a resposta foi registrada.'));
+ for(const [key,turns] of Object.entries(interview)){
+  const topic=element('details','');
+  const count=turns.filter(turn=>asked.has(turn)).length;
+  topic.append(element('summary',sections[key]+' · '+count+' de '+turns.length+(turns.length===1?' pergunta feita':' perguntas feitas')));
+  for(const turn of turns){
+   topic.append(element('strong',(asked.has(turn)?'Feita · ':'Para praticar · ')+turn[0]),element('p',turn[1]));
+  }
+  box.append(topic);
+ }
+ return box;
+}
 function showStep(index){
  step=index;
  const group=groups[step];
  $('title').textContent=sections[group];
- $('detail').textContent=details[group];
+ renderInterview(group);
  $('case').open=true;
- $('transcript').hidden=group!=='sintese';
+ if(!interview)$('transcript').hidden=group!=='sintese';
  $('transcript').open=false;
  $('stage').textContent='Etapa '+(step+1)+' de '+groups.length;
  $('editor').hidden=false;
@@ -385,7 +505,7 @@ function compareObjective(field,row){
  source.append(element('summary','Conferir com o caso'));
  const exam=field.kind==='exame';
  source.append(element('strong',exam?'Exame entre episódios':'Relato da pessoa'),
-  element('p',exam?field.finding:[$('quote').textContent,details[field.section]].join(' ')),
+  element('p',exam?field.finding:[scenarios[specialty].quote,details[field.section]].join(' ')),
   element('strong','Para conferir'),element('p',scenarios[specialty].checks[field.id]));
  comparison.append(element('p',field.hint),source);
  return comparison;
@@ -591,6 +711,7 @@ function finish(){
  $('feedback').replaceChildren(element('h3','Objetivos do caso'),
   element('p','Abra cada objetivo e tente recordar os detalhes antes de conferir. A comparação é sua. O sistema não corrige o texto.'),
   targets,element('h3','Para o próximo treino'));
+ if(interview)$('feedback').prepend(interviewFeedback());
  if(report.suggestions.length)$('feedback').append(practicePanel(report.suggestions));
  if(!report.suggestions.length)$('feedback').append(element('p','Nenhuma omissão declarada nos objetivos. Campos pendentes não contam como acertos.'));
  $('edit').hidden=true;
@@ -812,6 +933,11 @@ function reset(){
  $('format').selectedIndex=0;
  session?.discard();
  session=null;
+ interview=null;
+ asked.clear();
+ $('interview').replaceChildren();
+ $('transcript').replaceChildren($('transcript').querySelector('summary'));
+ $('transcript').querySelector('summary').textContent='Consultar o restante do caso';
  drafts.clear();
  noteTrace.clear();
  clearChecks();
@@ -834,7 +960,7 @@ function leave(){
 }
 function requestExit(home=false){
  leaveHome=home;
- if([...drafts.values()].some(r=>r.status!=='pendente'||r.text))$('confirmExit').showModal();
+ if(asked.size||[...drafts.values()].some(r=>r.status!=='pendente'||r.text))$('confirmExit').showModal();
  else leave();
 }
 $('start').onclick=()=>{
@@ -886,17 +1012,17 @@ window.addEventListener('pageshow',()=>{
 });
 const scenarios={
  'Clínica Médica':{
-  id:'demo-01',number:'01',title:'Anamnese geral',details:generalDetails,
+  id:'demo-01',interview:generalInterview,opening:document.querySelector('blockquote').textContent,number:'01',title:'Anamnese geral',details:generalDetails,
   checks:{
    'motivo.principal':'A queixa foi cansaço há três dias, com piora ontem. A preocupação era o impacto no trabalho.',
    'historia.inicio':'O início foi gradual, após a mudança de turno. O relato indica uma sequência temporal, sem estabelecer a causa.',
    'historia.evolucao':'O cansaço é maior no fim do expediente. Ontem foram necessárias duas pausas. O repouso trouxe alívio parcial.',
    'medicamentos.alergias':'A pessoa não sabe se já teve reação alérgica. Não há confirmação de ausência de alergias.'
   },
-  quote:document.querySelector('blockquote').textContent
+  quote:'“Vim porque estou com cansaço há três dias. Piorou ontem. Não uso medicamentos e não sei se tenho alergias.”'
  },
  'Cardiologia':{
-  id:'cardio-01',number:'02',title:'Palpitações intermitentes',
+  id:'cardio-01',interview:cardioInterview,number:'02',title:'Palpitações intermitentes',
   checks:{
    'historia.caracteristicas':'A pessoa percebeu batimentos rápidos e ritmados. Não mediu o pulso durante as crises. A medida de hoje foi feita em repouso.',
    'historia.padrao':'Foram três episódios em duas semanas, com cerca de dois minutos cada. O último foi ontem.',
@@ -908,22 +1034,25 @@ const scenarios={
   quote:'“Há duas semanas meu coração dispara de vez em quando. Agora não estou sentindo nada.”',
   details:{
    contexto:'Consulta ambulatorial de uma pessoa de 42 anos que trabalha em uma biblioteca e relata a própria história.',
-   motivo:'“Quero entender por que isso acontece. Tenho medo de sentir de novo no trabalho.”',
-   historia:'“Aconteceu três vezes, a última ontem. Começa e para de repente. Parece rápido e ritmado, dura uns dois minutos. Eu estava sentada nas três vezes. Não medi o pulso. Ontem fiquei um pouco tonta, sem desmaio, dor no peito ou falta de ar. Parei de ler e passou sozinho. Nunca tinha acontecido antes.”',
-   sistemas:'“Entre as crises subo escadas como antes, deito sem falta de ar e não percebi inchaço nas pernas. Meu peso não mudou.”',
-   antecedentes:'“Nunca recebi diagnóstico de doença do coração ou da tireoide. Meu pai trata uma arritmia desde os 60 anos, não sei qual. Não conheço casos de morte súbita na família.”',
-   medicamentos:'“Não tomo remédio de uso contínuo. Não usei descongestionantes nem suplementos. Não sei se tenho alergia a medicamentos.”',
-   habitos:'“Há um mês passei de uma para quatro xícaras de café por dia. Não tomo energéticos, não fumo nem bebo álcool. Durmo umas seis horas por noite.”',
+   motivo:story(cardioInterview.motivo),
+   historia:story(cardioInterview.historia),
+   sistemas:story(cardioInterview.sistemas),
+   antecedentes:story(cardioInterview.antecedentes),
+   medicamentos:story(cardioInterview.medicamentos),
+   habitos:story(cardioInterview.habitos),
    exame:'Exame simulado em repouso, entre episódios. Distinga o pulso observado hoje dos batimentos descritos durante as crises.',
    sintese:'Resuma os episódios e separe os sintomas relatados dos achados de hoje. Indique o que falta esclarecer.'
   }
  }
 };
 let specialty,template,details;
+const instructions=$('instructions').textContent;
+$('simulate').onchange=updateBrief;
 function updateBrief(){
  const scenario=scenarios[$('specialty').value];
  document.querySelector('.brief h2').textContent=scenario.title;
- document.querySelector('blockquote').textContent=scenario.quote;
+ document.querySelector('blockquote').textContent=scenario.opening||scenario.quote;
+ $('instructions').textContent=$('simulate').checked?'Faça perguntas nas sete primeiras seções. Você pode voltar a qualquer momento e consultar a conversa. O exame e a síntese vêm a seguir. Respostas roteirizadas, sem IA.':instructions;
  document.querySelector('.hero small').textContent='SEMIOLOGIA  /  TREINO '+scenario.number;
 }
 $('specialty').onchange=updateBrief;
@@ -934,9 +1063,12 @@ function prepareCase(){
  session=startSession({caseId:scenario.id,mode:document.querySelector('[name=mode]:checked').value});
  template=session.fields;
  $('caseLabel').textContent=specialty.toUpperCase()+' · TREINO '+scenario.number;
- $('quote').textContent=scenario.quote;
+ interview=$('simulate').checked?scenario.interview:null;
+ $('quote').textContent=interview?scenario.opening||scenario.quote:scenario.quote;
  const transcript=$('transcript');
  transcript.replaceChildren(transcript.querySelector('summary'));
+ transcript.querySelector('summary').textContent='Consultar o restante do caso';
+ if(interview)return;
  for(const key of groups.slice(0,-1)){
   transcript.append(element('strong',sections[key]),element('p',details[key]));
  }
