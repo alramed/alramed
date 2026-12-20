@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**20 de dezembro de 2026 · Beta educacional v50 · Workspace Clínico · Paciente virtual**
+**20 de dezembro de 2026 · Beta educacional v51 · Workspace Clínico · Simplificação da consulta**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Workspace Clínico.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Na ausência de parecer, avance no simulador da etapa 9 nos dois casos existentes. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Priorize a clareza do primeiro uso nos dois casos. Confira o retorno do usuário sobre a v51 antes de acrescentar funções à etapa 9. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 9832360](https://github.com/alramed/alramed/commit/98323607745d1f787c50ba70afaf419805bc073c). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v50 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 0a7d454](https://github.com/alramed/alramed/commit/0a7d454b1791be8891e2c78517a286863b818b72). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v51 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -46,7 +46,11 @@ A base desta revisão é o [commit 9832360](https://github.com/alramed/alramed/c
 
 **20/12/2026 · v50 · Etapa 9 em protótipo.** [Publicação da v49 confirmada](https://github.com/alramed/alramed/actions/runs/50561709925). Etapa 8 conferida nos dois pilotos, com regras locais e revisão humana, sem IA generativa. Opção Entrevistar paciente virtual nos modos Guiado e Livre, com perguntas roteirizadas, conversa temporária e revisão por seção, sem nota ou preenchimento automático. Passaram 22 testes do núcleo e 33 testes locais no Chromium, incluindo offline. Conferidas as 33 perguntas em 320 px simulados e 20 prévias e respectivos PDFs dos cinco modelos antes e depois da conclusão. Nenhuma fala foi copiada automaticamente e ficaram de fora os trechos recusados, desfeitos ou substituídos. Descarte conferido. Cache v50. Conferir browser-tests e publish.
 
-**Próxima frente técnica · Etapa 9.** Relacionar perguntas aos objetivos de entrevista dos dois casos e permitir repetir os temas escolhidos. Distinguir pergunta feita, resposta registrada e item pendente, sem julgar a correção do texto ou deduzir omissão clínica da contagem. Preservar o modo tradicional, o funcionamento offline e o descarte. Manter OSCE para a etapa 10.
+**20/12/2026 · v51 · Usabilidade.** [Publicação da v50 confirmada](https://github.com/alramed/alramed/actions/runs/50638412802). O usuário relatou excesso de informação, dificuldade de entender o fluxo e insatisfação visual. A entrada separa Escrever uma anamnese e Entrevistar um paciente. A ficha começa com uma pergunta e um campo aberto. Seções, pendências, dicas, organização de notas e documentos ficam em menus. A revisão lista só as seções com registro. Sem expansão clínica. Passaram 22 testes do núcleo e 34 locais no Chromium, incluindo offline, navegação e descarte. Conferência visual em larguras simuladas de 320, 390 e 820 px. Cache v51. Conferir browser-tests e publish.
+
+**Prioridade de interface.** Conferir com o usuário se consegue iniciar uma entrevista, anotar a resposta e localizar o PDF. Corrigir pontos de confusão antes de acrescentar etapas ou controles. Testes em aparelhos físicos e com estudantes continuam pendentes.
+
+**Depois da revisão de usabilidade · Etapa 9.** Relacionar perguntas aos objetivos de entrevista dos dois casos e permitir repetir os temas escolhidos. Distinguir pergunta feita, resposta registrada e item pendente, sem julgar a correção do texto ou deduzir omissão clínica da contagem. Preservar o modo tradicional, o funcionamento offline e o descarte. Manter OSCE para a etapa 10.
 
 **Continuação da etapa 6.** Roteiro de revisão de cardio-01 em workspace/README.md. Pendentes parecer clínico independente e testes em aparelhos físicos. Incorporar achados do revisor e retestar antes de ampliar o piloto para Neurologia e Medicina de Família e Comunidade. Preservar os casos anteriores e o caráter educacional.
 

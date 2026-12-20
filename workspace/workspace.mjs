@@ -92,6 +92,7 @@ function focusTitle(){
  window.scrollTo(0,0);
 }
 function jumpTo(id){
+ $('route').open=false;
  const field=template.find(f=>f.id===id);
  if(!field)return;
  if(session.phase==='revisao')session.edit();
@@ -100,6 +101,7 @@ function jumpTo(id){
  const input=$((field.kind==='medida'||needsText(drafts.get(id).status)?'note-':'state-')+id);
  const box=input.closest('.entry');
  if(box.matches('details'))box.open=true;
+ if(input.closest('.stateRow'))input.closest('.stateRow').open=true;
  const focus=input.disabled?box.querySelector('input[type="checkbox"]'):input;
  focus.focus({preventScroll:true});
  box.scrollIntoView({block:'start'});
@@ -229,13 +231,13 @@ function renderExam(fields){
 }
 function fieldControl(field){
  const draft=drafts.get(field.id);
- const compact=template.filter(f=>f.section===field.section).length>=4;
- const box=document.createElement(compact?'details':'div');
+ const box=document.createElement('details');
  box.className='entry';
- const heading=element(compact?'summary':'h3',field.label);
+ const heading=element('summary',field.id==='contexto.perfil'?'Idade e ocupação':field.label);
  const badge=element('em','');
- if(compact)heading.append(badge);
- const tip=element('p',field.hint);
+ const reason=element('summary','');
+ heading.append(badge);
+ const tip=element('p',field.id==='contexto.perfil'?'Use apenas os dados do caso fictício.':field.hint);
  tip.hidden=session.mode==='livre';
  const select=document.createElement('select'),area=document.createElement('textarea');
  const statusLabel=element('label','Situação'),textLabel=element('label','Anotações');
@@ -257,16 +259,20 @@ function fieldControl(field){
   if(box.isConnected&&trace&&(draft.status!==select.value||draft.text!==area.value))trace.edited=true;
   draft.status=select.value;
   draft.text=area.value;
-  badge.textContent=labels[draft.status];
+  reason.textContent=draft.status==='pendente'?'Sem resposta? Indique o motivo':'Alterar situação';
+  badge.textContent=draft.status==='pendente'?'':labels[draft.status];
   select.removeAttribute('aria-invalid');
-  textLabel.textContent=needsText(draft.status)?'Anotações obrigatórias':'Anotações opcionais';
+  textLabel.textContent=needsText(draft.status)?'Anotação obrigatória':'Anotação opcional';
   $('error').textContent='';
   area.removeAttribute('aria-invalid');
   if(box.isConnected)progress();
  }
  select.onchange=update;
  area.oninput=()=>{
-  if(field.kind==='relato'&&area.value.trim()&&select.value==='pendente')select.value='registrado';
+  if(field.kind==='relato'){
+   if(area.value.trim()&&select.value==='pendente')select.value='registrado';
+   if(!area.value.trim()&&select.value==='registrado')select.value='pendente';
+  }
   update();
  };
  update();
@@ -282,7 +288,14 @@ function fieldControl(field){
  slot.dataset.field=field.id;
  slot.hidden=true;
  slot.setAttribute('aria-live','polite');
- box.append(tip,statusLabel,select,textLabel,area,slot);
+ if(field.kind==='relato'){
+  area.placeholder=field.id==='contexto.perfil'?'Idade e profissão…':'Escreva aqui…';
+  select.options[0].textContent='Sem registro';
+  const stateRow=element('details','');
+  stateRow.className='stateRow';
+  stateRow.append(reason,select);
+  box.append(tip,area,stateRow,slot);
+ }else box.append(tip,statusLabel,select,textLabel,area,slot);
  return box;
 }
 // Each turn belongs to one scenario and keeps its identity across section changes.
@@ -292,7 +305,7 @@ function refreshConversation(){
  const log=$('transcript');
  const summary=log.querySelector('summary');
  summary.textContent='Consultar conversa ('+asked.size+')';
- log.replaceChildren(summary);
+ log.replaceChildren(summary,element('p',$('quote').textContent));
  for(const [question,answer] of asked){
   log.append(element('strong',question),element('p',answer));
  }
@@ -305,11 +318,11 @@ function renderInterview(group){
  panel.hidden=!turns;
  $('detail').textContent=turns?'':details[group];
  $('detail').hidden=!!turns;
- $('case').querySelector('summary').textContent=turns?'Paciente virtual · perguntas':'Relato fictício';
+ $('case').querySelector('summary').textContent=turns?'Pergunte ao paciente':group==='exame'?'Exame simulado':group==='sintese'?'Como resumir o caso':'Relato fictício';
  if(!interview)return;
  refreshConversation();
  if(!turns)return;
- const reply=element('p','Escolha uma pergunta e registre a resposta com suas palavras.');
+ const reply=element('p','');
  reply.setAttribute('role','status');
  for(const turn of turns){
   const button=element('button',turn[0]);
@@ -317,6 +330,7 @@ function renderInterview(group){
   button.onclick=()=>{
    asked.add(turn);
    button.dataset.asked='true';
+   button.after(reply);
    reply.textContent='“'+turn[1]+'”';
    refreshConversation();
   };
@@ -325,8 +339,8 @@ function renderInterview(group){
  panel.append(reply);
 }
 function interviewFeedback(){
- const box=element('section','');
- box.append(element('h3','Revisão da entrevista'),
+ const box=element('details','');
+ box.append(element('summary','Rever perguntas da entrevista'),
   element('p','Confira os temas que abordou. Uma pergunta feita não comprova que a resposta foi registrada.'));
  for(const [key,turns] of Object.entries(interview)){
   const topic=element('details','');
@@ -342,27 +356,34 @@ function interviewFeedback(){
 function showStep(index){
  step=index;
  const group=groups[step];
- $('title').textContent=sections[group];
+ $('title').textContent=group==='contexto'?'Quem é o paciente?':sections[group];
  renderInterview(group);
  $('case').open=true;
- if(!interview)$('transcript').hidden=group!=='sintese';
+ if(!interview)$('transcript').hidden=step<2;
  $('transcript').open=false;
  $('stage').textContent='Etapa '+(step+1)+' de '+groups.length;
  $('editor').hidden=false;
  $('review').hidden=true;
  $('steps').hidden=false;
+ $('sectionCount').hidden=false;
  $('steps').replaceChildren(...groups.map((name,i)=>{
   const button=element('button',String(i+1));
   button.append(element('span',' · '+sections[name]));
   button.setAttribute('aria-label',(i+1)+' · '+sections[name]);
   if(i===index)button.setAttribute('aria-current','step');
-  button.onclick=()=>showStep(i);
+  button.onclick=()=>{if(session.phase==='revisao')session.edit();showStep(i)};
   return button;
  }));
  const fields=template.filter(f=>f.section===group);
  if(group==='exame')renderExam(fields);
  else $('fields').replaceChildren(...fields.map(fieldControl));
- $('fields').before($('shortcuts'));
+ $('route').open=$('tools').open=false;
+ $('route').hidden=false;
+ $('route').querySelector('summary').textContent='Ver seções';
+ $('help').hidden=step!==0;
+ $('help').textContent=(interview?'Anote a resposta com suas palavras.':'Resuma o relato com suas palavras.')+' Pode pular campos.';
+ $('quote').hidden=interview?step>1:group!=='motivo';
+ $('prev').hidden=step===0;
  delete $('pendingField').dataset.list;
  $('pendingField').replaceChildren();
  progress();
@@ -444,6 +465,7 @@ function review(){
    const input=$((status==='pendente'?'state-':'note-')+field.id);
    const entry=input.closest('details.entry');
    if(entry)entry.open=true;
+   if(input.closest('.stateRow'))input.closest('.stateRow').open=true;
    input.setAttribute('aria-invalid','true');
    input.setAttribute('aria-describedby','error');
    input.focus();
@@ -453,12 +475,14 @@ function review(){
   else session.record(field.id,status,text);
  }
  session.review();
- $('reviewNote').after($('shortcuts'));
+ $('route').open=false;
+ $('steps').querySelector('[aria-current]')?.removeAttribute('aria-current');
+ document.querySelector('.documents').open=false;
  $('title').textContent='Revisão do treino';
- $('stage').textContent=specialty;
- $('editor').hidden=$('steps').hidden=true;
+ $('stage').textContent='Ficha do caso';
+ $('editor').hidden=$('sectionCount').hidden=true;
  $('review').hidden=false;
- $('reviewNote').textContent='Confira o que foi registrado. O progresso indica preenchimento, sem avaliar a qualidade clínica.';
+ $('reviewNote').textContent='Confira suas anotações. Você pode concluir mesmo com campos em branco.';
  const rows=new Map(session.preview().map(row=>[row.id,row]));
  renderChecks(rows);
  $('summary').replaceChildren(...groups.map((group,index)=>{
@@ -484,13 +508,15 @@ function review(){
    }
    part.append(item);
   }
+  if(!part.querySelector('.summaryRow'))return null;
   if(pending.length){
    const left=document.createElement('details');
    left.append(element('summary','Pendentes nesta seção ('+pending.length+')'),element('p',pending.join(' · ')));
    part.append(left);
   }
   return part;
- }));
+ }).filter(Boolean));
+ if(!$('summary').childElementCount)$('reviewNote').textContent='Sua ficha está em branco. Volte para anotar ou conclua para conferir o caso.';
  focusTitle();
 }
 // Self-review stays separate from the record and from study suggestions.
@@ -696,10 +722,11 @@ function finish(){
  const report=session.finish();
  noteTrace.clear();
  clearChecks();
- $('shortcuts').hidden=true;
+ $('shortcuts').hidden=$('route').hidden=true;
  for(const button of $('summary').querySelectorAll('button'))button.remove();
  $('title').textContent='Treino concluído';
- $('reviewNote').textContent='O treino considera '+report.total+' objetivos do caso. As demais informações compõem o registro, sem nota.';
+ $('stage').textContent='Sua revisão';
+ $('reviewNote').textContent='Abra um objetivo e compare sua anotação com o caso.';
  const targets=element('ul','');
  targets.className='objectives';
  for(const row of session.preview().filter(row=>report.objectives.includes(row.id))){
@@ -709,7 +736,6 @@ function finish(){
   targets.append(item);
  }
  $('feedback').replaceChildren(element('h3','Objetivos do caso'),
-  element('p','Abra cada objetivo e tente recordar os detalhes antes de conferir. A comparação é sua. O sistema não corrige o texto.'),
   targets,element('h3','Para o próximo treino'));
  if(interview)$('feedback').prepend(interviewFeedback());
  if(report.suggestions.length)$('feedback').append(practicePanel(report.suggestions));
@@ -1046,29 +1072,27 @@ const scenarios={
  }
 };
 let specialty,template,details;
-const instructions=$('instructions').textContent;
-$('simulate').onchange=updateBrief;
+$('simulate').onchange=$('readCase').onchange=updateBrief;
 function updateBrief(){
  const scenario=scenarios[$('specialty').value];
- document.querySelector('.brief h2').textContent=scenario.title;
  document.querySelector('blockquote').textContent=scenario.opening||scenario.quote;
- $('instructions').textContent=$('simulate').checked?'Faça perguntas nas sete primeiras seções. Você pode voltar a qualquer momento e consultar a conversa. O exame e a síntese vêm a seguir. Respostas roteirizadas, sem IA.':instructions;
- document.querySelector('.hero small').textContent='SEMIOLOGIA  /  TREINO '+scenario.number;
+ $('start').textContent=$('simulate').checked?'Começar entrevista →':'Começar anamnese →';
 }
 $('specialty').onchange=updateBrief;
 function prepareCase(){
  specialty=$('specialty').value;
  const scenario=scenarios[specialty];
  details=scenario.details;
- session=startSession({caseId:scenario.id,mode:document.querySelector('[name=mode]:checked').value});
+ session=startSession({caseId:scenario.id,mode:'guiado'});
  template=session.fields;
- $('caseLabel').textContent=specialty.toUpperCase()+' · TREINO '+scenario.number;
  interview=$('simulate').checked?scenario.interview:null;
+ $('caseLabel').textContent=specialty+' · '+(interview?'Entrevista':'Anamnese');
  $('quote').textContent=interview?scenario.opening||scenario.quote:scenario.quote;
  const transcript=$('transcript');
  transcript.replaceChildren(transcript.querySelector('summary'));
  transcript.querySelector('summary').textContent='Consultar o restante do caso';
  if(interview)return;
+ transcript.append(element('p',scenario.quote));
  for(const key of groups.slice(0,-1)){
   transcript.append(element('strong',sections[key]),element('p',details[key]));
  }

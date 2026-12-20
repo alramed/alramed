@@ -15,67 +15,63 @@
 <a href="../" id="home">← Início</a></div></header>
 <main class="wrap">
 <section id="welcome">
-<div class="hero">
-<div><small>SEMIOLOGIA &nbsp; / &nbsp; TREINO 01</small>
+<div class="intro">
+<small>SEMIOLOGIA</small>
 <h1 tabindex="-1">Workspace Clínico</h1>
-<p>Pratique a entrevista, organize o relato e identifique o que revisar na próxima consulta simulada.</p></div>
-<svg viewBox="0 0 220 180" aria-hidden="true" fill="none" stroke="#a6f4d1" stroke-width="6" stroke-linecap="round">
-<circle cx="113" cy="90" r="81" stroke-width="1" opacity=".24"/>
-<circle cx="113" cy="90" r="66" stroke-width="1" opacity=".2"/>
-<path d="M59 32H49q-10 0-9 11l5 34a36 36 0 0 0 72 0l5-34q1-11-9-11h-9M81 113v9a35 35 0 0 0 70 0v-20"/>
-<path d="M59 28v9m45-9v9" stroke-width="10"/>
-<circle cx="151" cy="81" r="19"/><circle cx="151" cy="81" r="6" fill="#a6f4d1"/>
-</svg></div>
-<section class="panel" id="savedReviews" hidden></section>
-<div class="setup">
-<section class="panel">
-<h2>Prepare sua consulta</h2>
-<label for="specialty">Especialidade</label>
-<select id="specialty"><option>Clínica Médica</option><option>Cardiologia</option></select>
-<fieldset><legend>Modo de preenchimento</legend>
-<label class="choice"><input type="radio" name="mode" value="guiado" checked><span>Guiado<em>Veja perguntas de apoio em cada etapa.</em></span></label>
-<label class="choice"><input type="radio" name="mode" value="livre"><span>Livre<em>Registre o caso sem pistas. Você pode mudar de modo.</em></span></label>
+</div>
+<fieldset class="paths">
+<legend>Como você quer praticar?</legend>
+<label class="path">
+<input type="radio" name="path" id="readCase" checked autocomplete="off">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1" fill="var(--surface)"/><path d="M9 11h6m-6 5h4"/></svg>
+<span><b>Escrever uma anamnese</b><em>Leia o caso e preencha a ficha passo a passo.</em></span>
+</label>
+<label class="path">
+<input type="radio" name="path" id="simulate" autocomplete="off">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14a8 8 0 0 1-8 6H3l2-4a8 8 0 1 1 14-2Z"/><path d="M8 11h.1m3.4 0h.1m3.4 0h.1" stroke-width="2.6"/></svg>
+<span><b>Entrevistar um paciente</b><em>Escolha perguntas e anote o que o paciente responder.</em></span>
+</label>
 </fieldset>
-<label class="choice"><input type="checkbox" id="simulate" autocomplete="off"><span>Entrevistar paciente virtual<em>Escolha perguntas por seção. Leia as respostas e registre o que descobriu.</em></span></label>
-<p class="notice">Use apenas o caso fictício. Sair ou recarregar apaga as respostas.</p>
-<button id="start" class="primary" disabled>Iniciar consulta →</button>
+<section class="panel brief">
+<label for="specialty">Qual caso você quer estudar?</label>
+<select id="specialty" autocomplete="off"><option value="Clínica Médica">Clínica Médica · Cansaço</option><option value="Cardiologia">Cardiologia · Palpitações</option></select>
+<blockquote>“Vim porque estou com cansaço há três dias.”</blockquote>
+<button id="start" class="primary" disabled>Começar anamnese →</button>
 <noscript>Ative o JavaScript para iniciar o treino.</noscript>
 </section>
-<section class="panel brief">
-<small>CASO FICTÍCIO</small>
-<h2>Anamnese geral</h2>
-<blockquote>“Vim porque estou com cansaço há três dias.”</blockquote>
-<p id="instructions">Percorra nove seções. A cada etapa, consulte o trecho do caso e registre o que foi informado. Na seção 8, pratique o registro de sinais vitais e achados simulados.</p>
-<hr>
-<strong>Treino sem cadastro</strong>
-<p>Use apenas informações fictícias. As respostas ficam nesta página e são apagadas ao sair ou recarregar.</p>
-</section></div>
+<p class="notice">Treino com casos fictícios. Ao sair ou recarregar, você perde as anotações.</p>
+<section class="panel" id="savedReviews" hidden></section>
 </section>
 <section id="session" hidden>
-<div class="row"><small id="caseLabel">CLÍNICA MÉDICA · TREINO 01</small><button id="exit">Encerrar</button></div>
-<h1 id="title" tabindex="-1"></h1>
-<div class="row"><span id="count"></span><span id="stage"></span></div>
-<progress id="progress" aria-label="Campos com estado definido" value="0" max="58"></progress>
-<div class="layout">
-<nav id="steps" aria-label="Etapas da consulta"></nav>
-<section class="panel" id="editor">
-<details open id="case"><summary>Relato fictício</summary><p id="quote"></p><p id="detail"></p><div id="interview" hidden></div></details>
-<details id="transcript" hidden><summary>Consultar o restante do caso</summary></details>
-<label for="mode">Modo</label>
-<select id="mode" autocomplete="off"><option value="guiado">Guiado</option><option value="livre">Livre</option></select>
-<button id="openNotes">Organizar anotações</button>
+<div class="row"><small id="caseLabel"></small><button id="exit">Sair</button></div>
+<div class="row bar"><span id="stage"></span>
+<details id="route"><summary>Ver seções</summary>
+<nav id="steps" aria-label="Seções da consulta"></nav>
+<div id="count"></div><progress id="progress" aria-label="Campos preenchidos" value="0" max="58"></progress>
 <p id="sectionCount"></p>
 <div id="shortcuts" hidden>
 <label id="pendingLabel" for="pendingField">Campos a completar</label>
 <div class="row"><select id="pendingField" autocomplete="off"></select><button id="jumpPending">Ir ao campo</button></div>
-</div>
+</div></details></div>
+<h1 id="title" tabindex="-1"></h1>
+<div class="layout">
+<section class="panel" id="editor">
+<details open id="case"><summary>Relato fictício</summary><p id="quote"></p><p id="detail"></p><div id="interview" hidden></div></details>
+<details id="transcript" hidden><summary>Consultar o restante do caso</summary></details>
+<p id="help"></p>
 <div id="fields"></div>
-<button id="reviewNow">Revisar agora</button>
 <p id="error" role="alert"></p>
 <div class="row actions"><button id="prev">Anterior</button><button id="next" class="primary">Próxima →</button></div>
+<div class="row extra">
+<button id="reviewNow">Revisar agora</button>
+<details id="tools"><summary>Mais opções</summary>
+<label for="mode">Dicas de preenchimento</label>
+<select id="mode" autocomplete="off"><option value="guiado">Mostrar dicas</option><option value="livre">Ocultar dicas</option></select>
+<button id="openNotes">Organizar anotações</button>
+</details></div>
 </section>
 <section id="review" class="panel" hidden>
-<p id="reviewNote"></p><section id="recordChecks" hidden></section><div id="feedback"></div><div class="documents">
+<p id="reviewNote"></p><section id="recordChecks" hidden></section><div id="feedback"></div><details class="documents"><summary>Imprimir ou salvar em PDF</summary>
 <label for="format">Modelo do documento</label>
 <select id="format">
 <option value="full">Anamnese e exame físico</option>
@@ -84,15 +80,15 @@
 <option value="soap">SOAP educacional</option>
 <option value="blank">Checklist em branco</option>
 </select>
-<button id="preview">Prévia e impressão</button>
-</div>
+<button id="preview">Ver prévia</button>
+</details>
 <div id="summary"></div>
 <div class="row actions"><button id="edit">Editar</button><button class="primary" id="finish">Concluir treino</button></div>
 </section>
 </div>
 </section>
-<footer>Beta educacional · Apenas para casos fictícios<br>
-Roteiro em revisão · <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK534249/" target="_blank" rel="noopener noreferrer">Anamnese ↗</a> · <a href="https://medlineplus.gov/ency/article/002341.htm" target="_blank" rel="noopener noreferrer">Sinais vitais ↗</a> · <a href="https://medlineplus.gov/lab-tests/pulse-oximetry/" target="_blank" rel="noopener noreferrer">Oximetria ↗</a> · <a href="https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/sintomas-de-doen%C3%A7as-cardiovasculares/palpita%C3%A7%C3%A3o" target="_blank" rel="noopener noreferrer">Palpitações ↗</a></footer>
+<footer>ALRAMED · Beta educacional<br>
+<details><summary>Referências do roteiro</summary> <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK534249/" target="_blank" rel="noopener noreferrer">Anamnese ↗</a> · <a href="https://medlineplus.gov/ency/article/002341.htm" target="_blank" rel="noopener noreferrer">Sinais vitais ↗</a> · <a href="https://medlineplus.gov/lab-tests/pulse-oximetry/" target="_blank" rel="noopener noreferrer">Oximetria ↗</a> · <a href="https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/sintomas-de-doen%C3%A7as-cardiovasculares/palpita%C3%A7%C3%A3o" target="_blank" rel="noopener noreferrer">Palpitações ↗</a></details></footer>
 </main>
 <dialog id="confirmExit" aria-labelledby="exitTitle"><h2 id="exitTitle">Descartar este treino?</h2>
 <p>Ao sair, você perderá os registros desta sessão.</p>

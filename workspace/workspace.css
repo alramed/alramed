@@ -9,22 +9,15 @@ header .row{min-height:70px}
 a{color:var(--accent);font-weight:650;text-decoration:none;padding:10px 0}
 .brand{display:flex;align-items:center;gap:10px;letter-spacing:.08em;font-weight:800;color:var(--ink)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.hero{background:linear-gradient(115deg,#102f38,#10564f);color:white;display:flex;align-items:center;justify-content:space-between;border-radius:24px;padding:clamp(24px,4vw,46px)}
-.hero svg{width:24%;flex:none}
 small{font-weight:750;color:var(--accent);font-size:.77rem;letter-spacing:.1em}
-.hero small{color:#a6f4d1}
 h1,h2,h3{margin:12px 0;letter-spacing:-.035em;line-height:1.15;overflow-wrap:anywhere}
 h1{font-size:clamp(28px,4.5vw,48px);scroll-margin:18px}
 h2{font-size:1.48rem;margin:0 0 20px}
 p,em,#count,#stage{color:var(--muted)}
-.hero p{max-width:54ch;color:#ddf1eb;font-size:1.08rem;margin:0}
-.setup,.layout{display:grid;gap:22px;align-items:start;grid-template-columns:1.16fr 1fr;margin-top:22px}
-.layout{grid-template-columns:minmax(215px,28%) minmax(0,1fr)}
 #review{grid-column:1/-1}
 .panel,dialog{padding:clamp(18px,3vw,32px);border-radius:20px;background:var(--surface);border:1px solid var(--line);min-width:0;color:var(--ink)}
 dialog{width:min(92%,470px)}
 dialog::backdrop{background:#071f29aa}
-.brief h2{margin:12px 0}
 blockquote{margin:22px 0 18px;border-left:3px solid var(--accent);padding-left:18px;font-size:1.23rem;line-height:1.55}
 hr,.entry,.summaryRow{border:0;border-top:1px solid var(--line);margin:22px 0;padding-top:18px}
 label,legend,summary{font-weight:650}
@@ -46,8 +39,6 @@ input,progress{accent-color:var(--accent)}
 input{width:18px;height:18px;flex:none}
 em{display:block;font-size:.9rem;font-style:normal;font-weight:400}
 progress{width:100%;height:12px}
-#steps{display:grid;gap:8px}
-#steps button{text-align:left}
 details{background:var(--soft);padding:14px;border-radius:14px;margin-bottom:16px}
 details p{margin-bottom:0}
 .entry p{margin:6px 0 12px}
@@ -58,12 +49,7 @@ details p{margin-bottom:0}
 .actions{margin-top:18px}
 footer{text-align:center;color:var(--muted);padding:28px 0;font-size:.86rem}
 @media(max-width:740px){
- .layout,.setup{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
- .hero svg{display:none}
  header{margin-bottom:16px}
- #steps{grid-template-columns:repeat(3,minmax(0,1fr))}
- #steps span{display:none}
- #steps button{text-align:center;padding:5px}
  .actions button{flex:1 1 auto}
  #session small{font-size:.68rem}
  .brand{font-size:.94rem}
@@ -80,10 +66,7 @@ details.entry[open]{border-color:var(--accent)}
 .reviewGroup h3{min-width:0}
 #feedback{background:var(--soft);border-radius:14px;padding:16px}
 #feedback:empty{display:none}
-#reviewNow{margin-top:16px;width:100%}
 #editor,#review,#steps,.entry{min-width:0}
-@media(min-width:741px) and (min-height:740px){#steps{position:sticky;top:10px}}
-@media(min-width:520px) and (max-width:740px){#steps{grid-template-columns:repeat(9,minmax(0,1fr))}}
 .measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0 26px}
 .entry.measure{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;display:flex;flex-direction:column}
 .measure input[type=text]{width:100%;height:46px;min-height:46px;margin:auto 0 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
@@ -197,3 +180,60 @@ details.entry[open]{border-color:var(--accent)}
 #interview [data-asked=true]::before{content:"✓ "}
 #interview [role=status]{margin:4px 0 0;padding:12px;background:var(--surface);border-radius:12px}
 #transcript strong,#feedback details>strong{display:block;margin-top:12px}
+
+/* One decision at a time, with secondary controls behind disclosures. */
+main.wrap{max-width:760px}
+.intro h1{font-size:clamp(1.8rem,5vw,2.5rem);margin:6px 0 24px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.paths legend{font-size:1.1rem;padding:0 0 12px}
+.path{align-content:start;display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--surface);border:1px solid var(--line);padding:20px;border-radius:18px;gap:14px;cursor:pointer}
+.path input{grid-column:2;grid-row:1;margin:0}
+.path svg{grid-row:1;grid-column:1;width:40px;padding:8px;background:var(--soft);color:var(--accent);border-radius:12px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.path span{grid-column:1/-1}
+.path b{font-size:1.08rem;letter-spacing:-.02em}
+.path em{margin-top:4px}
+.path:has(:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--soft)}
+.path:has(:checked) svg{background:var(--surface)}
+.path:hover{border-color:var(--accent)}
+.brief{box-shadow:0 8px 28px #12383c08}
+.brief blockquote{font-size:1rem;margin:16px 0 22px}
+.notice{text-align:center}
+footer details{padding:4px;background:none}
+footer summary{font-weight:500}
+#title{font-size:clamp(1.55rem,4vw,2rem);margin:8px 0 18px}
+#exit,#reviewNow{color:var(--accent);background:none;border:none;padding:6px}
+#exit:hover,#reviewNow:hover{text-decoration:underline}
+#caseLabel{letter-spacing:.04em}
+.bar,.extra{font-size:.94rem}
+#route,#tools{background:none;padding:0;margin:0;min-width:0}
+#route>summary,#tools>summary{color:var(--accent);padding:10px 0}
+#route[open],#tools[open]{flex-basis:100%}
+#steps{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));margin-bottom:10px}
+#steps button{text-align:left}
+#editor #case p,#transcript p{color:var(--ink)}
+#quote{font-style:italic}
+#help{font-size:.92rem}
+#fields details.entry{margin:8px 0;padding:0 16px}
+#fields .entry>summary{padding:13px 0}
+#fields details.entry[open]{padding-bottom:14px}
+#fields .entry em:empty{display:none}
+#next{flex:1}
+.extra{margin-top:12px}
+.documents[open]>summary{margin-bottom:14px}
+#review .reviewGroup{margin-top:12px;padding-top:8px}
+#review .reviewGroup h3{font-size:1rem}
+@media(max-width:600px){
+ .paths{grid-template-columns:1fr;gap:10px;margin:10px 0 16px}
+ .path{grid-template-columns:auto 1fr auto;padding:14px;gap:10px}
+ .path span{grid-column:2;grid-row:1}
+ .path input{grid-column:3}
+ .path b{font-size:1rem}
+ .path em{line-height:1.35}
+ .intro h1{margin-bottom:14px}
+ .panel{padding:14px}
+ #fields details.entry{padding-inline:12px}
+}
+#interview [role=status]:empty{display:none}
+.stateRow{padding:0;background:transparent;margin:4px 0 0}
+.stateRow summary{font-size:.9rem;color:var(--accent);padding:9px 0;font-weight:500}
+.stateRow select{margin:0}

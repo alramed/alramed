@@ -1,8 +1,17 @@
 # Workspace Clínico
 
-**Etapa 9 em protótipo · 20 de dezembro de 2026 · Beta educacional v50**
+**Etapa 9 em protótipo · 20 de dezembro de 2026 · Beta educacional v51**
 
 O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. O primeiro marco funcional é o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
+
+## Como começar · v51
+
+1. Escolha **Escrever uma anamnese** para ler o caso ou **Entrevistar um paciente** para escolher perguntas e receber respostas roteirizadas. Selecione o caso fictício e comece.
+2. Escreva com suas palavras. Ao digitar, o campo fica registrado. Se a informação faltar, pule o campo ou abra **Sem resposta? Indique o motivo**. A ficha abre um campo por vez inicialmente.
+3. Use **Próxima** para avançar ou **Ver seções** para ir direto ao ponto desejado. Em **Mais opções**, você pode ocultar dicas ou organizar anotações.
+4. Toque em **Revisar agora** para conferir apenas as seções com registro. Use **Ver seções** para acrescentar algo. **Imprimir ou salvar em PDF** permite escolher o documento. **Concluir treino** abre a comparação com o caso.
+
+Esta versão prioriza a clareza do primeiro uso. Validar com estudantes se conseguem começar, registrar, revisar e encontrar o PDF sem orientação externa. A verificação em telas simuladas não substitui essa avaliação.
 
 ## Uma consulta de exemplo
 
@@ -134,7 +143,7 @@ Para conferir, registre o início da queixa em Cardiologia. O modo guiado sugere
 
 ## Organizador de anotações · etapa 8 · v45
 
-Durante o preenchimento, abra **Organizar anotações**. Use apenas o caso fictício. Exemplo de bloco para Clínica Médica
+Durante o preenchimento, abra **Mais opções** e escolha **Organizar anotações**. Use apenas o caso fictício. Exemplo de bloco para Clínica Médica
 
 ```text
 Queixa: cansaço há três dias
@@ -182,16 +191,16 @@ Na prévia de **Organizar anotações**, escolha **Separar trechos**. Posicione 
 
 ## Anamnese em texto corrido · etapa 8 · v49
 
-Em **Revisar agora**, escolha **Anamnese em texto corrido** em **Modelo do documento** e abra **Prévia e impressão**. Cada seção reúne em um parágrafo os registros manuais e os trechos já aplicados à ficha. Os nomes dos campos preservam o contexto de respostas curtas. As pendências entram apenas na contagem. A organização local por regras preserva incertezas explícitas, unidades e avisos de transcrição. Não há IA generativa nem envio das anotações.
+Em **Revisar agora**, abra **Imprimir ou salvar em PDF**, escolha **Anamnese em texto corrido** e toque em **Ver prévia**. Cada seção reúne em um parágrafo os registros manuais e os trechos já aplicados à ficha. Os nomes dos campos preservam o contexto de respostas curtas. As pendências entram apenas na contagem. A organização local por regras preserva incertezas explícitas, unidades e avisos de transcrição. Não há IA generativa nem envio das anotações.
 
 Use **Conferir ou editar campos** para comparar o parágrafo com as entradas e corrigir a ficha. Reabra a prévia após editar. Depois da conclusão, a consulta aos campos é somente leitura. A impressão omite os controles e exige ao menos um registro para habilitar o botão. Use apenas casos fictícios. O descarte da sessão não remove PDFs já salvos no dispositivo.
 
 ## Entrevista com paciente virtual · etapa 9 · v50
 
-Escolha Clínica Médica ou Cardiologia, marque **Entrevistar paciente virtual** e inicie a consulta. A opção é independente dos modos Guiado e Livre. Com a opção desligada, continua disponível o relato por seção.
+Escolha **Entrevistar um paciente**, selecione o caso e toque em **Começar entrevista**. Para ler o relato por seção, escolha **Escrever uma anamnese**.
 
 Nas sete primeiras seções há 16 perguntas em Clínica Médica e 17 em Cardiologia, ao todo. O paciente responde por escrito, segundo um roteiro autoral fixo. Cada pergunta entra uma vez em **Consultar conversa**, na ordem em que foi feita. Repeti-la reapresenta a resposta. O estudante pode voltar às seções durante o exame e a síntese. Registre apenas o que julgar pertinente na ficha. A conversa não preenche campos e não integra os documentos.
 
-Ao concluir, **Revisão da entrevista** separa perguntas feitas e temas para praticar por seção. Compare seu registro com os objetivos do caso. A contagem não avalia a qualidade da entrevista ou a correção clínica e não alimenta a lista de estudos. O histórico da conversa fica em memória até o descarte ou recarga.
+Ao concluir, **Rever perguntas da entrevista** separa perguntas feitas e temas para praticar por seção. Compare seu registro com os objetivos do caso. A contagem não avalia a qualidade da entrevista ou a correção clínica e não alimenta a lista de estudos. O histórico da conversa fica em memória até o descarte ou recarga.
 
 A etapa 8 foi testada nos dois pilotos com organização local por regras e revisão humana. Não há IA generativa nem interpretação livre das respostas. Na v50, a conferência no Chromium abrangeu as 33 perguntas em largura simulada de 320 px e os cinco modelos de documento antes e depois da conclusão nos dois casos. As 20 prévias e respectivos PDFs excluíram trechos recusados, desfeitos, substituídos e o diálogo. Permanecem pendentes testes em aparelhos físicos e revisão clínica independente de Cardiologia.

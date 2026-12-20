@@ -1,6 +1,19 @@
 const {test,expect}=require('@playwright/test');
 const base='http://127.0.0.1:4173/';
 const url=base+'workspace/';
+async function expand(page,selector){
+ const box=page.locator(selector);
+ if(!await box.evaluate(el=>el.open))await box.locator(':scope > summary').click();
+}
+async function setSituation(page,id,value){
+ const field=page.locator('[id="state-'+id+'"]');
+ await field.locator('..').locator('summary').click();
+ await field.selectOption(value);
+}
+async function section(page,index){
+ await expand(page,'#route');
+ await page.locator('#steps button').nth(index).click();
+}
 test('visitante inicia, alterna modos, revisa e limpa o treino',async({page})=>{
  await page.goto(base);
  await page.locator('#deny').click();
@@ -9,23 +22,25 @@ test('visitante inicia, alterna modos, revisa e limpa o treino',async({page})=>{
  await page.locator('#start').click();
  const note=page.locator('textarea').first();
  await note.fill('Exemplo fictício 73491');
+ await expand(page,'#tools');
  await page.locator('#mode').selectOption('livre');
  await expect(page.locator('.entry p').first()).toBeHidden();
  await expect(note).toHaveValue('Exemplo fictício 73491');
  await page.locator('#next').click();
+ await expand(page,'#tools');
  await page.locator('#mode').selectOption('guiado');
  await expect(page.locator('.entry p').first()).toBeVisible();
  await page.locator('#next').click();
- await page.locator('[id="state-historia.inicio"]').selectOption('nao-investigado');
- await page.locator('.entry summary').nth(1).click();
- await page.locator('[id="state-historia.evolucao"]').selectOption('nao-investigado');
+ await setSituation(page,'historia.inicio','nao-investigado');
+ await page.locator('.entry > summary').nth(1).click();
+ await setSituation(page,'historia.evolucao','nao-investigado');
  await expect(page.locator('#count')).toContainText('3 de 58');
- await page.locator('#steps button').last().click();
+ await section(page,8);
  await page.locator('#next').click();
  await expect(page.locator('#summary')).toContainText('73491');
  await page.locator('#edit').click();
  await expect(note).toHaveValue('Exemplo fictício 73491');
- await page.locator('#steps button').last().click();
+ await section(page,8);
  await page.locator('#next').click();
  await page.locator('#finish').click();
  await expect(page.locator('#feedback')).toContainText('Organizar a evolução temporal');
@@ -38,8 +53,9 @@ test('visitante inicia, alterna modos, revisa e limpa o treino',async({page})=>{
 test('saída segura, histórico e rotação sem perda ao cancelar',async({page})=>{
  await page.setViewportSize({width:320,height:568});
  await page.goto(url);
- await page.locator('input[value="livre"]').check();
  await page.locator('#start').click();
+ await expand(page,'#tools');
+ await page.selectOption('#mode','livre');
  await expect(page.locator('#mode')).toHaveValue('livre');
  await page.locator('textarea').first().fill('Caso de teste');
  await page.goBack();
@@ -59,7 +75,7 @@ test('nenhuma anotação enviada ou recuperada após recarregar',async({page})=>
  const sent=[];
  page.on('request',r=>sent.push(r.url(),r.postData()||''));
  await page.locator('#start').click();
- await page.locator('#steps button').nth(7).click();
+ await section(page,7);
  await page.locator('[id="note-exame.geral"]').fill('SINTETICO-1937');
  await page.locator('#next').click();
  await page.locator('#next').click();
@@ -67,7 +83,7 @@ test('nenhuma anotação enviada ou recuperada após recarregar',async({page})=>
  await page.reload();
  await expect(page.locator('#welcome')).toBeVisible();
  await page.locator('#start').click();
- await page.locator('#steps button').nth(7).click();
+ await section(page,7);
  await expect(page.locator('[id="note-exame.geral"]')).toHaveValue('');
  await expect(page.locator('[id="state-exame.geral"]')).toHaveValue('pendente');
  expect(sent.join(' ')).not.toContain('SINTETICO-1937');
@@ -87,7 +103,8 @@ test('treino abre e recarrega offline após preparo do aplicativo',async({page,c
   await page.locator('#start').click();
   await page.click('#interview button');
   await expect(page.locator('#interview [role=status]')).toContainText('padaria');
-  await expect(page.locator('#title')).toHaveText('Identificação fictícia e contexto');
+  await expect(page.locator('#title')).toHaveText('Quem é o paciente?');
+  await expand(page,'#tools');
   await page.click('#openNotes');
   await page.fill('#rawNotes','Não uso medicamentos. Nunca fumei.');
   await page.click('#parseNotes');
@@ -98,6 +115,7 @@ test('treino abre e recarrega offline após preparo do aplicativo',async({page,c
   for(let i=0;i<2;i++)await page.locator('.noteCard .primary').first().click();
   await page.click('#doneNotes');
   await page.click('#reviewNow');
+  await expand(page,'.documents');
   await page.selectOption('#format','narrative');
   await page.click('#preview');
   await expect(page.locator('#paper .narrative').first()).toContainText('Não uso medicamentos.');
@@ -108,15 +126,17 @@ test('revisão direta por seção preserva o relato e separa incertezas de omiss
  await page.goto(url);
  await page.locator('#start').click();
  await expect(page.locator('#steps button')).toHaveCount(9);
- await page.locator('#steps button').nth(3).click();
+ await section(page,3);
  await expect(page.locator('details.entry')).toHaveCount(12);
- await page.locator('[id="state-sistemas.geral"]').selectOption('nao-descrito');
- await page.locator('#steps button').nth(5).click();
- await page.locator('[id="state-medicamentos.alergias"]').selectOption('nao-informado');
+ await setSituation(page,'sistemas.geral','nao-descrito');
+ await section(page,5);
+ await page.locator('.entry > summary').filter({hasText:'Alergias e reações'}).click();
+ await setSituation(page,'medicamentos.alergias','nao-informado');
  await page.locator('#reviewNow').click();
  await expect(page.locator('#summary')).toContainText('Não consta no caso');
  await expect(page.locator('#summary')).toContainText('Paciente não soube informar');
- await page.locator('.reviewGroup button').nth(6).click();
+ await expect(page.locator('.reviewGroup')).toHaveCount(2);
+ await section(page,6);
  await page.locator('[id="note-habitos.rotina"]').fill('Caminhada até o trabalho');
  await page.locator('#reviewNow').click();
  await expect(page.locator('#summary')).toContainText('Caminhada até o trabalho');
@@ -132,7 +152,7 @@ test('exame físico em tela pequena mantém dados do caso separados das resposta
  await page.setViewportSize({width:320,height:650});
  await page.goto(url);
  await page.locator('#start').click();
- await page.locator('#steps button').nth(7).click();
+ await section(page,7);
  const measures=page.locator('.measure input[type=text]');
  await expect(measures).toHaveCount(6);
  expect(await measures.evaluateAll(nodes=>nodes.every(n=>n.value===''))).toBe(true);
@@ -149,13 +169,13 @@ test('exame físico em tela pequena mantém dados do caso separados das resposta
  await page.locator('[id="note-exame.temperatura"]').fill('36.6');
  await page.locator('.skip input').first().check();
  await expect(measures.first()).toBeDisabled();
- await page.locator('details.entry summary').nth(1).click();
+ await page.locator('details.entry > summary').nth(1).click();
  await page.locator('[id="state-exame.pele"]').selectOption('com-alteracoes');
  await page.locator('#reviewNow').click();
  await expect(page.locator('#error')).toContainText('anotação');
  await page.locator('[id="note-exame.pele"]').fill('Escoriação simulada');
  await page.locator('#reviewNow').click();
- const review=page.locator('.reviewGroup').nth(7);
+ const review=page.locator('.reviewGroup').filter({hasText:'Exame físico'});
  for(const text of ['36,6 °C','97 %','O caso informa 98 %','Escoriação simulada','Não realizado'])await expect(review).toContainText(text);
  await review.locator('button').click();
  await expect(oxygen).toHaveValue('97');
@@ -178,6 +198,7 @@ test('documentos isolam o checklist, mantêm pendências e refletem edições',a
  const paper=page.locator('#paper');
  await page.evaluate(()=>{window.print=()=>{window.printRequested=true}});
  for(const format of ['full','brief','soap','blank']){
+  await expand(page,'.documents');
   await page.locator('#format').selectOption(format);
   await page.locator('#preview').click();
   await expect(paper).toContainText('Exercício fictício');
@@ -203,6 +224,7 @@ test('documentos isolam o checklist, mantêm pendências e refletem edições',a
  await note.fill('Revisado');
  await page.locator('#reviewNow').click();
  await page.locator('#finish').click();
+ await expand(page,'.documents');
  await page.locator('#format').selectOption('full');
  await page.locator('#preview').click();
  await expect(paper).toContainText('Revisado');
@@ -220,20 +242,21 @@ test('Cardiologia mantém caso, objetivos e documentos separados da Clínica Mé
  await page.click('#start');
  await page.locator('textarea').first().fill('Marcador 846');
  await expect(page.locator('#count')).toContainText('1 de 61');
- const steps=page.locator('#steps button');
- await steps.nth(2).click();
+
+ await section(page,2);
  await page.locator('summary').filter({hasText:'Ritmo percebido'}).click();
- await page.locator('[id="state-historia.caracteristicas"]').selectOption('nao-investigado');
- await steps.nth(7).click();
+ await setSituation(page,'historia.caracteristicas','nao-investigado');
+ await section(page,7);
  await expect(page.locator('#fields')).toContainText('122 mmHg');
  await expect(page.locator('#fields')).toContainText('palpação do precórdio');
  await expect(page.locator('#fields')).not.toContainText('escoriação');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
- await steps.nth(8).click();
+ await section(page,8);
  await expect(page.locator('#transcript')).toContainText('biblioteca');
  await expect(page.locator('#transcript')).not.toContainText('padaria');
  await page.click('#next');
  for(const format of ['full','brief','soap','blank']){
+  await expand(page,'.documents');
   await page.selectOption('#format',format);
   await page.click('#preview');
   const paper=page.locator('#paper');
@@ -259,10 +282,11 @@ test('autorrevisão separa relato, registro e exame sem alterar os documentos',a
  await page.goto(url);
  for(const [specialty,count] of [['Cardiologia',6],['Clínica Médica',4]]){
   await page.selectOption('#specialty',specialty);
-  await page.locator('input[value=livre]').check();
   await page.click('#start');
+  await expand(page,'#tools');
+  await page.selectOption('#mode','livre');
   if(count===6){
-   await page.locator('#steps button').nth(2).click();
+   await section(page,2);
    await page.locator('summary').filter({hasText:'Ritmo percebido'}).click();
    await page.locator('[id="note-historia.caracteristicas"]').fill('Registro <b>784</b>');
   }
@@ -286,6 +310,7 @@ test('autorrevisão separa relato, registro e exame sem alterar os documentos',a
    await expect(items.last()).not.toContainText('Não medi o pulso');
   }else await expect(page.locator('#feedback')).not.toContainText('Registro <b>784</b>');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await expand(page,'.documents');
   await page.click('#preview');
   await expect(page.locator('#paper')).not.toContainText('bulhas normofonéticas');
   await expect(page.locator('#paper')).not.toContainText('Para conferir');
@@ -300,13 +325,13 @@ test('prática voluntária repete apenas temas escolhidos e não muda a ficha',a
  await page.goto(url);
  await page.click('#start');
  await page.locator('textarea').first().fill('Marcador 34519');
- const steps=page.locator('#steps button');
- await steps.nth(1).click();
- await page.locator('[id="state-motivo.principal"]').selectOption('nao-investigado');
- await steps.nth(2).click();
- await page.locator('[id="state-historia.inicio"]').selectOption('nao-investigado');
- await page.locator('.entry summary').nth(1).click();
- await page.locator('[id="state-historia.evolucao"]').selectOption('nao-investigado');
+
+ await section(page,1);
+ await setSituation(page,'motivo.principal','nao-investigado');
+ await section(page,2);
+ await setSituation(page,'historia.inicio','nao-investigado');
+ await page.locator('.entry > summary').nth(1).click();
+ await setSituation(page,'historia.evolucao','nao-investigado');
  await page.click('#reviewNow');
  await page.click('#finish');
  const panel=page.locator('#practice');
@@ -334,6 +359,7 @@ test('prática voluntária repete apenas temas escolhidos e não muda a ficha',a
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  await button('Marcar como revisado').click();
  await expect(button('Repetir pendentes')).toHaveCount(0);
+ await expand(page,'.documents');
  await page.click('#preview');
  await expect(page.locator('#paper')).toContainText('Marcador 34519');
  await expect(page.locator('#paper')).not.toContainText('Rodada concluída');
@@ -354,8 +380,8 @@ test('temas salvos exigem consentimento e ação explícita, sem guardar a consu
  await page.goto(url);
  await page.click('#start');
  await page.locator('textarea').first().fill('CasoSintetico900');
- await page.locator('#steps button').nth(1).click();
- await page.locator('[id="state-motivo.principal"]').selectOption('nao-investigado');
+ await section(page,1);
+ await setSituation(page,'motivo.principal','nao-investigado');
  await page.click('#reviewNow');
  await page.click('#finish');
  await page.locator('#practice input').check();
@@ -418,6 +444,7 @@ test('roteiro guiado oferece apenas perguntas pendentes e preserva o modo livre'
  await page.selectOption('#specialty','Cardiologia');
  await page.click('#start');
  const jump=async id=>{
+  await expand(page,'#route');
   await page.selectOption('#pendingField',id);
   await page.click('#jumpPending');
  };
@@ -427,8 +454,10 @@ test('roteiro guiado oferece apenas perguntas pendentes e preserva o modo livre'
  await note.fill('Anotação fictícia');
  const button=page.locator('.followUp:visible button');
  await expect(button).toContainText('Início e término');
+ await expand(page,'#tools');
  await page.selectOption('#mode','livre');
  await expect(page.locator('.followUp:visible')).toHaveCount(0);
+ await expand(page,'#tools');
  await page.selectOption('#mode','guiado');
  await button.click();
  const state=page.locator('[id="state-historia.limites"]');
@@ -467,6 +496,7 @@ test('organizador exige confirmação individual e protege ficha, documentos e d
  await page.locator('textarea').first().fill('Perfil preservado');
  const requests=[];
  page.on('request',r=>requests.push(r.url(),r.postData()));
+ await expand(page,'#tools');
  await page.click('#openNotes');
  await page.fill('#rawNotes','Perfil: Exemplo962\nQueixa: primeira\nQP: segunda\nSem destino962\nAlergias: não sabe');
  await page.click('#parseNotes');
@@ -496,6 +526,7 @@ test('organizador exige confirmação individual e protege ficha, documentos e d
  await expect(page.locator('#count')).toContainText('3 de 58');
  await expect(page.locator('#rawNotes')).toHaveValue('');
  await page.click('#reviewNow');
+ await expand(page,'.documents');
  await page.click('#preview');
  const paper=page.locator('#paper');
  await expect(paper).toContainText('Registro <b>962</b>');
@@ -505,6 +536,7 @@ test('organizador exige confirmação individual e protege ficha, documentos e d
  await expect(paper).not.toContainText('Exemplo962');
  await page.click('#backReview');
  await page.click('#edit');
+ await expand(page,'#tools');
  await page.click('#openNotes');
  await page.fill('#rawNotes','Início: descartar962');
  await page.click('#parseNotes');
@@ -521,6 +553,7 @@ test('histórico permite desfazer por campo e protege edições manuais e docume
  await page.setViewportSize({width:320,height:720});
  await page.goto(url);
  await page.click('#start');
+ await expand(page,'#tools');
  await page.click('#openNotes');
  await page.fill('#rawNotes','Queixa: original-563\nInício: gradual\nAlergias: não sabe informar');
  await page.click('#parseNotes');
@@ -555,6 +588,7 @@ test('histórico permite desfazer por campo e protege edições manuais e docume
  await expect(page.locator('#count')).toContainText('2 de 58');
  await expect(page.locator('#summary')).not.toContainText('gradual');
  await expect(page.locator('#pendingField option[value="historia.inicio"]')).toHaveCount(1);
+ await expand(page,'.documents');
  await page.click('#preview');
  await expect(page.locator('#paper')).toContainText('Revisto manualmente');
  await expect(page.locator('#paper')).not.toContainText('original-563');
@@ -571,6 +605,7 @@ test('texto livre mostra origem, admite recusa e só aplica o destino confirmado
  await page.goto(url);
  await page.selectOption('#specialty','Cardiologia');
  await page.click('#start');
+ await expand(page,'#tools');
  await page.click('#openNotes');
  const notes='Não consumo energéticos.\nNega alergias e usa medicamentos.\nSono: seis horas';
  await page.fill('#rawNotes',notes);
@@ -608,6 +643,7 @@ test('divisão preserva a linha inteira e permite desfazer só um dos trechos',a
  await page.setViewportSize({width:320,height:720});
  await page.goto(url);
  await page.click('#start');
+ await expand(page,'#tools');
  await page.click('#openNotes');
  const source='Não uso medicamentos. Durmo seis horas. Nunca fumei.';
  await page.fill('#rawNotes',source+'\nInício: ontem');
@@ -659,6 +695,7 @@ test('divisão preserva a linha inteira e permite desfazer só um dos trechos',a
  page.once('dialog',d=>d.accept());
  await sleep.getByText('Desfazer aplicação').click();
  await expect(page.locator('#count')).toContainText('2 de 58');
+ await expand(page,'.documents');
  await page.click('#preview');
  await expect(page.locator('#paper')).toContainText('Não uso medicamentos.');
  await expect(page.locator('#paper')).not.toContainText('Durmo seis horas.');
@@ -677,18 +714,21 @@ test('anamnese em texto corrido permite corrigir a origem e não imprime os cont
  await page.selectOption('#specialty','Cardiologia');
  await page.click('#start');
  await page.click('#reviewNow');
+ await expand(page,'.documents');
  await page.selectOption('#format','narrative');
  await page.click('#preview');
  await expect(page.locator('#print')).toBeDisabled();
  await page.click('#backReview');
  await page.click('#edit');
  await page.locator('textarea').first().fill('Pessoa fictícia <em>915</em>.');
- await page.locator('#steps button').nth(5).click();
+ await section(page,5);
  await page.locator('[id="note-medicamentos.uso"]').fill('Não uso medicamentos.');
- await page.locator('[id="state-medicamentos.alergias"]').selectOption('nao-informado');
- await page.locator('#steps button').nth(7).click();
+ await page.locator('.entry > summary').filter({hasText:'Alergias e reações'}).click();
+ await setSituation(page,'medicamentos.alergias','nao-informado');
+ await section(page,7);
  await page.locator('.skip input').first().check();
  await page.click('#reviewNow');
+ await expand(page,'.documents');
  await page.click('#preview');
  const paper=page.locator('#paper');
  await expect(page.locator('#print')).toBeEnabled();
@@ -702,20 +742,24 @@ test('anamnese em texto corrido permite corrigir a origem e não imprime os cont
  await sources.last().locator('button').click();
  await expect(page.locator('.skip input').first()).toBeFocused();
  await page.click('#reviewNow');
+ await expand(page,'.documents');
  await page.click('#preview');
  await sources.first().locator('summary').click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  await sources.first().locator('button').click();
  await page.locator('textarea').first().fill('Perfil corrigido.');
  await page.click('#reviewNow');
+ await expand(page,'.documents');
  await page.click('#preview');
  await expect(paper).not.toContainText('915');
  await expect(paper).toContainText('Perfil corrigido.');
  await page.click('#backReview');
  await page.click('#finish');
+ await expand(page,'.documents');
  await page.click('#preview');
  await expect(paper.locator('button')).toHaveCount(0);
  await page.click('#backReview');
+ await expand(page,'.documents');
  await page.selectOption('#format','blank');
  await page.click('#preview');
  await expect(paper).not.toContainText('Perfil corrigido');
@@ -734,9 +778,9 @@ for(const [specialty,first,other,total] of [
   await page.selectOption('#specialty',specialty);
   await page.check('#simulate');
   await page.click('#start');
-  const steps=page.locator('#steps button');
+
   const log=page.locator('#transcript');
-  await steps.nth(2).click();
+  await section(page,2);
   const questions=page.locator('#interview button');
   await expect(questions).toHaveCount(total);
   await expect(page.locator('#editor')).not.toContainText(first);
@@ -747,12 +791,13 @@ for(const [specialty,first,other,total] of [
   await expect(page.locator('#count')).toContainText('0 de');
   await page.click('#exit');
   await page.click('#cancel');
-  await steps.nth(8).click();
+  await section(page,8);
   await log.locator('summary').click();
   await expect(log).toContainText(first);
   await expect(log).not.toContainText(other);
-  await steps.nth(2).click();
+  await section(page,2);
   await expect(questions.first()).toHaveAttribute('data-asked','true');
+  await expand(page,'#tools');
   await page.selectOption('#mode','livre');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.fill('[id="note-historia.inicio"]','Registro fictício 781');
@@ -763,6 +808,7 @@ for(const [specialty,first,other,total] of [
   await expect(feedback).toContainText('Para praticar');
   await expect(feedback).toContainText(other);
   for(const model of ['full','narrative','brief','soap','blank']){
+   await expand(page,'.documents');
    await page.selectOption('#format',model);
    await page.click('#preview');
    const paper=page.locator('#paper');
@@ -779,3 +825,31 @@ for(const [specialty,first,other,total] of [
   await expect(page.locator('#session')).not.toContainText('781');
  });
 }
+
+test('entrada simples, campos opcionais e revisão sem seções vazias',async({page})=>{
+ await page.setViewportSize({width:320,height:690});
+ await page.goto(url);
+ await expect(page.locator('#start')).toHaveText('Começar anamnese →');
+ await page.check('#simulate');
+ await expect(page.locator('#start')).toHaveText('Começar entrevista →');
+ await page.click('#start');
+ await expect(page.locator('#caseLabel')).toContainText('Entrevista');
+ for(const id of ['steps','pendingField','mode','openNotes','count'])await expect(page.locator('#'+id)).toBeHidden();
+ await expect(page.locator('#fields textarea:visible')).toHaveCount(1);
+ const note=page.locator('[id="note-contexto.perfil"]');
+ const state=page.locator('[id="state-contexto.perfil"]');
+ await expect(state).toBeHidden();
+ await note.fill('Registro fictício');
+ await expect(state).toHaveValue('registrado');
+ await note.clear();
+ await expect(state).toHaveValue('pendente');
+ await page.click('#reviewNow');
+ await expect(page.locator('#summary')).toBeEmpty();
+ await expect(page.locator('#reviewNote')).toContainText('em branco');
+ await section(page,1);
+ await page.locator('#fields textarea').first().fill('Queixa fictícia');
+ await page.click('#reviewNow');
+ await expect(page.locator('.reviewGroup')).toHaveCount(1);
+ await expect(page.locator('.reviewGroup')).toContainText('Queixa fictícia');
+ await expect(page.locator('#format')).toBeHidden();
+});
