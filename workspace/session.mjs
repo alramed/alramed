@@ -438,3 +438,33 @@ export function splitNote(source,divided,fields,suggest,total){
  if(total-1+parts.length>20)throw new Error('O bloco pode ter até 20 trechos. Use menos divisões ou comece outro bloco.');
  return organizeNotes(parts.join('\n'),fields,suggest);
 }
+
+export const labels=Object.freeze({
+ medido:'Valor registrado',pendente:'Pendente',registrado:'Informação registrada','nao-investigado':'Não investigado',
+ 'nao-informado':'Paciente não soube informar','nao-descrito':'Não consta no caso','nao-aplicavel':'Não se aplica',
+ 'nao-realizado':'Não realizado','sem-alteracoes':'Realizado sem alterações',
+ 'com-alteracoes':'Realizado com alterações'
+});
+
+// Não usar as pistas, os exemplos ou o histórico como fonte do documento.
+export function narrativeSections(fields,rows){
+ const groups=new Map();
+ for(const field of fields){
+  const row=rows.get(field.id);
+  if(!row||row.status==='pendente')continue;
+  const recorded=row.status==='registrado'||row.status==='medido';
+  const text=row.text.trim();
+  const value=field.unit&&text?text+' '+field.unit:text;
+  const state=field.kind==='medida'&&row.status==='nao-realizado'?'Não aferido':labels[row.status];
+  const parts=recorded?[value]:[state,value];
+  if(transcriptionMismatch(field,row))parts.push('Conferir transcrição');
+  const sentence=parts.filter(Boolean).join(' — ');
+  if(!sentence)continue;
+  if(!groups.has(field.section))groups.set(field.section,[]);
+  groups.get(field.section).push({
+   id:field.id,label:field.label,
+   sentence:sentence+(/[.!?…]["'”’)]*$/.test(sentence)?'':'.')
+  });
+ }
+ return groups;
+}

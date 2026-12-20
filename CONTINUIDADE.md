@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**19 de dezembro de 2026 · Beta educacional v48 · Workspace Clínico · Separação manual**
+**19 de dezembro de 2026 · Beta educacional v49 · Workspace Clínico · Anamnese em texto corrido**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. Na ausência de parecer, avance no protótipo local da etapa 8. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit a7f81f2](https://github.com/alramed/alramed/commit/a7f81f25326ff3708f3189743aee6e8c023be13d). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v48 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit d66a5e5](https://github.com/alramed/alramed/commit/d66a5e5747a78fce0281ef03cacb8c3f6e5bf2eb). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v49 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -42,7 +42,9 @@ A base desta revisão é o [commit a7f81f2](https://github.com/alramed/alramed/c
 
 **19/12/2026 · v48 · Etapa 8 em protótipo.** [Publicação da v47 confirmada](https://github.com/alramed/alramed/actions/runs/50419161563). Separação manual na prévia do organizador com Enter entre ideias. Conteúdo conferido antes de criar trechos, origem preservada em memória e confirmação, edição ou descarte individual. Sem IA generativa nem transmissão. Passaram 21 testes de núcleo e 30 testes locais no Chromium, incluindo uso offline após preparo. Conferidos os quatro PDFs de Cardiologia e larguras simuladas de 320, 390, 768 e 1280 px. CSP conferida. A primeira execução não publicou por excesso de largura no WebKit móvel. Ajustado o organizador em telas estreitas e repetidos três testes direcionados no Chromium. Conferir browser-tests e publish do último commit da v48.
 
-**Próxima frente técnica · Etapa 8.** Testar uma prévia de anamnese em texto corrido por seção, composta apenas por informações confirmadas, com rastreabilidade até os campos, sem preencher lacunas ou deduzir negativas. Manter revisão humana, modo manual, descarte e uso offline. Sem contratação de API ou transmissão de dados. Identificar o recurso como organização local por regras.
+**19/12/2026 · v49 · Etapa 8 em protótipo.** [Publicação da v48 confirmada](https://github.com/alramed/alramed/actions/runs/50555242932). Quinto modelo de documento com parágrafos por seção, conferência da origem e retorno ao campo na revisão. Só usa registros da ficha. Mantém as incertezas e conta pendências sem inferir negativas. Organização local por regras, sem IA generativa ou transmissão. Passaram 22 testes do núcleo e 31 no Chromium, incluindo uso offline. PDFs fictícios de uma e duas páginas conferidos no Chromium, com larguras de tela simuladas de 320 a 1280 px. Cache v49. Conferir browser-tests e publish.
+
+**Próxima frente técnica · Etapa 8.** Validar o fluxo completo nos dois pilotos, da anotação livre à correção, conclusão, impressão e descarte. Verificar se uma anotação recusada ou desfeita permanece fora de todos os documentos. Registrar os limites do protótipo antes de avançar à simulação.
 
 **Continuação da etapa 6.** Roteiro de revisão de cardio-01 em workspace/README.md. Pendentes parecer clínico independente e testes em aparelhos físicos. Incorporar achados do revisor e retestar antes de ampliar o piloto para Neurologia e Medicina de Família e Comunidade. Preservar os casos anteriores e o caráter educacional.
 

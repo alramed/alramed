@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {splitNote,checkRecord,canUndoNote,organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
+import {narrativeSections,splitNote,checkRecord,canUndoNote,organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
 
 test('campos únicos, seções conhecidas e caso fictício controlado',()=>{
  assert.equal(new Set(template.map(f=>f.id)).size,template.length);
@@ -311,5 +311,27 @@ test('divisão manual só muda espaços e respeita o limite do bloco',()=>{
  assert.throws(()=>splitNote(source,source,template,true,1),/Enter/);
  for(const bad of [divided.slice(4),divided.replace('Não','Sim'),divided.replace('12:30','12:31'),divided.replace('uso','u\nso')]){
   assert.throws(()=>splitNote(source,bad,template,true,1),/palavras/);
+ }
+});
+
+test('parágrafos seguem a ficha, conservam negativas e deixam pendências de fora',()=>{
+ for(const caseId of ['demo-01','cardio-01']){
+  const session=startSession({caseId});
+  const compose=()=>narrativeSections(session.fields,new Map(session.preview().map(row=>[row.id,row])));
+  assert.equal(compose().size,0);
+  session.record('exame.spo2','medido','95');
+  session.record('exame.temperatura','nao-realizado','');
+  session.record('medicamentos.alergias','nao-informado','');
+  session.record('medicamentos.uso','registrado','Não uso medicamentos.');
+  session.record('motivo.principal','registrado','Por que estou cansado?');
+  session.review();
+  const groups=compose();
+  assert.deepEqual([...groups.keys()],['motivo','medicamentos','exame']);
+  assert.equal(groups.get('motivo')[0].sentence,'Por que estou cansado?');
+  assert.deepEqual(groups.get('medicamentos').map(r=>r.sentence),['Não uso medicamentos.','Paciente não soube informar.']);
+  assert.deepEqual(groups.get('exame').map(r=>r.sentence),['Não aferido.','95 % — Conferir transcrição.']);
+  session.edit();
+  session.remove('exame.spo2');
+  assert.equal(compose().get('exame').length,1);
  }
 });

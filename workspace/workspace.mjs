@@ -1,13 +1,7 @@
-import {splitNote,checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
+import {labels,narrativeSections,splitNote,checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
-const labels={
- medido:'Valor registrado',pendente:'Pendente',registrado:'Informação registrada','nao-investigado':'Não investigado',
- 'nao-informado':'Paciente não soube informar','nao-descrito':'Não consta no caso','nao-aplicavel':'Não se aplica',
- 'nao-realizado':'Não realizado','sem-alteracoes':'Realizado sem alterações',
- 'com-alteracoes':'Realizado com alterações'
-};
 const generalDetails={
  contexto:'Na primeira consulta ambulatorial, uma pessoa de 34 anos que trabalha em uma padaria conta a própria história.',
  motivo:'“Estou preocupado com o cansaço no trabalho. Quero entender o que mudou.”',
@@ -40,7 +34,8 @@ function jumpTo(id){
  const input=$((field.kind==='medida'||needsText(drafts.get(id).status)?'note-':'state-')+id);
  const box=input.closest('.entry');
  if(box.matches('details'))box.open=true;
- input.focus({preventScroll:true});
+ const focus=input.disabled?box.querySelector('input[type="checkbox"]'):input;
+ focus.focus({preventScroll:true});
  box.scrollIntoView({block:'start'});
 }
 function updateShortcuts(){
@@ -949,7 +944,46 @@ function prepareCase(){
 $('start').disabled=false;
 
 // Build a separate print surface. The blank form reads only the template.
+function renderNarrative(paper,rows){
+ const paragraphs=narrativeSections(template,rows);
+ const pending=template.filter(field=>rows.get(field.id).status==='pendente').length;
+ paper.append(element('p','Organização local por regras · '+pending+' de '+template.length+' campos pendentes.'));
+ if(!paragraphs.size){
+  paper.append(element('p','Nenhum registro confirmado. Volte à revisão para preencher a ficha antes de imprimir.'));
+  $('print').disabled=true;
+  return;
+ }
+ const editable=session.phase==='revisao';
+ for(const [group,entries] of paragraphs){
+  const section=element('section','');
+  section.append(element('h2',sections[group]));
+  const paragraph=element('p','');
+  paragraph.className='narrative';
+  const sources=element('details','');
+  sources.className='narrativeSources';
+  sources.append(element('summary',(editable?'Conferir ou editar campos':'Conferir campos')+' ('+entries.length+')'));
+  for(const {id,label,sentence} of entries){
+   const row=rows.get(id);
+   const fragment=element('span','');
+   fragment.append(element('b',label+' — '),sentence);
+   paragraph.append(fragment,' ');
+   const source=element('div','');
+   source.append(element('strong',label),element('p',labels[row.status]));
+   if(row.text)source.append(element('p',row.text));
+   if(editable){
+    const edit=element('button','Editar campo');
+    edit.setAttribute('aria-label','Editar '+label);
+    edit.onclick=()=>{closeDocument();jumpTo(id)};
+    source.append(edit);
+   }
+   sources.append(source);
+  }
+  section.append(paragraph,sources);
+  paper.append(section);
+ }
+}
 function previewDocument(){
+ $('print').disabled=false;
  const format=$('format').value;
  const blank=format==='blank';
  const brief=format==='brief';
@@ -984,7 +1018,8 @@ function previewDocument(){
   if(pending.length&&!brief)part.append(element('p','Pendente — '+pending.join(' · ')));
   if(part.children.length>1)paper.append(part);
  }
- if(format==='soap'){
+ if(format==='narrative')renderNarrative(paper,rows);
+ else if(format==='soap'){
   block('S · Subjetivo',template.filter(f=>!['exame','sintese'].includes(f.section)));
   block('O · Objetivo',template.filter(f=>f.section==='exame'));
   block('A · Avaliação do estudante',template.filter(f=>f.id==='sintese.resumo'));

@@ -181,3 +181,13 @@ details.entry[open]{border-color:var(--accent)}
  #organizer .noteSource details{margin:10px 0}
  #organizer .noteSource summary{display:block;text-decoration:underline}
 }
+#paper .narrative{color:#183539;line-height:1.65;white-space:pre-line;orphans:3;widows:3}
+.narrative b{font-weight:600}
+.narrativeSources{padding:10px 14px;margin-top:12px;border-radius:12px;background:#eff7f4;white-space:pre-wrap}
+.narrativeSources summary{color:#10634e}
+.narrativeSources>div{margin-top:10px;padding-top:12px;border-top:1px solid #b9d4ca}
+.narrativeSources button{max-width:100%}
+@media print{
+ .narrativeSources{display:none!important}
+ #paper .narrative{line-height:1.5}
+}
