@@ -1,15 +1,19 @@
 # Workspace Clínico
 
-**Etapa 9 em protótipo · 20 de dezembro de 2026 · Beta educacional v51**
+**Etapa 9 em protótipo · 21 de dezembro de 2026 · Beta educacional v52**
 
 O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. O primeiro marco funcional é o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
 
-## Como começar · v51
+## Como começar · v52
 
 1. Escolha **Escrever uma anamnese** para ler o caso ou **Entrevistar um paciente** para escolher perguntas e receber respostas roteirizadas. Selecione o caso fictício e comece.
 2. Escreva com suas palavras. Ao digitar, o campo fica registrado. Se a informação faltar, pule o campo ou abra **Sem resposta? Indique o motivo**. A ficha abre um campo por vez inicialmente.
-3. Use **Próxima** para avançar ou **Ver seções** para ir direto ao ponto desejado. Em **Mais opções**, você pode ocultar dicas ou organizar anotações.
-4. Toque em **Revisar agora** para conferir apenas as seções com registro. Use **Ver seções** para acrescentar algo. **Imprimir ou salvar em PDF** permite escolher o documento. **Concluir treino** abre a comparação com o caso.
+3. Use o botão com o nome da próxima seção para avançar ou **Ver seções** para ir direto ao ponto desejado. Em **Mais opções**, você pode ocultar dicas ou organizar anotações.
+4. Toque em **Revisão e PDF** para conferir apenas as seções com registro. Use **Ver seções** para acrescentar algo. **Imprimir ou salvar em PDF** permite escolher o documento. **Concluir treino** abre a comparação com o caso.
+
+Na entrevista com dicas, toque em uma pergunta e depois em **Anotar em…**. A fala aparece junto ao campo sugerido. Escreva com suas palavras e toque em **Voltar às perguntas**. Quando a fala aborda vários temas, o atalho oferece um ponto de partida. Outros campos permanecem disponíveis. A sugestão vem do roteiro e não altera o registro. Ocultar dicas também esconde o atalho.
+
+Na revisão, **Voltar à ficha** reabre a seção com os campos que estavam abertos. Para imprimir, escolha o modelo e toque em **Ver prévia do PDF** e depois em **Imprimir ou salvar PDF**.
 
 Esta versão prioriza a clareza do primeiro uso. Validar com estudantes se conseguem começar, registrar, revisar e encontrar o PDF sem orientação externa. A verificação em telas simuladas não substitui essa avaliação.
 
@@ -191,7 +195,7 @@ Na prévia de **Organizar anotações**, escolha **Separar trechos**. Posicione 
 
 ## Anamnese em texto corrido · etapa 8 · v49
 
-Em **Revisar agora**, abra **Imprimir ou salvar em PDF**, escolha **Anamnese em texto corrido** e toque em **Ver prévia**. Cada seção reúne em um parágrafo os registros manuais e os trechos já aplicados à ficha. Os nomes dos campos preservam o contexto de respostas curtas. As pendências entram apenas na contagem. A organização local por regras preserva incertezas explícitas, unidades e avisos de transcrição. Não há IA generativa nem envio das anotações.
+Em **Revisão e PDF**, abra **Imprimir ou salvar em PDF**, escolha **Anamnese em texto corrido** e toque em **Ver prévia do PDF**. Cada seção reúne em um parágrafo os registros manuais e os trechos já aplicados à ficha. Os nomes dos campos preservam o contexto de respostas curtas. As pendências entram apenas na contagem. A organização local por regras preserva incertezas explícitas, unidades e avisos de transcrição. Não há IA generativa nem envio das anotações.
 
 Use **Conferir ou editar campos** para comparar o parágrafo com as entradas e corrigir a ficha. Reabra a prévia após editar. Depois da conclusão, a consulta aos campos é somente leitura. A impressão omite os controles e exige ao menos um registro para habilitar o botão. Use apenas casos fictícios. O descarte da sessão não remove PDFs já salvos no dispositivo.
 

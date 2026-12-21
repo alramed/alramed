@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**20 de dezembro de 2026 · Beta educacional v51 · Workspace Clínico · Simplificação da consulta**
+**21 de dezembro de 2026 · Beta educacional v52 · Workspace Clínico · Da entrevista à ficha**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Workspace Clínico.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Priorize a clareza do primeiro uso nos dois casos. Confira o retorno do usuário sobre a v51 antes de acrescentar funções à etapa 9. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Priorize a clareza do primeiro uso nos dois casos. Confira o retorno do usuário sobre a v52 antes de acrescentar funções à etapa 9. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 0a7d454](https://github.com/alramed/alramed/commit/0a7d454b1791be8891e2c78517a286863b818b72). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v51 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit b9c136b](https://github.com/alramed/alramed/commit/b9c136bc8f1d8893199909819e4a19110fe9fbb9). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v52 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -47,6 +47,8 @@ A base desta revisão é o [commit 0a7d454](https://github.com/alramed/alramed/c
 **20/12/2026 · v50 · Etapa 9 em protótipo.** [Publicação da v49 confirmada](https://github.com/alramed/alramed/actions/runs/50561709925). Etapa 8 conferida nos dois pilotos, com regras locais e revisão humana, sem IA generativa. Opção Entrevistar paciente virtual nos modos Guiado e Livre, com perguntas roteirizadas, conversa temporária e revisão por seção, sem nota ou preenchimento automático. Passaram 22 testes do núcleo e 33 testes locais no Chromium, incluindo offline. Conferidas as 33 perguntas em 320 px simulados e 20 prévias e respectivos PDFs dos cinco modelos antes e depois da conclusão. Nenhuma fala foi copiada automaticamente e ficaram de fora os trechos recusados, desfeitos ou substituídos. Descarte conferido. Cache v50. Conferir browser-tests e publish.
 
 **20/12/2026 · v51 · Usabilidade.** [Publicação da v50 confirmada](https://github.com/alramed/alramed/actions/runs/50638412802). O usuário relatou excesso de informação, dificuldade de entender o fluxo e insatisfação visual. A entrada separa Escrever uma anamnese e Entrevistar um paciente. A ficha começa com uma pergunta e um campo aberto. Seções, pendências, dicas, organização de notas e documentos ficam em menus. A revisão lista só as seções com registro. Sem expansão clínica. Passaram 22 testes do núcleo e 34 locais no Chromium, incluindo offline, navegação e descarte. Conferência visual em larguras simuladas de 320, 390 e 820 px. Cache v51. Conferir browser-tests e publish.
+
+**21/12/2026 · v52 · Usabilidade.** [Publicação da v51 confirmada](https://github.com/alramed/alramed/actions/runs/50645077881). As 33 perguntas dos dois roteiros oferecem acesso direto ao campo sugerido quando as dicas estão ativas. A fala acompanha a escrita, sem preenchimento automático. Voltar às perguntas recupera o foco. Botões identificam a próxima seção e a revisão com PDF. Voltar à ficha recupera a seção e os campos abertos. Conferidos 33 atalhos a 320 px simulados e 10 PDFs no Chromium. Nenhuma fala copiada automaticamente. Passaram 22 testes do núcleo e 35 locais no Chromium. Cache v52. Conferir browser-tests e publish.
 
 **Prioridade de interface.** Conferir com o usuário se consegue iniciar uma entrevista, anotar a resposta e localizar o PDF. Corrigir pontos de confusão antes de acrescentar etapas ou controles. Testes em aparelhos físicos e com estudantes continuam pendentes.
 

@@ -63,7 +63,7 @@
 <p id="error" role="alert"></p>
 <div class="row actions"><button id="prev">Anterior</button><button id="next" class="primary">Próxima →</button></div>
 <div class="row extra">
-<button id="reviewNow">Revisar agora</button>
+<button id="reviewNow">Revisão e PDF</button>
 <details id="tools"><summary>Mais opções</summary>
 <label for="mode">Dicas de preenchimento</label>
 <select id="mode" autocomplete="off"><option value="guiado">Mostrar dicas</option><option value="livre">Ocultar dicas</option></select>
@@ -71,7 +71,7 @@
 </details></div>
 </section>
 <section id="review" class="panel" hidden>
-<p id="reviewNote"></p><section id="recordChecks" hidden></section><div id="feedback"></div><details class="documents"><summary>Imprimir ou salvar em PDF</summary>
+<p id="reviewNote"></p><section id="recordChecks" hidden></section><details class="documents"><summary>Imprimir ou salvar em PDF</summary>
 <label for="format">Modelo do documento</label>
 <select id="format">
 <option value="full">Anamnese e exame físico</option>
@@ -80,10 +80,10 @@
 <option value="soap">SOAP educacional</option>
 <option value="blank">Checklist em branco</option>
 </select>
-<button id="preview">Ver prévia</button>
+<button id="preview" class="primary">Ver prévia do PDF</button>
 </details>
-<div id="summary"></div>
-<div class="row actions"><button id="edit">Editar</button><button class="primary" id="finish">Concluir treino</button></div>
+<div id="feedback"></div><div id="summary"></div>
+<div class="row actions"><button id="edit">Voltar à ficha</button><button class="primary" id="finish">Concluir treino</button></div>
 </section>
 </div>
 </section>

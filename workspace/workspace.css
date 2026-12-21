@@ -237,3 +237,7 @@ footer summary{font-weight:500}
 .stateRow{padding:0;background:transparent;margin:4px 0 0}
 .stateRow summary{font-size:.9rem;color:var(--accent);padding:9px 0;font-weight:500}
 .stateRow select{margin:0}
+#interview #answerLink,.answerSource button{color:var(--accent);border:0;background:transparent;text-align:left;padding:8px 4px}
+.answerSource{padding:12px 12px 0;background:var(--soft);border-radius:12px;margin-bottom:10px}
+.answerSource span{display:block}
+#preview{width:100%}

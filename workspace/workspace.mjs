@@ -5,67 +5,67 @@ const groups=Object.keys(sections);
 const story=turns=>'“'+turns.map(([,answer])=>answer).join(' ')+'”';
 const generalInterview={
  contexto:[
-  ['Qual é a sua idade e onde você trabalha?','Tenho 34 anos e trabalho em uma padaria. É minha primeira consulta aqui.'],
+  ['Qual é a sua idade e onde você trabalha?','Tenho 34 anos e trabalho em uma padaria. É minha primeira consulta aqui.','contexto.perfil'],
  ],
  motivo:[
-  ['O que mais preocupa você?','Estou preocupado com o cansaço no trabalho. Quero entender o que mudou.'],
+  ['O que mais preocupa você?','Estou preocupado com o cansaço no trabalho. Quero entender o que mudou.','motivo.expectativas'],
  ],
  historia:[
-  ['Como começou o cansaço?','Começou aos poucos, depois de uma mudança de turno.'],
-  ['Em que momento piora? Como afetou seu trabalho?','Sinto mais no fim do expediente. Ontem precisei fazer duas pausas.'],
-  ['O que ajuda a aliviar?','Descansar ajuda um pouco.'],
-  ['Isso já aconteceu antes? Tentou algum remédio?','Nunca tive isso antes e não tentei nenhum remédio.'],
+  ['Como começou o cansaço?','Começou aos poucos, depois de uma mudança de turno.','historia.inicio'],
+  ['Em que momento piora? Como afetou seu trabalho?','Sinto mais no fim do expediente. Ontem precisei fazer duas pausas.','historia.impacto'],
+  ['O que ajuda a aliviar?','Descansar ajuda um pouco.','historia.fatores'],
+  ['Isso já aconteceu antes? Tentou algum remédio?','Nunca tive isso antes e não tentei nenhum remédio.','historia.tentativas'],
  ],
  sistemas:[
-  ['E o apetite? Teve outros sintomas físicos?','Meu apetite segue igual. Não tive febre, tosse, falta de ar nem dor no peito. Não percebi mudança no intestino.'],
-  ['Como está sua concentração?','Senti dificuldade de concentração ontem.'],
+  ['E o apetite? Teve outros sintomas físicos?','Meu apetite segue igual. Não tive febre, tosse, falta de ar nem dor no peito. Não percebi mudança no intestino.','sistemas.geral'],
+  ['Como está sua concentração?','Senti dificuldade de concentração ontem.','sistemas.mental'],
  ],
  antecedentes:[
-  ['Já precisou de internação ou cirurgia?','Nunca fiquei internado nem fiz cirurgia.'],
-  ['Alguém na família tem algum problema de saúde?','Minha mãe tem hipertensão.'],
-  ['Trouxe a carteira de vacinação?','Não trouxe a carteira de vacinação.'],
+  ['Já precisou de internação ou cirurgia?','Nunca fiquei internado nem fiz cirurgia.','antecedentes.procedimentos'],
+  ['Alguém na família tem algum problema de saúde?','Minha mãe tem hipertensão.','antecedentes.familia'],
+  ['Trouxe a carteira de vacinação?','Não trouxe a carteira de vacinação.','antecedentes.prevencao'],
  ],
  medicamentos:[
-  ['Usa algum medicamento ou suplemento?','Não uso remédios, nem vitaminas ou suplementos.'],
-  ['Já teve alguma reação alérgica?','Não sei dizer se já tive alguma reação alérgica.'],
+  ['Usa algum medicamento ou suplemento?','Não uso remédios, nem vitaminas ou suplementos.','medicamentos.uso'],
+  ['Já teve alguma reação alérgica?','Não sei dizer se já tive alguma reação alérgica.','medicamentos.alergias'],
  ],
  habitos:[
-  ['Com quem você mora?','Moro com um amigo.'],
-  ['Mudou alguma coisa no seu sono?','Desde que passei para o turno da madrugada, durmo cinco horas em vez de oito.'],
-  ['Como vai ao trabalho? Você fuma?','Vou a pé ao trabalho. Não fumo.'],
+  ['Com quem você mora?','Moro com um amigo.','habitos.social'],
+  ['Mudou alguma coisa no seu sono?','Desde que passei para o turno da madrugada, durmo cinco horas em vez de oito.','habitos.sono'],
+  ['Como vai ao trabalho? Você fuma?','Vou a pé ao trabalho. Não fumo.','habitos.rotina'],
  ],
 };
 const cardioInterview={
  contexto:[
-  ['Qual é a sua idade e onde você trabalha?','Tenho 42 anos e trabalho em uma biblioteca.'],
+  ['Qual é a sua idade e onde você trabalha?','Tenho 42 anos e trabalho em uma biblioteca.','contexto.perfil'],
  ],
  motivo:[
-  ['O que mais preocupa você?','Quero entender por que isso acontece. Tenho medo de sentir de novo no trabalho.'],
+  ['O que mais preocupa você?','Quero entender por que isso acontece. Tenho medo de sentir de novo no trabalho.','motivo.expectativas'],
  ],
  historia:[
-  ['Quantas vezes aconteceu? Quando foi a última?','Aconteceu três vezes, a última ontem.'],
-  ['Como começam e terminam os episódios?','Começa e para de repente.'],
-  ['Como sente as batidas e quanto tempo duram?','Parece rápido e ritmado, dura uns dois minutos.'],
-  ['O que fazia nas crises? Mediu o pulso?','Eu estava sentada nas três vezes. Não medi o pulso.'],
-  ['Sentiu mais alguma coisa junto?','Ontem fiquei um pouco tonta, sem desmaio, dor no peito ou falta de ar.'],
-  ['Como passou? Já havia acontecido antes?','Parei de ler e passou sozinho. Nunca tinha acontecido antes.'],
+  ['Quantas vezes aconteceu? Quando foi a última?','Aconteceu três vezes, a última ontem.','historia.padrao'],
+  ['Como começam e terminam os episódios?','Começa e para de repente.','historia.limites'],
+  ['Como sente as batidas e quanto tempo duram?','Parece rápido e ritmado, dura uns dois minutos.','historia.caracteristicas'],
+  ['O que fazia nas crises? Mediu o pulso?','Eu estava sentada nas três vezes. Não medi o pulso.','historia.fatores'],
+  ['Sentiu mais alguma coisa junto?','Ontem fiquei um pouco tonta, sem desmaio, dor no peito ou falta de ar.','historia.associados'],
+  ['Como passou? Já havia acontecido antes?','Parei de ler e passou sozinho. Nunca tinha acontecido antes.','historia.tentativas'],
  ],
  sistemas:[
-  ['Como fica entre as crises?','Entre as crises subo escadas como antes, deito sem falta de ar e não percebi inchaço nas pernas.'],
-  ['Seu peso mudou?','Meu peso não mudou.'],
+  ['Como fica entre as crises?','Entre as crises subo escadas como antes, deito sem falta de ar e não percebi inchaço nas pernas.','sistemas.cardio'],
+  ['Seu peso mudou?','Meu peso não mudou.','sistemas.geral'],
  ],
  antecedentes:[
-  ['Já teve algum diagnóstico de doença do coração ou da tireoide?','Nunca recebi diagnóstico de doença do coração ou da tireoide.'],
-  ['Há casos de arritmia ou morte súbita na família?','Meu pai trata uma arritmia desde os 60 anos, não sei qual. Não conheço casos de morte súbita na família.'],
+  ['Já teve algum diagnóstico de doença do coração ou da tireoide?','Nunca recebi diagnóstico de doença do coração ou da tireoide.','antecedentes.pessoais'],
+  ['Há casos de arritmia ou morte súbita na família?','Meu pai trata uma arritmia desde os 60 anos, não sei qual. Não conheço casos de morte súbita na família.','antecedentes.familia'],
  ],
  medicamentos:[
-  ['Usa remédios ou suplementos?','Não tomo remédio de uso contínuo. Não usei descongestionantes nem suplementos.'],
-  ['Tem alergia a medicamentos?','Não sei se tenho alergia a medicamentos.'],
+  ['Usa remédios ou suplementos?','Não tomo remédio de uso contínuo. Não usei descongestionantes nem suplementos.','medicamentos.uso'],
+  ['Tem alergia a medicamentos?','Não sei se tenho alergia a medicamentos.','medicamentos.alergias'],
  ],
  habitos:[
-  ['Quanto café costuma tomar? Isso mudou?','Há um mês passei de uma para quatro xícaras de café por dia.'],
-  ['Usa energéticos, cigarro ou álcool?','Não tomo energéticos, não fumo nem bebo álcool.'],
-  ['Quantas horas dorme por noite?','Durmo umas seis horas por noite.'],
+  ['Quanto café costuma tomar? Isso mudou?','Há um mês passei de uma para quatro xícaras de café por dia.','habitos.estimulantes'],
+  ['Usa energéticos, cigarro ou álcool?','Não tomo energéticos, não fumo nem bebo álcool.','habitos.substancias'],
+  ['Quantas horas dorme por noite?','Durmo umas seis horas por noite.','habitos.sono'],
  ],
 };
 const generalDetails={
@@ -229,11 +229,14 @@ function renderExam(fields){
  $('fields').replaceChildren(element('h3','Sinais vitais e oximetria'),grid,
   element('h3','Exame por sistemas'),element('p','Abra cada item e registre a situação. Um achado descrito vale apenas para a área observada.'),...list);
 }
+function fieldTitle(field){
+ return field.id==='contexto.perfil'?'Idade e ocupação':field.label;
+}
 function fieldControl(field){
  const draft=drafts.get(field.id);
  const box=document.createElement('details');
  box.className='entry';
- const heading=element('summary',field.id==='contexto.perfil'?'Idade e ocupação':field.label);
+ const heading=element('summary',fieldTitle(field));
  const badge=element('em','');
  const reason=element('summary','');
  heading.append(badge);
@@ -311,6 +314,24 @@ function refreshConversation(){
  }
  log.hidden=!asked.size;
 }
+function showAnswerField(turn,button){
+ const area=$('note-'+turn[2]);
+ const entry=area.closest('.entry');
+ for(const other of $('fields').querySelectorAll('details.entry[open]'))other.open=false;
+ entry.open=true;
+ const source=element('aside','');
+ source.className='answerSource';
+ const back=element('button','↑ Voltar às perguntas');
+ back.onclick=()=>{
+  $('case').open=true;
+  button.focus({preventScroll:true});
+  button.scrollIntoView({block:'center'});
+ };
+ source.append(element('span','“'+turn[1]+'”'),back);
+ area.before(source);
+ area.focus({preventScroll:true});
+ entry.scrollIntoView({block:'start'});
+}
 function renderInterview(group){
  const panel=$('interview');
  const turns=interview?.[group];
@@ -324,13 +345,23 @@ function renderInterview(group){
  if(!turns)return;
  const reply=element('p','');
  reply.setAttribute('role','status');
+ const link=element('button','');
+ link.id='answerLink';
  for(const turn of turns){
   const button=element('button',turn[0]);
   button.dataset.asked=String(asked.has(turn));
   button.onclick=()=>{
    asked.add(turn);
    button.dataset.asked='true';
-   button.after(reply);
+   $('fields').querySelector('.answerSource')?.remove();
+   const field=template.find(f=>f.id===turn[2]);
+   link.textContent='Anotar em '+fieldTitle(field)+' ↓';
+   link.hidden=session.mode==='livre';
+   link.onclick=()=>{
+    $('fields').querySelector('.answerSource')?.remove();
+    showAnswerField(turn,button);
+   };
+   button.after(reply,link);
    reply.textContent='“'+turn[1]+'”';
    refreshConversation();
   };
@@ -391,7 +422,8 @@ function showStep(index){
  if(first)first.open=true;
  $('prev').disabled=step===0;
  $('reviewNow').hidden=step===groups.length-1;
- $('next').textContent=step===groups.length-1?'Revisar →':'Próxima →';
+ const destinations=['Queixa principal','História da doença','Sistemas','Antecedentes','Medicamentos','Hábitos','Exame físico','Síntese','Revisão e PDF'];
+ $('next').textContent=destinations[step]+' →';
  focusTitle();
 }
 function clearChecks(){
@@ -482,7 +514,7 @@ function review(){
  $('stage').textContent='Ficha do caso';
  $('editor').hidden=$('sectionCount').hidden=true;
  $('review').hidden=false;
- $('reviewNote').textContent='Confira suas anotações. Você pode concluir mesmo com campos em branco.';
+ $('reviewNote').textContent='Confira suas anotações. Para gerar o PDF, abra a prévia antes de sair.';
  const rows=new Map(session.preview().map(row=>[row.id,row]));
  renderChecks(rows);
  $('summary').replaceChildren(...groups.map((group,index)=>{
@@ -1003,13 +1035,22 @@ $('start').onclick=()=>{
 };
 $('mode').onchange=()=>{
  session.changeMode($('mode').value);
+ if($('answerLink'))$('answerLink').hidden=session.mode==='livre';
+ if(session.mode==='livre')$('fields').querySelector('.answerSource')?.remove();
  updateShortcuts();
  for(const tip of document.querySelectorAll('.entry p'))tip.hidden=session.mode==='livre';
 };
 $('reviewNow').onclick=review;
 $('prev').onclick=()=>showStep(step-1);
 $('next').onclick=()=>step===groups.length-1?review():showStep(step+1);
-$('edit').onclick=()=>{session.edit();showStep(0)};
+$('edit').onclick=()=>{
+ const openFields=new Set([...$('fields').querySelectorAll('details.entry[open] textarea')].map(area=>area.id));
+ session.edit();
+ showStep(step);
+ for(const entry of $('fields').querySelectorAll('details.entry')){
+  entry.open=openFields.has(entry.querySelector('textarea').id);
+ }
+};
 $('finish').onclick=()=>session.phase==='revisao'?finish():leave();
 $('exit').onclick=()=>requestExit();
 $('cancel').onclick=()=>$('confirmExit').close();

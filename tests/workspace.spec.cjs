@@ -39,6 +39,8 @@ test('visitante inicia, alterna modos, revisa e limpa o treino',async({page})=>{
  await page.locator('#next').click();
  await expect(page.locator('#summary')).toContainText('73491');
  await page.locator('#edit').click();
+ await expect(page.locator('#title')).toHaveText('Síntese do caso');
+ await section(page,0);
  await expect(note).toHaveValue('Exemplo fictício 73491');
  await section(page,8);
  await page.locator('#next').click();
@@ -101,7 +103,7 @@ test('treino abre e recarrega offline após preparo do aplicativo',async({page,c
   await page.reload();
   await page.check('#simulate');
   await page.locator('#start').click();
-  await page.click('#interview button');
+  await page.click('#interview [data-asked]');
   await expect(page.locator('#interview [role=status]')).toContainText('padaria');
   await expect(page.locator('#title')).toHaveText('Quem é o paciente?');
   await expand(page,'#tools');
@@ -781,7 +783,7 @@ for(const [specialty,first,other,total] of [
 
   const log=page.locator('#transcript');
   await section(page,2);
-  const questions=page.locator('#interview button');
+  const questions=page.locator('#interview [data-asked]');
   await expect(questions).toHaveCount(total);
   await expect(page.locator('#editor')).not.toContainText(first);
   await questions.first().click();
@@ -852,4 +854,41 @@ test('entrada simples, campos opcionais e revisão sem seções vazias',async({p
  await expect(page.locator('.reviewGroup')).toHaveCount(1);
  await expect(page.locator('.reviewGroup')).toContainText('Queixa fictícia');
  await expect(page.locator('#format')).toBeHidden();
+});
+
+test('atalho da entrevista mantém a fala separada e preserva a anotação ao voltar',async({page})=>{
+ await page.setViewportSize({width:320,height:700});
+ await page.goto(url);
+ await page.check('#simulate');
+ await page.selectOption('#specialty','Cardiologia');
+ await page.click('#start');
+ await page.click('#next');
+ await page.click('#next');
+ const question=page.locator('#interview [data-asked]').nth(2);
+ await question.click();
+ const link=page.locator('#answerLink');
+ await expect(link).toContainText('Ritmo percebido');
+ await link.click();
+ const note=page.locator('[id="note-historia.caracteristicas"]');
+ await expect(note).toBeFocused();
+ await expect(note).toHaveValue('');
+ await expect(page.locator('.answerSource')).toContainText('rápido e ritmado');
+ await expect(page.locator('#fields textarea:visible')).toHaveCount(1);
+ await note.fill('Relato de treino 821');
+ await page.click('.answerSource button');
+ await expect(question).toBeFocused();
+ await link.click();
+ await expect(note).toHaveValue('Relato de treino 821');
+ await expand(page,'#tools');
+ await page.selectOption('#mode','livre');
+ await expect(link).toBeHidden();
+ await expect(page.locator('.answerSource')).toHaveCount(0);
+ await page.click('#reviewNow');
+ await expect(page.locator('#summary')).not.toContainText('rápido e ritmado');
+ await page.click('#edit');
+ await expect(note).toBeVisible();
+ await expect(note).toHaveValue('Relato de treino 821');
+ await page.click('#exit');
+ await page.click('#discard');
+ await expect(page.locator('body')).not.toContainText('821');
 });
