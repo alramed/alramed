@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**21 de dezembro de 2026 · Beta educacional v52 · Workspace Clínico · Da entrevista à ficha**
+**21 de dezembro de 2026 · Beta educacional v53 · Workspace Clínico · Anamnese em branco e simulador separado**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Workspace Clínico.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Priorize a clareza do primeiro uso nos dois casos. Confira o retorno do usuário sobre a v52 antes de acrescentar funções à etapa 9. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Confira o retorno do usuário sobre a v53 antes de acrescentar funções à etapa 9. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit b9c136b](https://github.com/alramed/alramed/commit/b9c136bc8f1d8893199909819e4a19110fe9fbb9). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v52 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit b9c136b](https://github.com/alramed/alramed/commit/b9c136bc8f1d8893199909819e4a19110fe9fbb9). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v53 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -50,7 +50,9 @@ A base desta revisão é o [commit b9c136b](https://github.com/alramed/alramed/c
 
 **21/12/2026 · v52 · Usabilidade.** [Publicação da v51 confirmada](https://github.com/alramed/alramed/actions/runs/50645077881). As 33 perguntas dos dois roteiros oferecem acesso direto ao campo sugerido quando as dicas estão ativas. A fala acompanha a escrita, sem preenchimento automático. Voltar às perguntas recupera o foco. Botões identificam a próxima seção e a revisão com PDF. Voltar à ficha recupera a seção e os campos abertos. Conferidos 33 atalhos a 320 px simulados e 10 PDFs no Chromium. Nenhuma fala copiada automaticamente. Passaram 22 testes do núcleo e 35 locais no Chromium. Cache v52. Conferir browser-tests e publish.
 
-**Prioridade de interface.** Conferir com o usuário se consegue iniciar uma entrevista, anotar a resposta e localizar o PDF. Corrigir pontos de confusão antes de acrescentar etapas ou controles. Testes em aparelhos físicos e com estudantes continuam pendentes.
+**21/12/2026 · v53 · Anamnese em branco.** [Publicação da v52 confirmada](https://github.com/alramed/alramed/actions/runs/50829674697). A [ficha](https://alramed.github.io/alramed/workspace/) é a tela inicial, com nove seções de Semiologia, texto livre, ajuda opcional, interrogatório por sistemas, organização local, prévia e impressão. Sem caso obrigatório, modos, situação por campo, contadores ou avaliação. Clínica Médica e Cardiologia compartilham a ficha com orientações próprias. Uso acadêmico desidentificado, sem envio ou persistência pelo aplicativo. [Simulador](https://alramed.github.io/alramed/workspace/simulador.html) preservado em página separada. Cache v53 e pacote de publicação atualizados. Corrigida a recarga offline com fragmento. Passaram 22 testes do núcleo e 57 no Chromium. Conferidos PDFs com HDA longa e larguras simuladas de 320, 390, 820 e 1280 px. Conferir browser-tests e publish.
+
+**Prioridade de interface.** Confirmar a experiência de escrita da HDA, revisão e exportação. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 
 **Depois da revisão de usabilidade · Etapa 9.** Relacionar perguntas aos objetivos de entrevista dos dois casos e permitir repetir os temas escolhidos. Distinguir pergunta feita, resposta registrada e item pendente, sem julgar a correção do texto ou deduzir omissão clínica da contagem. Preservar o modo tradicional, o funcionamento offline e o descarte. Manter OSCE para a etapa 10.
 

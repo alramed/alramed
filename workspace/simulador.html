@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Simulador de consultas · ALRAMED</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="workspace.css">
+<script type="module" src="workspace.mjs"></script>
+</head>
+<body>
+<header><div class="row wrap"><a href="../" class="brand" id="brand"><img src="../icon.svg" alt="" width="34" height="34"> ALRAMED</a>
+<a href="../" id="home">← Início</a></div></header>
+<main class="wrap">
+<section id="welcome">
+<div class="intro">
+<a href="./">← Ficha de anamnese</a>
+<h1 tabindex="-1">Simulador de consultas</h1>
+</div>
+<fieldset class="paths">
+<legend>Como você quer praticar?</legend>
+<label class="path">
+<input type="radio" name="path" id="readCase" checked autocomplete="off">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1" fill="var(--surface)"/><path d="M9 11h6m-6 5h4"/></svg>
+<span><b>Estudar um caso escrito</b><em>Leia o caso e preencha a ficha passo a passo.</em></span>
+</label>
+<label class="path">
+<input type="radio" name="path" id="simulate" autocomplete="off">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14a8 8 0 0 1-8 6H3l2-4a8 8 0 1 1 14-2Z"/><path d="M8 11h.1m3.4 0h.1m3.4 0h.1" stroke-width="2.6"/></svg>
+<span><b>Entrevistar um paciente</b><em>Escolha perguntas e anote o que o paciente responder.</em></span>
+</label>
+</fieldset>
+<section class="panel brief">
+<label for="specialty">Qual caso você quer estudar?</label>
+<select id="specialty" autocomplete="off"><option value="Clínica Médica">Clínica Médica · Cansaço</option><option value="Cardiologia">Cardiologia · Palpitações</option></select>
+<blockquote>“Vim porque estou com cansaço há três dias.”</blockquote>
+<button id="start" class="primary" disabled>Começar estudo →</button>
+<noscript>Ative o JavaScript para iniciar o treino.</noscript>
+</section>
+<p class="notice">Treino com casos fictícios. Ao sair ou recarregar, você perde as anotações.</p>
+<section class="panel" id="savedReviews" hidden></section>
+</section>
+<section id="session" hidden>
+<div class="row"><small id="caseLabel"></small><button id="exit">Sair</button></div>
+<div class="row bar"><span id="stage"></span>
+<details id="route"><summary>Ver seções</summary>
+<nav id="steps" aria-label="Seções da consulta"></nav>
+<div id="count"></div><progress id="progress" aria-label="Campos preenchidos" value="0" max="58"></progress>
+<p id="sectionCount"></p>
+<div id="shortcuts" hidden>
+<label id="pendingLabel" for="pendingField">Campos a completar</label>
+<div class="row"><select id="pendingField" autocomplete="off"></select><button id="jumpPending">Ir ao campo</button></div>
+</div></details></div>
+<h1 id="title" tabindex="-1"></h1>
+<div class="layout">
+<section class="panel" id="editor">
+<details open id="case"><summary>Relato fictício</summary><p id="quote"></p><p id="detail"></p><div id="interview" hidden></div></details>
+<details id="transcript" hidden><summary>Consultar o restante do caso</summary></details>
+<p id="help"></p>
+<div id="fields"></div>
+<p id="error" role="alert"></p>
+<div class="row actions"><button id="prev">Anterior</button><button id="next" class="primary">Próxima →</button></div>
+<div class="row extra">
+<button id="reviewNow">Revisão e PDF</button>
+<details id="tools"><summary>Mais opções</summary>
+<label for="mode">Dicas de preenchimento</label>
+<select id="mode" autocomplete="off"><option value="guiado">Mostrar dicas</option><option value="livre">Ocultar dicas</option></select>
+<button id="openNotes">Organizar anotações</button>
+</details></div>
+</section>
+<section id="review" class="panel" hidden>
+<p id="reviewNote"></p><section id="recordChecks" hidden></section><details class="documents"><summary>Imprimir ou salvar em PDF</summary>
+<label for="format">Modelo do documento</label>
+<select id="format">
+<option value="full">Anamnese e exame físico</option>
+<option value="narrative">Anamnese em texto corrido</option>
+<option value="brief">Resumo clínico</option>
+<option value="soap">SOAP educacional</option>
+<option value="blank">Checklist em branco</option>
+</select>
+<button id="preview" class="primary">Ver prévia do PDF</button>
+</details>
+<div id="feedback"></div><div id="summary"></div>
+<div class="row actions"><button id="edit">Voltar à ficha</button><button class="primary" id="finish">Concluir treino</button></div>
+</section>
+</div>
+</section>
+<footer>ALRAMED · Beta educacional<br>
+<details><summary>Referências do roteiro</summary> <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK534249/" target="_blank" rel="noopener noreferrer">Anamnese ↗</a> · <a href="https://medlineplus.gov/ency/article/002341.htm" target="_blank" rel="noopener noreferrer">Sinais vitais ↗</a> · <a href="https://medlineplus.gov/lab-tests/pulse-oximetry/" target="_blank" rel="noopener noreferrer">Oximetria ↗</a> · <a href="https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/sintomas-de-doen%C3%A7as-cardiovasculares/palpita%C3%A7%C3%A3o" target="_blank" rel="noopener noreferrer">Palpitações ↗</a></details></footer>
+</main>
+<dialog id="confirmExit" aria-labelledby="exitTitle"><h2 id="exitTitle">Descartar este treino?</h2>
+<p>Ao sair, você perderá os registros desta sessão.</p>
+<div class="row actions"><button id="cancel" autofocus>Continuar treino</button><button id="discard">Descartar e sair</button></div></dialog>
+<section id="documents" class="wrap" hidden aria-label="Prévia do documento">
+<div class="row"><button id="backReview">← Voltar à revisão</button>
+<button id="print" class="primary">Imprimir ou salvar PDF</button></div>
+<p>Confira a prévia. Para guardar uma cópia, escolha Salvar como PDF na impressão, se disponível. O arquivo ficará fora da sessão e não será apagado ao encerrar o treino.</p>
+<article id="paper" tabindex="-1"></article>
+</section>
+<dialog id="organizer" aria-labelledby="organizerTitle">
+<div class="row"><h2 id="organizerTitle">Organizar anotações</h2><button id="closeNotes">Voltar à ficha</button></div>
+<p>Use apenas o caso fictício. O organizador usa regras locais, sem IA generativa. Não envia suas notas nem interpreta o conteúdo clínico.</p>
+<div id="noteInput">
+<label for="rawNotes">Uma anotação por linha · até 20 linhas</label>
+<textarea id="rawNotes" rows="6" autocomplete="off" spellcheck="false" placeholder="Vim por cansaço há três dias.&#10;Começou aos poucos.&#10;Alergias: não sabe informar"></textarea>
+<p>Use uma linha por ideia ou escolha “Separar trechos” na prévia para dividir um parágrafo. Confira o destino e a situação de cada anotação. Registre medidas e achados diretamente no exame físico.</p>
+<label class="choice"><input type="checkbox" id="suggestNotes" autocomplete="off" checked> Sugerir campos para frases sem rótulo</label>
+<button class="primary" id="parseNotes">Conferir sugestões</button>
+</div>
+<p id="noteMessage" role="status" tabindex="-1"></p>
+<details id="noteGaps" hidden><summary>Ver lacunas por seção</summary><div id="gapList"></div></details>
+<div id="noteCards"></div>
+<div class="row" id="noteActions" hidden><button id="newNotes">Novo bloco</button><button id="doneNotes">Voltar à ficha</button></div>
+</dialog>
+</body></html>

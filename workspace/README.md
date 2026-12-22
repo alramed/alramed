@@ -1,12 +1,22 @@
 # Workspace Clínico
 
-**Etapa 9 em protótipo · 21 de dezembro de 2026 · Beta educacional v52**
+**Ficha de anamnese e simulador · 21 de dezembro de 2026 · Beta educacional v53**
 
-O objetivo é ajudar o estudante a treinar uma consulta fictícia, organizar o registro e escolher o que precisa praticar depois. O primeiro marco funcional é o Workspace 1.0, com anamnese geral, exame físico e PDF. As questões de residência ficam para um ciclo posterior.
+## Ficha acadêmica em branco
 
-## Como começar · v52
+Abra [Anamnese](https://alramed.github.io/alramed/workspace/) e escolha Clínica Médica ou Cardiologia. Escreva a identificação sem dados que permitam reconhecer a pessoa, a queixa principal e a HDA. Abra os demais títulos conforme a necessidade. A ficha tem nove seções, com o interrogatório dividido por sistemas, antecedentes pessoais e familiares, hábitos e contexto social, exame físico e espaço para suas hipóteses e conduta. O botão de ajuda em cada seção é opcional. Trocar a especialidade mantém o texto, altera as orientações e ajusta a ordem dos sistemas.
 
-1. Escolha **Escrever uma anamnese** para ler o caso ou **Entrevistar um paciente** para escolher perguntas e receber respostas roteirizadas. Selecione o caso fictício e comece.
+- **Organizar anamnese** reúne localmente as seções preenchidas. Cada seção pode ser reaberta para correção. A ferramenta preserva o texto, sem completar lacunas ou sugerir diagnóstico e conduta.
+- **Visualizar documento** mostra como o texto será impresso.
+- **Exportar PDF** abre a impressão do navegador. Selecione salvar em PDF conforme o dispositivo. Cópias exportadas ficam sob o controle do usuário.
+
+Uso acadêmico com material desidentificado. Esta versão não é prontuário nem foi liberada para assistência. A ficha fica em memória na página, sem envio ao servidor, histórico da conta ou armazenamento persistente pelo aplicativo. Sair, limpar ou recarregar descarta o conteúdo. A confirmação de saída pelo navegador depende do dispositivo. O cache offline inclui somente os arquivos do aplicativo.
+
+## Simulador de consultas
+
+O [simulador](https://alramed.github.io/alramed/workspace/simulador.html) mantém os roteiros fictícios e as revisões de estudo em uma página separada. As seções a seguir descrevem esse treino.
+
+1. Escolha **Estudar um caso escrito** para ler o caso ou **Entrevistar um paciente** para escolher perguntas e receber respostas roteirizadas. Selecione o caso fictício e comece.
 2. Escreva com suas palavras. Ao digitar, o campo fica registrado. Se a informação faltar, pule o campo ou abra **Sem resposta? Indique o motivo**. A ficha abre um campo por vez inicialmente.
 3. Use o botão com o nome da próxima seção para avançar ou **Ver seções** para ir direto ao ponto desejado. Em **Mais opções**, você pode ocultar dicas ou organizar anotações.
 4. Toque em **Revisão e PDF** para conferir apenas as seções com registro. Use **Ver seções** para acrescentar algo. **Imprimir ou salvar em PDF** permite escolher o documento. **Concluir treino** abre a comparação com o caso.
@@ -65,7 +75,7 @@ A revisão de conteúdo acompanha cada entrega. O piloto educacional não libera
 
 Na raiz do repositório, execute `node --test workspace/session.test.mjs` com Node 24. O módulo não requer instalação. Os testes são de software e não validam conteúdo médico.
 
-A interface da etapa 6 fica em `workspace/`. Faça o teste de integração com `npm test -- tests/workspace.spec.cjs`. A página utiliza o núcleo diretamente. O roteiro de Clínica Médica inclui 58 campos em nove seções e a revisão de quatro objetivos de entrevista. As sugestões são temporárias. Somente HTML, CSS e os módulos de interface e sessão entram no pacote público do Workspace. A atualização do cache é verificada pelos testes de PWA.
+Teste as duas páginas com `npm test -- tests/anamnese.spec.cjs tests/workspace.spec.cjs`. A página utiliza o núcleo diretamente. O roteiro de Clínica Médica inclui 58 campos em nove seções e a revisão de quatro objetivos de entrevista. As sugestões são temporárias. O pacote público inclui os arquivos de interface das duas páginas e o núcleo do simulador. A atualização do cache é verificada pelos testes de PWA.
 
 ## Fontes e limites da anamnese geral
 
@@ -201,7 +211,7 @@ Use **Conferir ou editar campos** para comparar o parágrafo com as entradas e c
 
 ## Entrevista com paciente virtual · etapa 9 · v50
 
-Escolha **Entrevistar um paciente**, selecione o caso e toque em **Começar entrevista**. Para ler o relato por seção, escolha **Escrever uma anamnese**.
+Escolha **Entrevistar um paciente**, selecione o caso e toque em **Começar entrevista**. Para ler o relato por seção, escolha **Estudar um caso escrito**.
 
 Nas sete primeiras seções há 16 perguntas em Clínica Médica e 17 em Cardiologia, ao todo. O paciente responde por escrito, segundo um roteiro autoral fixo. Cada pergunta entra uma vez em **Consultar conversa**, na ordem em que foi feita. Repeti-la reapresenta a resposta. O estudante pode voltar às seções durante o exame e a síntese. Registre apenas o que julgar pertinente na ficha. A conversa não preenche campos e não integra os documentos.
 

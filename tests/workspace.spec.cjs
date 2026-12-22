@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const base='http://127.0.0.1:4173/';
-const url=base+'workspace/';
+const url=base+'workspace/simulador.html';
 async function expand(page,selector){
  const box=page.locator(selector);
  if(!await box.evaluate(el=>el.open))await box.locator(':scope > summary').click();
@@ -18,6 +18,7 @@ test('visitante inicia, alterna modos, revisa e limpa o treino',async({page})=>{
  await page.goto(base);
  await page.locator('#deny').click();
  await page.locator('#workspaceLink').click();
+ await page.click('#simulator');
  await expect(page.locator('#specialty')).toHaveValue('Clínica Médica');
  await page.locator('#start').click();
  const note=page.locator('textarea').first();
@@ -99,6 +100,7 @@ test('treino abre e recarrega offline após preparo do aplicativo',async({page,c
  await context.setOffline(true);
  try{
   await page.locator('#workspaceLink').click();
+  await page.click('#simulator');
   await page.locator('#start').click();
   await page.reload();
   await page.check('#simulate');
@@ -831,7 +833,7 @@ for(const [specialty,first,other,total] of [
 test('entrada simples, campos opcionais e revisão sem seções vazias',async({page})=>{
  await page.setViewportSize({width:320,height:690});
  await page.goto(url);
- await expect(page.locator('#start')).toHaveText('Começar anamnese →');
+ await expect(page.locator('#start')).toHaveText('Começar estudo →');
  await page.check('#simulate');
  await expect(page.locator('#start')).toHaveText('Começar entrevista →');
  await page.click('#start');

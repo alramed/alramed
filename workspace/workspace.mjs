@@ -1117,7 +1117,7 @@ $('simulate').onchange=$('readCase').onchange=updateBrief;
 function updateBrief(){
  const scenario=scenarios[$('specialty').value];
  document.querySelector('blockquote').textContent=scenario.opening||scenario.quote;
- $('start').textContent=$('simulate').checked?'Começar entrevista →':'Começar anamnese →';
+ $('start').textContent=$('simulate').checked?'Começar entrevista →':'Começar estudo →';
 }
 $('specialty').onchange=updateBrief;
 function prepareCase(){

@@ -41,7 +41,7 @@ test('detect and recover a missing file before claiming offline readiness',async
  await page.locator('#checkVersion').click();
  await expect(status).toContainText('Disponível offline');
  const paths=await page.evaluate(async key=>(await (await caches.open(key)).keys()).map(req=>new URL(req.url).pathname).sort(),cacheName);
- expect(paths).toEqual(['/icon-180.png','/icon-192.png','/icon-512.png','/icon.svg','/index.html','/manifest.webmanifest','/workspace/index.html','/workspace/session.mjs','/workspace/workspace.css','/workspace/workspace.mjs']);
+ expect(paths).toEqual(['/icon-180.png','/icon-192.png','/icon-512.png','/icon.svg','/index.html','/manifest.webmanifest','/workspace/anamnese.css','/workspace/anamnese.mjs','/workspace/index.html','/workspace/session.mjs','/workspace/simulador.html','/workspace/workspace.css','/workspace/workspace.mjs']);
 });
 
 test('an upgrade preserves a synthetic assessment and serves the new version offline',async({page,context,browserName})=>{
@@ -49,7 +49,7 @@ test('an upgrade preserves a synthetic assessment and serves the new version off
  let build=version;
  const server=http.createServer((req,res)=>{
   const file=new URL(req.url,base).pathname.slice(1)||'index.html';
-  if(!['index.html','sw.js','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','workspace/index.html','workspace/workspace.css','workspace/workspace.mjs','workspace/session.mjs'].includes(file)){
+  if(!['index.html','sw.js','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','workspace/anamnese.css','workspace/anamnese.mjs','workspace/simulador.html','workspace/index.html','workspace/workspace.css','workspace/workspace.mjs','workspace/session.mjs'].includes(file)){
    res.writeHead(404);res.end();return;
   }
   res.setHeader('Cache-Control','no-store');
