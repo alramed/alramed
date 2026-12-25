@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**24 de dezembro de 2026 · Beta educacional v54 · Roteiro de anamnese**
+**24 de dezembro de 2026 · Beta educacional v55 · Roteiros de Atenção Primária e SOAP**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 35e9ade](https://github.com/alramed/alramed/commit/35e9ade28a2b73ffd2c39eb7769fc6df650b4086). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v54 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 7f07053](https://github.com/alramed/alramed/commit/7f070538d57c7bbb3093621b5d61711144db7492). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v55 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -54,11 +54,13 @@ A base desta revisão é o [commit 35e9ade](https://github.com/alramed/alramed/c
 
 **24/12/2026 · v54 · Acesso à ficha.** [Publicação da v53 confirmada](https://github.com/alramed/alramed/actions/runs/50944373430). O usuário confirmou a melhora e reforçou que a ficha deve orientar a consulta sem exigir um caso fictício predefinido. A página inicial agora oferece Montar minha anamnese. O roteiro abre em branco e a orientação sobre casos fictícios identifica os exercícios de scores e o simulador. Revisados os textos de finalidade e privacidade. Sem alteração dos limites de uso acadêmico. Cache v54. Passaram 33 testes locais no Chromium, incluindo acesso direto offline. Conferir browser-tests e publish.
 
-**Prioridade de interface.** Confirmar a experiência de escrita da HDA, revisão e exportação. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
+**24/12/2026 · v55 · Atenção Primária.** [Publicação da v54 confirmada](https://github.com/alramed/alramed/actions/runs/51705443102). A pedido do usuário, a ficha em branco ganhou Medicina de Família e Comunidade com dez roteiros para UBS e USF. Mantidas as nove seções e as três ações da v54. A revisão, a prévia e o PDF agrupam os registros em SOAP. Preservação do texto ao alternar especialidade e tipo. Sem códigos automáticos, dados de pacientes, integração com PEC ou ampliação do simulador. Referências e limites em workspace/README.md. Passaram 22 testes do núcleo e 35 locais no Chromium, incluindo offline. Dez PDFs fictícios conferidos, um deles com três páginas. Larguras simuladas de 320, 390, 820 e 1280 px. Cache v55. Conferir browser-tests e publish.
+
+**Prioridade de interface.** Conferir com estudantes a experiência de preenchimento e revisão de uma primeira consulta e de um retorno em SOAP. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 
 **Depois da revisão de usabilidade · Etapa 9.** Relacionar perguntas aos objetivos de entrevista dos dois casos e permitir repetir os temas escolhidos. Distinguir pergunta feita, resposta registrada e item pendente, sem julgar a correção do texto ou deduzir omissão clínica da contagem. Preservar o modo tradicional, o funcionamento offline e o descarte. Manter OSCE para a etapa 10.
 
-**Continuação da etapa 6.** Roteiro de revisão de cardio-01 em workspace/README.md. Pendentes parecer clínico independente e testes em aparelhos físicos. Incorporar achados do revisor e retestar antes de ampliar o piloto para Neurologia e Medicina de Família e Comunidade. Preservar os casos anteriores e o caráter educacional.
+**Continuação da etapa 6.** Roteiro de revisão de cardio-01 em workspace/README.md. Pendentes parecer clínico independente e testes em aparelhos físicos. Incorporar achados do revisor e retestar antes de ampliar o simulador para Neurologia e Medicina de Família e Comunidade. A extensão da ficha acadêmica de MFC foi solicitada separadamente e ainda requer revisão clínica independente. Preservar os casos anteriores e o caráter educacional.
 
 ## Produto e decisões vigentes
 

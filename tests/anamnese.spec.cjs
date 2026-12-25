@@ -76,9 +76,12 @@ test('anamnese disponível offline, inclusive após recarga',async({page,context
   await expect(page.locator('#editor h1')).toHaveText('Roteiro de anamnese');
   await expect(page.locator('#editor')).not.toContainText('caso fictício');
   await page.reload();
+  await page.selectOption('#specialty',mfc);
+  await page.selectOption('#visit','Pré-natal');
   await page.fill('#hda','História offline');
   await page.click('#view');
   await expect(page.locator('#paper')).toContainText('História offline');
+  await expect(page.locator('#paper h2')).toHaveText(['S — Subjetivo']);
  }finally{await context.setOffline(false)}
 });
 test('antecedentes, exame e conduta aparecem apenas com o texto do estudante',async({page})=>{
@@ -101,4 +104,77 @@ test('antecedentes, exame e conduta aparecem apenas com o texto do estudante',as
  await expect(page.locator('#sheet')).toBeHidden();
  await expect(page.locator('#pdf')).toBeHidden();
  await expect(paper).toBeVisible();
+});
+
+const mfc='Medicina de Família e Comunidade';
+test('MFC preserva as nove seções e o texto ao alternar os dez roteiros',async({page})=>{
+ await page.setViewportSize({width:320,height:710});
+ await page.goto(url);
+ const visit=page.locator('#visit');
+ await expect(visit).toBeHidden();
+ await page.fill('#hda','História de teste');
+ await page.selectOption('#specialty',mfc);
+ await expect(visit).toBeVisible();
+ await expect(page.locator('#sheet .card')).toHaveCount(9);
+ const options=await visit.locator('option').allTextContents();
+ expect(options).toHaveLength(10);
+ const hints=new Set();
+ for(const name of options){
+  await visit.selectOption(name);
+  await expect(page.locator('#hda')).toHaveValue('História de teste');
+  hints.add(await page.locator('#hda').getAttribute('placeholder'));
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ }
+ expect(hints.size).toBe(10);
+ await page.locator('.card>summary').last().click();
+ await page.fill('#follow','Seguimento de teste');
+ await page.selectOption('#specialty','Cardiologia');
+ await expect(visit).toBeHidden();
+ await expect(page.locator('#follow')).toHaveValue('Seguimento de teste');
+ await expect(page.locator('#follow')).toBeVisible();
+ await page.click('#view');
+ await expect(page.locator('#paper')).toContainText('Seguimento de teste');
+ await expect(page.locator('#paper')).not.toContainText('SOAP');
+ await page.click('#back');
+ await page.selectOption('#specialty',mfc);
+ await expect(visit).toHaveValue('Visita domiciliar');
+ await page.click('#clear');
+ await page.click('#discard');
+ await expect(visit).toBeHidden();
+ await expect(page.locator('#follow')).toHaveValue('');
+ await page.selectOption('#specialty',mfc);
+ await expect(visit).toHaveValue('Primeira consulta');
+ await expect(page.locator('#pdf')).toBeDisabled();
+});
+test('SOAP usa somente o registro manual, permite corrigir e separa A de P',async({page})=>{
+ await page.setViewportSize({width:320,height:720});
+ await page.goto(url);
+ await page.selectOption('#specialty',mfc);
+ await page.selectOption('#visit','Acompanhamento de diabetes');
+ await page.fill('#age','45 anos');
+ await page.fill('#qp','Relato 402');
+ await page.fill('#hda','História 402');
+ for(const summary of await page.locator('#sheet .card>summary').all())await summary.click();
+ for(const id of ['adherence','social','vitals','results','hypothesis','codes','plan','prevention','follow']){
+  await page.fill('#'+id,'Teste '+id+' 402');
+ }
+ await page.click('#organize');
+ const titles=['Identificação','S — Subjetivo','O — Objetivo','A — Avaliação','P — Plano'];
+ await expect(page.locator('#blocks h2')).toHaveText(titles);
+ await page.getByRole('button',{name:'Editar Seguimento e retorno'}).click();
+ await expect(page.locator('#follow')).toBeFocused();
+ await page.fill('#follow','Retorno <b>402</b>');
+ await page.click('#view');
+ const paper=page.locator('#paper');
+ await expect(paper.locator('h2')).toHaveText(titles);
+ await expect(paper.locator('h1')).toContainText('Acompanhamento de diabetes');
+ await expect(paper.locator('b,button')).toHaveCount(0);
+ await expect(paper).not.toContainText('hipoglicemia');
+ await expect(paper).not.toContainText('Teste follow');
+ const rows=await paper.locator('section').allTextContents();
+ for(const [index,terms] of [['45 anos'],['Relato','História','adherence','social'],['vitals','results'],['hypothesis','codes'],['plan','prevention','Retorno <b>402</b>']].entries()){
+  for(const term of terms)expect(rows.filter(row=>row.includes(term))).toEqual([rows[index]]);
+ }
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ expect(await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage,location.href]))).not.toContain('402');
 });

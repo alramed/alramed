@@ -93,3 +93,15 @@ dialog::backdrop{background:#0d282b88}
  #paper p{orphans:3;widows:3;margin:6pt 0;line-height:1.45}
  #paper strong{break-after:avoid}
 }
+.selectors{display:grid;gap:10px;max-width:100%;min-width:0}
+.selectors label{min-width:0}
+.selectors select{min-width:0;max-width:100%}
+.editNote{display:block;border:none;min-height:40px;padding:5px 0;text-align:left;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:690px){.selectors{width:100%}}
+@media(max-width:370px){
+ .selectors select{padding-inline:6px;font-size:.92rem}
+}
+@media(max-width:500px){
+ .actions #back:not([hidden]){flex:1 0 100%}
+ .actions #back:not([hidden])~button{flex:1 1 0}
+}

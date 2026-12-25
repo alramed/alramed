@@ -1,16 +1,33 @@
 # Workspace Clínico
 
-**Ficha de anamnese e simulador · 24 de dezembro de 2026 · Beta educacional v54**
+**Ficha de anamnese e simulador · 24 de dezembro de 2026 · Beta educacional v55**
 
 ## Ficha acadêmica em branco
 
-Na tela inicial, toque em [Montar minha anamnese](https://alramed.github.io/alramed/workspace/) e escolha Clínica Médica ou Cardiologia. Escreva a identificação sem dados que permitam reconhecer a pessoa, a queixa principal e a HDA. Abra os demais títulos conforme a necessidade. A ficha tem nove seções, com o interrogatório dividido por sistemas, antecedentes pessoais e familiares, hábitos e contexto social, exame físico e espaço para suas hipóteses e conduta. O botão de ajuda em cada seção é opcional. Trocar a especialidade mantém o texto, altera as orientações e ajusta a ordem dos sistemas.
+Na tela inicial, toque em [Montar minha anamnese](https://alramed.github.io/alramed/workspace/) e escolha Clínica Médica, Cardiologia ou Medicina de Família e Comunidade. Escreva a identificação sem dados que permitam reconhecer a pessoa, a queixa principal e a HDA. Abra os demais títulos conforme a necessidade. A ficha tem nove seções, com o interrogatório dividido por sistemas, antecedentes pessoais e familiares, hábitos e contexto social, exame físico e espaço para suas hipóteses e conduta. O botão de ajuda em cada seção é opcional. Trocar a especialidade mantém o texto, altera as orientações e ajusta a ordem dos sistemas.
 
 - **Organizar anamnese** reúne localmente as seções preenchidas. Cada seção pode ser reaberta para correção. A ferramenta preserva o texto, sem completar lacunas ou sugerir diagnóstico e conduta.
 - **Visualizar documento** mostra como o texto será impresso.
 - **Exportar PDF** abre a impressão do navegador. Selecione salvar em PDF conforme o dispositivo. Cópias exportadas ficam sob o controle do usuário.
 
 Uso acadêmico com material desidentificado. Esta versão não é prontuário nem foi liberada para assistência. A ficha fica em memória na página, sem envio ao servidor, histórico da conta ou armazenamento persistente pelo aplicativo. Sair, limpar ou recarregar descarta o conteúdo. A confirmação de saída pelo navegador depende do dispositivo. O cache offline inclui somente os arquivos do aplicativo.
+
+## Medicina de Família e Comunidade · v55
+
+Escolha a especialidade e o tipo de consulta. Os dez roteiros abrangem primeira consulta, retorno, demanda espontânea, acompanhamento de hipertensão ou diabetes, pré-natal, puericultura, saúde da mulher, saúde do idoso e visita domiciliar. A ficha conserva as nove seções da v54. As orientações de história, exame, avaliação e seguimento mudam com a escolha. Os roteiros são apoios de escrita. Não têm a abrangência de protocolos clínicos.
+
+**Organizar em SOAP** permite revisar os campos preenchidos e voltar à origem pelo título de cada anotação. A identificação fica antes da evolução. A prévia e a impressão seguem a mesma ordem.
+
+| Bloco | Conteúdo anotado |
+| --- | --- |
+| S — Subjetivo | Motivo, história, revisão dos sistemas, antecedentes, medicamentos, adesão e contexto familiar e social |
+| O — Objetivo | Sinais vitais, antropometria, exame físico e resultados de exames complementares |
+| A — Avaliação | Problemas e hipóteses. CIAP-2 ou CID-10 se informado manualmente |
+| P — Plano | Conduta, prevenção, orientações, encaminhamentos e seguimento |
+
+Mudar o roteiro mantém o texto da consulta atual. Se trocar para Clínica Médica ou Cardiologia, os campos adicionais preenchidos continuam visíveis e entram no documento clássico. Use **Limpar ficha** antes de começar outra consulta. Dicas e campos vazios ficam fora do PDF.
+
+Referências de estrutura do Ministério da Saúde — [Base conceitual](https://sisaps.saude.gov.br/sistemas/esusaps/docs/manual/PEC/PEC_00_base_conceitual/) e [Atendimentos no PEC](https://sisaps.saude.gov.br/sistemas/esusaps/docs/manual/PEC/PEC_05_atendimentos/). Sem integração com o e-SUS APS, sugestão de códigos ou validação assistencial. A revisão clínica independente das orientações e os testes em aparelhos físicos permanecem pendentes.
 
 ## Simulador de consultas
 
