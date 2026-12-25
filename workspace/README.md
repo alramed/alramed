@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Ficha de anamnese e simulador · 24 de dezembro de 2026 · Beta educacional v55**
+**Ficha de anamnese e simulador · 24 de dezembro de 2026 · Beta educacional v56**
 
 ## Ficha acadêmica em branco
 
@@ -12,9 +12,24 @@ Na tela inicial, toque em [Montar minha anamnese](https://alramed.github.io/alra
 
 Uso acadêmico com material desidentificado. Esta versão não é prontuário nem foi liberada para assistência. A ficha fica em memória na página, sem envio ao servidor, histórico da conta ou armazenamento persistente pelo aplicativo. Sair, limpar ou recarregar descarta o conteúdo. A confirmação de saída pelo navegador depende do dispositivo. O cache offline inclui somente os arquivos do aplicativo.
 
-## Medicina de Família e Comunidade · v55
+## Medicina de Família e Comunidade · v56
 
-Escolha a especialidade e o tipo de consulta. Os dez roteiros abrangem primeira consulta, retorno, demanda espontânea, acompanhamento de hipertensão ou diabetes, pré-natal, puericultura, saúde da mulher, saúde do idoso e visita domiciliar. A ficha conserva as nove seções da v54. As orientações de história, exame, avaliação e seguimento mudam com a escolha. Os roteiros são apoios de escrita. Não têm a abrangência de protocolos clínicos.
+Escolha a especialidade e o tipo de consulta. Os dez roteiros abrangem primeira consulta, retorno, demanda espontânea, acompanhamento de hipertensão ou diabetes, pré-natal, puericultura, saúde da mulher, saúde do idoso e visita domiciliar. O painel do tipo escolhido aparece antes das nove seções da v54. Abra o bloco S, O, A ou P para registrar dados específicos. Use a ficha comum abaixo para complementar, sem repetir informações. Os campos são opcionais. A escolha do tipo não calcula datas, risco, IMC ou doses, nem indica quais exames devem ser realizados.
+
+| Tipo | Exemplos de campos próprios |
+| --- | --- |
+| Primeira consulta | Prioridades da pessoa, medidas de referência, problemas ativos, vínculo |
+| Consulta de retorno | Resposta ao plano, resultados comparados, pendências |
+| Demanda espontânea | Início, acolhimento, risco avaliado, destino |
+| Hipertensão | PA inicial e repetida, medidas de casa, risco cardiovascular, metas |
+| Diabetes | Glicemia, HbA1c, função renal, exame dos pés, autocuidado |
+| Pré-natal | DUM, história obstétrica, idade gestacional e datação, DPP, altura uterina, batimentos fetais, risco e seguimento |
+| Puericultura | Alimentação, crescimento, desenvolvimento e vacinação |
+| Saúde da mulher | Histórico menstrual, contracepção e rastreamentos |
+| Saúde do idoso | Autonomia, quedas, cognição e polifarmácia |
+| Visita domiciliar | Cuidadores, ambiente, dependência, responsáveis e próximas ações |
+
+As orientações de história, exame, avaliação e seguimento mudam com a escolha. Os roteiros são apoios de escrita. Não têm a abrangência de protocolos clínicos.
 
 **Organizar em SOAP** permite revisar os campos preenchidos e voltar à origem pelo título de cada anotação. A identificação fica antes da evolução. A prévia e a impressão seguem a mesma ordem.
 
@@ -25,7 +40,11 @@ Escolha a especialidade e o tipo de consulta. Os dez roteiros abrangem primeira 
 | A — Avaliação | Problemas e hipóteses. CIAP-2 ou CID-10 se informado manualmente |
 | P — Plano | Conduta, prevenção, orientações, encaminhamentos e seguimento |
 
-Mudar o roteiro mantém o texto da consulta atual. Se trocar para Clínica Médica ou Cardiologia, os campos adicionais preenchidos continuam visíveis e entram no documento clássico. Use **Limpar ficha** antes de começar outra consulta. Dicas e campos vazios ficam fora do PDF.
+A ficha geral é compartilhada entre roteiros na mesma sessão. Campos do painel específico só entram no SOAP do tipo ativo. Ao mudar o tipo ou sair de MFC, um aviso identifica os roteiros com anotações fora do documento. Volte ao tipo anterior para recuperá-las. Os campos comuns de MFC já preenchidos continuam visíveis no formato clássico. Antes de outro caso, use **Limpar ficha** para apagar todos os rascunhos. Sair ou recarregar também os descarta. Teste a troca, recuperação e limpeza com dados sintéticos em `tests/anamnese.spec.cjs`.
+
+Referências para os temas dos campos, Ministério da Saúde, consulta em 24/12/2026. Documentos históricos servem para organização do registro, sem incorporar esquemas de tratamento, cortes ou periodicidades.
+
+[Registro de atendimentos](https://sisaps.saude.gov.br/sistemas/esusaps/docs/manual/PEC/PEC_05_atendimentos/) · [Acolhimento à demanda espontânea](https://bvsms.saude.gov.br/bvs/publicacoes/acolhimento_demanda_espontanea_cab28v1.pdf) · [Hipertensão](https://linhasdecuidado.saude.gov.br/resources/linhas-completas/LC_HAS_no_adulto.pdf) · [Diabetes](https://linhasdecuidado.saude.gov.br/portal/diabetes-mellitus-tipo-2-%28DM2%29-no-adulto/unidade-de-atencao-primaria/dm2-cronica/) · [Pré-natal](https://bvsms.saude.gov.br/bvs/publicacoes/cadernos_atencao_basica_32_prenatal.pdf) · [Saúde da criança](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/primeira-infancia/acompanhamento-da-saude) · [Saúde das mulheres](https://bvsms.saude.gov.br/bvs/publicacoes/protocolos_atencao_basica_saude_mulheres.pdf) · [Pessoa idosa](https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/cadernetas-e-cartoes/caderneta-brasileira-da-pessoa-idosa) · [Atenção domiciliar](https://www.gov.br/saude/pt-br/composicao/saes/dahu/atencao-domiciliar)
 
 Referências de estrutura do Ministério da Saúde — [Base conceitual](https://sisaps.saude.gov.br/sistemas/esusaps/docs/manual/PEC/PEC_00_base_conceitual/) e [Atendimentos no PEC](https://sisaps.saude.gov.br/sistemas/esusaps/docs/manual/PEC/PEC_05_atendimentos/). Sem integração com o e-SUS APS, sugestão de códigos ou validação assistencial. A revisão clínica independente das orientações e os testes em aparelhos físicos permanecem pendentes.
 

@@ -71,6 +71,70 @@ const visits=[
   follow:'Responsáveis pelas ações combinadas, apoio da equipe e próxima visita ou contato.'
  }
 ];
+// Each row defines a summary and optional fields in S, O, A, P order.
+// A leading + marks a short free-text input. Units are part of its label.
+const visitFields={
+ 'Primeira consulta':[
+  ['Agenda da pessoa','Prioridades para este encontro','Experiências anteriores de cuidado'],
+  ['Avaliação inicial','Medidas de referência e datas','Documentos e exames anteriores conferidos'],
+  ['Lista inicial de problemas','Problemas ativos identificados','Questões ainda a esclarecer'],
+  ['Vínculo e seguimento','Objetivos pactuados com a pessoa','Equipe de referência e próximos contatos']
+ ],
+ 'Consulta de retorno':[
+  ['Desde a última consulta','Mudanças percebidas desde o último encontro','Dificuldades para seguir o plano anterior'],
+  ['Comparação de resultados','Medidas atuais e anteriores com datas','Resultados recebidos desde o último encontro'],
+  ['Evolução por problema','Evolução dos problemas acompanhados','Novas questões identificadas'],
+  ['Revisão do plano','Ações mantidas ou revistas','Pendências e prazo de reavaliação']
+ ],
+ 'Demanda espontânea':[
+  ['Motivo da procura hoje','Início e evolução da queixa de hoje','Sintomas associados e medidas já tomadas'],
+  ['Acolhimento','Condições observadas na chegada','Medidas e achados dirigidos à queixa'],
+  ['Risco e vulnerabilidade','Avaliação de risco realizada pela equipe','Vulnerabilidades identificadas'],
+  ['Destino e reavaliação','Destino definido no acolhimento','Orientações de segurança e retorno fornecidas']
+ ],
+ 'Acompanhamento de hipertensão':[
+  ['Pressão em casa e tratamento','Medidas domiciliares relatadas e horários','Uso de anti-hipertensivos e dificuldades relatadas'],
+  ['Pressão aferida','+PA inicial (mmHg)','+PA repetida (mmHg)','Braço, posição e condições da medida','Resultados de MRPA ou MAPA, se disponíveis'],
+  ['Controle e risco cardiovascular','Avaliação do controle pressórico','Risco cardiovascular avaliado e método utilizado'],
+  ['Metas e monitoramento','Metas de pressão pactuadas','Plano de monitoramento e revisão do tratamento']
+ ],
+ 'Acompanhamento de diabetes':[
+  ['Glicemia e autocuidado','Glicemias referidas e horários','Episódios de hipoglicemia relatados','Rotina alimentar e uso da medicação'],
+  ['HbA1c, função renal e pés','+Glicemia aferida (mg/dL)','+HbA1c (%) e data','Função renal e albuminúria com datas e unidades','Achados do exame dos pés'],
+  ['Controle glicêmico','Avaliação do controle glicêmico','Complicações e barreiras ao autocuidado identificadas'],
+  ['Metas e cuidados','Metas glicêmicas individualizadas registradas','Acompanhamento dos pés, olhos e função renal']
+ ],
+ 'Pré-natal':[
+  ['DUM e história obstétrica','+Data da última menstruação (DUM)','+Gestações, partos e abortos (G/P/A)','Antecedentes obstétricos e intercorrências','Movimentação fetal percebida','Sintomas e preocupações da gestante','Medicamentos e suplementos em uso'],
+  ['Idade gestacional e exame obstétrico','+Idade gestacional (semanas e dias)','+Método de datação','+Data provável do parto (DPP)','+Peso (kg)','+IMC (kg/m²)','+Pressão arterial (mmHg)','+Altura uterina (cm)','+Batimentos cardíacos fetais (bpm)','+Apresentação fetal','+Edema','Exames laboratoriais e datas','Ultrassonografias e datas'],
+  ['Evolução e risco gestacional','Evolução da gestação','Risco gestacional avaliado pela equipe','Intercorrências e problemas identificados'],
+  ['Cuidados e próxima consulta','Orientações à gestante','Exames solicitados','Suplementação planejada','Vacinação e pendências','Encaminhamentos e referência para o parto','+Próxima consulta de pré-natal']
+ ],
+ 'Puericultura':[
+  ['Alimentação e rotina','Aleitamento e alimentação','Sono e rotina da criança','Desenvolvimento percebido pelos cuidadores'],
+  ['Crescimento e desenvolvimento','+Idade da criança na avaliação','+Peso da criança (kg)','+Comprimento ou altura (cm)','+Perímetro cefálico (cm)','Marcos do desenvolvimento observados','Vacinas conferidas na caderneta'],
+  ['Avaliação do crescimento','Avaliação das curvas de crescimento','Avaliação do desenvolvimento'],
+  ['Orientações à família','Cuidados e alimentação discutidos com a família','Pendências vacinais e próxima consulta']
+ ],
+ 'Saúde da mulher':[
+  ['Ciclo e saúde reprodutiva','História menstrual e última menstruação','Método contraceptivo e preferências','Saúde sexual e intenção reprodutiva'],
+  ['Exames e rastreamentos','Achados de exames consentidos e realizados','Rastreamentos prévios, resultados e datas'],
+  ['Necessidades de cuidado','Questões ginecológicas avaliadas','Necessidades de prevenção identificadas'],
+  ['Decisões compartilhadas','Planejamento reprodutivo acordado','Seguimento dos rastreamentos e resultados']
+ ],
+ 'Saúde do idoso':[
+  ['Autonomia, memória e quedas','Atividades diárias e ajuda necessária','Quedas relatadas e circunstâncias','Mudanças de memória ou humor relatadas'],
+  ['Funcionalidade e medicações','Mobilidade e equilíbrio observados','Avaliação cognitiva realizada e instrumento','Medicamentos conferidos na consulta'],
+  ['Vulnerabilidade e polifarmácia','Avaliação funcional e risco de quedas','Polifarmácia e problemas identificados com medicamentos'],
+  ['Plano de cuidado','Apoio à autonomia e prevenção de quedas discutidos','Revisão de medicamentos e acordos com cuidadores']
+ ],
+ 'Visita domiciliar':[
+  ['Motivo e cuidadores','Objetivo da visita e demandas da família','Cuidador e dificuldades referidas, sem nomes'],
+  ['Ambiente e cuidados','Ambiente e acessibilidade observados, sem endereço','Mobilidade, dispositivos e cuidados observados'],
+  ['Dependência e barreiras','Grau de dependência avaliado','Barreiras de acesso e necessidades do cuidador'],
+  ['Responsáveis e próxima visita','Tarefas combinadas com família e equipe','Recursos e serviços articulados','+Próxima visita ou contato']
+ ]
+};
 const visit=$('visit');
 for(const {name} of visits)visit.add(new Option(name,name));
 const soapTitles=['S — Subjetivo','O — Objetivo','A — Avaliação','P — Plano'];
@@ -166,7 +230,66 @@ for(const [index,[title,tip,items]] of sections.entries()){
  cards.push({card,group,note,hint,heading:heading.querySelector('b')});
 }
 const isAPS=()=>specialty.value===mfc;
+// Only the selected visit participates in review and printing. Keep the other
+// drafts in memory until discard, including when only inactive fields are filled.
+const drafts=new Map();
+let active=null;
+function createVisit(name){
+ const panel=make('section');
+ panel.id='specific';
+ const title=make('h2',name);
+ title.id='focusTitle';
+ panel.setAttribute('aria-labelledby',title.id);
+ panel.append(title,make('p',name==='Pré-natal'
+  ?'Abra o que se aplica à idade gestacional. Preencha apenas os dados disponíveis.'
+  :'Abra os tópicos que precisar. A ficha geral continua abaixo.'));
+ const items=[];
+ visitFields[name].forEach(([topic,...labels],group)=>{
+  const block=make('details');
+  const summary=make('summary');
+  summary.append(make('strong',soapTitles[group]),make('span',topic));
+  block.append(summary);
+  const grid=make('div');
+  grid.className='visitGrid';
+  labels.forEach((raw,index)=>{
+   const short=raw.startsWith('+');
+   const label=short?raw.slice(1):raw;
+   const id='visit-'+group+'-'+index;
+   const caption=make('label',label);
+   const field=make(short?'input':'textarea');
+   field.id=caption.htmlFor=id;
+   field.autocomplete='off';
+   field.spellcheck=false;
+   if(!short){
+    field.rows=2;
+    caption.className='wide';
+   }
+   caption.append(field);
+   grid.append(caption);
+   items.push({id,label,field,group,block});
+  });
+  block.append(grid);
+  panel.append(block);
+ });
+ return {panel,items};
+}
+function selectVisit(){
+ active?.panel.remove();
+ active=null;
+ if(isAPS()){
+  if(!drafts.has(visit.value))drafts.set(visit.value,createVisit(visit.value));
+  active=drafts.get(visit.value);
+  sheet.prepend(active.panel);
+ }
+ const others=[...drafts].filter(([,draft])=>draft!==active&&draft.items.some(item=>item.field.value.trim()));
+ $('otherDrafts').hidden=!others.length;
+ $('otherDrafts').textContent=others.length
+  ?'Fora deste documento: '+others.map(([name])=>name).join(', ')+'. Volte ao roteiro para rever suas notas. Limpar ficha apaga todos os roteiros.'
+  :'';
+ update();
+}
 function tailor(){
+ selectVisit();
  const aps=isAPS();
  const profile=visits[visit.selectedIndex];
  $('visitLabel').hidden=!aps;
@@ -219,13 +342,15 @@ function beforeLeave(event){
  event.returnValue=true;
 }
 function update(){
- const filled=[...fields.values()].some(({field})=>field.value.trim());
- if(dirty!==filled){
-  dirty=filled;
+ const filled=[...fields.values(),...(active?.items||[])].some(({field})=>field.value.trim());
+ const anyNotes=filled||!$('otherDrafts').hidden;
+ if(dirty!==anyNotes){
+  dirty=anyNotes;
   if(dirty)window.addEventListener('beforeunload',beforeLeave);
   else window.removeEventListener('beforeunload',beforeLeave);
  }
- for(const id of ['clear','organize','view','pdf'])$(id).disabled=!filled;
+ $('clear').disabled=!anyNotes;
+ for(const id of ['organize','view','pdf'])$(id).disabled=!filled;
  $('message').textContent=filled?'':'Preencha qualquer campo para organizar ou exportar.';
 }
 sheet.onsubmit=event=>event.preventDefault();
@@ -257,6 +382,10 @@ function documentSections(){
    if(i===8)group=['hypothesis','codes'].includes(entry.id)?2:3;
    groups[group].entries.push({...entry,i});
   }
+ }
+ for(const {id,label,field,group} of active.items){
+  const value=field.value.trim();
+  if(value)groups[group].entries.push({id,label,value,i:'specific'});
  }
  return output.concat(groups.filter(group=>group.entries.length));
 }
@@ -323,6 +452,13 @@ function display(view){
 }
 function editField(i,id){
  display('editor');
+ if(i==='specific'){
+  const {field,block}=active.items.find(item=>item.id===id);
+  block.open=true;
+  field.focus({preventScroll:true});
+  field.scrollIntoView({block:'center'});
+  return;
+ }
  const {card}=cards[i];
  if(card.matches('details'))card.open=true;
  const {field,wrapper}=fields.get(id);
@@ -334,12 +470,12 @@ $('organize').onclick=()=>display('review');
 $('view').onclick=()=>display('preview');
 $('back').onclick=()=>display('editor');
 $('pdf').onclick=()=>{
- if(!dirty)return;
+ if($('pdf').disabled)return;
  if($('preview').hidden)display('preview');
  window.print();
 };
 window.addEventListener('beforeprint',()=>{
- if(dirty)compose($('paper'),false);
+ if(!$('pdf').disabled)compose($('paper'),false);
 });
 window.addEventListener('afterprint',()=>{
  if($('preview').hidden)$('paper').replaceChildren();
@@ -348,6 +484,8 @@ let destination=null;
 function reset(){
  if($('confirm').open)$('confirm').close();
  sheet.reset();
+ for(const {items} of drafts.values())for(const {field} of items)field.value='';
+ drafts.clear();
  for(const {field} of fields.values())field.value='';
  for(const el of sheet.querySelectorAll('details'))el.open=false;
  for(const {note,hint} of cards){
@@ -364,6 +502,7 @@ function reset(){
 function confirmDiscard(url){
  destination=url;
  $('question').textContent=url?'Sair e apagar a ficha?':'Limpar ficha?';
+ $('confirm').querySelector('p').textContent='Esta ação apaga as anotações da ficha e de todos os tipos de consulta. Os PDFs já exportados serão mantidos.';
  $('discard').textContent=url?'Apagar e sair':'Apagar anotações';
  $('confirm').showModal();
 }

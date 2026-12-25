@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**24 de dezembro de 2026 · Beta educacional v55 · Roteiros de Atenção Primária e SOAP**
+**24 de dezembro de 2026 · Beta educacional v56 · Campos por tipo de consulta em SOAP**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 7f07053](https://github.com/alramed/alramed/commit/7f070538d57c7bbb3093621b5d61711144db7492). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v55 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 67026dd](https://github.com/alramed/alramed/commit/67026dd7250c5ad3afb887933d5fc7168dd0ae36). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v56 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -56,7 +56,9 @@ A base desta revisão é o [commit 7f07053](https://github.com/alramed/alramed/c
 
 **24/12/2026 · v55 · Atenção Primária.** [Publicação da v54 confirmada](https://github.com/alramed/alramed/actions/runs/51705443102). A pedido do usuário, a ficha em branco ganhou Medicina de Família e Comunidade com dez roteiros para UBS e USF. Mantidas as nove seções e as três ações da v54. A revisão, a prévia e o PDF agrupam os registros em SOAP. Preservação do texto ao alternar especialidade e tipo. Sem códigos automáticos, dados de pacientes, integração com PEC ou ampliação do simulador. Referências e limites em workspace/README.md. Passaram 22 testes do núcleo e 35 locais no Chromium, incluindo offline. Dez PDFs fictícios conferidos, um deles com três páginas. Larguras simuladas de 320, 390, 820 e 1280 px. Cache v55. Conferir browser-tests e publish.
 
-**Prioridade de interface.** Conferir com estudantes a experiência de preenchimento e revisão de uma primeira consulta e de um retorno em SOAP. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
+**24/12/2026 · v56 · Individualização dos roteiros.** [Publicação da v55 confirmada](https://github.com/alramed/alramed/actions/runs/51708036851). Os dez tipos de consulta de MFC têm campos opcionais específicos nos quatro blocos SOAP, antes das nove seções gerais. Os registros gerais acompanham a troca de tipo. Os específicos só entram no documento ativo e podem ser recuperados voltando ao tipo na mesma sessão. Limpar ficha descarta tudo. Sem automação clínica. Fontes e limites em workspace/README.md. Passaram 22 testes do núcleo e 37 no Chromium. Conferidos 113 campos nos dez PDFs com dados fictícios, incluindo pré-natal em duas páginas, e larguras simuladas de 320 a 1280 px. Cache v56. Conferir browser-tests e publish.
+
+**Prioridade de interface.** Conferir com estudantes a experiência de preencher o pré-natal, alternar roteiros e revisar o PDF. Submeter os campos à revisão clínica independente. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 
 **Depois da revisão de usabilidade · Etapa 9.** Relacionar perguntas aos objetivos de entrevista dos dois casos e permitir repetir os temas escolhidos. Distinguir pergunta feita, resposta registrada e item pendente, sem julgar a correção do texto ou deduzir omissão clínica da contagem. Preservar o modo tradicional, o funcionamento offline e o descarte. Manter OSCE para a etapa 10.
 

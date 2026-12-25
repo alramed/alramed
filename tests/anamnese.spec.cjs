@@ -178,3 +178,78 @@ test('SOAP usa somente o registro manual, permite corrigir e separa A de P',asyn
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  expect(await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage,location.href]))).not.toContain('402');
 });
+
+test('dez roteiros de MFC têm campos distintos em cada bloco SOAP e descarte conjunto',async({page})=>{
+ await page.setViewportSize({width:320,height:740});
+ await page.goto(url);
+ await page.selectOption('#specialty',mfc);
+ const visit=page.locator('#visit');
+ const labels=[new Set(),new Set(),new Set(),new Set()];
+ const options=await visit.locator('option').allTextContents();
+ for(const [index,name] of options.entries()){
+  await visit.selectOption(name);
+  await expect(page.locator('#specific h2')).toHaveText(name);
+  const blocks=page.locator('#specific details');
+  await expect(blocks).toHaveCount(4);
+  for(const [g,block] of (await blocks.all()).entries()){
+   labels[g].add(await block.locator('label').first().textContent());
+   await block.locator('summary').click();
+   const first=block.locator('input,textarea').first();
+   await expect(first).toHaveValue('');
+   await first.fill('registro-'+index+'-'+g);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.click('#view');
+  const paper=page.locator('#paper');
+  await expect(paper.locator('h2')).toHaveText(['S — Subjetivo','O — Objetivo','A — Avaliação','P — Plano']);
+  const text=await paper.locator('section').allTextContents();
+  text.forEach((row,g)=>expect(row.match(/registro-\d+-\d/g)).toEqual(['registro-'+index+'-'+g]));
+  await page.click('#back');
+ }
+ for(const group of labels)expect(group.size).toBe(10);
+ await page.selectOption('#specialty','Clínica Médica');
+ await expect(page.locator('#specific')).toHaveCount(0);
+ await expect(page.locator('#pdf')).toBeDisabled();
+ await expect(page.locator('#otherDrafts')).toContainText('Pré-natal');
+ await page.click('#clear');
+ await page.click('#cancel');
+ await page.selectOption('#specialty',mfc);
+ await visit.selectOption('Pré-natal');
+ await expect(page.locator('#visit-0-0')).toHaveValue('registro-5-0');
+ await page.click('#clear');
+ await page.click('#discard');
+ await page.selectOption('#specialty',mfc);
+ await visit.selectOption('Pré-natal');
+ await expect(page.locator('#visit-0-0')).toHaveValue('');
+ await expect(page.locator('#otherDrafts')).toBeHidden();
+ await expect(page.locator('#clear')).toBeDisabled();
+});
+
+test('pré-natal separa relato, achados, avaliação e plano e preserva campos comuns',async({page})=>{
+ await page.goto(url);
+ await page.selectOption('#specialty',mfc);
+ await page.selectOption('#visit','Pré-natal');
+ await page.fill('#qp','Queixa comum');
+ for(const summary of await page.locator('#specific summary').all())await summary.click();
+ await page.getByLabel('Data da última menstruação (DUM)').fill('DUM 401');
+ await page.getByLabel('Altura uterina (cm)').fill('Medida 402');
+ await page.getByLabel('Risco gestacional avaliado pela equipe').fill('Avaliação 403');
+ await page.getByLabel('Próxima consulta de pré-natal').fill('Retorno 404');
+ await page.click('#organize');
+ await page.getByRole('button',{name:'Editar Altura uterina (cm)'}).click();
+ await expect(page.getByLabel('Altura uterina (cm)')).toBeFocused();
+ await page.getByLabel('Altura uterina (cm)').fill('Revista 402');
+ await page.click('#view');
+ const paper=page.locator('#paper');
+ const rows=await paper.locator('section').allTextContents();
+ for(const [i,t] of ['DUM 401','Revista 402','Avaliação 403','Retorno 404'].entries())expect(rows[i]).toContain(t);
+ await expect(paper).not.toContainText('Batimentos cardíacos fetais');
+ await expect(paper).not.toContainText('Medida 402');
+ await page.click('#back');
+ await page.selectOption('#visit','Puericultura');
+ await expect(page.locator('#specific')).not.toContainText('DUM');
+ await page.click('#view');
+ await expect(paper).toContainText('Queixa comum');
+ await expect(paper).not.toContainText('DUM');
+ await expect(paper).not.toContainText('402');
+});
