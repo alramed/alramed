@@ -1,4 +1,4 @@
-const VERSION=56;
+const VERSION=57;
 const CACHE='alramed-shell-v'+VERSION;
 const ROOT=new URL('./',self.location.href);
 const HOME=new URL('index.html',ROOT).href;
@@ -39,13 +39,13 @@ self.addEventListener('message',event=>{
  })());
 });
 
-async function navigate(){
- const saved=await caches.match(HOME,{cacheName:CACHE}).catch(()=>null);
+async function navigate(file=HOME){
+ const saved=await caches.match(file,{cacheName:CACHE}).catch(()=>null);
  if(saved && self.navigator.onLine===false)return saved;
  const controller=new AbortController();
  const timer=saved?setTimeout(()=>controller.abort(),6000):null;
  try{
-  const response=await fetch(HOME,{cache:'no-store',signal:controller.signal});
+  const response=await fetch(file,{cache:'no-store',signal:controller.signal});
   if(!response.ok||response.redirected)throw Error('Catálogo indisponível');
   return response;
  }catch{
@@ -62,9 +62,11 @@ self.addEventListener('fetch',event=>{
  const path=resource.pathname;
  if(req.mode==='navigate'&&(path===ROOT.pathname||path===new URL(HOME).pathname)){
   event.respondWith(navigate());
- }else if(req.mode==='navigate'&&path===new URL('workspace/',ROOT).pathname){
-  const file=new URL('workspace/index.html',ROOT).href;
-  event.respondWith(caches.match(file,{cacheName:CACHE}).then(saved=>saved||fetch(req)));
+ }else if(req.mode==='navigate'&&['workspace/','workspace/index.html'].some(name=>path===new URL(name,ROOT).pathname)){
+  event.respondWith(navigate(new URL('workspace/index.html',ROOT).href));
+ }else if(resource.search==='?v='+VERSION&&['workspace/anamnese.css','workspace/anamnese.mjs'].some(name=>path===new URL(name,ROOT).pathname)){
+  resource.search='';
+  event.respondWith(caches.match(resource.href,{cacheName:CACHE}).catch(()=>null).then(saved=>saved||fetch(req)));
  }else if(ASSETS.includes(resource.href)){
   event.respondWith(caches.match(resource.href,{cacheName:CACHE}).catch(()=>null).then(saved=>saved||fetch(req)));
  }

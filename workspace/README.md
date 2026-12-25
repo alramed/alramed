@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Ficha de anamnese e simulador · 24 de dezembro de 2026 · Beta educacional v56**
+**Ficha de anamnese e simulador · 25 de dezembro de 2026 · Beta educacional v57**
 
 ## Ficha acadêmica em branco
 
@@ -12,9 +12,9 @@ Na tela inicial, toque em [Montar minha anamnese](https://alramed.github.io/alra
 
 Uso acadêmico com material desidentificado. Esta versão não é prontuário nem foi liberada para assistência. A ficha fica em memória na página, sem envio ao servidor, histórico da conta ou armazenamento persistente pelo aplicativo. Sair, limpar ou recarregar descarta o conteúdo. A confirmação de saída pelo navegador depende do dispositivo. O cache offline inclui somente os arquivos do aplicativo.
 
-## Medicina de Família e Comunidade · v56
+## Medicina de Família e Comunidade · v57
 
-Escolha a especialidade e o tipo de consulta. Os dez roteiros abrangem primeira consulta, retorno, demanda espontânea, acompanhamento de hipertensão ou diabetes, pré-natal, puericultura, saúde da mulher, saúde do idoso e visita domiciliar. O painel do tipo escolhido aparece antes das nove seções da v54. Abra o bloco S, O, A ou P para registrar dados específicos. Use a ficha comum abaixo para complementar, sem repetir informações. Os campos são opcionais. A escolha do tipo não calcula datas, risco, IMC ou doses, nem indica quais exames devem ser realizados.
+Escolha a especialidade e o tipo de consulta. Os dez roteiros abrangem primeira consulta, retorno, demanda espontânea, acompanhamento de hipertensão ou diabetes, pré-natal, puericultura, saúde da mulher, saúde do idoso e visita domiciliar. O painel do tipo escolhido aparece antes das nove seções da v54. O título indica a consulta e o primeiro bloco (S) já vem aberto. Abra os demais conforme precisar. Ao voltar a um roteiro, os blocos em uso permanecem abertos. Use a ficha comum abaixo para complementar, sem repetir informações. Os campos são opcionais. A escolha do tipo não calcula datas, risco, IMC ou doses, nem indica quais exames devem ser realizados.
 
 | Tipo | Exemplos de campos próprios |
 | --- | --- |

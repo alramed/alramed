@@ -78,6 +78,7 @@ test('anamnese disponível offline, inclusive após recarga',async({page,context
   await page.reload();
   await page.selectOption('#specialty',mfc);
   await page.selectOption('#visit','Pré-natal');
+  await expect(page.getByLabel('Data da última menstruação (DUM)')).toBeVisible();
   await page.fill('#hda','História offline');
   await page.click('#view');
   await expect(page.locator('#paper')).toContainText('História offline');
@@ -193,7 +194,8 @@ test('dez roteiros de MFC têm campos distintos em cada bloco SOAP e descarte co
   await expect(blocks).toHaveCount(4);
   for(const [g,block] of (await blocks.all()).entries()){
    labels[g].add(await block.locator('label').first().textContent());
-   await block.locator('summary').click();
+   if(g===0)await expect(block.locator('label').first()).toBeVisible();
+   else await block.locator('summary').click();
    const first=block.locator('input,textarea').first();
    await expect(first).toHaveValue('');
    await first.fill('registro-'+index+'-'+g);
@@ -230,7 +232,9 @@ test('pré-natal separa relato, achados, avaliação e plano e preserva campos c
  await page.selectOption('#specialty',mfc);
  await page.selectOption('#visit','Pré-natal');
  await page.fill('#qp','Queixa comum');
- for(const summary of await page.locator('#specific summary').all())await summary.click();
+ await expect(page.locator('#editor h1')).toHaveText('SOAP · Pré-natal');
+ await expect(page.getByLabel('Data da última menstruação (DUM)')).toBeVisible();
+ for(const summary of (await page.locator('#specific summary').all()).slice(1))await summary.click();
  await page.getByLabel('Data da última menstruação (DUM)').fill('DUM 401');
  await page.getByLabel('Altura uterina (cm)').fill('Medida 402');
  await page.getByLabel('Risco gestacional avaliado pela equipe').fill('Avaliação 403');

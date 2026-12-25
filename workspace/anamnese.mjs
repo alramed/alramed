@@ -241,8 +241,8 @@ function createVisit(name){
  title.id='focusTitle';
  panel.setAttribute('aria-labelledby',title.id);
  panel.append(title,make('p',name==='Pré-natal'
-  ?'Abra o que se aplica à idade gestacional. Preencha apenas os dados disponíveis.'
-  :'Abra os tópicos que precisar. A ficha geral continua abaixo.'));
+  ?'Preencha o que se aplica à idade gestacional.'
+  :'Preencha o que precisar. A ficha geral vem depois do plano.'));
  const items=[];
  visitFields[name].forEach(([topic,...labels],group)=>{
   const block=make('details');
@@ -279,6 +279,7 @@ function selectVisit(){
  if(isAPS()){
   if(!drafts.has(visit.value))drafts.set(visit.value,createVisit(visit.value));
   active=drafts.get(visit.value);
+  if(!active.panel.querySelector('details[open]'))active.items[0].block.open=true;
   sheet.prepend(active.panel);
  }
  const others=[...drafts].filter(([,draft])=>draft!==active&&draft.items.some(item=>item.field.value.trim()));
@@ -293,6 +294,7 @@ function tailor(){
  const aps=isAPS();
  const profile=visits[visit.selectedIndex];
  $('visitLabel').hidden=!aps;
+ $('editor').querySelector('h1').textContent=aps?'SOAP · '+visit.value:'Roteiro de anamnese';
  $('organize').textContent=aps?'Organizar em SOAP':'Organizar anamnese';
  $('review').querySelector('p').textContent=aps?'Toque no título de uma anotação para corrigi-la na ficha.':'Confira cada seção. Toque em Editar para ajustar o texto na ficha.';
  $('review').querySelector('h1').textContent=aps?'Evolução em SOAP':'Anamnese organizada';
