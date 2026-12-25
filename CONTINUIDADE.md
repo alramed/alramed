@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**21 de dezembro de 2026 · Beta educacional v53 · Workspace Clínico · Anamnese em branco e simulador separado**
+**24 de dezembro de 2026 · Beta educacional v54 · Roteiro de anamnese**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -8,9 +8,9 @@
 
 Copie o pedido abaixo para continuar o Workspace Clínico.
 
-> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Confira o retorno do usuário sobre a v53 antes de acrescentar funções à etapa 9. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
+> Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit b9c136b](https://github.com/alramed/alramed/commit/b9c136bc8f1d8893199909819e4a19110fe9fbb9). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v53 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 35e9ade](https://github.com/alramed/alramed/commit/35e9ade28a2b73ffd2c39eb7769fc6df650b4086). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v54 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -52,6 +52,8 @@ A base desta revisão é o [commit b9c136b](https://github.com/alramed/alramed/c
 
 **21/12/2026 · v53 · Anamnese em branco.** [Publicação da v52 confirmada](https://github.com/alramed/alramed/actions/runs/50829674697). A [ficha](https://alramed.github.io/alramed/workspace/) é a tela inicial, com nove seções de Semiologia, texto livre, ajuda opcional, interrogatório por sistemas, organização local, prévia e impressão. Sem caso obrigatório, modos, situação por campo, contadores ou avaliação. Clínica Médica e Cardiologia compartilham a ficha com orientações próprias. Uso acadêmico desidentificado, sem envio ou persistência pelo aplicativo. [Simulador](https://alramed.github.io/alramed/workspace/simulador.html) preservado em página separada. Cache v53 e pacote de publicação atualizados. Corrigida a recarga offline com fragmento. Passaram 22 testes do núcleo e 57 no Chromium. Conferidos PDFs com HDA longa e larguras simuladas de 320, 390, 820 e 1280 px. Conferir browser-tests e publish.
 
+**24/12/2026 · v54 · Acesso à ficha.** [Publicação da v53 confirmada](https://github.com/alramed/alramed/actions/runs/50944373430). O usuário confirmou a melhora e reforçou que a ficha deve orientar a consulta sem exigir um caso fictício predefinido. A página inicial agora oferece Montar minha anamnese. O roteiro abre em branco e a orientação sobre casos fictícios identifica os exercícios de scores e o simulador. Revisados os textos de finalidade e privacidade. Sem alteração dos limites de uso acadêmico. Cache v54. Passaram 33 testes locais no Chromium, incluindo acesso direto offline. Conferir browser-tests e publish.
+
 **Prioridade de interface.** Confirmar a experiência de escrita da HDA, revisão e exportação. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 
 **Depois da revisão de usabilidade · Etapa 9.** Relacionar perguntas aos objetivos de entrevista dos dois casos e permitir repetir os temas escolhidos. Distinguir pergunta feita, resposta registrada e item pendente, sem julgar a correção do texto ou deduzir omissão clínica da contagem. Preservar o modo tradicional, o funcionamento offline e o descarte. Manter OSCE para a etapa 10.
@@ -61,7 +63,7 @@ A base desta revisão é o [commit b9c136b](https://github.com/alramed/alramed/c
 ## Produto e decisões vigentes
 
 - Responsável pelo produto e controlador informado pelo projeto — Caique Neves. Atendimento em **alramed.workspace@gmail.com**.
-- Público inicial — estudantes de medicina e outras áreas da saúde. O beta gratuito permite acesso como visitante e usa exclusivamente casos fictícios. O responsável deseja oferecer consulta em atendimentos reais no futuro. A liberação assistencial e a comercial seguem pendentes.
+- Público inicial — estudantes de medicina e outras áreas da saúde. O beta gratuito permite acesso como visitante. Os exercícios usam casos fictícios. A ficha acadêmica em branco serve como roteiro de escrita sem dados identificáveis. O responsável deseja oferecer consulta em atendimentos reais no futuro. A liberação assistencial e a comercial seguem pendentes.
 - Catálogo — 52 calculadoras disponíveis, 18 especialidades e 20 ferramentas suspensas. Prioridades indicadas pelo responsável incluem Wells, PRAM, Katz e Robson. Preserve as suspensões e a exclusão do STOP-BANG. Consulte a [matriz de aprovação](APPROVAL-MATRIX.md) e a [triagem de licenças](ROUND-79-REVIEW.md) apenas para os itens envolvidos.
 - Preserve fórmulas, referências, unidades, critérios clínicos, valores de corte e decisões de licenciamento previamente validados. Encaminhe alterações científicas ou matemáticas complexas para revisão especializada. Testes de software verificam comportamento técnico. A validação clínica independente tem registro próprio no [protocolo](CLINICAL-VALIDATION-PROTOCOL.md).
 

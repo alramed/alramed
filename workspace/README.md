@@ -1,10 +1,10 @@
 # Workspace Clínico
 
-**Ficha de anamnese e simulador · 21 de dezembro de 2026 · Beta educacional v53**
+**Ficha de anamnese e simulador · 24 de dezembro de 2026 · Beta educacional v54**
 
 ## Ficha acadêmica em branco
 
-Abra [Anamnese](https://alramed.github.io/alramed/workspace/) e escolha Clínica Médica ou Cardiologia. Escreva a identificação sem dados que permitam reconhecer a pessoa, a queixa principal e a HDA. Abra os demais títulos conforme a necessidade. A ficha tem nove seções, com o interrogatório dividido por sistemas, antecedentes pessoais e familiares, hábitos e contexto social, exame físico e espaço para suas hipóteses e conduta. O botão de ajuda em cada seção é opcional. Trocar a especialidade mantém o texto, altera as orientações e ajusta a ordem dos sistemas.
+Na tela inicial, toque em [Montar minha anamnese](https://alramed.github.io/alramed/workspace/) e escolha Clínica Médica ou Cardiologia. Escreva a identificação sem dados que permitam reconhecer a pessoa, a queixa principal e a HDA. Abra os demais títulos conforme a necessidade. A ficha tem nove seções, com o interrogatório dividido por sistemas, antecedentes pessoais e familiares, hábitos e contexto social, exame físico e espaço para suas hipóteses e conduta. O botão de ajuda em cada seção é opcional. Trocar a especialidade mantém o texto, altera as orientações e ajusta a ordem dos sistemas.
 
 - **Organizar anamnese** reúne localmente as seções preenchidas. Cada seção pode ser reaberta para correção. A ferramenta preserva o texto, sem completar lacunas ou sugerir diagnóstico e conduta.
 - **Visualizar documento** mostra como o texto será impresso.

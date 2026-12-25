@@ -71,7 +71,10 @@ test('anamnese disponível offline, inclusive após recarga',async({page,context
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await context.setOffline(true);
  try{
+  await expect(page.locator('#workspaceLink')).toContainText('Montar minha anamnese');
   await page.click('#workspaceLink');
+  await expect(page.locator('#editor h1')).toHaveText('Roteiro de anamnese');
+  await expect(page.locator('#editor')).not.toContainText('caso fictício');
   await page.reload();
   await page.fill('#hda','História offline');
   await page.click('#view');
