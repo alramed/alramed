@@ -24,14 +24,18 @@ await account.enter();
 await account.remove();
 assert.deepEqual(events.slice(1),['profiles/A','A']);
 
-import {encode,decode} from './catalog.mjs';
+import {encode,decode,partitionList} from './catalog.mjs';
 import {readFileSync} from 'node:fs';
 const tools=JSON.parse(readFileSync(new URL('../index.html',import.meta.url),'utf8').split('const data=')[1].split('\n];')[0]+']');
 const fav=tools.map(t=>t.title);
 const study=tools.flatMap(t=>t.cats.map((area,i)=>({title:t.title,area,reviewed:i%2===0})));
 for(const [kind,list] of Object.entries({fav,study})){
-  const codes=encode(kind,list);
-  assert.deepEqual(decode(kind,codes),list);
+  const {local,online}=partitionList(kind,list);
+  assert.equal(local.length,1);
+  assert.equal(kind==='fav'?local[0]:local[0].title,'IVCF-20 — Vulnerabilidade clínico-funcional');
+  assert.throws(()=>encode(kind,local));
+  const codes=encode(kind,online);
+  assert.deepEqual(decode(kind,codes),online);
   assert.throws(()=>encode(kind,['texto livre']));
   assert.throws(()=>decode(kind,[1,1]));
   assert.throws(()=>decode(kind,[0]));

@@ -1,6 +1,6 @@
 import {academicProfile} from './firebase.mjs';
 
-import {encode,decode} from './catalog.mjs';
+import {encode,decode,partitionList} from './catalog.mjs';
 const profileKey='alramed-profile-v1';
 const el=id=>document.getElementById(id);
 function allowed(kind='profile'){
@@ -106,9 +106,9 @@ export function mount(create){
     const summary=items=>items.length+' itens. '+items.slice(0,4).map(v=>kind==='fav'?v:v.area+' · '+v.title).join(', ')+(items.length>4?'…':'');
     bind('send-'+kind,async()=>{
       if(!allowed(kind))return permission;
-      const items=JSON.parse(localStorage.getItem(key)||'[]');
+      const {online:items}=partitionList(kind,JSON.parse(localStorage.getItem(key)||'[]'));
       const ids=encode(kind,items);
-      if(!ids.length)return 'Nenhum item local para enviar. A cópia online foi preservada.';
+      if(!ids.length)return 'Nenhum item compatível para enviar. A cópia online foi preservada.';
       if(!confirm(label+' · Substituir a lista online de '+email+'?\n'+summary(items)))return 'Envio cancelado.';
       if(!allowed(kind))return permission;
       await account.saveList(kind,ids);
@@ -122,7 +122,8 @@ export function mount(create){
       if(!confirm(label+' · Substituir a lista neste navegador pela de '+email+'?\n'+summary(items)))return 'Restauração cancelada.';
       if(!allowed(kind))return permission;
       if(before!==localStorage.getItem(key))return 'A lista local mudou. Confira antes de restaurar.';
-      localStorage.setItem(key,JSON.stringify(items));
+      const {local}=partitionList(kind,JSON.parse(before||'[]'));
+      localStorage.setItem(key,JSON.stringify([...items,...local]));
       return label+' · Lista restaurada neste navegador.';
     });
     bind('clear-'+kind,async()=>{

@@ -78,3 +78,16 @@ export function decode(kind,ids){
     throw Error('invalid');
   });
 }
+
+// No cloud ID until the new instrument is supported by deployed rules.
+export function partitionList(kind,items){
+  if(!Array.isArray(items))throw Error("invalid");
+  const local=[],online=[];
+  for(const item of items){
+    const title=kind==='fav'?item:item?.title;
+    const keep=title==='IVCF-20 — Vulnerabilidade clínico-funcional' &&
+      (kind==='fav'||(kind==='study'&&item.area==='Geriatria'&&typeof item.reviewed==='boolean'));
+    (keep?local:online).push(item);
+  }
+  return {local,online};
+}
