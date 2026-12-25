@@ -1,5 +1,7 @@
 # ALRAMED — triagem de funções perante a Anvisa
 
+Atualização v59 de 25/12/2026. A tabela inclui também o IVCF-20. As contagens da rodada original permanecem históricas.
+
 Base 11d4892, em 08/12/2026. As letras indicam prioridades internas para a [análise da rodada 80](ROUND-80-REVIEW.md). Não representam classes de risco, enquadramento oficial ou aprovação. Cada hipótese depende da finalidade informada e das consequências previsíveis da decisão.
 
 - A — revisar primeiro por possível influência em conduta, avaliação de risco, urgência ou prognóstico.
@@ -38,6 +40,7 @@ Base 11d4892, em 08/12/2026. As letras indicam prioridades internas para a [aná
 | Ottawa — joelho | A | Indicação de critério radiográfico | Resultado pode orientar pedido de imagem. |
 | Fisher modificada | B | Grau radiológico | Identificar se apenas registra achados já classificados pelo médico. |
 | AIR — apendicite | A | Probabilidade de apendicite | Avaliar influência em investigação ou cirurgia. |
+| IVCF-20 — Vulnerabilidade clínico-funcional | A | Triagem de vulnerabilidade clínico-funcional | Revisar possíveis efeitos da faixa de risco sobre decisões de cuidado. |
 | Katz — independência | B | Contagem de atividades independentes | Delimitar finalidade funcional e planejamento de cuidado. |
 | Hunt-Hess | A | Grau de gravidade neurológica | Esclarecer efeito prognóstico e assistencial. |
 | Ottawa — tornozelo | A | Critério radiográfico do tornozelo | Examinar risco de omissão de imagem. |

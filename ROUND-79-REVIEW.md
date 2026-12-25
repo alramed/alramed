@@ -1,5 +1,7 @@
 # Rodada 79 — direitos comerciais das 52 calculadoras
 
+Atualização v59 de 25/12/2026. A tabela inclui também o IVCF-20. As contagens da rodada original permanecem históricas.
+
 **08/12/2026 · Base 66e4ece · Brasil**
 Decisão recomendada — manter o lançamento comercial pendente. Priorizar nove investigações de procedência. Não contratar licenças antes de identificar precisamente o material que se pretende reutilizar. As 20 ferramentas retiradas na rodada 76 permanecem fora da distribuição.
 
@@ -67,6 +69,7 @@ A [Lei 9.610/1998, arts. 7º, 8º, I, 24, 29 e 31](https://www2.camara.leg.br/le
 | Ottawa — joelho | E | L | [Cadastro](https://doi.org/10.1016/S0196-0644(96)70002-5) | Usar descrições anatômicas próprias. Não reutilizar imagens das regras de Ottawa para joelho. |
 | Fisher modificada | E | L | [Cadastro](https://doi.org/10.1227/01.NEU.0000218821.34014.1B) | Verificar descrições radiológicas de Frontera. Não incluir imagens ou pranchas de terceiros. |
 | AIR — apendicite | M | L | [Cadastro](https://doi.org/10.1007/s00268-021-06042-2) | Separar os limiares numéricos e as faixas de risco da apresentação da tabela 1 da validação. |
+| IVCF-20 — Vulnerabilidade clínico-funcional | E | Pendente | [Cadastro](https://bvsms.saude.gov.br/bvs/publicacoes/ficha_indice_vulnerabilidade_treino_INVCF-20.pdf) | Verificar adaptação dos descritores e autorização de uso comercial antes de monetizar. |
 | Katz — independência | R | K | [Cadastro](https://doi.org/10.1001/jama.1963.03060120024016) | A interface usa seis atividades binárias. Verificar se houve adaptação do formulário Hartford e evitar sua reprodução comercial sem autorização. |
 | Hunt-Hess | E | L | [Cadastro](https://doi.org/10.3171/jns.1968.28.1.0014) | Verificar origem da redação de cada grau neurológico e da tradução. |
 | Ottawa — tornozelo | E | L | [Cadastro](https://doi.org/10.1001/jama.1993.03500110063034) | Manter redação independente das zonas dolorosas. Excluir desenhos de tornozelo sem licença documentada. |
