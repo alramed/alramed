@@ -20,6 +20,6 @@ test('privacy settings can be opened directly and optional storage refused',asyn
  await page.locator('#manage').click();
  await page.locator('#deny').click();
  await expect(page.locator('#consent')).toBeHidden();
- await expect(page.locator('#cards .card')).toHaveCount(52);
+ await expect(page.locator('#cards .card')).toHaveCount(53);
  expect(await page.evaluate(()=>Object.keys(localStorage))).toEqual(['alramed-consent-v1']);
 });

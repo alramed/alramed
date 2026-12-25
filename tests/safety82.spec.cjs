@@ -28,7 +28,7 @@ test('numeric fields reject omissions, extremes and step errors without stale sc
  });
  expect(count).toBe(15);
 });
-test('all 52 forms open without runtime errors or inherited scores',async({page})=>{
+test('all 53 forms open without runtime errors or inherited scores',async({page})=>{
  const errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:4173/');
@@ -40,6 +40,6 @@ test('all 52 forms open without runtime errors or inherited scores',async({page}
    if(d.title.startsWith('CKD-EPI')&&!$('referenceRanges').textContent.includes('mL/min/1,73 m²'))throw Error(d.title);
   }
   return data.length;
- })).toBe(52);
+ })).toBe(53);
  expect(errors).toEqual([]);
 });

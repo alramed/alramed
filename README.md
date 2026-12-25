@@ -4,7 +4,7 @@
 
 Biblioteca de calculadoras médicas em português, com pesquisa por nome e especialidade, favoritos e acesso offline após o primeiro carregamento e a instalação do cache.
 
-**Beta educacional** com 52 calculadoras disponíveis para estudos com casos fictícios e 20 suspensas. Consulte a [revisão técnica de 15 de dezembro de 2026](BETA-TECNICO.md) e as [pendências do produto](DECISAO-COMERCIAL.md). O lançamento comercial continua pendente. A aprovação nos testes técnicos não comprova validade clínica, autorização de uso comercial ou regularidade sanitária.
+**Beta educacional** com 53 calculadoras disponíveis para estudos com casos fictícios e 20 suspensas. Consulte a [revisão técnica de 15 de dezembro de 2026](BETA-TECNICO.md) e as [pendências do produto](DECISAO-COMERCIAL.md). O lançamento comercial continua pendente. A aprovação nos testes técnicos não comprova validade clínica, autorização de uso comercial ou regularidade sanitária.
 
 ## Executar localmente
 

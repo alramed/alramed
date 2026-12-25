@@ -36,6 +36,7 @@ Referências abaixo são links cadastrados no código, não fontes verificadas n
 | Ottawa — joelho | Ativa provisória | Teste nominal; CI pendente | Pendente | Pendente | Pendente | Normal | https://doi.org/10.1016/S0196-0644(96)70002-5 |
 | Fisher modificada | Ativa provisória | Teste nominal; CI pendente | Pendente | Pendente | Pendente | Normal | https://doi.org/10.1227/01.NEU.0000218821.34014.1B |
 | AIR — apendicite | Ativa provisória | Teste nominal; CI pendente | Pendente | Pendente | Pendente | Normal | https://doi.org/10.1007/s00268-021-06042-2 |
+| IVCF-20 — Vulnerabilidade clínico-funcional | Ativa provisória | Testes de limites | Pendente | Pendente | Pendente | Normal | https://bvsms.saude.gov.br/bvs/publicacoes/ficha_indice_vulnerabilidade_treino_INVCF-20.pdf |
 | Katz — independência | Ativa provisória | Teste nominal; CI pendente | Pendente | Pendente | Pendente | Normal | https://doi.org/10.1001/jama.1963.03060120024016 |
 | Hunt-Hess | Ativa provisória | Teste nominal; CI pendente | Pendente | Pendente | Pendente | Normal | https://doi.org/10.3171/jns.1968.28.1.0014 |
 | Ottawa — tornozelo | Ativa provisória | Teste nominal; CI pendente | Pendente | Pendente | Pendente | Normal | https://doi.org/10.1001/jama.1993.03500110063034 |

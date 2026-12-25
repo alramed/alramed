@@ -22,5 +22,5 @@ test('shell upgrade removes the previous shell and caches only the active catalo
   await expect.poll(()=>page.evaluate(()=>caches.keys())).not.toContain('alramed-shell-v6');
   const html=await page.evaluate(async()=>(await caches.match(new URL('index.html',location.href))).text());
   expect(html).toBe(fs.readFileSync('index.html','utf8'));
-  await expect(page.locator('#cards .card')).toHaveCount(52);
+  await expect(page.locator('#cards .card')).toHaveCount(53);
 });
