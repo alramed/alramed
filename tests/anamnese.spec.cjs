@@ -185,18 +185,21 @@ test('dez roteiros de MFC têm campos distintos em cada bloco SOAP e descarte co
  await page.goto(url);
  await page.selectOption('#specialty',mfc);
  const visit=page.locator('#visit');
+ const headings=new Set();
  const labels=[new Set(),new Set(),new Set(),new Set()];
  const options=await visit.locator('option').allTextContents();
  for(const [index,name] of options.entries()){
   await visit.selectOption(name);
-  await expect(page.locator('#specific h2')).toHaveText(name);
-  const blocks=page.locator('#specific details');
-  await expect(blocks).toHaveCount(4);
-  for(const [g,block] of (await blocks.all()).entries()){
-   labels[g].add(await block.locator('label').first().textContent());
-   if(g===0)await expect(block.locator('label').first()).toBeVisible();
-   else await block.locator('summary').click();
-   const first=block.locator('input,textarea').first();
+  await expect(page.locator('#editor h1')).toHaveText('Anamnese · '+name);
+  await expect(page.locator('#sheet > .card')).toHaveCount(9);
+  await expect(page.locator('#specific')).toHaveCount(0);
+  headings.add(await page.locator('.card b').nth(2).textContent());
+  for(const summary of await page.locator('.card>summary').all()){
+   if(!await summary.evaluate(el=>el.parentElement.open))await summary.click();
+  }
+  for(const [g,section] of [2,7,8,8].entries()){
+   const first=page.locator('.card').nth(section).locator('#visit-'+g+'-0');
+   labels[g].add(await first.evaluate(el=>el.labels[0].textContent));
    await expect(first).toHaveValue('');
    await first.fill('registro-'+index+'-'+g);
   }
@@ -208,9 +211,10 @@ test('dez roteiros de MFC têm campos distintos em cada bloco SOAP e descarte co
   text.forEach((row,g)=>expect(row.match(/registro-\d+-\d/g)).toEqual(['registro-'+index+'-'+g]));
   await page.click('#back');
  }
+ expect(headings.size).toBe(10);
  for(const group of labels)expect(group.size).toBe(10);
  await page.selectOption('#specialty','Clínica Médica');
- await expect(page.locator('#specific')).toHaveCount(0);
+ await expect(page.locator('.visitGrid')).toHaveCount(0);
  await expect(page.locator('#pdf')).toBeDisabled();
  await expect(page.locator('#otherDrafts')).toContainText('Pré-natal');
  await page.click('#clear');
@@ -232,9 +236,11 @@ test('pré-natal separa relato, achados, avaliação e plano e preserva campos c
  await page.selectOption('#specialty',mfc);
  await page.selectOption('#visit','Pré-natal');
  await page.fill('#qp','Queixa comum');
- await expect(page.locator('#editor h1')).toHaveText('SOAP · Pré-natal');
+ await expect(page.locator('#editor h1')).toHaveText('Anamnese · Pré-natal');
  await expect(page.getByLabel('Data da última menstruação (DUM)')).toBeVisible();
- for(const summary of (await page.locator('#specific summary').all()).slice(1))await summary.click();
+ await expect(page.locator('.card').nth(4)).toContainText('Antecedentes obstétricos');
+ for(const summary of await page.locator('.card>summary').all())await summary.click();
+ await page.getByLabel('Antecedentes ginecológicos',{exact:true}).fill('Registro exclusivo 405');
  await page.getByLabel('Data da última menstruação (DUM)').fill('DUM 401');
  await page.getByLabel('Altura uterina (cm)').fill('Medida 402');
  await page.getByLabel('Risco gestacional avaliado pela equipe').fill('Avaliação 403');
@@ -251,9 +257,14 @@ test('pré-natal separa relato, achados, avaliação e plano e preserva campos c
  await expect(paper).not.toContainText('Medida 402');
  await page.click('#back');
  await page.selectOption('#visit','Puericultura');
- await expect(page.locator('#specific')).not.toContainText('DUM');
+ await expect(page.locator('#sheet')).not.toContainText('DUM');
+ await expect(page.locator('.card').nth(2).getByLabel('Aleitamento e alimentação')).toBeVisible();
+ await expect(page.locator('.card').nth(7)).toContainText('Perímetro cefálico');
+ await page.getByLabel('Gestação, parto e período neonatal').fill('História perinatal 406');
  await page.click('#view');
  await expect(paper).toContainText('Queixa comum');
  await expect(paper).not.toContainText('DUM');
+ await expect(paper).not.toContainText('Registro exclusivo 405');
+ await expect(paper).toContainText('História perinatal 406');
  await expect(paper).not.toContainText('402');
 });

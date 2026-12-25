@@ -105,13 +105,13 @@ const visitFields={
   ['Metas e cuidados','Metas glicêmicas individualizadas registradas','Acompanhamento dos pés, olhos e função renal']
  ],
  'Pré-natal':[
-  ['DUM e história obstétrica','+Data da última menstruação (DUM)','+Gestações, partos e abortos (G/P/A)','Antecedentes obstétricos e intercorrências','Movimentação fetal percebida','Sintomas e preocupações da gestante','Medicamentos e suplementos em uso'],
+  ['DUM e história obstétrica','+Data da última menstruação (DUM)','+Gestações, partos e abortos (G/P/A)','Antecedentes obstétricos e intercorrências','Movimentação fetal percebida','Sintomas e preocupações da gestante','Medicamentos e suplementos em uso','Antecedentes ginecológicos'],
   ['Idade gestacional e exame obstétrico','+Idade gestacional (semanas e dias)','+Método de datação','+Data provável do parto (DPP)','+Peso (kg)','+IMC (kg/m²)','+Pressão arterial (mmHg)','+Altura uterina (cm)','+Batimentos cardíacos fetais (bpm)','+Apresentação fetal','+Edema','Exames laboratoriais e datas','Ultrassonografias e datas'],
   ['Evolução e risco gestacional','Evolução da gestação','Risco gestacional avaliado pela equipe','Intercorrências e problemas identificados'],
   ['Cuidados e próxima consulta','Orientações à gestante','Exames solicitados','Suplementação planejada','Vacinação e pendências','Encaminhamentos e referência para o parto','+Próxima consulta de pré-natal']
  ],
  'Puericultura':[
-  ['Alimentação e rotina','Aleitamento e alimentação','Sono e rotina da criança','Desenvolvimento percebido pelos cuidadores'],
+  ['Alimentação e rotina','Aleitamento e alimentação','Sono e rotina da criança','Desenvolvimento percebido pelos cuidadores','Gestação, parto e período neonatal'],
   ['Crescimento e desenvolvimento','+Idade da criança na avaliação','+Peso da criança (kg)','+Comprimento ou altura (cm)','+Perímetro cefálico (cm)','Marcos do desenvolvimento observados','Vacinas conferidas na caderneta'],
   ['Avaliação do crescimento','Avaliação das curvas de crescimento','Avaliação do desenvolvimento'],
   ['Orientações à família','Cuidados e alimentação discutidos com a família','Pendências vacinais e próxima consulta']
@@ -234,24 +234,73 @@ const isAPS=()=>specialty.value===mfc;
 // drafts in memory until discard, including when only inactive fields are filled.
 const drafts=new Map();
 let active=null;
+// Each subjective field belongs to one numbered card. Objective findings go
+// in the exam, while assessment and plan share the final card.
+const layouts={
+ 'Primeira consulta':{
+  history:'História do problema atual',symptoms:'Sintomas por sistema',past:'História de saúde e tratamentos',
+  social:'Rotina e rede de apoio',exam:'Exame físico inicial',subject:[2,4],
+  question:'O que a pessoa gostaria de resolver neste primeiro encontro?'
+ },
+ 'Consulta de retorno':{
+  history:'Evolução desde a última consulta',symptoms:'Sintomas novos ou persistentes',past:'Tratamento e dificuldades desde a última consulta',
+  social:'Mudanças na rotina e no apoio',exam:'Reavaliação e comparação de exames',subject:[2,4],
+  question:'O que mudou desde o último encontro?'
+ },
+ 'Demanda espontânea':{
+  history:'História da queixa de hoje',symptoms:'Sintomas associados e medidas tomadas',past:'Antecedentes relevantes para a queixa',
+  social:'Apoio e acesso ao cuidado',exam:'Acolhimento e exame dirigido à queixa',subject:[2,3],
+  question:'O que levou a pessoa a procurar a unidade hoje?'
+ },
+ 'Acompanhamento de hipertensão':{
+  history:'História da hipertensão e pressão em casa',symptoms:'Sintomas no acompanhamento da pressão',past:'Tratamento da hipertensão e adesão',
+  social:'Hábitos e rotina de controle da pressão',exam:'Pressão aferida e exame cardiovascular',subject:[2,4],
+  question:'Como tem sido o acompanhamento da pressão arterial?'
+ },
+ 'Acompanhamento de diabetes':{
+  history:'História do diabetes e glicemias',symptoms:'Hipoglicemia e outros sintomas',past:'Tratamento do diabetes e antecedentes',
+  social:'Alimentação e autocuidado',exam:'Glicemia, exame dos pés e resultados',subject:[2,3,6],
+  question:'Que dificuldades surgiram no cuidado com o diabetes?'
+ },
+ 'Pré-natal':{
+  history:'História da gestação atual',symptoms:'Sintomas na gestação',past:'Antecedentes obstétricos e pessoais',
+  social:'Hábitos e apoio à gestante',exam:'Idade gestacional e exame obstétrico',subject:[2,4,4,2,3,4,4],
+  question:'Como a gestante tem se sentido? O que gostaria de discutir hoje?'
+ },
+ 'Puericultura':{
+  history:'Alimentação e rotina da criança',symptoms:'Desenvolvimento e sintomas da criança',past:'História perinatal e antecedentes da criança',
+  social:'Ambiente familiar e cuidadores',exam:'Exame pediátrico, crescimento e vacinação',subject:[2,2,3,4],
+  question:'Quais são as dúvidas da família sobre a criança?'
+ },
+ 'Saúde da mulher':{
+  history:'História menstrual e reprodutiva',symptoms:'Sintomas ginecológicos e gerais',past:'Antecedentes ginecológicos e pessoais',
+  social:'Rotina, apoio e acesso ao cuidado',exam:'Exame físico e rastreamentos',subject:[2,2,2],
+  question:'Que questões a pessoa deseja abordar nesta consulta?'
+ },
+ 'Saúde do idoso':{
+  history:'Autonomia e atividades diárias',symptoms:'Quedas, memória e humor',past:'Condições crônicas e medicamentos',
+  social:'Apoio e segurança na rotina',exam:'Mobilidade, cognição e exame físico',subject:[2,3,3],
+  question:'O que mudou na autonomia ou na rotina da pessoa?'
+ },
+ 'Visita domiciliar':{
+  history:'História do cuidado no domicílio',symptoms:'Sintomas durante o cuidado em casa',past:'Histórico de saúde e cuidados em curso',
+  social:'Cuidadores e condições de moradia',exam:'Exame no domicílio e ambiente observado',subject:[2,6],
+  question:'O que motivou a visita e quais são as demandas da família?'
+ }
+};
 function createVisit(name){
- const panel=make('section');
- panel.id='specific';
- const title=make('h2',name);
- title.id='focusTitle';
- panel.setAttribute('aria-labelledby',title.id);
- panel.append(title,make('p',name==='Pré-natal'
-  ?'Preencha o que se aplica à idade gestacional.'
-  :'Preencha o que precisar. A ficha geral vem depois do plano.'));
  const items=[];
+ const grids=new Map();
  visitFields[name].forEach(([topic,...labels],group)=>{
-  const block=make('details');
-  const summary=make('summary');
-  summary.append(make('strong',soapTitles[group]),make('span',topic));
-  block.append(summary);
-  const grid=make('div');
-  grid.className='visitGrid';
   labels.forEach((raw,index)=>{
+   const section=group===0?layouts[name].subject[index]:group===1?7:8;
+   const key=section+'-'+group;
+   if(!grids.has(key)){
+    const grid=make('div');
+    grid.className='visitGrid';
+    if(group>=2)grid.append(make('h3',topic));
+    grids.set(key,{section,group,grid});
+   }
    const short=raw.startsWith('+');
    const label=short?raw.slice(1):raw;
    const id='visit-'+group+'-'+index;
@@ -265,22 +314,22 @@ function createVisit(name){
     caption.className='wide';
    }
    caption.append(field);
-   grid.append(caption);
-   items.push({id,label,field,group,block});
+   grids.get(key).grid.append(caption);
+   items.push({id,label,field,group,section});
   });
-  block.append(grid);
-  panel.append(block);
  });
- return {panel,items};
+ return {grids,items};
 }
 function selectVisit(){
- active?.panel.remove();
+ if(active)for(const {grid} of active.grids.values())grid.remove();
  active=null;
  if(isAPS()){
   if(!drafts.has(visit.value))drafts.set(visit.value,createVisit(visit.value));
   active=drafts.get(visit.value);
-  if(!active.panel.querySelector('details[open]'))active.items[0].block.open=true;
-  sheet.prepend(active.panel);
+  for(const {section,group,grid} of active.grids.values()){
+   if(group===3)fields.get('plan').wrapper.before(grid);
+   else cards[section].group.before(grid);
+  }
  }
  const others=[...drafts].filter(([,draft])=>draft!==active&&draft.items.some(item=>item.field.value.trim()));
  $('otherDrafts').hidden=!others.length;
@@ -294,7 +343,7 @@ function tailor(){
  const aps=isAPS();
  const profile=visits[visit.selectedIndex];
  $('visitLabel').hidden=!aps;
- $('editor').querySelector('h1').textContent=aps?'SOAP · '+visit.value:'Roteiro de anamnese';
+ $('editor').querySelector('h1').textContent=aps?'Anamnese · '+visit.value:'Roteiro de anamnese';
  $('organize').textContent=aps?'Organizar em SOAP':'Organizar anamnese';
  $('review').querySelector('p').textContent=aps?'Toque no título de uma anotação para corrigi-la na ficha.':'Confira cada seção. Toque em Editar para ajustar o texto na ficha.';
  $('review').querySelector('h1').textContent=aps?'Evolução em SOAP':'Anamnese organizada';
@@ -303,15 +352,29 @@ function tailor(){
   const {field,wrapper}=fields.get(id);
   wrapper.hidden=!aps&&!field.value.trim();
  }
- const titles={1:'Motivo da consulta',2:'História e evolução',7:'Exame físico e resultados',8:'Avaliação e plano'};
+ const layout=layouts[visit.value];
+ const child=visit.value==='Puericultura';
+ const prenatal=visit.value==='Pré-natal';
+ const titles={1:'Motivo da consulta',2:layout.history,3:layout.symptoms,4:layout.past,
+  6:layout.social,7:layout.exam,8:visitFields[visit.value][2][0]+' · Plano'};
  const tips={
-  1:'Registre a demanda nas palavras da pessoa, incluindo o que espera da consulta.',
+  1:layout.question,
   2:profile.story,
-  6:'Descreva contexto familiar, rede de apoio, condições de vida e barreiras de acesso aos cuidados.',
+  3:layout.symptoms+'. '+sections[3][1],
+  4:child?'Como foram a gestação, o nascimento e os primeiros dias de vida?':prenatal?'Como foram as gestações e os partos anteriores?':layout.past+'. '+sections[4][1],
+  6:layout.social+'. Quem participa do cuidado? Há dificuldades de acesso?',
   7:profile.objective+' Diferencie dados observados de medidas apenas relatadas.',
   8:profile.assessment+' '+profile.follow+' Insira códigos apenas se já definidos.'
  };
- const labels={qp:'Motivo da consulta',hda:'História e evolução',vitals:'Sinais vitais e antropometria',hypothesis:'Problemas e hipóteses diagnósticas',plan:'Conduta e decisões compartilhadas'};
+ const labels={qp:'Motivo da consulta',hda:'História e evolução',vitals:'Outros sinais vitais e medidas',
+  hypothesis:'Outros problemas e hipóteses',plan:'Outras decisões compartilhadas',regional:'Outros achados do exame segmentar',
+  results:'Outros exames e datas'};
+ // A shared note keeps its meaning when changing profiles. Only empty,
+ // redundant fields are omitted.
+ for(const [id,omit] of Object.entries({work:child,meds:prenatal,physio:child||prenatal})){
+  const {wrapper,field}=fields.get(id);
+  wrapper.hidden=aps&&omit&&!field.value.trim();
+ }
  for(const [id,label] of Object.entries(labels)){
   const item=fields.get(id);
   const text=aps?label:item.label;
@@ -335,9 +398,10 @@ function tailor(){
  const order=sections[3][2].map(([id])=>id);
  if(cardio)order.unshift(...order.splice(order.indexOf('heart'),1));
  systems.append(...order.map(id=>fields.get(id).wrapper));
- $('hda').placeholder=aps?profile.story:cardio?'Descreva a evolução da queixa cardiovascular…':'Escreva a história em ordem cronológica…';
- $('qp').placeholder=aps?'Demanda e expectativas da pessoa…':'Motivo da consulta e duração…';
- $('regional').placeholder=cardio?'Precórdio, ausculta, pulsos e demais achados…':'Descreva os achados por região ou sistema…';
+ $('hda').placeholder=aps?'Complemento da história · '+layout.history.toLowerCase()+'…':cardio?'Descreva a evolução da queixa cardiovascular…':'Escreva a história em ordem cronológica…';
+ $('qp').placeholder=aps?layout.question:'Motivo da consulta e duração…';
+ $('hda').rows=aps?3:8;
+ $('regional').placeholder=aps?layout.exam+'…':cardio?'Precórdio, ausculta, pulsos e demais achados…':'Descreva os achados por região ou sistema…';
 }
 function beforeLeave(event){
  event.preventDefault();
@@ -385,10 +449,11 @@ function documentSections(){
    groups[group].entries.push({...entry,i});
   }
  }
- for(const {id,label,field,group} of active.items){
+ for(const {id,label,field,group,section} of active.items){
   const value=field.value.trim();
-  if(value)groups[group].entries.push({id,label,value,i:'specific'});
+  if(value)groups[group].entries.push({id,label,value,i:'specific',section});
  }
+ groups[0].entries.sort((a,b)=>(a.section??a.i)-(b.section??b.i));
  return output.concat(groups.filter(group=>group.entries.length));
 }
 function compose(parent,editable){
@@ -455,8 +520,9 @@ function display(view){
 function editField(i,id){
  display('editor');
  if(i==='specific'){
-  const {field,block}=active.items.find(item=>item.id===id);
-  block.open=true;
+  const {field,section}=active.items.find(item=>item.id===id);
+  const {card}=cards[section];
+  if(card.matches('details'))card.open=true;
   field.focus({preventScroll:true});
   field.scrollIntoView({block:'center'});
   return;

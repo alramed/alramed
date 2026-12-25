@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Ficha de anamnese e simulador · 25 de dezembro de 2026 · Beta educacional v57**
+**Ficha de anamnese e simulador · 25 de dezembro de 2026 · Beta educacional v58**
 
 ## Ficha acadêmica em branco
 
@@ -12,9 +12,9 @@ Na tela inicial, toque em [Montar minha anamnese](https://alramed.github.io/alra
 
 Uso acadêmico com material desidentificado. Esta versão não é prontuário nem foi liberada para assistência. A ficha fica em memória na página, sem envio ao servidor, histórico da conta ou armazenamento persistente pelo aplicativo. Sair, limpar ou recarregar descarta o conteúdo. A confirmação de saída pelo navegador depende do dispositivo. O cache offline inclui somente os arquivos do aplicativo.
 
-## Medicina de Família e Comunidade · v57
+## Medicina de Família e Comunidade · v58
 
-Escolha a especialidade e o tipo de consulta. Os dez roteiros abrangem primeira consulta, retorno, demanda espontânea, acompanhamento de hipertensão ou diabetes, pré-natal, puericultura, saúde da mulher, saúde do idoso e visita domiciliar. O painel do tipo escolhido aparece antes das nove seções da v54. O título indica a consulta e o primeiro bloco (S) já vem aberto. Abra os demais conforme precisar. Ao voltar a um roteiro, os blocos em uso permanecem abertos. Use a ficha comum abaixo para complementar, sem repetir informações. Os campos são opcionais. A escolha do tipo não calcula datas, risco, IMC ou doses, nem indica quais exames devem ser realizados.
+Escolha a especialidade e o tipo de consulta. Os dez roteiros abrangem primeira consulta, retorno, demanda espontânea, acompanhamento de hipertensão ou diabetes, pré-natal, puericultura, saúde da mulher, saúde do idoso e visita domiciliar. O tipo escolhido adapta as nove seções. As três primeiras ficam abertas. A história, os sintomas, os antecedentes e o contexto recebem campos próprios conforme o roteiro. O exame fica na seção 08 e a avaliação e o plano na 09. Use o botão de ajuda para consultar as orientações. Os campos são opcionais. A escolha do tipo não calcula datas, risco, IMC ou doses, nem indica quais exames devem ser realizados.
 
 | Tipo | Exemplos de campos próprios |
 | --- | --- |
@@ -40,11 +40,11 @@ As orientações de história, exame, avaliação e seguimento mudam com a escol
 | A — Avaliação | Problemas e hipóteses. CIAP-2 ou CID-10 se informado manualmente |
 | P — Plano | Conduta, prevenção, orientações, encaminhamentos e seguimento |
 
-A ficha geral é compartilhada entre roteiros na mesma sessão. Campos do painel específico só entram no SOAP do tipo ativo. Ao mudar o tipo ou sair de MFC, um aviso identifica os roteiros com anotações fora do documento. Volte ao tipo anterior para recuperá-las. Os campos comuns de MFC já preenchidos continuam visíveis no formato clássico. Antes de outro caso, use **Limpar ficha** para apagar todos os rascunhos. Sair ou recarregar também os descarta. Teste a troca, recuperação e limpeza com dados sintéticos em `tests/anamnese.spec.cjs`.
+Os campos comuns são compartilhados entre roteiros na mesma sessão. Campos específicos só entram no SOAP do tipo ativo. Ao mudar o tipo ou sair de MFC, um aviso identifica os roteiros com anotações fora do documento. Volte ao tipo anterior para recuperá-las. Os campos comuns de MFC já preenchidos continuam visíveis no formato clássico. Antes de outro caso, use **Limpar ficha** para apagar todos os rascunhos. Sair ou recarregar também os descarta. Teste a troca, recuperação e limpeza com dados sintéticos em `tests/anamnese.spec.cjs`.
 
-Referências para os temas dos campos, Ministério da Saúde, consulta em 24/12/2026. Documentos históricos servem para organização do registro, sem incorporar esquemas de tratamento, cortes ou periodicidades.
+Referências para os temas dos campos, Ministério da Saúde, consulta em 24 e 25/12/2026. Documentos históricos servem para organização do registro, sem incorporar esquemas de tratamento, cortes ou periodicidades.
 
-[Registro de atendimentos](https://sisaps.saude.gov.br/sistemas/esusaps/docs/manual/PEC/PEC_05_atendimentos/) · [Acolhimento à demanda espontânea](https://bvsms.saude.gov.br/bvs/publicacoes/acolhimento_demanda_espontanea_cab28v1.pdf) · [Hipertensão](https://linhasdecuidado.saude.gov.br/resources/linhas-completas/LC_HAS_no_adulto.pdf) · [Diabetes](https://linhasdecuidado.saude.gov.br/portal/diabetes-mellitus-tipo-2-%28DM2%29-no-adulto/unidade-de-atencao-primaria/dm2-cronica/) · [Pré-natal](https://bvsms.saude.gov.br/bvs/publicacoes/cadernos_atencao_basica_32_prenatal.pdf) · [Saúde da criança](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/primeira-infancia/acompanhamento-da-saude) · [Saúde das mulheres](https://bvsms.saude.gov.br/bvs/publicacoes/protocolos_atencao_basica_saude_mulheres.pdf) · [Pessoa idosa](https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/cadernetas-e-cartoes/caderneta-brasileira-da-pessoa-idosa) · [Atenção domiciliar](https://www.gov.br/saude/pt-br/composicao/saes/dahu/atencao-domiciliar)
+[Registro de atendimentos](https://sisaps.saude.gov.br/sistemas/esusaps/docs/manual/PEC/PEC_05_atendimentos/) · [Acolhimento à demanda espontânea](https://bvsms.saude.gov.br/bvs/publicacoes/acolhimento_demanda_espontanea_cab28v1.pdf) · [Hipertensão](https://linhasdecuidado.saude.gov.br/resources/linhas-completas/LC_HAS_no_adulto.pdf) · [Diabetes](https://linhasdecuidado.saude.gov.br/portal/diabetes-mellitus-tipo-2-%28DM2%29-no-adulto/unidade-de-atencao-primaria/dm2-cronica/) · [Pré-natal](https://bvsms.saude.gov.br/bvs/publicacoes/cadernos_atencao_basica_32_prenatal.pdf) · [Puericultura](https://linhasdecuidado.saude.gov.br/portal/puericultura/unidade-de-atencao-primaria/crianca/) · [Saúde da criança](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/primeira-infancia/acompanhamento-da-saude) · [Saúde das mulheres](https://bvsms.saude.gov.br/bvs/publicacoes/protocolos_atencao_basica_saude_mulheres.pdf) · [Pessoa idosa](https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/cadernetas-e-cartoes/caderneta-brasileira-da-pessoa-idosa) · [Atenção domiciliar](https://www.gov.br/saude/pt-br/composicao/saes/dahu/atencao-domiciliar)
 
 Referências de estrutura do Ministério da Saúde — [Base conceitual](https://sisaps.saude.gov.br/sistemas/esusaps/docs/manual/PEC/PEC_00_base_conceitual/) e [Atendimentos no PEC](https://sisaps.saude.gov.br/sistemas/esusaps/docs/manual/PEC/PEC_05_atendimentos/). Sem integração com o e-SUS APS, sugestão de códigos ou validação assistencial. A revisão clínica independente das orientações e os testes em aparelhos físicos permanecem pendentes.
 

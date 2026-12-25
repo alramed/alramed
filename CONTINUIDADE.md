@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**25 de dezembro de 2026 · Beta educacional v57 · SOAP visível ao trocar a consulta**
+**25 de dezembro de 2026 · Beta educacional v58 · Anamnese dinâmica em Medicina de Família e Comunidade**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 365e851](https://github.com/alramed/alramed/commit/365e85150fe1b414f9e8978535f6634d0882b6f2). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v57 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit c35a146](https://github.com/alramed/alramed/commit/c35a146fb7cdf034739377a2c0f94de55ef3a1dd). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v58 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -59,6 +59,8 @@ A base desta revisão é o [commit 365e851](https://github.com/alramed/alramed/c
 **24/12/2026 · v56 · Individualização dos roteiros.** [Publicação da v55 confirmada](https://github.com/alramed/alramed/actions/runs/51708036851). Os dez tipos de consulta de MFC têm campos opcionais específicos nos quatro blocos SOAP, antes das nove seções gerais. Os registros gerais acompanham a troca de tipo. Os específicos só entram no documento ativo e podem ser recuperados voltando ao tipo na mesma sessão. Limpar ficha descarta tudo. Sem automação clínica. Fontes e limites em workspace/README.md. Passaram 22 testes do núcleo e 37 no Chromium. Conferidos 113 campos nos dez PDFs com dados fictícios, incluindo pré-natal em duas páginas, e larguras simuladas de 320 a 1280 px. Cache v56. Conferir browser-tests e publish.
 
 **25/12/2026 · v57 · Troca de consulta visível.** [Publicação v56](https://github.com/alramed/alramed/actions/runs/51712003496). Reproduzida a ficha antiga no cache v55. [Entrada atualizada](https://alramed.github.io/alramed/workspace/index.html?v=57) e recursos da ficha com versão. A navegação do Workspace busca a página online e usa a cópia local se necessário. Ao alterar a ficha, atualizar também a versão dos links e recursos. O título acompanha a seleção e o bloco S começa aberto nos dez roteiros. Preservados os campos e o conteúdo clínico. Passaram 59 testes locais no Chromium e a conferência dos 113 campos em PDF. Testada a entrada versionada na aba antiga e a abertura online e offline em nova aba após atualizar da v55. Conferir publicação no GitHub e validar em aparelho físico.
+
+**25/12/2026 · v58 · Anamnese dinâmica.** [Publicação v57](https://github.com/alramed/alramed/actions/runs/51714465453). [Ficha v58](https://alramed.github.io/alramed/workspace/index.html?v=58). Os dez roteiros de MFC passam a adaptar as próprias seções da v54. Removido o painel separado. Campos, títulos, perguntas, exame e avaliação acompanham o tipo de consulta. A revisão e a impressão permanecem em SOAP. Os campos comuns continuam compartilhados e os próprios de cada tipo ficam isolados na memória até o descarte. Para outro caso, limpar a ficha. Passaram 59 testes locais no Chromium e, após individualizar os antecedentes ginecológicos e perinatais, os oito testes da ficha. Verificados os 115 campos específicos nos dez PDFs com dados sintéticos. Conferir o fluxo de publicação e validar a troca em aparelho físico.
 
 **Prioridade de interface.** Conferir com estudantes a experiência de preencher o pré-natal, alternar roteiros e revisar o PDF. Submeter os campos à revisão clínica independente. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 
