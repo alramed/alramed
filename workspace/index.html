@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Anamnese · ALRAMED</title>
 <link rel="icon" href="../icon.svg">
-<link rel="stylesheet" href="anamnese.css?v=61">
-<script type="module" src="anamnese.mjs?v=61"></script>
+<link rel="stylesheet" href="anamnese.css?v=62">
+<script type="module" src="anamnese.mjs?v=62"></script>
 </head>
 <body>
 <header><nav aria-label="Workspace Clínico">
@@ -18,11 +18,23 @@
 <main>
 <section id="editor">
 <div class="heading">
-<div><small>Workspace Clínico · v61</small><h1 tabindex="-1">Roteiro de anamnese</h1></div>
+<div><small>Workspace Clínico · v62</small><h1 tabindex="-1">Roteiro de anamnese</h1></div>
 <div class="selectors"><label>Especialidade<select id="specialty" autocomplete="off"><option>Clínica Médica</option><option>Cardiologia</option><option>Medicina de Família e Comunidade</option></select></label>
 <label id="visitLabel" hidden>Tipo de consulta<select id="visit" autocomplete="off"></select></label></div>
 </div>
 <p class="notice">Uso acadêmico, sem dados identificáveis. Ao sair ou recarregar, a ficha será apagada.</p>
+<details class="options" id="model">
+<summary id="modelTitle">Personalizar roteiro</summary>
+<p>Escolha as seções desta consulta. O modelo guarda apenas o roteiro em branco, sem respostas.</p>
+<div class="optionGrid" id="sectionOptions"></div>
+<div class="modelActions">
+<button type="button" id="allSections">Mostrar todas</button>
+<button type="button" id="saveModel">Baixar modelo</button>
+<button type="button" id="loadModel">Abrir modelo</button>
+<input type="file" id="modelFile" hidden accept=".json,application/json">
+</div>
+<p role="status" id="modelStatus"></p>
+</details>
 <noscript>Ative o JavaScript para preencher a ficha.</noscript>
 <p id="otherDrafts" role="status" hidden></p>
 <form id="sheet" autocomplete="off" spellcheck="false"></form>

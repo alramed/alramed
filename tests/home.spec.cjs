@@ -61,3 +61,19 @@ test('last menu item is reachable from the lab on short screens',async({page})=>
  await page.goBack();
  await expect(page.locator('#labList')).toBeVisible();
 });
+test('critérios científicos aparecem só na página do menu',async({page})=>{
+ await page.goto(base);
+ await page.click('#deny');
+ for(const view of ['inicio','catalogo','favoritos','estudos','perfil','laboratorio']){
+  await page.goto(base+'#'+view);
+  await page.reload();
+  await expect(page.locator('#standards')).toBeHidden();
+ }
+ await page.goto(base+'#standards');
+ await page.reload();
+ await expect(page.locator('#libraryView')).toBeHidden();
+ await expect(page.locator('#standards')).toBeVisible();
+ await page.click('#standards .sectionBack');
+ await expect(page.locator('#standards')).toBeHidden();
+ await expect(page.locator('#libraryView')).toBeVisible();
+});

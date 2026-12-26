@@ -338,7 +338,135 @@ function selectVisit(){
   :'';
  update();
 }
+// A template describes the layout only. Never serialize form controls or drafts.
+const hiddenSections=new Map();
+const examReviews=new Map();
+const mode=()=>isAPS()?visit.value:specialty.value;
+const examList=make('details');
+examList.className='options';
+cards[7].note.after(examList);
+function renderExam(){
+ examList.open=false;
+ examList.replaceChildren(make('summary','Checklist do exame físico'));
+ examList.append(make('p','Marque o que já revisou. As marcas não geram achados nem aparecem no documento.'));
+ const group=make('div');
+ group.className='optionGrid';
+ const topics=(active?.items||[]).filter(item=>item.group===1).map(({label,field})=>[label,field]);
+ for(const [id] of sections[7][2]){
+  const {wrapper,displayLabel,field}=fields.get(id);
+  if(wrapper.hidden)continue;
+  if(id==='regional'&&specialty.value==='Cardiologia'){
+   for(const label of ['Precórdio','Ausculta cardíaca','Pulsos'])topics.push([label,field]);
+  }else topics.push([displayLabel,field]);
+ }
+ const selected=examReviews.get(mode())||new Set();
+ examReviews.set(mode(),selected);
+ for(const [label,field] of topics){
+  const row=make('div');
+  const mark=make('input');
+  mark.type='checkbox';
+  mark.value='';
+  mark.checked=selected.has(label);
+  mark.setAttribute('aria-label','Revisado · item '+(group.childElementCount+1));
+  mark.onchange=()=>{
+   if(mark.checked)selected.add(label);
+   else selected.delete(label);
+   update();
+  };
+  const jump=make('button',label);
+  jump.type='button';
+  jump.id='exam-topic-'+group.childElementCount;
+  mark.setAttribute('aria-describedby',jump.id);
+  jump.title='Ir ao campo';
+  jump.onclick=()=>{
+   const container=field.closest("details");
+   if(container)container.open=true;
+   field.focus({preventScroll:true});
+   field.scrollIntoView({block:'center'});
+  };
+  row.append(mark,jump);
+  group.append(row);
+ }
+ examList.append(group);
+}
+function hasText(card){
+ return [...card.querySelectorAll('textarea,input:not([type=checkbox])')].some(el=>el.value.trim());
+}
+function renderLayout(){
+ const excluded=hiddenSections.get(mode())||new Set();
+ hiddenSections.set(mode(),excluded);
+ const panel=$('sectionOptions');
+ panel.replaceChildren();
+ for(const [index,{card,heading}] of cards.entries()){
+  const label=make('label');
+  const box=make('input');
+  box.type='checkbox';
+  box.autocomplete='off';
+  box.setAttribute('aria-label','Mostrar seção '+(index+1)+' · '+heading.textContent);
+  if(hasText(card))excluded.delete(index);
+  box.checked=!excluded.has(index);
+  card.hidden=!box.checked;
+  label.append(box,heading.textContent);
+  panel.append(label);
+  box.onchange=()=>{
+   if(!box.checked&&(hasText(card)||excluded.size===cards.length-1)){
+    box.checked=true;
+    $('modelStatus').textContent=hasText(card)?'Esta seção contém anotações e precisa ficar visível.':'Mantenha pelo menos uma seção visível.';
+    return;
+   }
+   if(box.checked)excluded.delete(index);
+   else excluded.add(index);
+   card.hidden=!box.checked;
+   layoutCaption();
+   $('modelStatus').textContent='';
+  };
+ }
+ layoutCaption();
+}
+function layoutCaption(){
+ const count=cards.filter(({card})=>!card.hidden).length;
+ $('modelTitle').textContent=count===cards.length?'Personalizar roteiro':'Personalizar roteiro · '+count+' de '+cards.length+' seções';
+}
+$('allSections').onclick=()=>{
+ hiddenSections.delete(mode());
+ renderLayout();
+ $('modelStatus').textContent='';
+};
+$('saveModel').onclick=()=>{
+ const model={version:1,specialty:specialty.value,visit:isAPS()?visit.value:null,
+  sections:cards.flatMap(({card},i)=>card.hidden?[]:[i+1])};
+ downloadFile(new Blob([JSON.stringify(model)],{type:'application/json'}),'ALRAMED-modelo.json');
+ $('modelStatus').textContent='Modelo em branco gerado. Para reutilizar, escolha Abrir modelo em uma ficha vazia.';
+};
+$('loadModel').onclick=()=>$('modelFile').click();
+$('modelFile').onchange=async event=>{
+ const file=event.target.files[0];
+ event.target.value='';
+ if(!file)return;
+ try{
+  if(file.size>1024)throw Error();
+  const model=JSON.parse(await file.text());
+  const ids=model.sections;
+  if(model.version!==1||Object.keys(model).length!==4||
+    ![...specialty.options].some(o=>o.value===model.specialty)||
+    (model.specialty===mfc?!visits.some(v=>v.name===model.visit):model.visit!==null)||
+    !Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||
+    !ids.every(i=>Number.isInteger(i)&&i>=1&&i<=cards.length))throw Error();
+  if(dirty){
+   $('modelStatus').textContent='A ficha tem anotações ou marcações. Abra o modelo em uma ficha vazia.';
+   return;
+  }
+  specialty.value=model.specialty;
+  if(model.visit)visit.value=model.visit;
+  hiddenSections.set(mode(),new Set(cards.map((_,i)=>i).filter(i=>!ids.includes(i+1))));
+  tailor();
+  $('modelStatus').textContent='Modelo aplicado · '+mode();
+ }catch{
+  $('modelStatus').textContent='Modelo inválido. Escolha um arquivo JSON gerado pela ALRAMED.';
+ }
+};
 function tailor(){
+ $('modelStatus').textContent='';
  selectVisit();
  const aps=isAPS();
  const profile=visits[visit.selectedIndex];
@@ -402,6 +530,8 @@ function tailor(){
  $('qp').placeholder=aps?layout.question:'Motivo da consulta e duração…';
  $('hda').rows=aps?3:8;
  $('regional').placeholder=aps?layout.exam+'…':cardio?'Precórdio, ausculta, pulsos e demais achados…':'Descreva os achados por região ou sistema…';
+ renderExam();
+ renderLayout();
 }
 function beforeLeave(event){
  event.preventDefault();
@@ -409,7 +539,7 @@ function beforeLeave(event){
 }
 function update(){
  const filled=[...fields.values(),...(active?.items||[])].some(({field})=>field.value.trim());
- const anyNotes=filled||!$('otherDrafts').hidden;
+ const anyNotes=filled||!$('otherDrafts').hidden||[...examReviews.values()].some(items=>items.size);
  if(dirty!==anyNotes){
   dirty=anyNotes;
   if(dirty)window.addEventListener('beforeunload',beforeLeave);
@@ -576,7 +706,7 @@ function makePDF(){
   pages.push(page);
   y=798;
   line('ALRAMED   /   Uso acadêmico',44,10,true,true);
-  line('Página '+pages.length,487,10);
+  if(pages.length>1)line(isAPS()?'SOAP · '+visit.value:'Anamnese · '+specialty.value,294,9);
   page.ops.push('0.7 0.82 0.78 RG 44 784 m 551 784 l S');
   y=757;
  }
@@ -584,7 +714,7 @@ function makePDF(){
   const step=size+6;
   ctx.font=(bold?'bold ':'')+size+'px Arial, sans-serif';
   function write(row){
-   if(y<48)next();
+   if(y<65)next();
    line(row,44,size,bold,bold);
    y-=step;
   }
@@ -612,10 +742,18 @@ function makePDF(){
  if(isAPS())paragraph(mfc,11);
  for(const section of $('paper').querySelectorAll('section')){
   y-=8;
-  if(y<106)next();
+  if(y<124)next();
+  page.ops.push('0.92 0.97 0.95 rg 38 '+(y-6)+' 519 23 re f 0.03 0.4 0.32 rg 38 '+(y-6)+' 3 23 re f');
   paragraph(section.querySelector('h2').textContent,13,true);
   for(const p of section.querySelectorAll('p'))paragraph(p.textContent,11);
  }
+ pages.forEach((item,index)=>{
+  page=item;
+  y=30;
+  page.ops.push('0.7 0.82 0.78 RG 44 45 m 551 45 l S');
+  line('ALRAMED   /   Documento de estudo',44,9);
+  line('Página '+(index+1)+' de '+pages.length,464,9);
+ });
  const kids=pages.map(({ops,images})=>{
   const stream=ops.join('\n');
   const content=add('<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream');
@@ -634,6 +772,15 @@ function makePDF(){
  for(let i=0;i<pdf.length;i++)bytes[i]=pdf.charCodeAt(i);
  return new Blob([bytes],{type:'application/pdf'});
 }
+function downloadFile(blob,name){
+  const link=make('a');
+  link.href=URL.createObjectURL(blob);
+  link.download=name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+}
 async function exportPDF(share){
  if($('pdf').disabled)return;
  if($('preview').hidden)display('preview');
@@ -648,13 +795,7 @@ async function exportPDF(share){
    status.textContent='Confira o destino escolhido antes de limpar a ficha.';
    return;
   }
-  const link=make('a');
-  link.href=URL.createObjectURL(blob);
-  link.download=name;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  downloadFile(blob,name);
   status.textContent='Confira os downloads. Se o PDF abrir, use Compartilhar e escolha Salvar em Arquivos.';
  }catch(error){
   status.textContent=error.name==='AbortError'?'Compartilhamento cancelado. A ficha continua aberta.':share?'Compartilhamento indisponível. Toque em Baixar PDF.':'Não foi possível gerar o PDF. Use Imprimir para salvar a prévia.';
@@ -676,6 +817,9 @@ function reset(){
  sheet.reset();
  for(const {items} of drafts.values())for(const {field} of items)field.value='';
  drafts.clear();
+ hiddenSections.clear();
+ examReviews.clear();
+ $('model').open=false;
  for(const {field} of fields.values())field.value='';
  for(const el of sheet.querySelectorAll('details'))el.open=false;
  for(const {note,hint} of cards){

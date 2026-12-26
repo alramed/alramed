@@ -113,3 +113,17 @@ dialog::backdrop{background:#0d282b88}
 @media(max-width:610px){
  .visitGrid{grid-template-columns:minmax(0,1fr)}
 }
+.options{border:1px solid var(--line);border-radius:14px;padding:0 16px;background:var(--paper);margin-bottom:14px}
+.options summary{display:flex;align-items:center;gap:10px;min-height:48px;color:var(--green);font-weight:650;font-size:.95rem}
+.options p{font-size:.9rem;margin:0 0 12px}
+.options p:empty{display:none}
+.optionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px;padding-bottom:10px}
+.optionGrid label,.optionGrid div{display:flex;align-items:center;gap:10px;min-height:46px;border-top:1px solid var(--line);cursor:pointer;padding-block:5px;color:var(--ink)}
+.optionGrid input{flex:none;min-height:0;width:20px;height:20px;margin:0;padding:0;accent-color:var(--green);cursor:pointer}
+.optionGrid button{flex:1;min-width:0;padding:6px 0;border:0;text-align:left;font-size:.9rem;overflow-wrap:anywhere;font-weight:550;min-height:36px}
+.optionGrid button::after{content:' ↗';font-size:.8rem}
+.modelActions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.modelActions button{font-size:.88rem;flex:1 1 auto}
+#modelStatus{color:var(--green)}
+#paper h2{padding:6px 10px;background:#ebf7f2;border:0;border-left:3px solid #08644f}
+@media(max-width:650px){.optionGrid{grid-template-columns:1fr}.options{padding:0 12px}}
