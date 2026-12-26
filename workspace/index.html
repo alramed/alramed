@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Anamnese · ALRAMED</title>
 <link rel="icon" href="../icon.svg">
-<link rel="stylesheet" href="anamnese.css?v=62">
-<script type="module" src="anamnese.mjs?v=62"></script>
+<link rel="stylesheet" href="anamnese.css?v=63">
+<script type="module" src="anamnese.mjs?v=63"></script>
 </head>
 <body>
 <header><nav aria-label="Workspace Clínico">
@@ -18,7 +18,7 @@
 <main>
 <section id="editor">
 <div class="heading">
-<div><small>Workspace Clínico · v62</small><h1 tabindex="-1">Roteiro de anamnese</h1></div>
+<div><small>Workspace Clínico · v63</small><h1 tabindex="-1">Roteiro de anamnese</h1></div>
 <div class="selectors"><label>Especialidade<select id="specialty" autocomplete="off"><option>Clínica Médica</option><option>Cardiologia</option><option>Medicina de Família e Comunidade</option></select></label>
 <label id="visitLabel" hidden>Tipo de consulta<select id="visit" autocomplete="off"></select></label></div>
 </div>
@@ -55,10 +55,10 @@
 </section>
 <p role="status" id="message"></p>
 </main>
-<footer><div class="actions">
+<footer hidden><div class="actions">
 <button id="back" hidden>Voltar à ficha</button>
 <button id="organize" class="primary" disabled>Organizar anamnese</button>
-<button id="view" disabled>Visualizar documento</button>
+<button id="view" disabled>Prévia</button>
 <button id="pdf" disabled>Baixar PDF</button>
 </div></footer>
 <dialog id="confirm" aria-labelledby="question">

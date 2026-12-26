@@ -241,3 +241,6 @@ footer summary{font-weight:500}
 .answerSource{padding:12px 12px 0;background:var(--soft);border-radius:12px;margin-bottom:10px}
 .answerSource span{display:block}
 #preview{width:100%}
+.quickPractice:not([hidden]){display:grid;gap:8px;padding:16px;border:1px solid currentColor;border-radius:16px;margin:12px 0}
+.quickPractice span{font-size:.9rem}
+.quickPractice button{justify-self:start}

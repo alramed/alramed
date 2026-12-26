@@ -546,6 +546,7 @@ function update(){
   else window.removeEventListener('beforeunload',beforeLeave);
  }
  $('clear').disabled=!anyNotes;
+ document.querySelector('footer').hidden=!filled;
  for(const id of ['organize','view','pdf'])$(id).disabled=!filled;
  $('message').textContent=filled?'':'Preencha qualquer campo para organizar ou exportar.';
 }
@@ -855,5 +856,11 @@ $('discard').onclick=()=>{
 };
 window.addEventListener('pagehide',reset);
 window.addEventListener('pageshow',event=>{if(event.persisted)reset()});
+// Only a known, blank consultation type may be selected by a link.
+const linkedVisit=visits.find(item=>location.hash==='#mfc-'+item.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll(' ','-'));
+if(linkedVisit){
+ specialty.value=mfc;
+ visit.value=linkedVisit.name;
+}
 tailor();
 update();

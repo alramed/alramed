@@ -343,6 +343,10 @@ test('prática voluntária repete apenas temas escolhidos e não muda a ficha',a
  const options=panel.locator('input');
  await expect(options).toHaveCount(2);
  await expect(button('Iniciar revisão')).toBeDisabled();
+ await button('Treinar este ponto').click();
+ await expect(panel).toContainText('1 de 1');
+ await button('Voltar aos temas').click();
+ await expect(button('Iniciar revisão')).toBeDisabled();
  await options.last().check();
  await button('Iniciar revisão').click();
  await expect(panel).toContainText('1 de 1');
@@ -406,10 +410,12 @@ test('temas salvos exigem consentimento e ação explícita, sem guardar a consu
  await page.reload();
  await expect(page.locator('#savedReviews')).toBeVisible();
  await expect(page.locator('body')).not.toContainText('CasoSintetico900');
- await page.locator('#savedReviews summary').first().click();
+ await page.getByRole('button',{name:'Revisar hoje · 1'}).click();
+ await expect(page.locator('#savedReviews details').first()).toHaveAttribute('open','');
+ expect(await saved()).toEqual([entry]);
  await expect(page.locator('#savedReviews')).toContainText('joelho');
  await page.locator('#savedReviews summary').last().click();
- await page.locator('#savedReviews button').first().click();
+ await page.locator('#savedReviews').getByRole('button',{name:'Marcar como revisado',exact:true}).click();
  expect(await saved()).toEqual([{...entry,reviewed:true}]);
  await expect(prefs.locator('#workspaceStudies')).toBeVisible();
  await prefs.click('#studySettings');

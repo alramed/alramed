@@ -62,18 +62,44 @@ test('last menu item is reachable from the lab on short screens',async({page})=>
  await expect(page.locator('#labList')).toBeVisible();
 });
 test('critérios científicos aparecem só na página do menu',async({page})=>{
- await page.goto(base);
- await page.click('#deny');
- for(const view of ['inicio','catalogo','favoritos','estudos','perfil','laboratorio']){
-  await page.goto(base+'#'+view);
-  await page.reload();
-  await expect(page.locator('#standards')).toBeHidden();
- }
+ await page.setViewportSize({width:390,height:844});
  await page.goto(base+'#standards');
- await page.reload();
+ await page.click('#deny');
  await expect(page.locator('#libraryView')).toBeHidden();
  await expect(page.locator('#standards')).toBeVisible();
  await page.click('#standards .sectionBack');
- await expect(page.locator('#standards')).toBeHidden();
  await expect(page.locator('#libraryView')).toBeVisible();
+ await expect(page.locator('#standards')).toBeHidden();
+ for(const view of ['catalogo','favoritos','estudos','perfil','laboratorio']){
+  await page.click('#mobileMenu');
+  await page.click('#rail a[href="#'+view+'"]');
+  await expect(page.locator('#standards')).toBeHidden();
+  await expect(page.locator('#rail a[href="#'+view+'"]')).toHaveAttribute('aria-current','page');
+ }
+});
+test('busca abre exame e roteiro de pré-natal sem levar o texto pesquisado',async({page})=>{
+ await page.goto(base);
+ await page.click('#deny');
+ await page.fill('#search','creatinina');
+ await page.click('#relatedTools a[href="#laboratorio/creatinina"]');
+ await page.click('#labBackTop');
+ await expect(page.locator('#search')).toHaveValue('creatinina');
+ await page.fill('#search','prenatal');
+ await page.click('#relatedTools a');
+ await expect(page.locator('#visit')).toHaveValue('Pré-natal');
+ await expect(page.locator('footer')).toBeHidden();
+ await page.fill('#qp','exemplo');
+ await expect(page.locator('#pdf')).toBeVisible();
+});
+test('atalho favorito abre a calculadora e volta ao mesmo botão',async({page})=>{
+ await page.goto(base);
+ await page.click('#deny');
+ await page.fill('#search','PRAM');
+ await page.click('#cards .favorite-star');
+ const shortcut=page.locator('.shortcuts button').first();
+ await expect(shortcut).toContainText('★ PRAM');
+ await shortcut.click();
+ await expect(page.locator('#calcTitle')).toContainText('PRAM');
+ await page.click('#calcBack');
+ await expect(shortcut).toBeFocused();
 });

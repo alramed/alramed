@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UTLhpdfjXc9mFQlJqXaeRW3PnHdlFyoS2hXrTt9YN74='; style-src 'sha256-BjJxxKHABCpSpmRqeiMTb/W51X9psq60eEyFnUYrNPA='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="62"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XhzW7rcboRw2qcErzOJbzpw7PuRAqi7HtOuHyKNAcVo='; style-src 'sha256-5JRWqYw8C7zz+sgSI0jiSx5LloWGVIzm3gYp6gYdDNw='; img-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="alramed-version" content="63"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c30"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ALRAMED | Scores clínicos</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172c43;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5ef;padding:20px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#087c83}header a{text-decoration:none;font-weight:600}.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#123b60}.logo b{color:#087c83}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b60,#086b79);color:white;padding:clamp(24px,5vw,60px);border-radius:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0}p{line-height:1.6}.hero p{color:#e0f1f6;max-width:620px}input[type=search]{width:100%;max-width:650px;padding:17px;border:0;border-radius:12px;font:inherit;margin-top:15px}h2{margin-top:32px}button{font:inherit;cursor:pointer;border:1px solid #cbd9e5;background:white;color:#173d59;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#087c83;color:white;border-color:#087c83}.categories{display:flex;flex-wrap:wrap;gap:9px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card,article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #123b6008}.card h3{margin:12px 0}.tag{font-size:12px;font-weight:700;color:#087c83;text-transform:uppercase;letter-spacing:1px}.muted{color:#526779;font-size:14px}article{margin-top:24px}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:12px}.criterion{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e4ebf2;padding:15px 0;cursor:pointer}.criterion input{width:21px;height:21px;accent-color:#087c83;flex-shrink:0}.criterion span{flex:1}.criterion b{white-space:nowrap}.result{background:#eaf5f6;border-radius:12px;padding:20px;margin:20px 0}.score{font-size:40px;font-weight:800;color:#086b79}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{border-top:1px solid #dce5ef;text-align:center;padding:24px;color:#526779;font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a43b;outline-offset:3px}[hidden]{display:none!important}
 
 :root{--bg:#eef2f3;--panel:#fff;--ink:#142d32;--sub:#52686c;--line:#dce5e5;--accent:#006c62;--rail:#102c30;--mint:#baf7d9}
@@ -364,7 +364,18 @@ header{padding-block:11px}
  #rail .brand svg{width:32px}
  #rail .brand small{letter-spacing:.08em}
 }
-</style></head><body><aside id="rail"><a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#baf7d9"/><path d="M10 33 22 10h5l11 23M15 25h18M8 25h7l4-7 5 13 4-6h12" fill="none" stroke="#123a3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ALRAMED<small>CLINICAL WORKSPACE</small></span></a><button type="button" id="closeRail" aria-label="Fechar menu">×</button><div class="navlabel">ESPAÇO CLÍNICO</div><a class="navlink" href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3Z"/></svg>Início</a><a class="navlink" href="#catalogo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 7h8M8 12h1m6 0h1M8 17h1m6 0h1"/></svg>Calculadoras</a><a class="navlink" href="./workspace/index.html?v=62"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8zM8 12h8M8 16h5"/></svg>Anamnese</a><a class="navlink" href="#laboratorio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Laboratório</a><a class="navlink" href="#estudos" id="navStudy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Meus estudos</a><a class="navlink" href="#perfil" id="navProfile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 6 0 0 1 16 0"/></svg>Meu perfil</a><a class="navlink" href="#favoritos" id="navFavorites"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5z"/></svg>Meus favoritos</a><a class="navlink" href="#inicio" id="navSearch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg>Pesquisar</a><div class="navlabel">ESPECIALIDADES</div><nav id="navSpecialties" class="nav-specialties" aria-label="Especialidades médicas"></nav><div class="navlabel">PLATAFORMA</div><a class="navlink" href="#sobre"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.5"/></svg>Sobre o ALRAMED</a><a class="navlink" href="#standards"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg>Critérios científicos</a></aside><header><button id="mobileMenu" aria-controls="rail" aria-label="Abrir menu" aria-expanded="false">☰</button><span class="toplabel">ALRAMED / Início</span><a class="logo" href="./">ALRA<b>MED</b></a><div class="topactions"><a href="#catalogo">Biblioteca</a><button id="theme" aria-label="Alternar tema" aria-pressed="false">◐ Tema</button></div></header>
+#relatedTools:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:9px;margin:0 0 16px}
+#relatedTools a{display:flex;gap:10px;align-items:center;min-height:52px;padding:10px 14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:13px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+#relatedTools a:after{content:'→';margin-left:auto}
+#relatedTools a:hover,#relatedTools a:focus-visible{border-color:currentColor}
+#relatedTools small{font-size:12px;font-weight:500}
+.indication{margin:14px 0}
+.indication strong{font-size:14px}
+.indication p{margin:4px 0}
+.changes{grid-column:1/-1;width:100%;font-size:14px}
+.changes summary{cursor:pointer;padding:8px 0}
+.shortcuts button{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+</style></head><body><aside id="rail"><a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#baf7d9"/><path d="M10 33 22 10h5l11 23M15 25h18M8 25h7l4-7 5 13 4-6h12" fill="none" stroke="#123a3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ALRAMED<small>CLINICAL WORKSPACE</small></span></a><button type="button" id="closeRail" aria-label="Fechar menu">×</button><div class="navlabel">ESPAÇO CLÍNICO</div><a class="navlink" href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3Z"/></svg>Início</a><a class="navlink" href="#catalogo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 7h8M8 12h1m6 0h1M8 17h1m6 0h1"/></svg>Calculadoras</a><a class="navlink" href="./workspace/index.html?v=63"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8zM8 12h8M8 16h5"/></svg>Anamnese</a><a class="navlink" href="#laboratorio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Laboratório</a><a class="navlink" href="#estudos" id="navStudy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Meus estudos</a><a class="navlink" href="#perfil" id="navProfile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 6 0 0 1 16 0"/></svg>Meu perfil</a><a class="navlink" href="#favoritos" id="navFavorites"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5z"/></svg>Meus favoritos</a><a class="navlink" href="#inicio" id="navSearch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg>Pesquisar</a><div class="navlabel">ESPECIALIDADES</div><nav id="navSpecialties" class="nav-specialties" aria-label="Especialidades médicas"></nav><div class="navlabel">PLATAFORMA</div><a class="navlink" href="#sobre"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.5"/></svg>Sobre o ALRAMED</a><a class="navlink" href="#standards"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg>Critérios científicos</a></aside><header><button id="mobileMenu" aria-controls="rail" aria-label="Abrir menu" aria-expanded="false">☰</button><span class="toplabel">ALRAMED / Início</span><a class="logo" href="./">ALRA<b>MED</b></a><div class="topactions"><a href="#catalogo">Biblioteca</a><button id="theme" aria-label="Alternar tema" aria-pressed="false">◐ Tema</button></div></header>
 <nav id="mobileTabs" aria-label="Navegação principal">
 <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3Z"/></svg>Início</a>
 <a href="#catalogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 7h6M9 12h.1m5.9 0h.1M9 16h.1m5.9 0h.1"/></svg>Calculadoras</a>
@@ -450,7 +461,7 @@ header{padding-block:11px}
 <section id="estudos" aria-labelledby="studyHeading" hidden>
 <div class="study-heading"><h1 id="studyHeading" tabindex="-1">Meus estudos</h1><small id="studyTotal">Monte sua lista de revisão</small></div>
 <div class="study-content">
-<a id="workspaceStudies" href="./workspace/simulador.html#savedReviews" hidden>Revisar temas salvos do Workspace Clínico →</a>
+<a id="workspaceStudies" href="./workspace/simulador.html#savedReviews" hidden>Revisar hoje · Temas salvos da simulação →</a>
 <div class="study-top">
 <div><label for="studyArea">Disciplina</label><select id="studyArea"></select></div>
 <div><strong id="studyCount" role="status"></strong><progress id="studyProgress" aria-label="Progresso da disciplina" value="0" max="1"></progress><button id="studyNext" type="button" hidden>Revisar próxima pendência</button></div>
@@ -472,7 +483,7 @@ header{padding-block:11px}
 </svg>
 <div class="hero-label">ALRAMED · Beta educacional</div>
 <h1>Calculadoras clínicas</h1>
-<p>Estude com casos fictícios e confira os critérios de cada cálculo.</p><div class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" enterkeyhint="search" aria-controls="results" autocomplete="off" spellcheck="false" type="search" aria-label="Pesquisar calculadoras" placeholder="Nome ou sigla"><span class="key">Ctrl K</span></div>
+<p>Estude com casos fictícios e confira os critérios de cada cálculo.</p><div class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" enterkeyhint="search" aria-controls="results" autocomplete="off" spellcheck="false" type="search" aria-label="Pesquisar calculadoras, exames e roteiros" placeholder="Calculadora, exame ou roteiro"><span class="key">Ctrl K</span></div>
 <div class="shortcuts" role="group" aria-label="Buscas rápidas">
 <button type="button">Wells</button>
 <button type="button">PRAM</button>
@@ -480,7 +491,7 @@ header{padding-block:11px}
 <button type="button">Robson</button>
 </div></section>
 <nav class="clinicalLinks" aria-label="Anamnese e simulação">
-<a id="workspaceLink" href="./workspace/index.html?v=62"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8zM8 12h8M8 16h5"/></svg><span><strong>Montar minha anamnese</strong><small>Ficha em branco com roteiro e PDF</small></span><b aria-hidden="true">→</b></a>
+<a id="workspaceLink" href="./workspace/index.html?v=63"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8zM8 12h8M8 16h5"/></svg><span><strong>Montar minha anamnese</strong><small>Ficha em branco com roteiro e PDF</small></span><b aria-hidden="true">→</b></a>
 <a id="simulationLink" href="./workspace/simulador.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h15v11H9l-6 5zM7 9h7M21 9v12l-5-3h-4"/></svg><span><strong>Simular consulta</strong><small>Treino com paciente virtual</small></span><b aria-hidden="true">→</b></a>
 </nav>
 <section id="catalogo">
@@ -504,11 +515,13 @@ header{padding-block:11px}
 <p><b>Computador</b> · Procure a opção de instalação na barra de endereço ou no menu do navegador.</p>
 <p>Abra a ALRAMED com internet e aguarde a mensagem “Disponível offline” antes de se desconectar.</p>
 </div>
-<span id="checkMessage" role="status"></span></section><div class="quickbar"><button type="button" id="backAreas">↑ Especialidades</button><button id="allTools" type="button">▦ Todas</button><button id="favoriteTools" type="button">☆ Meus favoritos <span id="favoriteCount">0</span></button><span class="muted" id="storageNote">Calculadoras favoritas temporárias nesta página.</span><a id="privacyLink" href="#privacy">Privacidade</a></div><div id="results"><div class="catalog-head"><h2 id="catalogTitle" tabindex="-1">Todas as calculadoras</h2><span class="muted" id="resultCount" aria-live="polite"></span><button type="button" id="clearQuery" hidden>Limpar busca</button></div><section id="favoriteExams" hidden><h3>Exames favoritos</h3><div id="favoriteExamList"></div><h3>Calculadoras favoritas</h3></section><div class="cards" id="cards"></div><p id="empty" class="muted" hidden>Nenhuma calculadora disponível para este filtro. Novas ferramentas serão adicionadas futuramente.</p></div></section></div><article id="calculator" hidden><button type="button" id="calcBack">← Voltar</button><div class="tag" id="calcTags"></div><div class="calc-heading"><h2 id="calcTitle" tabindex="-1"></h2><button type="button" id="calcFavorite" aria-pressed="false">☆ Favoritar</button></div><p id="description"></p>
+<span id="checkMessage" role="status"></span><details class="changes"><summary>O que mudou na v63</summary>
+<p>Busca de exames e roteiros junto às calculadoras, atalhos para favoritos e treino direto de uma pendência da simulação.</p>
+<p>Atualização de interface. As fórmulas e os critérios clínicos permanecem os mesmos.</p></details></section><div class="quickbar"><button type="button" id="backAreas">↑ Especialidades</button><button id="allTools" type="button">▦ Todas</button><button id="favoriteTools" type="button">☆ Meus favoritos <span id="favoriteCount">0</span></button><span class="muted" id="storageNote">Calculadoras favoritas temporárias nesta página.</span><a id="privacyLink" href="#privacy">Privacidade</a></div><div id="results"><div class="catalog-head"><h2 id="catalogTitle" tabindex="-1">Todas as calculadoras</h2><span class="muted" id="resultCount" aria-live="polite"></span><button type="button" id="clearQuery" hidden>Limpar busca</button></div><section id="favoriteExams" hidden><h3>Exames favoritos</h3><div id="favoriteExamList"></div><h3>Calculadoras favoritas</h3></section><nav id="relatedTools" aria-label="Exames e roteiros encontrados" hidden></nav><div class="cards" id="cards"></div><p id="empty" class="muted" hidden>Nenhuma calculadora disponível para este filtro. Novas ferramentas serão adicionadas futuramente.</p></div></section></div><article id="calculator" hidden><button type="button" id="calcBack">← Voltar</button><div class="tag" id="calcTags"></div><div class="calc-heading"><h2 id="calcTitle" tabindex="-1"></h2><button type="button" id="calcFavorite" aria-pressed="false">☆ Favoritar</button></div><div class="indication"><strong>Quando usar</strong><p id="description"></p></div>
 <nav class="calc-links" aria-label="Nesta calculadora">
 <button type="button" data-jump="assessmentFields">Critérios</button>
 <button type="button" data-jump="resultPanel">Resultado</button>
-<button type="button" data-jump="sourceTitle">Referências</button>
+<button type="button" data-jump="sourceTitle">Limites e fontes</button>
 </nav>
 <form id="form" autocomplete="off"><div class="assessment"><fieldset id="assessmentFields" tabindex="-1"><legend id="criteriaTitle">Critérios</legend><p id="fieldStatus"></p><div id="criteria"></div></fieldset><label class="confirm-row"><input type="checkbox" id="confirmed"> Confirmei a avaliação de todos os critérios.</label></div><div class="summary-panel"><div class="result" id="resultPanel" role="region" aria-labelledby="resultLabel" tabindex="-1" aria-live="polite"><div class="result-label" id="resultLabel">Pontuação</div><div class="score" id="score">0</div><strong id="risk">Avaliação incompleta</strong><p id="interpretation"></p></div>
 <button type="button" id="reviewMissing" hidden>Revisar primeiro campo pendente</button>
@@ -696,10 +709,63 @@ $('clearQuery').onclick=()=>{
  $('search').focus({preventScroll:true});
  $('inicio').scrollIntoView({block:'start'});
 };
+function relatedTools(query){
+ const group=$('relatedTools');
+ group.replaceChildren();
+ group.hidden=true;
+ const term=clean(query);
+ if(term.length<2)return 0;
+ function add(kind,name,url){
+  const link=document.createElement('a');
+  const tag=document.createElement('small');
+  tag.textContent=kind;
+  link.href=url;
+  link.append(tag,name);
+  group.append(link);
+ }
+ const sheet=$('workspaceLink').getAttribute('href');
+ if(clean('anamnese ficha roteiro semiologia exame físico').includes(term))add('Roteiro','Anamnese',sheet);
+ if(clean('simulador simulação caso clínico paciente virtual entrevista').includes(term))add('Treino','Simular consulta',$('simulationLink').href);
+ const profiles=['Primeira consulta','Consulta de retorno','Demanda espontânea','Acompanhamento de hipertensão','Acompanhamento de diabetes','Pré-natal','Puericultura','Saúde da mulher','Saúde do idoso','Visita domiciliar'];
+ for(const name of profiles){
+  if(clean(name).includes(term)||compact(name)===compact(term))
+   add('Roteiro',name,sheet+'#mfc-'+clean(name).replaceAll(' ','-'));
+ }
+ for(const item of labs){
+  if(clean([item.name,item.abbr,item.aliases].join(' ')).includes(term)){
+   add('Exame',item.name,'#laboratorio/'+item.id);
+   group.lastChild.onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    history.pushState({fromSearch:true},'',event.currentTarget.hash);
+    navigate('laboratorio/'+item.id);
+   };
+  }
+ }
+ group.hidden=!group.childElementCount;
+ return group.childElementCount;
+}
 function render(){
+ const picks=data.filter(d=>favorites.has(d.title)).slice(0,4);
+ const defaults=['Wells','PRAM','Katz','Robson','PERC','qSOFA','GRACE','NIHSS']
+  .filter(name=>!picks.some(d=>d.title.startsWith(name)));
+ document.querySelectorAll('.shortcuts button').forEach((button,i)=>{
+  button.dataset.initial=defaults[i-picks.length]||'';
+  const tool=picks[i];
+  button.textContent=tool?'★ '+(tool.title.startsWith('Wells')?tool.title.replace(' — ',' '):tool.title.split(' — ')[0]):button.dataset.initial;
+  button.title=tool?tool.title:button.dataset.initial;
+  button.setAttribute('aria-label',tool?'Abrir favorito '+tool.title:'Buscar '+button.dataset.initial);
+  button.onclick=tool?()=>{
+   openCalc(tool);
+   favoriteOrigin=button;
+   $('calcBack').textContent='← Voltar aos atalhos';
+   $('close').textContent='Voltar aos atalhos';
+  }:()=>searchShortcut(button);
+ });
  renderFavoriteExams();
  const q=normalize($('search').value.trim());
  const results=$('results'), catalog=$('catalogo');
+ document.querySelector('.clinicalLinks').hidden=!!q;
  if(q && catalog.firstElementChild!==results)catalog.prepend(results);
  if(!q && catalog.lastElementChild!==results)catalog.append(results);
  $('clearQuery').hidden=!q;
@@ -740,9 +806,10 @@ function render(){
  card.append(open);
  $('cards').append(card);
 }
-$('catalogTitle').textContent=onlyFavorites?'Meus favoritos':q?'Resultados para “'+$('search').value.trim()+'”':selected==='Todas'?'Todas as calculadoras':selected;const count=filtered.length+(onlyFavorites?labFavorites.size:0);$('resultCount').textContent=count+' '+(count===1?'resultado':'resultados');$('empty').textContent=onlyFavorites?'Nenhuma calculadora favorita. Use a estrela de uma calculadora ou adicione um exame no Laboratório.':q?'Nenhuma calculadora corresponde à pesquisa. Tente outro termo.':'Nenhuma calculadora publicada nesta área. Novas ferramentas estão em planejamento.';$('empty').hidden=filtered.length>0}
-let previousExam='';
+$('catalogTitle').textContent=onlyFavorites?'Meus favoritos':q?'Resultados para “'+$('search').value.trim()+'”':selected==='Todas'?'Todas as calculadoras':selected;const extra=relatedTools(q);const count=filtered.length+extra+(onlyFavorites?labFavorites.size:0);$('resultCount').textContent=count+' '+(count===1?'resultado':'resultados');$('empty').textContent=onlyFavorites?'Nenhuma calculadora favorita. Use a estrela de uma calculadora ou adicione um exame no Laboratório.':q?'Nenhuma ferramenta corresponde à pesquisa. Tente outro termo.':'Nenhuma calculadora publicada nesta área. Novas ferramentas estão em planejamento.';$('empty').hidden=filtered.length+extra>0}
+let previousExam='',favoriteOrigin=null;
 function openCalc(d,fromStudy=false,exam=''){
+ favoriteOrigin=null;
  previousExam=exam;
  $('calcBack').textContent='← Voltar '+(exam?'ao exame':fromStudy?'aos estudos':onlyFavorites?'aos favoritos':selected==='Todas'?'à lista':'para '+selected);
  openedFromStudy=fromStudy;
@@ -835,15 +902,13 @@ $('search').addEventListener('input',()=>{
  if(['#favoritos','#catalogo'].includes(location.hash))history.replaceState(null,'','#inicio');
  setView('inicio');
  onlyFavorites=false;selected='Todas';for(const el of document.querySelectorAll('[data-specialty]')){const active=el.dataset.specialty==='Todas';el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))}render()});
-for(const shortcut of document.querySelectorAll('.shortcuts button')){
- shortcut.addEventListener('click',()=>{
+function searchShortcut(shortcut){
   const search=$('search');
   search.value=shortcut.textContent.trim();
   search.dispatchEvent(new Event('input',{bubbles:true}));
   const heading=$('catalogTitle');
   heading.focus({preventScroll:true});
   heading.parentElement.scrollIntoView({block:'start'});
- });
 }
 $('favoriteTools').onclick=()=>visit('favoritos');$('allTools').onclick=()=>selectCategory('Todas',true);$('calcFavorite').onclick=()=>{if(current)toggleFavorite(current)};$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('catalogTitle').focus({preventScroll:true});$('results').scrollIntoView({block:'start'})}});function invalidateResult(e){if(e.target.id!=='confirmed')$('confirmed').checked=false;update()}$('form').addEventListener('input',invalidateResult);$('form').addEventListener('change',invalidateResult);$('form').addEventListener('reset',()=>setTimeout(update,0));$('form').addEventListener('submit',e=>e.preventDefault());
 window.addEventListener('pagehide',()=>{discardEvaluation();$('search').value=''});
@@ -1273,8 +1338,8 @@ function showLabItem(item){
  $('labGroup').textContent=item.group;
  syncLabFavorite();
  const fromFavorites=history.state?.fromFavorites;
- $('labBackTop').textContent=fromFavorites?'← Meus favoritos':'← Lista de exames';
- $('labBack').textContent=fromFavorites?'← Voltar aos favoritos':'← Voltar à lista';
+ $('labBackTop').textContent=history.state?.fromSearch?'← Voltar à busca':fromFavorites?'← Meus favoritos':'← Lista de exames';
+ $('labBack').textContent=history.state?.fromSearch?'← Voltar à busca':fromFavorites?'← Voltar aos favoritos':'← Voltar à lista';
  prepareConversion(item);
  const info=$('labInfo');
  info.replaceChildren();
@@ -1335,7 +1400,7 @@ $('labClear').onclick=()=>{
 };
 $('labBackTop').onclick=$('labBack').onclick=()=>{
  if(history.state?.fromFavorites)return visit('favoritos');
- if(history.state?.fromLab)return history.back();
+ if(history.state?.fromLab||history.state?.fromSearch)return history.back();
  history.replaceState(null,'','#laboratorio');
  navigate('laboratorio');
 };
@@ -1687,6 +1752,11 @@ $('clearPreferences').onclick=()=>{
 $('calcBack').onclick=$('close').onclick=()=>{
  const title=current?.title;
  discardEvaluation();
+ if(favoriteOrigin){
+  favoriteOrigin.focus();
+  favoriteOrigin=null;
+  return;
+ }
  if(previousExam&&labRoutes.has(previousExam)){
   history.back();
   return;

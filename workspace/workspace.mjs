@@ -614,10 +614,23 @@ function renderReviews(){
  const heading=element('h2','Temas salvos · '+count+' de '+rows.size+' revisados');
  heading.tabIndex=-1;
  panel.append(heading,element('p','Pratique com outro caso fictício. A marcação é sua e fica só neste navegador.'),status);
+ if(count<rows.size){
+  const today=element('button','Revisar hoje · '+(rows.size-count));
+  today.className='primary';
+  today.onclick=()=>{
+   const next=panel.querySelector('[data-pending]');
+   next.open=true;
+   next.querySelector('summary').focus();
+   next.scrollIntoView({block:'center'});
+  };
+  panel.append(today);
+ }
  for(const {id,reviewed} of rows.values()){
+
   const topic=reviewTopics.get(id);
   const box=element('details','');
   box.className='comparison';
+  if(!reviewed)box.dataset.pending='';
   const title=element('summary',topic.label);
   title.append(element('span',reviewed?'Revisado':'Pendente'));
   const solution=element('details','');
@@ -693,8 +706,13 @@ function practicePanel(suggestions){
   option.append(input,element('span',label));
   choices.append(option);
  }
+ const quick=element('div','');
+ quick.className='quickPractice';
+ const first=suggestions[0];
+ const train=action('Treinar este ponto',()=>begin([first.skill]));
+ quick.append(element('span','Você marcou como pendente'),element('strong',first.label),train);
  choices.append(start,storage.container);
- panel.append(element('p','Só entram aqui os objetivos marcados como não investigados ou não realizados. A revisão é opcional e termina ao sair.'),choices,card);
+ panel.append(quick,element('p','Só entram aqui os objetivos marcados como não investigados ou não realizados. A revisão é opcional e termina ao sair.'),choices,card);
  function action(label,handler){
   const button=element('button',label);
   button.onclick=handler;
@@ -703,6 +721,7 @@ function practicePanel(suggestions){
  function choose(){
   card.replaceChildren();
   card.hidden=true;
+  quick.hidden=false;
   choices.hidden=false;
   choices.querySelector('input').focus();
  }
@@ -741,9 +760,11 @@ function practicePanel(suggestions){
   }
   next();
  }
- start.onclick=()=>{
-  const items=session.studyItems(selected());
+ start.onclick=()=>begin(selected());
+ function begin(skills){
+  const items=session.studyItems(skills);
   if(!items.length)return;
+  quick.hidden=true;
   choices.hidden=true;
   card.hidden=false;
   round(items.map(item=>({...item,label:suggestions.find(s=>'workspace/'+s.skill===item.id).label})));

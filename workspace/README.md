@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Ficha de anamnese e simulador · 26 de dezembro de 2026 · Beta educacional v62**
+**Ficha de anamnese e simulador · 26 de dezembro de 2026 · Beta educacional v63**
 
 ## Ficha acadêmica em branco
 
@@ -11,6 +11,12 @@ Para treinar com paciente virtual, escolha **Simular consulta** na tela inicial.
 - **Baixar PDF** gera um arquivo A4 local, inclusive offline. A prévia também permite imprimir e, em navegadores compatíveis, compartilhar o arquivo. Confira o PDF antes de sair. Linhas com caracteres fora de WinAnsi são renderizadas como imagens e dependem das fontes disponíveis no dispositivo. Cópias exportadas ficam sob o controle do usuário.
 
 Uso acadêmico com material desidentificado. Esta versão não é prontuário nem foi liberada para assistência. A ficha fica em memória na página, sem envio ao servidor, histórico da conta ou armazenamento persistente pelo aplicativo. Sair, limpar ou recarregar descarta o conteúdo. A confirmação de saída pelo navegador depende do dispositivo. O cache offline inclui somente os arquivos do aplicativo.
+
+## Acesso e revisão · v63
+
+Procure o tipo de consulta na busca da página inicial. Um link pode selecionar um dos dez tipos de MFC em uma ficha vazia. A barra de ações aparece ao preencher um campo. Ao adicionar outro roteiro, confira também os atalhos da busca.
+
+No fim do treino, **Treinar este ponto** abre um exercício sobre a primeira omissão declarada, sem alterar a seleção de temas. Em temas salvos, **Revisar hoje** abre a primeira pendência. O estudante confirma a revisão. Não há agendamento nem avaliação automática de respostas.
 
 ## Personalizar roteiro · v62
 
