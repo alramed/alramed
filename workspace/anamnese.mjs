@@ -1,4 +1,4 @@
-// The form owns the draft. No account, storage, network or simulator state.
+// Drafts stay in memory. Only the authorized theme preference is read.
 if(location.hash==='#savedReviews')location.replace('simulador.html#savedReviews');
 const $=id=>document.getElementById(id);
 const make=(tag,text='')=>{
@@ -864,3 +864,18 @@ if(linkedVisit){
 }
 tailor();
 update();
+
+// Apply the saved preference only while theme storage is allowed.
+const deviceTheme=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){
+ let value;
+ try{
+  const consent=JSON.parse(localStorage.getItem('alramed-consent-v1'));
+  if(consent?.theme===true&&typeof consent.fav==='boolean')value=localStorage.getItem('alramed-theme');
+ }catch{}
+ document.documentElement.dataset.theme=['light','dark'].includes(value)?value:deviceTheme.matches?'dark':'light';
+}
+deviceTheme.addEventListener('change',applyTheme);
+window.addEventListener('pageshow',applyTheme);
+window.addEventListener('storage',applyTheme);
+applyTheme();

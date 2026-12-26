@@ -1260,3 +1260,18 @@ function closeDocument(){
 $('preview').onclick=previewDocument;
 $('backReview').onclick=()=>{closeDocument();$('preview').focus()};
 $('print').onclick=()=>window.print();
+
+// Apply the saved preference only while theme storage is allowed.
+const deviceTheme=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){
+ let value;
+ try{
+  const consent=JSON.parse(localStorage.getItem('alramed-consent-v1'));
+  if(consent?.theme===true&&typeof consent.fav==='boolean')value=localStorage.getItem('alramed-theme');
+ }catch{}
+ document.documentElement.dataset.theme=['light','dark'].includes(value)?value:deviceTheme.matches?'dark':'light';
+}
+deviceTheme.addEventListener('change',applyTheme);
+window.addEventListener('pageshow',applyTheme);
+window.addEventListener('storage',applyTheme);
+applyTheme();

@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**26 de dezembro de 2026 · Beta educacional v63 · Busca, favoritos e revisão guiada**
+**26 de dezembro de 2026 · Beta educacional v64 · Interface e tema do Workspace**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 0056bb6](https://github.com/alramed/alramed/commit/0056bb6e2ceabc45f0f6890c9da9b91fd24a70c7). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v63 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 0056bb6](https://github.com/alramed/alramed/commit/0056bb6e2ceabc45f0f6890c9da9b91fd24a70c7). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v64 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -73,6 +73,8 @@ A base desta revisão é o [commit 0056bb6](https://github.com/alramed/alramed/c
 **26/12/2026 · v63.** A [verificação da v62](https://github.com/alramed/alramed/actions/runs/52023011988) parou no WebKit móvel ao recarregar a página repetidamente. O teste agora percorre o menu. A v63 inclui a v62. A busca principal aceita exames e roteiros, inclusive dez consultas de MFC por links fixos. Até quatro favoritos substituem os atalhos padrão. Indicação e fontes usam o conteúdo existente. Notas de versão no painel do aplicativo. Nenhuma alteração de fórmula ou validação científica adicional. [Ficha](https://alramed.github.io/alramed/workspace/index.html?v=63) com barra após preenchimento e [simulador](https://alramed.github.io/alramed/workspace/simulador.html) com treino direto de uma omissão declarada e revisão de temas salvos. Sem histórico de pesquisas ou novo armazenamento. Conferir browser-tests e publish do último commit. Próximo passo recomendado é observar estudantes pesquisando um roteiro e retomando um tema sem ajuda.
 
 **26/12/2026 · Correção da v63.** Restabelecido o nome Referências no atalho da calculadora para coincidir com a tarefa do piloto. O destino permanece Referências e limitações. A primeira execução da v63 teve 696 testes aprovados e falhou nessa etapa do piloto. Conferir a publicação do novo commit.
+
+**26/12/2026 · v64.** [Verificação da correção da v63](https://github.com/alramed/alramed/actions/runs/52025972100). Nova hierarquia na busca, favoritos em duas colunas no celular, cabeçalhos alinhados e ações da ficha reorganizadas. Tema salvo com consentimento aplicado ao Workspace, com retorno ao tema do dispositivo sem descartar a ficha. Sem mudança clínica, novas chaves de armazenamento ou serviços pagos. Verificação local em Chromium com 320, 390, 820 e 1280 px nos dois temas. Conferir browser-tests e publish do commit atual. Próxima etapa proposta é a apresentação de resultados e limitações nas calculadoras, respeitando a revisão clínica pendente e o roteiro do piloto.
 
 **Prioridade de interface.** Conferir com estudantes a experiência de preencher o pré-natal, alternar roteiros e revisar o PDF. Submeter os campos à revisão clínica independente. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 

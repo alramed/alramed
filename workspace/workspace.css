@@ -1,5 +1,7 @@
-:root{color-scheme:light;--ink:#12383c;--muted:#496468;--accent:#066953;--line:#d5e3df;--surface:white;--soft:#edf8f3;--bg:#f5f8f7}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#ebf5f1;--muted:#b1ccc5;--accent:#8ee4c2;--line:#34504f;--surface:#142e30;--soft:#1b3e3c;--bg:#0e2225}}
+@media screen{
+ :root{color-scheme:light;--ink:#143b3e;--muted:#496468;--green:#07685d;--accent:var(--green);--line:#d3e1de;--paper:white;--surface:var(--paper);--soft:#e7f5ef;--bg:#f4f7f8}
+ :root[data-theme=dark]{color-scheme:dark;--ink:#ebf6f4;--green:#91e3cc;--muted:#b3c8c7;--line:#385456;--soft:#203f3c;--bg:#0e2024;--paper:#162e32}
+}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
@@ -244,3 +246,29 @@ footer summary{font-weight:500}
 .quickPractice:not([hidden]){display:grid;gap:8px;padding:16px;border:1px solid currentColor;border-radius:16px;margin:12px 0}
 .quickPractice span{font-size:.9rem}
 .quickPractice button{justify-self:start}
+
+@media screen{
+ header .brand{font-size:1rem;font-weight:800;gap:9px;letter-spacing:.08em}
+ header nav,header .row{min-height:64px;width:min(900px,92%);margin:auto}
+ header a:not(.brand){font-size:.9rem;font-weight:650;min-height:44px;display:flex;align-items:center;justify-content:end}
+ header .brand img{width:32px;height:32px}
+ .intro small,.heading small{font-size:.75rem;letter-spacing:.13em;font-weight:750;text-transform:uppercase;color:var(--green)}
+ .intro h1,.heading h1{font-size:clamp(1.72rem,4.6vw,2.4rem);line-height:1.18;letter-spacing:-.04em;margin:5px 0 0}
+ .primary:not(:disabled){background:#07685d;border-color:#07685d;color:white}
+ :root[data-theme=dark] .primary:not(:disabled){background:#91e3cc;border-color:#91e3cc;color:#102d32}
+ .primary:hover:not(:disabled){filter:brightness(.92)}
+ button,select{min-height:44px}
+ input[type=checkbox],input[type=radio]{accent-color:#087164}
+ :focus-visible{outline:3px solid #268fbe;outline-offset:3px}
+ .notice{line-height:1.45;font-size:.9rem;color:var(--muted)}
+}
+@media screen and (max-width:480px){
+ header .brand{font-size:.9rem;gap:6px}
+ header a:not(.brand){font-size:.84rem}
+ header nav,header .row{min-height:58px}
+}
+.blankSheet{display:block;text-align:center;margin:auto;width:fit-content}
+.intro h1{margin-bottom:20px}
+.path,.brief{border-radius:16px}
+#start{min-height:50px}
+@media(max-width:690px){header{margin-bottom:20px}}

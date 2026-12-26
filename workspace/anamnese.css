@@ -1,6 +1,6 @@
-:root{color-scheme:light;--ink:#143b3e;--soft:#e7f5ef;--green:#096552;--muted:#51696c;--line:#d3e1de;--bg:#f4f8f7;--paper:#fff}
-@media(prefers-color-scheme:dark){
- :root{color-scheme:dark;--ink:#ebf6f4;--green:#92e2cc;--muted:#b3c8c7;--line:#385451;--soft:#203f3c;--bg:#102324;--paper:#162e30}
+@media screen{
+ :root{color-scheme:light;--ink:#143b3e;--muted:#496468;--green:#07685d;--accent:var(--green);--line:#d3e1de;--paper:white;--surface:var(--paper);--soft:#e7f5ef;--bg:#f4f7f8}
+ :root[data-theme=dark]{color-scheme:dark;--ink:#ebf6f4;--green:#91e3cc;--muted:#b3c8c7;--line:#385456;--soft:#203f3c;--bg:#0e2024;--paper:#162e32}
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -127,3 +127,38 @@ dialog::backdrop{background:#0d282b88}
 #modelStatus{color:var(--green)}
 #paper h2{padding:6px 10px;background:#ebf7f2;border:0;border-left:3px solid #08644f}
 @media(max-width:650px){.optionGrid{grid-template-columns:1fr}.options{padding:0 12px}}
+
+@media screen{
+ header .brand{font-size:1rem;font-weight:800;gap:9px;letter-spacing:.08em}
+ header nav,header .row{min-height:64px;width:min(900px,92%);margin:auto}
+ header a:not(.brand){font-size:.9rem;font-weight:650;min-height:44px;display:flex;align-items:center;justify-content:end}
+ header .brand img{width:32px;height:32px}
+ .intro small,.heading small{font-size:.75rem;letter-spacing:.13em;font-weight:750;text-transform:uppercase;color:var(--green)}
+ .intro h1,.heading h1{font-size:clamp(1.72rem,4.6vw,2.4rem);line-height:1.18;letter-spacing:-.04em;margin:5px 0 0}
+ .primary:not(:disabled){background:#07685d;border-color:#07685d;color:white}
+ :root[data-theme=dark] .primary:not(:disabled){background:#91e3cc;border-color:#91e3cc;color:#102d32}
+ .primary:hover:not(:disabled){filter:brightness(.92)}
+ button,select{min-height:44px}
+ input[type=checkbox],input[type=radio]{accent-color:#087164}
+ :focus-visible{outline:3px solid #268fbe;outline-offset:3px}
+ .notice{line-height:1.45;font-size:.9rem;color:var(--muted)}
+}
+@media screen and (max-width:480px){
+ header .brand{font-size:.9rem;gap:6px}
+ header a:not(.brand){font-size:.84rem}
+ header nav,header .row{min-height:58px}
+}
+@media screen{
+ .card[open],.card:focus-within{border-color:color-mix(in srgb,var(--green) 48%,var(--line))}
+ .card:focus-within>h2 span,.card[open]>summary span{background:var(--green);color:var(--paper)}
+ .card input:not([type=checkbox]):focus,.card textarea:focus{background:var(--paper)}
+ footer .actions button{border-radius:12px}
+ footer .actions .primary{min-height:48px}
+}
+@media screen and (max-width:690px){
+ main{padding-top:20px}
+ footer .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ footer .actions button.primary{grid-column:1/-1;grid-row:1}
+ footer .actions:has(#view[hidden]) button{grid-row:1;grid-column:auto}
+ footer .actions #back{font-size:.86rem}
+}

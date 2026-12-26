@@ -85,3 +85,27 @@ test('legacy preferences stay inactive until a decision',async({page})=>{
  await page.locator('#deny').click();
  expect(await page.evaluate(()=>Object.keys(localStorage))).toEqual(['alramed-consent-v1']);
 });
+test('tema autorizado acompanha ficha e simulador e respeita retirada sem perder o texto',async({page,context})=>{
+ await page.emulateMedia({colorScheme:'light'});
+ await page.goto(base);
+ await page.click('#custom');
+ await page.check('#allowTheme');
+ await page.click('#saveChoice');
+ await page.click('#theme');
+ const sheet=await context.newPage();
+ await sheet.emulateMedia({colorScheme:'light'});
+ await sheet.goto(base+'workspace/');
+ await expect(sheet.locator('html')).toHaveAttribute('data-theme','dark');
+ await sheet.fill('#qp','Exemplo de teste');
+ await page.click('#privacyLink');
+ await page.click('#manage');
+ await page.click('#deny');
+ await expect(sheet.locator('html')).toHaveAttribute('data-theme','light');
+ await expect(sheet.locator('#qp')).toHaveValue('Exemplo de teste');
+ await sheet.close();
+ await page.emulateMedia({colorScheme:'dark'});
+ await page.goto(base+'workspace/simulador.html');
+ await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+ await page.emulateMedia({colorScheme:'light'});
+ await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+});

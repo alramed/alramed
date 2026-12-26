@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Ficha de anamnese e simulador · 26 de dezembro de 2026 · Beta educacional v63**
+**Ficha de anamnese e simulador · 26 de dezembro de 2026 · Beta educacional v64**
 
 ## Ficha acadêmica em branco
 
@@ -11,6 +11,10 @@ Para treinar com paciente virtual, escolha **Simular consulta** na tela inicial.
 - **Baixar PDF** gera um arquivo A4 local, inclusive offline. A prévia também permite imprimir e, em navegadores compatíveis, compartilhar o arquivo. Confira o PDF antes de sair. Linhas com caracteres fora de WinAnsi são renderizadas como imagens e dependem das fontes disponíveis no dispositivo. Cópias exportadas ficam sob o controle do usuário.
 
 Uso acadêmico com material desidentificado. Esta versão não é prontuário nem foi liberada para assistência. A ficha fica em memória na página, sem envio ao servidor, histórico da conta ou armazenamento persistente pelo aplicativo. Sair, limpar ou recarregar descarta o conteúdo. A confirmação de saída pelo navegador depende do dispositivo. O cache offline inclui somente os arquivos do aplicativo.
+
+## Aparência · v64
+
+O Workspace usa a escolha de tema salva na página inicial enquanto houver consentimento. Sem uma escolha salva, segue o tema do aparelho. A preferência pode ser retirada em outra aba sem interromper a escrita. No celular, a barra destaca a ação principal da etapa e mantém o acesso ao PDF.
 
 ## Acesso e revisão · v63
 
