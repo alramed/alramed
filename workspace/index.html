@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Anamnese · ALRAMED</title>
 <link rel="icon" href="../icon.svg">
-<link rel="stylesheet" href="anamnese.css?v=59">
-<script type="module" src="anamnese.mjs?v=59"></script>
+<link rel="stylesheet" href="anamnese.css?v=60">
+<script type="module" src="anamnese.mjs?v=60"></script>
 </head>
 <body>
 <header><nav aria-label="Workspace Clínico">
@@ -18,7 +18,7 @@
 <main>
 <section id="editor">
 <div class="heading">
-<div><small>Workspace Clínico · v59</small><h1 tabindex="-1">Roteiro de anamnese</h1></div>
+<div><small>Workspace Clínico · v60</small><h1 tabindex="-1">Roteiro de anamnese</h1></div>
 <div class="selectors"><label>Especialidade<select id="specialty" autocomplete="off"><option>Clínica Médica</option><option>Cardiologia</option><option>Medicina de Família e Comunidade</option></select></label>
 <label id="visitLabel" hidden>Tipo de consulta<select id="visit" autocomplete="off"></select></label></div>
 </div>
@@ -36,7 +36,9 @@
 </section>
 <section id="preview" hidden>
 <h1 tabindex="-1">Prévia do documento</h1>
-<p>Na janela de impressão, escolha salvar como PDF. A cópia ficará no dispositivo mesmo se você limpar a ficha.</p>
+<p id="pdfStatus" role="status"></p>
+<button type="button" id="sharePDF" hidden>Compartilhar PDF</button>
+<button type="button" id="print">Imprimir</button>
 <article id="paper"></article>
 </section>
 <p role="status" id="message"></p>
@@ -45,7 +47,7 @@
 <button id="back" hidden>Voltar à ficha</button>
 <button id="organize" class="primary" disabled>Organizar anamnese</button>
 <button id="view" disabled>Visualizar documento</button>
-<button id="pdf" disabled>Exportar PDF</button>
+<button id="pdf" disabled>Baixar PDF</button>
 </div></footer>
 <dialog id="confirm" aria-labelledby="question">
 <h2 id="question">Limpar ficha?</h2><p>Esta ação apaga a ficha atual. Os PDFs já exportados serão mantidos.</p>

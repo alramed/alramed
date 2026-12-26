@@ -36,7 +36,15 @@ test('ficha em branco separada dos casos, com organização e correção',async(
  await expect(paper).not.toContainText('Pendente');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  await page.evaluate(()=>window.print=()=>window.requested=true);
+ const download=page.waitForEvent('download');
  await page.click('#pdf');
+ const file=await download;
+ expect(file.suggestedFilename()).toBe('ALRAMED-Anamnese.pdf');
+ const bytes=require('node:fs').readFileSync(await file.path());
+ expect(bytes.toString('latin1')).toMatch(/^%PDF-1.4/);
+ expect(bytes.toString('latin1')).toContain(Buffer.from('Revisado 741').toString('hex'));
+ expect(await page.evaluate(()=>window.requested)).toBeUndefined();
+ await page.click('#print');
  expect(await page.evaluate(()=>window.requested)).toBe(true);
  await page.click('#back');
  await page.click('#clear');
@@ -267,4 +275,34 @@ test('pré-natal separa relato, achados, avaliação e plano e preserva campos c
  await expect(paper).not.toContainText('Registro exclusivo 405');
  await expect(paper).toContainText('História perinatal 406');
  await expect(paper).not.toContainText('402');
+});
+
+test('PDF do SOAP funciona offline e preserva o rascunho ao cancelar o compartilhamento',async({page,context})=>{
+ await page.addInitScript(()=>{
+  Object.defineProperty(navigator,'canShare',{value:()=>true});
+  Object.defineProperty(navigator,'share',{value:async({files})=>{
+   window.sharedPDF=[files[0].name,files[0].type,files[0].size];
+   throw new DOMException('Cancelado','AbortError');
+  }});
+ });
+ await page.goto(url);
+ await page.selectOption('#specialty',mfc);
+ await page.selectOption('#visit','Pré-natal');
+ const note='Evolução 123\nSpO₂ ≥ 95%\n'+'Teste de paginação\n'.repeat(100)+'Fim 456';
+ await page.fill('#hda',note);
+ await context.setOffline(true);
+ try{
+  const download=page.waitForEvent('download');
+  await page.click('#pdf');
+  const file=await download;
+  const bytes=require('node:fs').readFileSync(await file.path());
+  const content=bytes.toString('latin1');
+  expect(content.match(/\/Type \/Page /g).length).toBeGreaterThan(1);
+  expect(content).toContain(Buffer.from('Fim 456').toString('hex'));
+  await page.click('#sharePDF');
+  await expect(page.locator('#pdfStatus')).toContainText('cancelado');
+  expect(await page.evaluate(()=>window.sharedPDF.slice(0,2))).toEqual(['ALRAMED-SOAP.pdf','application/pdf']);
+  await page.click('#back');
+  await expect(page.locator('#hda')).toHaveValue(note);
+ }finally{await context.setOffline(false)}
 });

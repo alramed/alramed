@@ -513,6 +513,7 @@ function display(view){
   $('reviewType').textContent=isAPS()?visit.value:specialty.value;
   compose($('blocks'),true);
  }
+ $('pdfStatus').textContent='Confira o documento antes de salvar. A cópia permanece no dispositivo após limpar a ficha.';
  if(view==='preview')compose($('paper'),false);
  $(view).querySelector('h1').focus({preventScroll:true});
  window.scrollTo(0,view==='editor'?position:0);
@@ -537,11 +538,132 @@ function editField(i,id){
 $('organize').onclick=()=>display('review');
 $('view').onclick=()=>display('preview');
 $('back').onclick=()=>display('editor');
-$('pdf').onclick=()=>{
+// Self-contained A4 PDF. Strings are hex encoded so notes cannot become PDF
+// commands. Render lines outside WinAnsi as local images to preserve symbols.
+function makePDF(){
+ const canvas=make('canvas');
+ const ctx=canvas.getContext('2d');
+ const objects=['','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+ const add=body=>objects.push(body);
+ const pages=[];
+ const extra=new Map([['–',150],['—',151],['…',133],['‘',145],['’',146],['“',147],['”',148],['•',149],['€',128]]);
+ let page,y;
+ function line(text,x,size,bold=false,green=false){
+  const bytes=Array.from(text,c=>extra.get(c)??c.codePointAt(0));
+  if(bytes.every(b=>b>=32&&b<=255&&(b<127||b>=160||[...extra.values()].includes(b)))){
+   const hex=bytes.map(b=>b.toString(16).padStart(2,'0')).join('');
+   page.ops.push('BT '+(green?'0.03 0.36 0.3':'0.09 0.16 0.19')+' rg /F'+(bold?2:1)+' '+size+' Tf '+x+' '+y+' Td <'+hex+'> Tj ET');
+  }else{
+   const font=ctx.font;
+   const w=3*(595-x-32),h=6*size;
+   canvas.width=w;
+   canvas.height=h;
+   ctx.scale(3,3);
+   ctx.fillStyle='white';
+   ctx.fillRect(0,0,w,h);
+   ctx.font=font;
+   ctx.fillStyle='#172931';
+   ctx.fillText(text,0,size*1.4,w/3);
+   const jpg=atob(canvas.toDataURL('image/jpeg',0.95).split(',')[1]);
+   const id=add('<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'+jpg+'\nendstream');
+   page.images.push('/I'+id+' '+id+' 0 R');
+   page.ops.push('q '+w/3+' 0 0 '+h/3+' '+x+' '+(y-size*0.6)+' cm /I'+id+' Do Q');
+  }
+ }
+ function next(){
+  page={ops:[],images:[]};
+  pages.push(page);
+  y=798;
+  line('ALRAMED   /   Uso acadêmico',44,10,true,true);
+  line('Página '+pages.length,487,10);
+  page.ops.push('0.7 0.82 0.78 RG 44 784 m 551 784 l S');
+  y=757;
+ }
+ function paragraph(text,size,bold=false){
+  const step=size+6;
+  ctx.font=(bold?'bold ':'')+size+'px Arial, sans-serif';
+  function write(row){
+   if(y<48)next();
+   line(row,44,size,bold,bold);
+   y-=step;
+  }
+  for(const part of text.replace(/\t/g,'    ').split(/\r\n?|\n/)){
+   let row='',width=0,space=-1;
+   for(const c of part){
+    const advance=ctx.measureText(c).width;
+    if(width+advance>475){
+     const cut=space>0?space+1:row.length;
+     write(row.slice(0,cut));
+     row=row.slice(cut);
+     width=ctx.measureText(row).width;
+     space=-1;
+    }
+    if(c===' ')space=row.length;
+    row+=c;
+    width+=advance;
+   }
+   write(row);
+  }
+  y-=5;
+ }
+ next();
+ paragraph($('paper').querySelector('h1').textContent,17,true);
+ if(isAPS())paragraph(mfc,11);
+ for(const section of $('paper').querySelectorAll('section')){
+  y-=8;
+  if(y<106)next();
+  paragraph(section.querySelector('h2').textContent,13,true);
+  for(const p of section.querySelectorAll('p'))paragraph(p.textContent,11);
+ }
+ const kids=pages.map(({ops,images})=>{
+  const stream=ops.join('\n');
+  const content=add('<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream');
+  return add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << '+images.join(' ')+' >> >> /Contents '+content+' 0 R >>')+' 0 R';
+ });
+ objects[0]='<< /Type /Catalog /Pages 2 0 R >>';
+ objects[1]='<< /Type /Pages /Count '+kids.length+' /Kids ['+kids.join(' ')+'] >>';
+ let pdf='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';
+ let xref='xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n';
+ objects.forEach((obj,i)=>{
+  xref+=String(pdf.length).padStart(10,'0')+' 00000 n \n';
+  pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n';
+ });
+ pdf+=xref+'trailer\n<< /Size '+(objects.length+1)+' /Root 1 0 R >>\nstartxref\n'+pdf.length+'\n%%EOF\n';
+ const bytes=new Uint8Array(pdf.length);
+ for(let i=0;i<pdf.length;i++)bytes[i]=pdf.charCodeAt(i);
+ return new Blob([bytes],{type:'application/pdf'});
+}
+async function exportPDF(share){
  if($('pdf').disabled)return;
  if($('preview').hidden)display('preview');
- window.print();
-};
+ const status=$('pdfStatus');
+ try{
+  const blob=makePDF();
+  const name=isAPS()?'ALRAMED-SOAP.pdf':'ALRAMED-Anamnese.pdf';
+  if(share){
+   const files=[new File([blob],name,{type:blob.type})];
+   if(!navigator.canShare?.({files}))throw Error();
+   await navigator.share({files});
+   status.textContent='Confira o destino escolhido antes de limpar a ficha.';
+   return;
+  }
+  const link=make('a');
+  link.href=URL.createObjectURL(blob);
+  link.download=name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  status.textContent='Confira os downloads. Se o PDF abrir, use Compartilhar e escolha Salvar em Arquivos.';
+ }catch(error){
+  status.textContent=error.name==='AbortError'?'Compartilhamento cancelado. A ficha continua aberta.':share?'Compartilhamento indisponível. Toque em Baixar PDF.':'Não foi possível gerar o PDF. Use Imprimir para salvar a prévia.';
+ }
+}
+$('pdf').onclick=()=>exportPDF(false);
+$('sharePDF').hidden=!(navigator.share&&navigator.canShare);
+$('sharePDF').onclick=()=>exportPDF(true);
+$('print').onclick=()=>window.print();
 window.addEventListener('beforeprint',()=>{
  if(!$('pdf').disabled)compose($('paper'),false);
 });

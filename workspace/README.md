@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Ficha de anamnese e simulador · 25 de dezembro de 2026 · Beta educacional v58**
+**Ficha de anamnese e simulador · 26 de dezembro de 2026 · Beta educacional v60**
 
 ## Ficha acadêmica em branco
 
@@ -8,7 +8,7 @@ Na tela inicial, toque em [Montar minha anamnese](https://alramed.github.io/alra
 
 - **Organizar anamnese** reúne localmente as seções preenchidas. Cada seção pode ser reaberta para correção. A ferramenta preserva o texto, sem completar lacunas ou sugerir diagnóstico e conduta.
 - **Visualizar documento** mostra como o texto será impresso.
-- **Exportar PDF** abre a impressão do navegador. Selecione salvar em PDF conforme o dispositivo. Cópias exportadas ficam sob o controle do usuário.
+- **Baixar PDF** gera um arquivo A4 local, inclusive offline. A prévia também permite imprimir e, em navegadores compatíveis, compartilhar o arquivo. Confira o PDF antes de sair. Linhas com caracteres fora de WinAnsi são renderizadas como imagens e dependem das fontes disponíveis no dispositivo. Cópias exportadas ficam sob o controle do usuário.
 
 Uso acadêmico com material desidentificado. Esta versão não é prontuário nem foi liberada para assistência. A ficha fica em memória na página, sem envio ao servidor, histórico da conta ou armazenamento persistente pelo aplicativo. Sair, limpar ou recarregar descarta o conteúdo. A confirmação de saída pelo navegador depende do dispositivo. O cache offline inclui somente os arquivos do aplicativo.
 

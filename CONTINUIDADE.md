@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**25 de dezembro de 2026 · Beta educacional v59 · IVCF-20 e retorno às opções anteriores**
+**26 de dezembro de 2026 · Beta educacional v60 · PDF local da anamnese**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 9a4c26d](https://github.com/alramed/alramed/commit/9a4c26d894cab9fff9d0e2f012b368d368bc9940). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v59 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 9c1c2c2](https://github.com/alramed/alramed/commit/9c1c2c2e55412d9ea17ac2c6503c01274706abe1). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v60 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -63,6 +63,8 @@ A base desta revisão é o [commit 9a4c26d](https://github.com/alramed/alramed/c
 **25/12/2026 · v58 · Anamnese dinâmica.** [Publicação v57](https://github.com/alramed/alramed/actions/runs/51714465453). [Ficha v58](https://alramed.github.io/alramed/workspace/index.html?v=58). Os dez roteiros de MFC passam a adaptar as próprias seções da v54. Removido o painel separado. Campos, títulos, perguntas, exame e avaliação acompanham o tipo de consulta. A revisão e a impressão permanecem em SOAP. Os campos comuns continuam compartilhados e os próprios de cada tipo ficam isolados na memória até o descarte. Para outro caso, limpar a ficha. Passaram 59 testes locais no Chromium e, após individualizar os antecedentes ginecológicos e perinatais, os oito testes da ficha. Verificados os 115 campos específicos nos dez PDFs com dados sintéticos. Conferir o fluxo de publicação e validar a troca em aparelho físico.
 
 **25/12/2026 · v59 · Geriatria e navegação.** [Publicação v58](https://github.com/alramed/alramed/actions/runs/51825392043). IVCF-20 educacional em Geriatria com descritores resumidos da [ficha do Ministério da Saúde](https://bvsms.saude.gov.br/bvs/publicacoes/ficha_indice_vulnerabilidade_treino_INVCF-20.pdf). Vinte respostas, máximo conjunto de 4 nos itens 3–5, total de 0 a 40. Validação clínica independente e direitos comerciais pendentes. Nenhum instrumento adicional foi inferido da sigla ICF. Favoritos e revisões do IVCF-20 são locais, separados das transferências da conta e preservados na restauração. Testes e build da conta passaram após esse ajuste. Para incluir na nuvem, validar novos IDs e regras do Firestore. Botões no topo das calculadoras e seções, retorno ao cartão, estudo ou exame. Testados no Chromium os limites, o formulário incompleto, a busca do cartão de origem, o retorno ao laboratório, a matriz do catálogo e o cache. CSP conferida. Conferir publicação e testar em dispositivo físico.
+
+**26/12/2026 · v60 · PDF da anamnese.** [Publicação v59](https://github.com/alramed/alramed/actions/runs/51830851725). [Ficha v60](https://alramed.github.io/alramed/workspace/index.html?v=60). Baixar PDF gera o arquivo diretamente no navegador a partir da prévia, com paginação A4, inclusive para SOAP. Mantida impressão e acrescentado compartilhamento de arquivo em navegadores compatíveis. Sem servidor, dependência externa ou persistência da ficha. Linhas com caracteres fora de WinAnsi usam imagem local. Passaram 18 testes no Chromium incluindo cancelamento simulado. Conferidas seis páginas com 110 registros sintéticos offline. Conferir publicação e testar download e compartilhamento em iPad físico.
 
 **Prioridade de interface.** Conferir com estudantes a experiência de preencher o pré-natal, alternar roteiros e revisar o PDF. Submeter os campos à revisão clínica independente. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 
