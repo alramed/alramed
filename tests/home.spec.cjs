@@ -31,3 +31,33 @@ for(const width of [320,390,820,1280]){
   await fits();
  });
 }
+test('mobile menu closes and the two clinical shortcuts lead to distinct screens',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto(base);
+ await page.click('#deny');
+ await page.click('#mobileMenu');
+ await expect(page.locator('#closeRail')).toBeFocused();
+ await page.keyboard.press('Escape');
+ await expect(page.locator('#mobileMenu')).toBeFocused();
+ await page.click('#mobileMenu');
+ await page.click('#closeRail');
+ await expect(page.locator('#mobileMenu')).toHaveAttribute('aria-expanded','false');
+ await expect(page.locator('#workspaceLink')).toBeInViewport();
+ await expect(page.locator('#simulationLink')).toBeInViewport();
+ await page.click('#simulationLink');
+ await expect(page.locator('#start')).toBeVisible();
+ await page.goBack();
+ await page.click('#workspaceLink');
+ await expect(page.locator('#editor')).toBeVisible();
+ await expect(page.locator('#pdf')).toBeDisabled();
+});
+test('last menu item is reachable from the lab on short screens',async({page})=>{
+ await page.setViewportSize({width:320,height:568});
+ await page.goto(base+'#laboratorio');
+ await page.click('#deny');
+ await page.click('#mobileMenu');
+ await page.click('#rail a[href="#standards"]');
+ await expect(page.locator('#standards')).toBeInViewport();
+ await page.goBack();
+ await expect(page.locator('#labList')).toBeVisible();
+});

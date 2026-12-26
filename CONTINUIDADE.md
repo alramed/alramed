@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**26 de dezembro de 2026 · Beta educacional v60 · PDF local da anamnese**
+**26 de dezembro de 2026 · Beta educacional v61 · Página inicial e navegação**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 9c1c2c2](https://github.com/alramed/alramed/commit/9c1c2c2e55412d9ea17ac2c6503c01274706abe1). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v60 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 33f9261](https://github.com/alramed/alramed/commit/33f9261e8b61f108dacd7d729ba73e12066433d2). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v61 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -65,6 +65,8 @@ A base desta revisão é o [commit 9c1c2c2](https://github.com/alramed/alramed/c
 **25/12/2026 · v59 · Geriatria e navegação.** [Publicação v58](https://github.com/alramed/alramed/actions/runs/51825392043). IVCF-20 educacional em Geriatria com descritores resumidos da [ficha do Ministério da Saúde](https://bvsms.saude.gov.br/bvs/publicacoes/ficha_indice_vulnerabilidade_treino_INVCF-20.pdf). Vinte respostas, máximo conjunto de 4 nos itens 3–5, total de 0 a 40. Validação clínica independente e direitos comerciais pendentes. Nenhum instrumento adicional foi inferido da sigla ICF. Favoritos e revisões do IVCF-20 são locais, separados das transferências da conta e preservados na restauração. Testes e build da conta passaram após esse ajuste. Para incluir na nuvem, validar novos IDs e regras do Firestore. Botões no topo das calculadoras e seções, retorno ao cartão, estudo ou exame. Testados no Chromium os limites, o formulário incompleto, a busca do cartão de origem, o retorno ao laboratório, a matriz do catálogo e o cache. CSP conferida. Conferir publicação e testar em dispositivo físico.
 
 **26/12/2026 · v60 · PDF da anamnese.** [Publicação v59](https://github.com/alramed/alramed/actions/runs/51830851725). [Ficha v60](https://alramed.github.io/alramed/workspace/index.html?v=60). Baixar PDF gera o arquivo diretamente no navegador a partir da prévia, com paginação A4, inclusive para SOAP. Mantida impressão e acrescentado compartilhamento de arquivo em navegadores compatíveis. Sem servidor, dependência externa ou persistência da ficha. Linhas com caracteres fora de WinAnsi usam imagem local. Passaram 18 testes no Chromium incluindo cancelamento simulado. Conferidas seis páginas com 110 registros sintéticos offline. Conferir publicação e testar download e compartilhamento em iPad físico.
+
+**26/12/2026 · v61 · Página inicial e navegação.** [Publicação v60](https://github.com/alramed/alramed/actions/runs/52008779276). Busca compacta, acessos separados à ficha em branco e ao simulador, ícones vetoriais locais, fechamento explícito do menu móvel e retorno aos critérios científicos. Sem mudanças em dados clínicos, conta ou custos. Prévia em 320, 390, 820 e 1280 px, com temas claro e escuro. Passaram 89 testes locais no Chromium e mais uma rodada de 15 testes após os ajustes finais de navegação, incluindo o novo teste de acesso pelo menu em tela curta. CSP conferida. Conferir publicação e validar em aparelho físico a busca, a escolha entre ficha e simulação e o PDF antes de expandir o escopo.
 
 **Prioridade de interface.** Conferir com estudantes a experiência de preencher o pré-natal, alternar roteiros e revisar o PDF. Submeter os campos à revisão clínica independente. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 
