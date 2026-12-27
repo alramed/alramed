@@ -1,6 +1,6 @@
 # Workspace Clínico
 
-**Ficha de anamnese e simulador · 26 de dezembro de 2026 · Beta educacional v64**
+**Ficha de anamnese e simulador · 27 de dezembro de 2026 · Beta educacional v66**
 
 ## Ficha acadêmica em branco
 
@@ -11,6 +11,12 @@ Para treinar com paciente virtual, escolha **Simular consulta** na tela inicial.
 - **Baixar PDF** gera um arquivo A4 local, inclusive offline. A prévia também permite imprimir e, em navegadores compatíveis, compartilhar o arquivo. Confira o PDF antes de sair. Linhas com caracteres fora de WinAnsi são renderizadas como imagens e dependem das fontes disponíveis no dispositivo. Cópias exportadas ficam sob o controle do usuário.
 
 Uso acadêmico com material desidentificado. Esta versão não é prontuário nem foi liberada para assistência. A ficha fica em memória na página, sem envio ao servidor, histórico da conta ou armazenamento persistente pelo aplicativo. Sair, limpar ou recarregar descarta o conteúdo. A confirmação de saída pelo navegador depende do dispositivo. O cache offline inclui somente os arquivos do aplicativo.
+
+## Navegação e cópia · v66
+
+**Ficha completa** é a visualização inicial. **Uma seção por vez** permite avançar, voltar ou escolher uma seção pelo nome. A navegação segue as seções visíveis no modelo. Organizar e exportar incluem todas as anotações da ficha ativa, mesmo nas seções fora da tela.
+
+Na revisão, use **Copiar anamnese** ou **Copiar SOAP**. Se o navegador bloquear a cópia, selecione o texto apresentado. A cópia fica na área de transferência do aparelho e pode permanecer após limpar a ficha. Use apenas dados fictícios. As marcas do checklist e os rascunhos de outros tipos de consulta ficam fora do texto.
 
 ## Aparência · v64
 

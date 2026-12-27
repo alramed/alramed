@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Anamnese · ALRAMED</title>
 <link rel="icon" href="../icon.svg">
-<link rel="stylesheet" href="anamnese.css?v=65">
-<script type="module" src="anamnese.mjs?v=65"></script>
+<link rel="stylesheet" href="anamnese.css?v=66">
+<script type="module" src="anamnese.mjs?v=66"></script>
 </head>
 <body>
 <header><nav aria-label="Workspace Clínico">
@@ -25,7 +25,7 @@
 <p class="notice">Use dados fictícios. Sair ou recarregar apaga a ficha.</p>
 <details class="options" id="model">
 <summary id="modelTitle">Personalizar roteiro</summary>
-<p>Escolha as seções desta consulta. O modelo guarda apenas o roteiro em branco, sem respostas.</p>
+<p>Escolha as seções desta consulta. Baixe o modelo em branco para reutilizar esta seleção. Abra o arquivo em uma ficha vazia.</p>
 <div class="optionGrid" id="sectionOptions"></div>
 <div class="modelActions">
 <button type="button" id="allSections">Mostrar todas</button>
@@ -37,6 +37,15 @@
 </details>
 <noscript>Ative o JavaScript para preencher a ficha.</noscript>
 <p id="otherDrafts" role="status" hidden></p>
+<div class="layoutSwitch" role="group" aria-label="Visualização da ficha">
+<button id="whole" aria-pressed="true">Ficha completa</button>
+<button id="guided" aria-pressed="false">Uma seção por vez</button>
+</div>
+<div id="steps" hidden>
+<button id="prevStep" aria-label="Seção anterior">‹</button>
+<select id="sectionJump" aria-label="Ir para a seção"></select>
+<button id="nextStep" aria-label="Próxima seção">›</button>
+</div>
 <form id="sheet" autocomplete="off" spellcheck="false"></form>
 <button id="clear" class="quiet" disabled>Limpar ficha</button>
 </section>
@@ -44,6 +53,9 @@
 <small id="reviewType"></small>
 <h1 tabindex="-1">Anamnese organizada</h1>
 <p>Confira cada seção. Toque em Editar para ajustar o texto na ficha.</p>
+<button id="copyNote">Copiar anamnese</button>
+<p id="copyStatus" role="status"></p>
+<textarea id="manualCopy" aria-label="Texto para cópia manual" readonly hidden rows="6"></textarea>
 <div id="blocks"></div>
 </section>
 <section id="preview" hidden>

@@ -143,10 +143,10 @@ const sections=[
  ['Identificação','Use uma descrição geral. Omita nomes, documentos, endereço e outros detalhes que permitam identificar a pessoa.',[
   ['age','Idade'],['sex','Sexo'],['work','Ocupação'],['birth','Naturalidade'],['origin','Procedência'],['context','Outros dados relevantes']
  ]],
- ['Queixa principal (QP)','Registre o motivo da consulta nas palavras do paciente e a duração da queixa.',[
+ ['Queixa principal (QP)','O que trouxe a pessoa à consulta? Há quanto tempo? Use as palavras dela.',[
   ['qp','Queixa principal e duração',2]
  ]],
- ['História da doença atual (HDA)','Organize em ordem cronológica o início, a evolução, os sintomas associados, os fatores de melhora ou piora e as medidas já adotadas.',[
+ ['História da doença atual (HDA)','Como começou? O que mudou desde então? Pergunte o que melhora ou piora, o que mais a pessoa sentiu e o que já tentou.',[
   ['hda','História da doença atual',8]
  ],'Descreva a evolução dos sintomas, a duração dos episódios, a relação com esforço ou repouso e os sintomas associados.'],
  ['Interrogatório sintomatológico (IS)','Abra apenas os sistemas que deseja registrar. Use o relato obtido e diferencie o que foi negado do que não foi investigado.',[
@@ -158,7 +158,7 @@ const sections=[
   ['illness','Patológicos'],['physio','Fisiológicos e reprodutivos'],['surgery','Cirurgias, internações e traumas'],
   ['meds','Medicamentos em uso'],['adherence','Adesão e acesso ao tratamento'],['allergy','Alergias e reações'],['vaccines','Imunizações']
  ],'Inclua antecedentes cardiovasculares, procedimentos prévios e detalhes dos medicamentos em uso, quando informados.'],
- ['Antecedentes familiares','Descreva o parentesco, as condições relatadas e a idade de início, se conhecida. Evite nomes.',[
+ ['Antecedentes familiares','Quem na família teve problemas de saúde? Quais e com que idade começaram? Registre o parentesco, sem nomes.',[
   ['family','Antecedentes familiares',4]
  ],'Registre a história cardiovascular familiar, o grau de parentesco e a idade em que ocorreram os eventos conhecidos.'],
  ['Hábitos de vida e condições socioeconômicas','Inclua rotina, alimentação, sono, atividade física, uso de substâncias, moradia, trabalho e rede de apoio, conforme o relato.',[
@@ -387,11 +387,45 @@ function renderExam(){
   row.append(mark,jump);
   group.append(row);
  }
- examList.append(group);
+ const progress=make('p','');
+ progress.className='examProgress';
+ progress.setAttribute('role','status');
+ const count=()=>{progress.textContent=selected.size+' de '+topics.length+' itens revisados'};
+ group.onchange=count;
+ count();
+ examList.append(progress,group);
 }
 function hasText(card){
  return [...card.querySelectorAll('textarea,input:not([type=checkbox])')].some(el=>el.value.trim());
 }
+// The step view only changes presentation. Models and exports use the full layout.
+let guided=false,step=0;
+function syncSteps(target=step){
+ const visible=cards.map((_,i)=>i).filter(i=>!cards[i].card.hidden);
+ step=visible.includes(target)?target:visible.find(i=>i>target)??visible.at(-1);
+ $('steps').hidden=!guided;
+ $('guided').setAttribute('aria-pressed',String(guided));
+ $('whole').setAttribute('aria-pressed',String(!guided));
+ $('sectionJump').replaceChildren(...visible.map((i,pos)=>new Option((pos+1)+' de '+visible.length+' · '+cards[i].heading.textContent,i)));
+ $('sectionJump').value=String(step);
+ $('prevStep').disabled=step===visible[0];
+ $('nextStep').disabled=step===visible.at(-1);
+ for(const [i,{card}] of cards.entries())card.classList.toggle('offStep',guided&&step!==i);
+ const activeCard=cards[step].card;
+ if(guided&&activeCard.matches('details'))activeCard.open=true;
+}
+function goToSection(index){
+ syncSteps(index);
+ const heading=cards[step].heading.parentElement;
+ if(heading.matches('h2'))heading.tabIndex=-1;
+ heading.focus({preventScroll:true});
+ $('steps').scrollIntoView({block:'start'});
+}
+$('prevStep').onclick=()=>goToSection(Number($('sectionJump').options[$('sectionJump').selectedIndex-1].value));
+$('nextStep').onclick=()=>goToSection(Number($('sectionJump').options[$('sectionJump').selectedIndex+1].value));
+$('sectionJump').onchange=()=>goToSection(Number($('sectionJump').value));
+$('guided').onclick=()=>{guided=true;syncSteps()};
+$('whole').onclick=()=>{guided=false;syncSteps()};
 function renderLayout(){
  const excluded=hiddenSections.get(mode())||new Set();
  hiddenSections.set(mode(),excluded);
@@ -424,6 +458,7 @@ function renderLayout(){
  layoutCaption();
 }
 function layoutCaption(){
+ syncSteps();
  const count=cards.filter(({card})=>!card.hidden).length;
  $('modelTitle').textContent=count===cards.length?'Personalizar roteiro':'Personalizar roteiro · '+count+' de '+cards.length+' seções';
 }
@@ -435,7 +470,7 @@ $('allSections').onclick=()=>{
 $('saveModel').onclick=()=>{
  const model={version:1,specialty:specialty.value,visit:isAPS()?visit.value:null,
   sections:cards.flatMap(({card},i)=>card.hidden?[]:[i+1])};
- downloadFile(new Blob([JSON.stringify(model)],{type:'application/json'}),'ALRAMED-modelo.json');
+ downloadFile(new Blob([JSON.stringify(model)],{type:'application/json'}),'ALRAMED-modelo-'+mode().replaceAll(' ','-')+'.json');
  $('modelStatus').textContent='Modelo em branco gerado. Para reutilizar, escolha Abrir modelo em uma ficha vazia.';
 };
 $('loadModel').onclick=()=>$('modelFile').click();
@@ -526,8 +561,8 @@ function tailor(){
  const order=sections[3][2].map(([id])=>id);
  if(cardio)order.unshift(...order.splice(order.indexOf('heart'),1));
  systems.append(...order.map(id=>fields.get(id).wrapper));
- $('hda').placeholder=aps?'Complemento da história · '+layout.history.toLowerCase()+'…':cardio?'Descreva a evolução da queixa cardiovascular…':'Escreva a história em ordem cronológica…';
- $('qp').placeholder=aps?layout.question:'Motivo da consulta e duração…';
+ $('hda').placeholder=aps?'Complemento da história · '+layout.history.toLowerCase()+'…':cardio?'Como começou a queixa? O que acontece em esforço ou repouso?':'Como começou e o que mudou até hoje?';
+ $('qp').placeholder=aps?layout.question:'O que trouxe você aqui e há quanto tempo?';
  $('hda').rows=aps?3:8;
  $('regional').placeholder=aps?layout.exam+'…':cardio?'Precórdio, ausculta, pulsos e demais achados…':'Descreva os achados por região ou sistema…';
  renderExam();
@@ -629,8 +664,37 @@ function compose(parent,editable){
   parent.append(section);
  }
 }
+let copyAttempt=0;
+function clearCopy(){
+ copyAttempt++;
+ $('manualCopy').hidden=true;
+ $('manualCopy').value='';
+ $('copyStatus').textContent='';
+}
+$('copyNote').onclick=async()=>{
+ clearCopy();
+ const attempt=copyAttempt;
+ const parts=documentSections();
+ if(!parts.length)return;
+ const title=isAPS()?'SOAP · '+visit.value:'Anamnese · '+specialty.value;
+ const body=parts.map(({title,entries,single})=>[title,...entries.map(({label,value})=>single?value:label+' — '+value)].join('\n'));
+ const text=['ALRAMED · Uso acadêmico',title,...body].join('\n\n');
+ try{
+  await navigator.clipboard.writeText(text);
+  if(attempt===copyAttempt)$('copyStatus').textContent='Texto copiado para a área de transferência do aparelho.';
+ }catch{
+  if(attempt!==copyAttempt)return;
+  $('copyStatus').textContent='Use Copiar no texto selecionado abaixo.';
+  $('manualCopy').value=text;
+  $('manualCopy').hidden=false;
+  $('manualCopy').focus();
+  $('manualCopy').select();
+ }
+};
 let position=0;
 function display(view){
+ clearCopy();
+ $('copyNote').textContent=isAPS()?'Copiar SOAP':'Copiar anamnese';
  if(!$('editor').hidden&&view!=='editor')position=scrollY;
  for(const id of ['editor','review','preview'])$(id).hidden=id!==view;
  $('back').hidden=view==='editor';
@@ -650,6 +714,7 @@ function display(view){
  window.scrollTo(0,view==='editor'?position:0);
 }
 function editField(i,id){
+ if(guided)syncSteps(i==='specific'?active.items.find(item=>item.id===id).section:i);
  display('editor');
  if(i==='specific'){
   const {field,section}=active.items.find(item=>item.id===id);
@@ -702,6 +767,7 @@ function makePDF(){
    page.ops.push('q '+w/3+' 0 0 '+h/3+' '+x+' '+(y-size*0.6)+' cm /I'+id+' Do Q');
   }
  }
+ let continued='';
  function next(){
   page={ops:[],images:[]};
   pages.push(page);
@@ -710,6 +776,10 @@ function makePDF(){
   if(pages.length>1)line(isAPS()?'SOAP · '+visit.value:'Anamnese · '+specialty.value,294,9);
   page.ops.push('0.7 0.82 0.78 RG 44 784 m 551 784 l S');
   y=757;
+  if(continued){
+   line(continued+' · continuação',44,11,true,true);
+   y-=25;
+  }
  }
  function paragraph(text,size,bold=false){
   const step=size+6;
@@ -743,10 +813,15 @@ function makePDF(){
  if(isAPS())paragraph(mfc,11);
  for(const section of $('paper').querySelectorAll('section')){
   y-=8;
+  continued='';
   if(y<124)next();
   page.ops.push('0.92 0.97 0.95 rg 38 '+(y-6)+' 519 23 re f 0.03 0.4 0.32 rg 38 '+(y-6)+' 3 23 re f');
   paragraph(section.querySelector('h2').textContent,13,true);
-  for(const p of section.querySelectorAll('p'))paragraph(p.textContent,11);
+  continued=section.querySelector('h2').textContent;
+  for(const p of section.querySelectorAll('p')){
+   if(y<86&&p.textContent.length>75)next();
+   paragraph(p.textContent,11);
+  }
  }
  pages.forEach((item,index)=>{
   page=item;
@@ -818,6 +893,8 @@ function reset(){
  sheet.reset();
  for(const {items} of drafts.values())for(const {field} of items)field.value='';
  drafts.clear();
+ guided=false;
+ step=0;
  hiddenSections.clear();
  examReviews.clear();
  $('model').open=false;
