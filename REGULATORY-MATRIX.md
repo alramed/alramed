@@ -1,6 +1,8 @@
 # ALRAMED — triagem de funções perante a Anvisa
 
-Atualização v59 de 25/12/2026. A tabela inclui também o IVCF-20. As contagens da rodada original permanecem históricas.
+Atualização v67 de 29/12/2026. Foram conferidas as saídas das 53 ferramentas da biblioteca. As prioridades internas são A para 40, B para 12 e C para uma. A classe sanitária de cada instrumento segue em aberto. O beta é exclusivo para exercícios fictícios. Consulte a [síntese e as pendências](ANVISA-V67.md).
+
+Cada linha identifica também o método executado e o link já cadastrado. A presença de uma publicação não demonstra sozinha a correspondência integral da implementação, a validade científica, o reconhecimento amplo ou o ensino regular na graduação. As versões adaptadas exigem confronto com o instrumento de origem. Nenhuma linha autoriza uso assistencial.
 
 Base 11d4892, em 08/12/2026. As letras indicam prioridades internas para a [análise da rodada 80](ROUND-80-REVIEW.md). Não representam classes de risco, enquadramento oficial ou aprovação. Cada hipótese depende da finalidade informada e das consequências previsíveis da decisão.
 
@@ -10,56 +12,56 @@ Base 11d4892, em 08/12/2026. As letras indicam prioridades internas para a [aná
 
 | Ferramenta | Prioridade | Função observada | Questão a resolver |
 |---|---|---|---|
-| Wells — TEP | A | Probabilidade de TEP | Pode influenciar exclusão ou investigação de evento agudo. |
-| Wells — TVP | A | Probabilidade de TVP | Pode alterar a sequência de exames. |
-| PRAM — Asma pediátrica | A | Gravidade respiratória pediátrica | Pode influenciar prioridade de atendimento. |
-| PERC — Exclusão de TEP | A | Resultado PERC e menção a dispensar investigação | Prioridade máxima. Revisar orientação individualizada e risco de falsa exclusão. |
-| qSOFA | A | Indicação de maior risco | Pode influenciar reconhecimento de deterioração. |
-| SIRS | A | Contagem de critérios inflamatórios | Delimitar se a saída orienta triagem ou apenas apresenta a contagem. |
-| CURB-65 | A | Estrato de risco de pneumonia | Avaliar impacto em encaminhamento e internação. |
-| BISAP | A | Risco em pancreatite | Avaliar se o resultado individual influencia o nível de cuidado. |
-| Alvarado | A | Intervalo de pontos para apendicite | Avaliar impacto em investigação ou intervenção. |
-| RCRI — Lee | A | Classe de risco cardíaco perioperatório | Esclarecer relação com decisão de operar. |
-| ABCD² | B | Soma com restrição explícita de uso | Manter exclusivamente casos didáticos até esclarecer indicação em AIT. |
-| sPESI | A | Risco de evento em embolia pulmonar | Avaliar impacto em decisão de alta. |
-| Killip | A | Classe de gravidade cardíaca | Delimitar consequência na urgência. |
-| ICH Score | A | Total prognóstico de hemorragia cerebral | Avaliar risco de decisão prognóstica indevida. |
-| Child-Pugh | A | Classe de gravidade hepática | Avaliar efeito em decisões terapêuticas. |
-| Rankin modificada — mRS | B | Conversão de descritor funcional em grau | Distinguir registro de classificação automática. |
-| GAD-7 | A | Faixa de sintomas de ansiedade | Esclarecer finalidade de rastreamento e público leigo. |
-| SOFA original — soma por domínio | B | Soma de domínios já avaliados | Distinguir adição de prognóstico automático ou monitoramento. |
-| YEARS | A | Contagem e limiar contextual de dímero D | Avaliar influência na investigação de TEP. A versão pública não lê o exame. |
-| HAS-BLED | A | Risco hemorrágico | Verificar se pode alterar decisões sobre anticoagulação. |
-| HEART | A | Estrato de risco na dor torácica | Prioridade máxima. Avaliar influência na alta ou investigação cardíaca. |
-| Westley | A | Gravidade de crupe | Urgência respiratória pediátrica e risco de atraso. |
-| PHQ-9 | A | Faixa de sintomas e alerta independente do item 9 | Prioridade máxima. Distinguir rastreamento de orientação de segurança. Preservar mensagens protetivas. |
-| 4Ts | A | Probabilidade de trombocitopenia associada à heparina | Avaliar impacto em conduta com anticoagulante. |
-| TIMI — SCA sem supra | A | Total de risco coronariano | Determinar como o total é usado em decisões agudas. |
-| Geneva revisado | A | Probabilidade de embolia | Avaliar impacto no pedido de exames. |
-| Bishop — original | B | Soma obstétrica | Delimitar se orienta indução ou apenas ilustra componentes. |
-| Ottawa — joelho | A | Indicação de critério radiográfico | Resultado pode orientar pedido de imagem. |
-| Fisher modificada | B | Grau radiológico | Identificar se apenas registra achados já classificados pelo médico. |
-| AIR — apendicite | A | Probabilidade de apendicite | Avaliar influência em investigação ou cirurgia. |
-| IVCF-20 — Vulnerabilidade clínico-funcional | A | Triagem de vulnerabilidade clínico-funcional | Revisar possíveis efeitos da faixa de risco sobre decisões de cuidado. |
-| Katz — independência | B | Contagem de atividades independentes | Delimitar finalidade funcional e planejamento de cuidado. |
-| Hunt-Hess | A | Grau de gravidade neurológica | Esclarecer efeito prognóstico e assistencial. |
-| Ottawa — tornozelo | A | Critério radiográfico do tornozelo | Examinar risco de omissão de imagem. |
-| Ottawa — mediopé | A | Critério radiográfico do mediopé | Examinar risco de omissão de imagem. |
-| Rockall — pré-endoscópico | A | Total pré-endoscópico | Delimitar efeito em prioridade e alta. |
-| CKD-EPI 2021 — creatinina | B | Estimativa individual de filtração renal | Função fisiológica. Não presumir dispensa pelo uso de fórmula pública. |
-| CKD-EPI 2021 — creatinina e cistatina C | B | Estimativa combinada de filtração renal | Esclarecer finalidade diagnóstica, dados laboratoriais e eventual interface com regras de IVD. |
-| Cockcroft-Gault | B | Estimativa de clearance de creatinina | Confirmar finalidade e ausência de recomendação automática de dose. |
-| Glasgow-Blatchford | A | Total de risco em hemorragia digestiva | Avaliar influência em alta e intervenções. |
-| MEWS — original | A | Total de alerta precoce | Distinguir avaliação pontual de monitoramento contínuo. |
-| Centor — original | B | Soma de critérios de faringite | Avaliar se há intenção de orientar investigação ou antibióticos. |
-| McIsaac | B | Pontuação modificada pela idade | Delimitar interpretação clínica da soma. |
-| AIMS65 | A | Total prognóstico em hemorragia digestiva | Avaliar efeito na definição do nível de cuidado. |
-| Rockall — completo | A | Total com endoscopia | Examinar finalidade prognóstica após exame. |
-| H₂FPEF | B | Total de escore cardiológico | Esclarecer se há propósito diagnóstico de insuficiência cardíaca. |
-| TIMI — STEMI | A | Total em infarto com supra | Avaliar impacto em decisão de emergência. |
-| GRACE — escore original | A | Total de risco hospitalar | Não há percentual automático. Verificar influência terapêutica. |
-| PESI | A | Classe prognóstica de embolia pulmonar | Examinar efeito sobre alta e internação. |
-| PSI — etapa por pontos (II–V) | A | Classe parcial para pneumonia | Avaliar uso indevido como decisão de internação. |
-| Índice de choque | A | Razão de sinais vitais e referência contextual | Distinguir cálculo pontual de alarme ou monitoramento. |
-| MELD 3.0 — adultos | A | Pontuação hepática individual | Verificar efeitos em prognóstico e priorização. Não executa alocação. |
-| Robson — classificação obstétrica | C | Grupo obstétrico para auditoria | Investigar hipótese exclusivamente epidemiológica. Confirmar ausência de uso na decisão individual sobre via de parto. |
+| Wells — TEP | A | Probabilidade de TEP. Soma e faixa ou categoria. [NICE NG158 — tabela 2, modelo de dois níveis](https://www.nice.org.uk/guidance/ng158/chapter/recommendations) | Pode influenciar exclusão ou investigação de evento agudo. |
+| Wells — TVP | A | Probabilidade de TVP. Soma e faixa ou categoria. [NICE NG158 — tabela 1, modelo de dois níveis](https://www.nice.org.uk/guidance/ng158/chapter/recommendations) | Pode alterar a sequência de exames. |
+| PRAM — Asma pediátrica | A | Gravidade respiratória pediátrica. Soma e faixa ou categoria. [GINA 2026, quadro 12-2](https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=219) | Pode influenciar prioridade de atendimento. |
+| PERC — Exclusão de TEP | A | Resultado PERC sem instrução de dispensar investigação. Soma e faixa ou categoria. [Kline et al., 2008 — validação multicêntrica PERC](https://doi.org/10.1111/j.1538-7836.2008.02944.x) | Mesmo com aviso de escopo, verificar risco de falsa exclusão e entendimento da classificação. |
+| qSOFA | A | Indicação de maior risco. Soma e faixa ou categoria. [Sepsis-3, JAMA 2016](https://doi.org/10.1001/jama.2016.0287) | Pode influenciar reconhecimento de deterioração. |
+| SIRS | A | Contagem de critérios inflamatórios. Soma e faixa ou categoria. [SSC 2026; consenso ACCP/SCCM 1992](https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026) | Delimitar se a saída orienta triagem ou apenas apresenta a contagem. |
+| CURB-65 | A | Estrato de risco de pneumonia. Soma e faixa ou categoria. [NICE NG250 (2025); CURB-65](https://www.nice.org.uk/guidance/NG250/chapter/recommendations) | Avaliar impacto em encaminhamento e internação. |
+| BISAP | A | Risco em pancreatite. Soma e faixa ou categoria. [Wu et al., Gut 2008](https://doi.org/10.1136/gut.2008.152702) | Avaliar se o resultado individual influencia o nível de cuidado. |
+| Alvarado | A | Intervalo de pontos para apendicite. Soma e faixa ou categoria. [Alvarado 1986](https://doi.org/10.1016/S0196-0644(86)80993-3) | Avaliar impacto em investigação ou intervenção. |
+| RCRI — Lee | A | Classe de risco cardíaco perioperatório. Soma e faixa ou categoria. [Lee et al. 1999](https://doi.org/10.1161/01.CIR.100.10.1043) | Esclarecer relação com decisão de operar. |
+| ABCD² | B | Soma com restrição explícita de uso. Soma sem estratificação adicional. [NICE NG128; Johnston et al. 2007](https://www.nice.org.uk/guidance/ng128/chapter/recommendations) | Manter exclusivamente casos didáticos até esclarecer indicação em AIT. |
+| sPESI | A | Risco de evento em embolia pulmonar. Soma e faixa ou categoria. [Jiménez et al. 2010](https://doi.org/10.1001/archinternmed.2010.199) | Avaliar impacto em decisão de alta. |
+| Killip | A | Classe de gravidade cardíaca. Seleção de categoria. [Killip e Kimball, 1967](https://pubmed.ncbi.nlm.nih.gov/6059183/) | Delimitar consequência na urgência. |
+| ICH Score | A | Total prognóstico de hemorragia cerebral. Soma sem estratificação adicional. [Hemphill et al., 2001](https://doi.org/10.1161/01.STR.32.4.891) | Avaliar risco de decisão prognóstica indevida. |
+| Child-Pugh | A | Classe de gravidade hepática. Soma e faixa ou categoria. [Pugh et al., 1973; adaptação convencional INR](https://doi.org/10.1002/bjs.1800600817) | Avaliar efeito em decisões terapêuticas. |
+| Rankin modificada — mRS | B | Conversão de descritor funcional em grau. Seleção de categoria. [van Swieten et al., 1988](https://doi.org/10.1161/01.STR.19.5.604) | Distinguir registro de classificação automática. |
+| GAD-7 | A | Faixa de sintomas de ansiedade. Soma e faixa ou categoria. [Spitzer et al., 2006](https://doi.org/10.1001/archinte.166.10.1092) | Esclarecer finalidade de rastreamento e público leigo. |
+| SOFA original — soma por domínio | B | Soma de domínios já avaliados. Soma sem estratificação adicional. [Singer et al., Sepsis-3, JAMA 2016](https://doi.org/10.1001/jama.2016.0287) | Distinguir adição de prognóstico automático ou monitoramento. |
+| YEARS | A | Contagem e limiar contextual de dímero D. Soma e faixa ou categoria. [van der Hulle et al., Lancet 2017](https://doi.org/10.1016/S0140-6736(17)30885-1) | Avaliar influência na investigação de TEP. A versão pública não lê o exame. |
+| HAS-BLED | A | Risco hemorrágico. Soma e faixa ou categoria. [Pisters et al., Chest 2010](https://doi.org/10.1378/chest.10-0134) | Verificar se pode alterar decisões sobre anticoagulação. |
+| HEART | A | Estrato de risco na dor torácica. Soma e faixa ou categoria. [HEART — adaptação conforme SBC 2021 e AHA 2021](https://abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-117-01-0181/0066-782X-abc-117-01-0181-en.pdf#page=26) | Prioridade máxima. Avaliar influência na alta ou investigação cardíaca. |
+| Westley | A | Gravidade de crupe. Soma e faixa ou categoria. [Westley et al., 1978](https://doi.org/10.1001/archpedi.1978.02120330044008) | Urgência respiratória pediátrica e risco de atraso. |
+| PHQ-9 | A | Faixa de sintomas e alerta independente do item 9. Soma e faixa ou categoria. [Kroenke et al., 2001](https://doi.org/10.1046/j.1525-1497.2001.016009606.x) | Prioridade máxima. Distinguir rastreamento de orientação de segurança. Preservar mensagens protetivas. |
+| 4Ts | A | Probabilidade de trombocitopenia associada à heparina. Soma e faixa ou categoria. [Cuker et al., Blood 2012](https://doi.org/10.1182/blood-2012-07-443051) | Avaliar impacto em conduta com anticoagulante. |
+| TIMI — SCA sem supra | A | Total de risco coronariano. Soma sem estratificação adicional. [Antman et al., JAMA 2000](https://doi.org/10.1001/jama.284.7.835) | Determinar como o total é usado em decisões agudas. |
+| Geneva revisado | A | Probabilidade de embolia. Soma e faixa ou categoria. [Le Gal et al., 2006](https://doi.org/10.7326/0003-4819-144-3-200602070-00004) | Avaliar impacto no pedido de exames. |
+| Bishop — original | B | Soma obstétrica. Soma sem estratificação adicional. [Bishop, Obstet Gynecol 1964](https://pubmed.ncbi.nlm.nih.gov/14199536/) | Delimitar se orienta indução ou apenas ilustra componentes. |
+| Ottawa — joelho | A | Indicação de critério radiográfico. Contagem e presença de critérios. [Stiell et al., 1996](https://doi.org/10.1016/S0196-0644(96)70002-5) | Resultado pode orientar pedido de imagem. |
+| Fisher modificada | B | Grau radiológico. Seleção de categoria. [Frontera et al., 2006](https://doi.org/10.1227/01.NEU.0000218821.34014.1B) | Identificar se apenas registra achados já classificados pelo médico. |
+| AIR — apendicite | A | Probabilidade de apendicite. Soma e faixa ou categoria. [Andersson et al., validação prospectiva 2021, tabela 1](https://doi.org/10.1007/s00268-021-06042-2) | Avaliar influência em investigação ou cirurgia. |
+| IVCF-20 — Vulnerabilidade clínico-funcional | A | Triagem de vulnerabilidade clínico-funcional. Soma com máximo dos itens 3 a 5. [Ministério da Saúde · Ficha de treinamento IVCF-20](https://bvsms.saude.gov.br/bvs/publicacoes/ficha_indice_vulnerabilidade_treino_INVCF-20.pdf) | Revisar possíveis efeitos da faixa de risco sobre decisões de cuidado. |
+| Katz — independência | B | Contagem de atividades independentes. Soma sem estratificação adicional. [Katz et al., JAMA 1963](https://doi.org/10.1001/jama.1963.03060120024016) | Delimitar finalidade funcional e planejamento de cuidado. |
+| Hunt-Hess | A | Grau de gravidade neurológica. Seleção de categoria. [Hunt e Hess, 1968](https://doi.org/10.3171/jns.1968.28.1.0014) | Esclarecer efeito prognóstico e assistencial. |
+| Ottawa — tornozelo | A | Critério radiográfico do tornozelo. Contagem e presença de critérios. [Stiell et al., JAMA 1993](https://doi.org/10.1001/jama.1993.03500110063034) | Examinar risco de omissão de imagem. |
+| Ottawa — mediopé | A | Critério radiográfico do mediopé. Contagem e presença de critérios. [Stiell et al., JAMA 1993](https://doi.org/10.1001/jama.1993.03500110063034) | Examinar risco de omissão de imagem. |
+| Rockall — pré-endoscópico | A | Total pré-endoscópico. Soma sem estratificação adicional. [Rockall et al., Gut 1996](https://doi.org/10.1136/gut.38.3.316) | Delimitar efeito em prioridade e alta. |
+| CKD-EPI 2021 — creatinina | B | Estimativa individual de filtração renal. Equação de creatinina. [NKF / NIDDK](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults) | Função fisiológica. Não presumir dispensa pelo uso de fórmula pública. |
+| CKD-EPI 2021 — creatinina e cistatina C | B | Estimativa combinada de filtração renal. Equação combinada. [NKF / NIDDK](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults) | Esclarecer finalidade diagnóstica, dados laboratoriais e eventual interface com regras de IVD. |
+| Cockcroft-Gault | B | Estimativa de clearance de creatinina. Equação com peso selecionado. [Cockcroft e Gault, 1976](https://doi.org/10.1159/000180580) | Confirmar finalidade e ausência de recomendação automática de dose. |
+| Glasgow-Blatchford | A | Total de risco em hemorragia digestiva. Soma sem estratificação adicional. [Blatchford et al., Lancet 2000](https://doi.org/10.1016/S0140-6736(00)02816-6) | Avaliar influência em alta e intervenções. |
+| MEWS — original | A | Total de alerta precoce. Soma sem estratificação adicional. [Subbe 2001/2003; adaptação com limites Lee 2019](https://doi.org/10.1093/qjmed/94.10.521) | Distinguir avaliação pontual de monitoramento contínuo. |
+| Centor — original | B | Soma de critérios de faringite. Soma sem estratificação adicional. [Centor et al., 1981](https://doi.org/10.1177/0272989X8100100304) | Avaliar se há intenção de orientar investigação ou antibióticos. |
+| McIsaac | B | Pontuação modificada pela idade. Soma sem estratificação adicional. [McIsaac — escore Centor modificado](https://pubmed.ncbi.nlm.nih.gov/9484451/) | Delimitar interpretação clínica da soma. |
+| AIMS65 | A | Total prognóstico em hemorragia digestiva. Soma sem estratificação adicional. [Saltzman et al., 2011](https://doi.org/10.1016/j.gie.2011.06.033) | Avaliar efeito na definição do nível de cuidado. |
+| Rockall — completo | A | Total com endoscopia. Soma sem estratificação adicional. [Rockall et al., 1996](https://doi.org/10.1136/gut.38.3.316) | Examinar finalidade prognóstica após exame. |
+| H₂FPEF | B | Total de escore cardiológico. Soma sem estratificação adicional. [Reddy et al., Circulation 2018](https://doi.org/10.1161/CIRCULATIONAHA.118.034646) | Esclarecer se há propósito diagnóstico de insuficiência cardíaca. |
+| TIMI — STEMI | A | Total em infarto com supra. Soma sem estratificação adicional. [Referência do instrumento](https://doi.org/10.1161/01.CIR.102.17.2031) | Avaliar impacto em decisão de emergência. |
+| GRACE — escore original | A | Total de risco hospitalar. Soma sem estratificação adicional. [AHA/ACC 2014 — nomograma de mortalidade hospitalar GRACE](https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2014/2014_AHA_ACC_Guideline_for_the_Management_of_Patients_With_NonSTElevation_Acute_Coronary_Syndromes.pdf#page=15) | Não há percentual automático. Verificar influência terapêutica. |
+| PESI | A | Classe prognóstica de embolia pulmonar. Soma e faixa ou categoria. [Aujesky et al., 2005 — tabela 2; Michigan Medicine 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC2718410/) | Examinar efeito sobre alta e internação. |
+| PSI — etapa por pontos (II–V) | A | Classe parcial para pneumonia. Soma e faixa ou categoria. [Fine et al., NEJM 1997](https://doi.org/10.1056/NEJM199701233360402) | Avaliar uso indevido como decisão de internação. |
+| Índice de choque | A | Razão de sinais vitais e referência contextual. Razão FC/PAS. [Koch et al., Open Access Emergency Medicine 2019](https://doi.org/10.2147/OAEM.S178358) | Distinguir cálculo pontual de alarme ou monitoramento. |
+| MELD 3.0 — adultos | A | Pontuação hepática individual. Equação com limites e arredondamento. [OPTN 9.1.D — outubro de 2026; Kim et al. 2021](https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf#page=183) | Verificar efeitos em prognóstico e priorização. Não executa alocação. |
+| Robson — classificação obstétrica | C | Grupo obstétrico para auditoria. Árvore de classificação. [OMS — Robson Classification Implementation Manual, 2017](https://www.who.int/publications/i/item/9789241513197) | Investigar hipótese exclusivamente epidemiológica. Confirmar ausência de uso na decisão individual sobre via de parto. |

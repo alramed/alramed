@@ -1,5 +1,7 @@
 # Consulta de enquadramento — ALRAMED
 
+**Histórico.** A orientação recebida em 29/12/2026 consta em [síntese técnica](ANVISA-V67.md). A minuta abaixo descreve a versão anterior. Não representa a finalidade do beta atual.
+
 Minuta para consulta de enquadramento, atualizada em 14 de dezembro de 2026. Situação: preparada para conferência antes do envio.
 
 **Solicitante e responsável pelo produto:** Caique Neves.

@@ -1,5 +1,20 @@
 # ALRAMED • Situação após o encerramento do ciclo técnico
 
+## Atualização de 29/12/2026 · v67
+
+O escopo público é ensino com exercícios fictícios. A [orientação sobre enquadramento](ANVISA-V67.md) não autoriza comercialização clínica. Uma assinatura educacional é uma hipótese de produto. Rever licenças, proteção de dados, termos e comunicação antes de oferecer planos.
+
+| Canal | Redação proposta |
+|---|---|
+| Descrição curta | ALRAMED · Calculadoras, semiologia e simulações para estudar com casos fictícios. |
+| Bio de rede social | Estude escores, pratique anamnese e revise casos simulados. Uso educacional. |
+| Convite para piloto | Teste a navegação com um caso fictício. Não envie dados de pacientes. |
+| Futuro plano de estudos | Pratique com exercícios autorais e revise temas escolhidos por você. |
+
+Evitar promessas de decisão clínica, diagnóstico, desempenho, economia de exames ou aprovação pela Anvisa. A revisão abrange os textos do repositório. Os canais externos não foram alterados.
+
+## Histórico
+
 Em 9 de dezembro de 2026, o ciclo técnico do beta educacional foi encerrado. A decisão sobre lançamento comercial permanece pendente. Wells, PRAM, Katz e Robson são prioridades indicadas pelo projeto.
 
 | Tema | Próxima ação | Registro de referência |

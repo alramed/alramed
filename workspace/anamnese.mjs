@@ -625,7 +625,7 @@ function documentSections(){
 function compose(parent,editable){
  parent.replaceChildren();
  if(!editable){
-  parent.append(make('small','ALRAMED  /  Uso acadêmico'),make('h1',isAPS()?'SOAP · '+visit.value:'Anamnese · '+specialty.value));
+  parent.append(make('small','ALRAMED  /  Uso acadêmico · Caso fictício'),make('h1',isAPS()?'SOAP · '+visit.value:'Anamnese · '+specialty.value));
  }
  if(!editable&&isAPS())parent.append(make('p',mfc));
  for(const {title,i,entries,single} of documentSections()){
@@ -678,7 +678,7 @@ $('copyNote').onclick=async()=>{
  if(!parts.length)return;
  const title=isAPS()?'SOAP · '+visit.value:'Anamnese · '+specialty.value;
  const body=parts.map(({title,entries,single})=>[title,...entries.map(({label,value})=>single?value:label+' — '+value)].join('\n'));
- const text=['ALRAMED · Uso acadêmico',title,...body].join('\n\n');
+ const text=['ALRAMED · Uso acadêmico · Caso fictício',title,...body].join('\n\n');
  try{
   await navigator.clipboard.writeText(text);
   if(attempt===copyAttempt)$('copyStatus').textContent='Texto copiado para a área de transferência do aparelho.';
@@ -827,7 +827,7 @@ function makePDF(){
   page=item;
   y=30;
   page.ops.push('0.7 0.82 0.78 RG 44 45 m 551 45 l S');
-  line('ALRAMED   /   Documento de estudo',44,9);
+  line('ALRAMED   /   Exercício fictício · Sem uso assistencial',44,9);
   line('Página '+(index+1)+' de '+pages.length,464,9);
  });
  const kids=pages.map(({ops,images})=>{

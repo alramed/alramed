@@ -1,6 +1,8 @@
 # Workspace Clínico
 
-**Ficha de anamnese e simulador · 27 de dezembro de 2026 · Beta educacional v66**
+**Ficha de anamnese e simulador · 29 de dezembro de 2026 · Beta educacional v67**
+
+A ficha, o PDF, a cópia do texto e o simulador são exclusivos para exercícios com casos fictícios. Consulte os [limites da versão educacional](../ANVISA-V67.md).
 
 ## Ficha acadêmica em branco
 

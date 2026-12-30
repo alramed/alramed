@@ -1,11 +1,11 @@
 # Dúvidas abertas da primeira oferta
 
-O responsável pelo produto declarou que responde pela ALRAMED. O público inicial são acadêmicos de medicina e de outras áreas da saúde. A finalidade pretendida é consultar scores clínicos para a prática clínica. As questões abaixo podem ser tratadas individualmente, começando pela ferramenta que se pretende oferecer.
+O beta v67 destina-se exclusivamente ao estudo com casos fictícios. Uma versão para uso clínico é hipótese futura, pendente da análise descrita na [síntese técnica](ANVISA-V67.md).
 
 | Destinatário | Pergunta a resolver | O que registrar |
 |---|---|---|
-| Responsável pelo produto | A primeira oferta permitirá dados individuais reais? | Descrição do uso pretendido. Controlador e contato informados em 11 de dezembro de 2026. |
-| Assessoria regulatória ou Anvisa | Dada a finalidade de consulta para a prática clínica, como enquadrar as funções que recebem dados individuais e devolvem probabilidade, gravidade ou classificação? Como muda a análise entre exercícios fictícios e uso em estágio com pacientes? | Orientação por função e medidas aplicáveis à distribuição, inclusive offline. Ver [minuta](ANVISA-CONSULTA.md). |
+| Responsável pelo produto | Que controles evitariam uso indevido com dados reais? | Testar compreensão dos avisos, exportações e funcionamento offline. |
+| Assessoria regulatória ou Anvisa | Quais saídas exigiriam regularização em eventual versão clínica? | Rever a [minuta complementar](CONSULTA-COMPLEMENTAR.md) e documentar a resposta por função. |
 | Revisor de Wells | Os dois modelos de TEP e TVP apresentam população, condições temporais e interpretação dos resultados limítrofes com clareza suficiente para estudantes? | Versão, caso sintético no corte e interpretação esperada. |
 | Revisor de PRAM | Os descritores de entrada de ar e sibilância distinguem todas as escolhas da versão de referência e preservam a interpretação nos limites de gravidade? | Item, referência e exemplo sintético que possa gerar confusão. |
 | Revisor de Katz | Na edição brasileira escolhida, como distinguir supervisão, ajuda parcial e dependência em cada domínio? O resultado informa corretamente o sentido da pontuação adotada? | Edição e correspondência de um exemplo por item ambíguo. |

@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**27 de dezembro de 2026 · Beta educacional v66 · Anamnese por seção e cópia do documento**
+**29 de dezembro de 2026 · Beta educacional v67 · Revisão de finalidade e transparência**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 09cf3b4](https://github.com/alramed/alramed/commit/09cf3b4aab59819e52743caa0163c187b9234443). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v66 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 7cbd227](https://github.com/alramed/alramed/commit/7cbd227e5aaf805bb911c8729012432e20e4a405). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v67 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -79,6 +79,8 @@ A base desta revisão é o [commit 09cf3b4](https://github.com/alramed/alramed/c
 **26/12/2026 · v65.** [Verificação da v64](https://github.com/alramed/alramed/actions/runs/52026937663). Calculadoras com link próprio derivado do título, sem respostas ou resultado, e cópia separada do resumo confirmado. A cópia manual desaparece ao editar ou limpar. Novo cálculo volta aos critérios. Referências e limitações ficam recolhidas e o atalho Referências mantém o percurso do piloto. Ferramentas da mesma especialidade abrem em outra aba. Não houve alteração de fórmulas, indicações ou validação médica. Sem inventar datas de revisão. Testes de largura com 53 instrumentos em quatro tamanhos. Conferir browser-tests e publish no GitHub. Ao renomear uma ferramenta, preservar seu link anterior. Próximo foco proposto é a usabilidade do Workspace.
 
 **27/12/2026 · v66.** [Publicação da v65](https://github.com/alramed/alramed/actions/runs/52027590379) · [Anamnese](https://alramed.github.io/alramed/workspace/index.html?v=66). Ficha completa por padrão e opção de percorrer uma seção por vez. Revisão com edição direta e cópia da anamnese ou SOAP por ação explícita, com seleção manual alternativa. As respostas dos outros roteiros ficam fora da cópia. Modelos em branco com nome do roteiro, contador de itens revisados e identificação da seção nas continuações do PDF. Sem novas especialidades ou persistência de dados. Chromium local com anamnese, privacidade, PWA, início e simulação. Pré-natal offline em quatro larguras e PDF de quatro páginas com 145 linhas fictícias conferidas. Conferir browser-tests e publish do último commit. Próximo foco proposto é a simulação e a revisão das pendências pelo estudante. Validação clínica independente e iPad físico continuam pendentes.
+
+**29/12/2026 · v67.** [Publicação da v66](https://github.com/alramed/alramed/actions/runs/52102183013). Resposta de orientação sanitária recebida. Consultar [síntese](ANVISA-V67.md), [matriz](REGULATORY-MATRIX.md) e [minuta complementar](CONSULTA-COMPLEMENTAR.md). Correspondência privada fora do Git. Beta exclusivo para exercícios fictícios. Fonte visível junto ao resultado, método expansível e origem no resumo. PERC sem dispensa de investigação. Preservados cálculos, pontos de corte e alertas. Termos, privacidade, comunicação e Workspace revisados. Testes dirigidos no Chromium local em duas rodadas parcialmente sobrepostas, 144 aprovados e um suspenso na primeira e 32 aprovados na segunda. Conferir browser-tests e publish. Verificar se a minuta já foi protocolada antes de qualquer reenvio. Não houve validação médica ou autorização de uso assistencial. Próximo foco de produto é a simulação educacional, respeitando as pendências da etapa 6.
 
 **Prioridade de interface.** Conferir com estudantes a experiência de preencher o pré-natal, alternar roteiros e revisar o PDF. Submeter os campos à revisão clínica independente. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 

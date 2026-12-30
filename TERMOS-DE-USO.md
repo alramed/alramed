@@ -1,8 +1,8 @@
 # Termos de uso e política de uso do beta ALRAMED
 
-Versão de 11 de dezembro de 2026. Responsável pelo produto: Caique Neves.
+Versão de 29 de dezembro de 2026. Responsável pelo produto: Caique Neves.
 
-**Público e finalidade.** A ALRAMED destina-se inicialmente a acadêmicos de medicina e de outras áreas da saúde. O objetivo declarado do produto é facilitar a consulta de scores clínicos para a prática clínica. A versão pública atual é um beta educacional para estudos com casos fictícios. O uso pretendido em casos individuais integra a consulta de enquadramento em preparação.
+**Público e finalidade.** A ALRAMED é um ambiente de estudo para estudantes da saúde. As calculadoras, o laboratório, os roteiros e as simulações destinam-se exclusivamente a exercícios fictícios. A ficha organiza o texto digitado e não substitui um prontuário. Não use dados de pacientes nem utilize o beta em atendimentos, inclusive supervisionados. Essas restrições também se aplicam ao uso offline, aos PDFs e aos textos copiados.
 
 **Uso acadêmico.** Escolha a versão do score adequada ao exercício, leia os critérios, confira unidades e consulte a referência indicada. Respeite as limitações de população e interpretação. Discuta dúvidas com o docente ou preceptor. Para decisões sobre pacientes, siga os protocolos do serviço e a avaliação do profissional responsável. O beta não está liberado pelo projeto para fundamentar diagnóstico, prescrição, alta ou encaminhamento de pacientes.
 
