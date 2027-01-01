@@ -282,3 +282,11 @@ Nas sete primeiras seções há 16 perguntas em Clínica Médica e 17 em Cardiol
 Ao concluir, **Rever perguntas da entrevista** separa perguntas feitas e temas para praticar por seção. Compare seu registro com os objetivos do caso. A contagem não avalia a qualidade da entrevista ou a correção clínica e não alimenta a lista de estudos. O histórico da conversa fica em memória até o descarte ou recarga.
 
 A etapa 8 foi testada nos dois pilotos com organização local por regras e revisão humana. Não há IA generativa nem interpretação livre das respostas. Na v50, a conferência no Chromium abrangeu as 33 perguntas em largura simulada de 320 px e os cinco modelos de documento antes e depois da conclusão nos dois casos. As 20 prévias e respectivos PDFs excluíram trechos recusados, desfeitos, substituídos e o diálogo. Permanecem pendentes testes em aparelhos físicos e revisão clínica independente de Cardiologia.
+
+## Treino de semiologia · v77
+
+Entrada pelo simulador ou por Meus estudos em simulador.html#pratica. Quatro estações fictícias isoladas da anamnese, com tempo opcional, devolutiva de cobertura, nove cartões e nove questões autorais de leitura e documentação do relato. Não há diagnóstico, pontuação de aptidão clínica ou análise de texto livre.
+
+Prioridade de revisão por erro, omissão, repetição solicitada, tema pendente salvo na simulação anterior e vencimento. Marcar que lembrou avança 1, 3, 7 e 14 dias pelo calendário local. Erro ou omissão reinicia o intervalo. Os exercícios anteriores conservam suas próprias marcações. Com permissão de estudos, alramed-academia-v1 guarda preferências, estado por índice estável de tema e até 500 eventos resumidos. Não alterar a ordem dos índices. Sem permissão o estado é temporário.
+
+Testes em tests/treino.spec.cjs. Para revisão clínica, avaliação de usabilidade e limites comerciais, consultar [piloto](../PILOTO-V77.md).

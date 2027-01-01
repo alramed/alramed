@@ -1082,6 +1082,7 @@ for(const link of [$('home'),$('brand')])link.onclick=e=>{
  requestExit(true);
 };
 window.addEventListener('popstate',()=>{
+ if(!session&&location.hash==='#pratica')return;
  if($('organizer').open){history.pushState(null,'','#treino');closeNotes();return}
  if(!$('documents').hidden){history.pushState(null,'','#treino');$('backReview').click();return}
  if(session){
@@ -1096,7 +1097,7 @@ window.addEventListener('pageshow',()=>{
   renderReviews();
   if(location.hash==='#savedReviews'&&!$('savedReviews').hidden)$('savedReviews').scrollIntoView();
  }
- if(!session&&location.hash)history.replaceState(null,'',location.pathname);
+ if(!session&&location.hash&&location.hash!=='#pratica')history.replaceState(null,'',location.pathname);
 });
 const scenarios={
  'Clínica Médica':{
@@ -1275,3 +1276,353 @@ deviceTheme.addEventListener('change',applyTheme);
 window.addEventListener('pageshow',applyTheme);
 window.addEventListener('storage',applyTheme);
 applyTheme();
+
+// Estações autorais. Só os códigos de competências ligam a prática à ficha anterior.
+function setupAcademy(){
+ const root=$('academy'), key='alramed-academia-v1';
+ const areas=['Clínica Médica','Cardiologia'];
+ // Índices persistidos na versão 1. Acrescentar temas ao fim, sem reordenar.
+ const topics=['entrevista.motivo','entrevista.cronologia','entrevista.alergias',
+  'cardio.episodios','cardio.associados','cardio.familia','cardio.exposicoes','cardio.ausculta',
+  'treino.medida'].map(skill=>'workspace/'+skill);
+ const label=i=>reviewTopics.get(topics[i]).label;
+ const stations=[
+  [0,'Lia, 28 anos','O sono mudou e estou cansada.',[
+   [0,'O que mais a incomoda?','Não consigo acompanhar as aulas por causa do cansaço.'],
+   [1,'Quando começou e como evoluiu?','Há dez dias. Ficou mais frequente nesta semana.'],
+   [2,'Já teve reação a algum medicamento?','Tive manchas na infância. Não sei o nome do remédio.'],
+   [8,'Consultar o exame físico','Temperatura registrada de 36,6 °C. Sem outras medidas no roteiro.']]],
+  [0,'Caio, 41 anos','Minha voz está diferente.',[
+   [0,'O que o trouxe aqui hoje?','A rouquidão está atrapalhando meu trabalho como professor.'],
+   [1,'Como a voz mudou ao longo dos dias?','Há seis dias comecei a ficar rouco no fim do dia. Hoje acordei assim.'],
+   [2,'Lembra de alguma reação a medicamentos?','Não me lembro de ter tido reação.'],
+   [8,'Consultar o exame físico','Temperatura registrada de 36,8 °C. O exame da garganta não foi descrito.']]],
+  [1,'Bia, 32 anos','Às vezes meu coração dispara.',[
+   [3,'Quantas vezes aconteceu e quanto durou?','Duas vezes ontem, cerca de um minuto cada.'],
+   [4,'O que sentiu junto?','Minhas mãos tremeram.'],
+   [5,'Há algum histórico cardíaco na família?','Meu pai usa marca-passo. Não sei por quê.'],
+   [6,'O que consumiu naquele dia?','Tomei dois cafés antes de sair.'],
+   [7,'Consultar a ausculta','O roteiro não traz descrição da ausculta.']]],
+  [1,'Rui, 54 anos','Sinto umas batidas diferentes.',[
+   [3,'Com que frequência e por quanto tempo?','Aconteceu três vezes neste mês, por alguns segundos.'],
+   [4,'Houve algo mais nesses momentos?','Senti tontura na segunda vez.'],
+   [5,'O que sabe sobre o histórico da família?','Não conheço meus parentes biológicos.'],
+   [6,'Usou medicamentos ou estimulantes?','Usei um descongestionante naquele dia. Não sei qual.'],
+   [7,'Consultar a ausculta','O examinador descreveu ritmo regular no momento do exame. Sem registro durante os episódios.']]]
+ ];
+ const card=i=>i===8?{question:'A ficha informa apenas 36,6 °C. Como registrar a pressão?',answer:'Pressão não informada. A temperatura não fornece o valor da pressão.'}:practice[topics[i]];
+ const title=i=>i===8?'Medidas do exame':label(i);
+ const area=i=>i>=3&&i<=7?1:0;
+ const add=(tag,value='',parent=root)=>{
+  const node=element(tag,value);
+  parent.append(node);
+  return node;
+ };
+ function action(text,fn,primary=false,parent=root){
+  const button=add('button',text,parent);
+  button.type='button';
+  button.onclick=fn;
+  if(primary)button.className='primary';
+  return button;
+ }
+ let timer,active=false;
+ function screen(name,back=home){
+  clearInterval(timer);
+  active=false;
+  root.replaceChildren();
+  action(back?'← Voltar':'← Simulador',back||exit);
+  const heading=add('h1',name);
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  window.scrollTo(0,0);
+ }
+ function choose(){
+  screen('Escolha uma estação');
+  add('p','Caso fictício. Explore o relato e consulte o exame. Ao terminar, confira quais itens você abordou.');
+  select('Tempo por estação',[['0','Sem limite'],['3','3 minutos'],['5','5 minutos'],['8','8 minutos']],'minutes');
+  stations.forEach(([a,name,line],id)=>{
+   if(matches(a))action(name+' · '+areas[a]+' — “'+line+'”',()=>station(id));
+  });
+ }
+ function station(id){
+  const [a,name,line,items]=stations[id];
+  const seen=new Set();
+  function abandon(){
+   if(!seen.size||confirm('Sair sem concluir a estação? As respostas serão descartadas.'))choose();
+  }
+  screen(name,abandon);
+  active=true;
+  const clock=add('strong');
+  clock.setAttribute('role','timer');
+  add('blockquote','“'+line+'”');
+  const log=add('div');
+  log.setAttribute('aria-live','polite');
+  const end=Date.now()+Number(data.minutes)*60000;
+  function expired(){return data.minutes!=='0'&&Date.now()>=end}
+  function finish(timeout){
+   if(!active)return;
+   screen(timeout?'Tempo encerrado':'Resumo da estação',choose);
+   const missed=items.filter(([i])=>!seen.has(i));
+   for(const [i] of missed)mark(i,'gap');
+   record(a,'station',seen.size,items.length);
+   add('h2',seen.size+' de '+items.length+' itens explorados');
+   add('p','A lista registra suas escolhas. Ela não avalia a qualidade da consulta.');
+   for(const [i,q,answer] of items){
+    const row=add('article');
+    add('strong',(seen.has(i)?'Explorado · ':'Faltou · ')+title(i),row);
+    add('p',q+' — '+answer,row);
+   }
+   if(missed.length)action('Revisar o que faltou',()=>deck(missed.map(([i])=>i)),true);
+   action('Repetir estação',()=>station(id));
+   action('Voltar ao treino',home);
+  }
+  for(const [i,q,reply] of items){
+   const button=action(q,()=>{
+    if(expired())return finish(true);
+    seen.add(i);
+    button.disabled=true;
+    add('strong',q,log);
+    add('p',reply,log).scrollIntoView({block:'nearest'});
+   });
+  }
+  action('Concluir estação',()=>finish(expired()),true);
+  function tick(){
+   if(expired())return finish(true);
+   const s=Math.ceil((end-Date.now())/1000);
+   clock.textContent='Tempo restante · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  }
+  if(data.minutes!=='0'){timer=setInterval(tick,500);tick()}
+ }
+ // Calendário local, sem depender da duração de um dia com horário de verão.
+ function today(){
+  const now=new Date();
+  return Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000;
+ }
+ const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+ const settings={minutes:['0','3','5','8'],filter:['all','0','1'],goal:['3','5','10','20']};
+ function read(){
+  const result={minutes:'5',filter:'all',goal:'5',cards:{},history:[]};
+  if(!studiesAllowed())return result;
+  try{
+   const raw=JSON.parse(localStorage.getItem(key));
+   if(!raw)return result;
+   for(const [k,allowed] of Object.entries(settings))if(allowed.includes(raw[k]))result[k]=raw[k];
+   topics.forEach((_,i)=>{
+    const item=raw.cards?.[i];
+    if(item&&valid(item.level,4)&&valid(item.due,today()+14)&&['gap','error','again','done'].includes(item.reason)){
+     result.cards[i]={level:item.level,due:item.due,reason:item.reason};
+    }
+   });
+   if(Array.isArray(raw.history))for(const event of raw.history.slice(-500)){
+    if(!Array.isArray(event)||event.length!==5)continue;
+    const [day,a,type,score,total]=event;
+    if(valid(day,today())&&valid(a,1)&&['station','quiz','card'].includes(type)&&valid(total,5)&&total&&valid(score,total))result.history.push(event);
+   }
+  }catch{}
+  return result;
+ }
+ let data=read(),failed=false;
+ function save(){
+  if(!studiesAllowed())return;
+  try{localStorage.setItem(key,JSON.stringify(data));failed=false}
+  catch{failed=true;add('p','Não foi possível guardar o progresso neste navegador.').role='alert'}
+ }
+ function record(a,type,score,total=1){
+  data.history.push([today(),a,type,score,total]);
+  data.history=data.history.slice(-500);
+  save();
+ }
+ function mark(i,reason){
+  const level=reason==='done'?Math.min(4,(data.cards[i]?.level||0)+1):0;
+  data.cards[i]={reason,level,due:today()+[0,1,3,7,14][level]};
+ }
+ function matches(a){return data.filter==='all'||Number(data.filter)===a}
+ function available(){return topics.map((_,i)=>i).filter(i=>matches(area(i)))}
+ const reasons={error:'Questão incorreta',gap:'Item omitido na estação',again:'Você pediu outra tentativa',saved:'Tema salvo no simulador',done:'Revisão agendada'};
+ function pending(){
+  let saved=new Map();
+  if(studiesAllowed())try{saved=readReviews()}catch{}
+  return available().map(i=>{
+   const item=data.cards[i];
+   const reason=item?item.reason:saved.get(topics[i])?.reviewed===false?'saved':null;
+   return {i,reason,due:item?.due??today()};
+  }).filter(x=>x.reason&&x.due<=today()).sort((a,b)=>Object.keys(reasons).indexOf(a.reason)-Object.keys(reasons).indexOf(b.reason)||a.due-b.due);
+ }
+ function deck(ids,pos=0){
+  if(pos===ids.length){
+   screen('Rodada concluída');
+   add('p',studiesAllowed()&&!failed?'Cartões lembrados voltam em 1, 3, 7 e depois 14 dias. Os demais ficam disponíveis hoje.':'O progresso é temporário e será descartado ao sair desta página.');
+   return action('Ver meu progresso',dashboard,true);
+  }
+  const i=ids[pos],item=card(i);
+  screen(title(i));
+  add('small','Cartão '+(pos+1)+' de '+ids.length);
+  add('blockquote',item.question);
+  const reveal=action('Mostrar resposta',()=>{
+   reveal.remove();
+   const answer=add('p',item.answer);
+   answer.tabIndex=-1;
+   answer.focus();
+   function grade(ok){
+    mark(i,ok?'done':'again');
+    record(area(i),'card',Number(ok));
+    deck(ids,pos+1);
+   }
+   const days=[1,3,7,14,14][data.cards[i]?.level||0];
+   action('Repetir hoje',()=>grade(false));
+   action(studiesAllowed()?'Lembrei · revisar em '+days+(days===1?' dia':' dias'):'Lembrei',()=>grade(true),true);
+  },true);
+ }
+ // Cada opção traz uma devolutiva específica. Não são questões de provas anteriores.
+ const bank=[
+  ['“Minha irmã acha que é gripe. Vim porque estou rouca desde ontem.” Qual é a queixa relatada?',1,
+   'Gripe confirmada','A irmã levanta uma hipótese.','Rouquidão desde ontem','Preserva o sintoma e a duração.','Febre há um dia','Não houve menção a febre.','Rouquidão crônica','O início relatado foi ontem.'],
+  ['“Hoje parei três vezes. Ontem, só uma. O cansaço veio no sábado.” Qual sequência respeita o relato?',2,
+   'Início ontem e três pausas hoje','O início foi no sábado.','Três pausas ontem e uma hoje','A ordem foi invertida.','Início sábado, uma pausa ontem e três hoje','Mantém os três marcos temporais.','Três pausas desde sábado','As três pausas foram hoje.'],
+  ['“Fiquei com manchas depois de um comprimido. Não lembro o nome.” Como documentar?',0,
+   'Manchas após medicamento desconhecido','Registra a sequência e a incerteza.','Alergia confirmada a penicilina','O agente não foi identificado.','Nega reações','A pessoa relatou manchas.','Reação grave comprovada','A gravidade não foi descrita.'],
+  ['“Foram três crises nesta semana, uns dois minutos cada.” O que se sabe?',3,
+   'Uma crise de seis minutos','Somar as durações altera o relato.','Pulso de 120 por minuto','Não foi informado o pulso.','Três crises diárias','O período foi uma semana.','Três episódios de cerca de dois minutos','Preserva frequência e duração aproximada.'],
+  ['“Durante as palpitações suei. No dia seguinte senti náusea.” Qual sintoma foi simultâneo?',1,
+   'Náusea','Ocorreu no dia seguinte.','Sudorese','O suor coincidiu com as palpitações.','Tontura','Não foi mencionada.','Nenhum','Há um sintoma concomitante.'],
+  ['“Meu avô fez cirurgia do coração. Não sei qual.” Qual registro é fiel?',2,
+   'Pai operado','O parentesco mudou.','Avô com infarto confirmado','O diagnóstico não foi informado.','Avô com cirurgia cardíaca não especificada','Mantém o parentesco e a incerteza.','História familiar negativa','Há um antecedente relatado.'],
+  ['“Tomei café às oito e tive palpitações às dez.” O que o relato permite registrar?',0,
+   'Palpitações duas horas após o café','A sequência é conhecida. A causa permanece aberta.','Café causou o episódio','A ordem não prova causalidade.','Sem consumo de café','Contradiz a entrevista.','Palpitações antes do café','A ordem foi invertida.'],
+  ['“Ontem senti o pulso irregular.” Hoje o examinador descreve ritmo regular. Qual dado pertence ao exame de hoje?',3,
+   'Arritmia confirmada ontem','Ontem houve uma percepção relatada.','Ritmo irregular hoje','O exame descreve o contrário.','Ritmo regular nos dois dias','Não há exame de ontem.','Ritmo regular na avaliação atual','Limita o achado ao momento examinado.'],
+  ['Na ficha consta apenas temperatura de 36,7 °C. Qual transcrição é fiel?',1,
+   'Todos os sinais vitais normais','Só há uma medida.','Temperatura de 36,7 °C','Preserva valor e unidade.','Pressão de 120/80 mmHg','A pressão não foi fornecida.','Temperatura de 37,6 °C','Os algarismos foram trocados.']
+ ];
+ function quiz(ids,pos=0,points=0){
+  if(pos===ids.length){
+   screen('Resultado da rodada');
+   add('h2',points+' de '+ids.length+' acertos');
+   return action('Ver revisões de hoje',home,true);
+  }
+  const i=ids[pos],[question,right,...options]=bank[i];
+  screen('Questões autorais');
+  add('small','Semiologia · '+(pos+1)+' de '+ids.length);
+  add('blockquote',question);
+  const choices=add('div');
+  for(let j=0;j<4;j++)action('ABCD'[j]+') '+options[2*j],()=>{
+   const ok=j===right;
+   choices.replaceChildren();
+   if(!ok)mark(i,'error');
+   record(area(i),'quiz',Number(ok));
+   const verdict=add('h2',ok?'Você acertou':'Revise este ponto');
+   verdict.tabIndex=-1;
+   verdict.focus();
+   for(let k=0;k<4;k++)add('p',(k===right?'Correta · ':'')+(k===j?'Sua escolha · ':'')+'ABCD'[k]+') '+options[2*k]+' — '+options[2*k+1]);
+   action(pos+1===ids.length?'Ver resultado':'Próxima questão',()=>quiz(ids,pos+1,points+Number(ok)),true);
+   if(!ok)action('Estudar este cartão',()=>deck([i]));
+  },false,choices);
+ }
+ function weekly(){
+  const from=today()-(new Date().getDay()+6)%7;
+  const count=data.history.filter(([d])=>d>=from).length;
+  add('small','Esta semana · '+count+' de '+data.goal+' atividades');
+  const bar=add('progress');
+  bar.max=Number(data.goal);
+  bar.value=Math.min(count,bar.max);
+  bar.setAttribute('aria-label','Meta semanal');
+ }
+ function dashboard(){
+  screen('Meu progresso');
+  weekly();
+  add('p','De segunda a domingo, cada estação concluída, questão respondida ou cartão avaliado vale uma atividade. Histórico das últimas 500 atividades.');
+  areas.forEach((name,a)=>{
+   const rows=data.history.filter(r=>r[1]===a);
+   const panel=add('article');
+   add('h2',name,panel);
+   for(const [type,text] of [['station','Itens explorados'],['quiz','Acertos'],['card','Cartões lembrados']]){
+    const events=rows.filter(r=>r[2]===type);
+    const sum=k=>events.reduce((n,r)=>n+r[k],0);
+    add('p',text+' · '+(events.length?sum(3)+' de '+sum(4):'Sem tentativas'),panel);
+   }
+   topics.forEach((_,i)=>{
+    const item=data.cards[i];
+    if(area(i)!==a||!item)return;
+    const days=item.due-today();
+    action(title(i)+' · '+(days>0?'em '+days+' dia(s)':reasons[item.reason]),()=>deck([i]),false,panel);
+   });
+  });
+ }
+ function select(text,choices,k){
+  const wrap=add('label',text);
+  const input=add('select','',wrap);
+  for(const [value,caption] of choices)add('option',caption,input).value=value;
+  input.value=data[k];
+  input.onchange=()=>{data[k]=input.value;save()};
+ }
+ function preferences(){
+  screen('Preferências de estudo');
+  select('Área de treino',[['all','Ambas as áreas'],['0',areas[0]],['1',areas[1]]],'filter');
+  select('Atividades por semana',settings.goal.map(n=>[n,n]),'goal');
+  add('p','A meta inclui todas as áreas. A área escolhida filtra as estações, os cartões e as questões.');
+  action('Concluir',home,true);
+  action('Apagar progresso do treino',()=>{
+   if(!confirm('Apagar o histórico, os agendamentos e as preferências deste treino?'))return;
+   try{localStorage.removeItem(key)}catch{return add('p','Não foi possível apagar os dados.')}
+   data=read();
+   home();
+  });
+ }
+ function home(){
+  screen('Treino de semiologia',null);
+  weekly();
+  const due=pending(),ids=available();
+  const panel=add('article');
+  add('small','Casos fictícios · '+(data.filter==='all'?'Clínica Médica e Cardiologia':areas[data.filter]),panel);
+  if(due.length){
+   add('h2','Para hoje · '+due.length+(due.length===1?' cartão':' cartões'),panel);
+   add('p',reasons[due[0].reason]+' · '+title(due[0].i),panel);
+   action('Revisar agora',()=>deck(due.map(x=>x.i)),true,panel);
+  }else{
+   add('h2','Pratique uma consulta',panel);
+   add('p','Escolha uma estação de exame clínico estruturado (OSCE) e veja o que faltou na entrevista.',panel);
+  }
+  action('Iniciar estação OSCE',choose,!due.length,panel);
+  const priority=due.map(x=>x.i);
+  action('Questões autorais · '+ids.length,()=>quiz([...new Set([...priority,...ids])]));
+  action('Todos os cartões da área',()=>deck(ids));
+  action('Meu progresso',dashboard);
+  action('Preferências de estudo',preferences);
+  add('p',studiesAllowed()&&!failed?'Progresso guardado só neste navegador.':'Progresso temporário. Para guardar as revisões, permita salvar estudos na página de Privacidade.');
+  const plans=add('details');
+  add('summary','Acesso ao beta',plans);
+  add('p','O beta é gratuito. Os treinos, cartões, questões e relatórios estão incluídos. O plano Premium está em estudo, sem cobrança ou assinatura disponível.',plans);
+ }
+ function exit(){
+  history.replaceState(null,'',location.pathname);
+  close();
+  $('openAcademy').focus();
+ }
+ function close(){
+  clearInterval(timer);
+  active=false;
+  root.hidden=true;
+  root.replaceChildren();
+  if(!session)$('welcome').hidden=false;
+ }
+ function route(){
+  if(session)return;
+  if(location.hash!=='#pratica')return close();
+  $('welcome').hidden=true;
+  root.hidden=false;
+  home();
+ }
+ $('openAcademy').onclick=()=>{history.pushState(null,'','#pratica');route()};
+ window.addEventListener('popstate',route);
+ window.addEventListener('pagehide',close);
+ window.addEventListener('pageshow',event=>{
+  if(event.persisted)data=read();
+  if(location.hash==='#pratica')route();
+ });
+ window.addEventListener('storage',event=>{
+  if(event.key!==null&&![key,consentKey].includes(event.key))return;
+  data=read();
+  if(!root.hidden)home();
+ });
+}
+setupAcademy();
