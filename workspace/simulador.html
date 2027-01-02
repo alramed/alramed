@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Simulador de consultas · ALRAMED</title>
+<title>Consultório Virtual · ALRAMED</title>
 <link rel="icon" href="../icon.svg">
 <link rel="stylesheet" href="workspace.css">
 <script type="module" src="workspace.mjs"></script>
@@ -18,9 +18,19 @@
 <section id="welcome">
 <div class="intro">
 <small>Workspace clínico</small>
-<h1 tabindex="-1">Simulador de consultas</h1>
+<h1 tabindex="-1">Consultório Virtual</h1>
 </div>
-<button type="button" id="openAcademy">Treinar OSCE e revisar →</button>
+<section class="panel arrival">
+<label for="clinicArea">Especialidade</label>
+<select id="clinicArea"><option value="0">Clínica Médica</option><option value="1">Cardiologia</option></select>
+<div class="patientLine"><span id="initial" aria-hidden="true"></span><div><small>Paciente fictício</small><h2 id="patientName"></h2></div></div>
+<p id="openingLine"></p>
+<button type="button" id="beginVisit" class="primary" disabled>Iniciar consulta →</button>
+<button type="button" id="switchPatient">Trocar paciente</button>
+</section>
+<p class="notice">Converse com o paciente, faça o exame físico e confira o que faltou.</p>
+<details id="classic">
+<summary>Praticar o preenchimento da ficha</summary>
 <fieldset class="paths">
 <legend>Como você quer praticar?</legend>
 <label class="path">
@@ -41,10 +51,13 @@
 <button id="start" class="primary" disabled>Começar estudo →</button>
 <noscript>Ative o JavaScript para iniciar o treino.</noscript>
 </section>
+</details>
+<button type="button" id="openAcademy">Treino com cronômetro, questões e cartões →</button>
 <p class="notice">Treino com casos fictícios. Não use em atendimentos. Sair ou recarregar apaga as anotações.</p>
 <a class="blankSheet" href="./">Abrir anamnese em branco →</a>
 <section class="panel" id="savedReviews" hidden></section>
 </section>
+<section id="visit" hidden></section>
 <section id="session" hidden>
 <div class="row"><small id="caseLabel"></small><button id="exit">Sair</button></div>
 <div class="row bar"><span id="stage"></span>

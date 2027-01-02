@@ -1,8 +1,18 @@
 # Workspace Clínico
 
-**Ficha de anamnese e simulador · 29 de dezembro de 2026 · Beta educacional v67**
+**Ficha de anamnese e Consultório Virtual · 1 de janeiro de 2027 · Beta educacional v78**
 
 A ficha, o PDF, a cópia do texto e o simulador são exclusivos para exercícios com casos fictícios. Consulte os [limites da versão educacional](../ANVISA-V67.md).
+
+## Consultório Virtual · v78
+
+A entrada principal de simulador.html abre a escolha entre Clínica Médica e Cardiologia, com dois pacientes fictícios por área. Iniciar consulta abre uma entrevista sem cronômetro. A ficha guiada anterior continua em “Praticar o preenchimento da ficha” e as estações cronometradas continuam disponíveis em Meus estudos.
+
+1. Digite uma pergunta sobre um tema por vez ou toque em uma sugestão. A busca local compara palavras com temas do roteiro, sem IA generativa. Quando há ambiguidade ou falta de correspondência, reformule. Pode haver correspondência incorreta.
+2. Toque em um dos seis itens do exame. Os achados adicionais são fictícios e exclusivos do Consultório. O objetivo de exame nesta versão é temperatura em Clínica e ausculta cardíaca em Cardiologia.
+3. Registre, se desejar, hipótese, diferenciais, exames e conduta para discussão com o docente. Voltar permite editar. Finalizar mostra a cobertura do roteiro e permite revisar lacunas com cartões ou questões. Não há correção do raciocínio ou atribuição de nota clínica.
+
+A conversa e as notas ficam em memória até sair, recarregar ou abrir uma revisão. A conclusão usa os mesmos contadores e preferências de estudos da v77. Ver tests/consultorio.spec.cjs. Avaliar com estudantes se entendem o primeiro passo sem instrução e se distinguem cobertura de acurácia clínica.
 
 ## Ficha acadêmica em branco
 

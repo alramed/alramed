@@ -19,6 +19,7 @@ test('visitante inicia, alterna modos, revisa e limpa o treino',async({page})=>{
  await page.locator('#deny').click();
  await page.locator('#workspaceLink').click();
  await page.click('#simulator');
+ await expand(page,'#classic');
  await expect(page.locator('#specialty')).toHaveValue('Clínica Médica');
  await page.locator('#start').click();
  const note=page.locator('textarea').first();
@@ -56,6 +57,7 @@ test('visitante inicia, alterna modos, revisa e limpa o treino',async({page})=>{
 test('saída segura, histórico e rotação sem perda ao cancelar',async({page})=>{
  await page.setViewportSize({width:320,height:568});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.locator('#start').click();
  await expand(page,'#tools');
  await page.selectOption('#mode','livre');
@@ -75,6 +77,7 @@ test('saída segura, histórico e rotação sem perda ao cancelar',async({page})
 });
 test('nenhuma anotação enviada ou recuperada após recarregar',async({page})=>{
  await page.goto(url);
+ await expand(page,'#classic');
  const sent=[];
  page.on('request',r=>sent.push(r.url(),r.postData()||''));
  await page.locator('#start').click();
@@ -84,6 +87,7 @@ test('nenhuma anotação enviada ou recuperada após recarregar',async({page})=>
  await page.locator('#next').click();
  await expect(page.locator('#error')).toContainText('selecione');
  await page.reload();
+ await expand(page,'#classic');
  await expect(page.locator('#welcome')).toBeVisible();
  await page.locator('#start').click();
  await section(page,7);
@@ -101,8 +105,10 @@ test('treino abre e recarrega offline após preparo do aplicativo',async({page,c
  try{
   await page.locator('#workspaceLink').click();
   await page.click('#simulator');
+ await expand(page,'#classic');
   await page.locator('#start').click();
   await page.reload();
+  await expand(page,'#classic');
   await page.check('#simulate');
   await page.locator('#start').click();
   await page.click('#interview [data-asked]');
@@ -128,6 +134,7 @@ test('treino abre e recarrega offline após preparo do aplicativo',async({page,c
 test('revisão direta por seção preserva o relato e separa incertezas de omissões',async({page})=>{
  await page.setViewportSize({width:320,height:640});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.locator('#start').click();
  await expect(page.locator('#steps button')).toHaveCount(9);
  await section(page,3);
@@ -155,6 +162,7 @@ test('revisão direta por seção preserva o relato e separa incertezas de omiss
 test('exame físico em tela pequena mantém dados do caso separados das respostas',async({page})=>{
  await page.setViewportSize({width:320,height:650});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.locator('#start').click();
  await section(page,7);
  const measures=page.locator('.measure input[type=text]');
@@ -195,6 +203,7 @@ test('exame físico em tela pequena mantém dados do caso separados das resposta
 test('documentos isolam o checklist, mantêm pendências e refletem edições',async({page})=>{
  await page.setViewportSize({width:320,height:700});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.locator('#start').click();
  const note=page.locator('textarea').first();
  await note.fill('Relato <em>875</em>');
@@ -241,6 +250,7 @@ test('documentos isolam o checklist, mantêm pendências e refletem edições',a
 test('Cardiologia mantém caso, objetivos e documentos separados da Clínica Médica',async({page})=>{
  await page.setViewportSize({width:320,height:720});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.selectOption('#specialty','Cardiologia');
  await expect(page.locator('blockquote')).toContainText('coração dispara');
  await page.click('#start');
@@ -284,6 +294,7 @@ test('Cardiologia mantém caso, objetivos e documentos separados da Clínica Mé
 test('autorrevisão separa relato, registro e exame sem alterar os documentos',async({page})=>{
  await page.setViewportSize({width:320,height:720});
  await page.goto(url);
+ await expand(page,'#classic');
  for(const [specialty,count] of [['Cardiologia',6],['Clínica Médica',4]]){
   await page.selectOption('#specialty',specialty);
   await page.click('#start');
@@ -327,6 +338,7 @@ test('autorrevisão separa relato, registro e exame sem alterar os documentos',a
 test('prática voluntária repete apenas temas escolhidos e não muda a ficha',async({page})=>{
  await page.setViewportSize({width:320,height:720});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.click('#start');
  await page.locator('textarea').first().fill('Marcador 34519');
 
@@ -386,6 +398,7 @@ test('temas salvos exigem consentimento e ação explícita, sem guardar a consu
  await page.goto(base);
  await page.click('#deny');
  await page.goto(url);
+ await expand(page,'#classic');
  await page.click('#start');
  await page.locator('textarea').first().fill('CasoSintetico900');
  await section(page,1);
@@ -451,6 +464,7 @@ test('exclusão de tema preserva calculadoras e apagar todas remove ambas as lis
 test('roteiro guiado oferece apenas perguntas pendentes e preserva o modo livre',async({page})=>{
  await page.setViewportSize({width:320,height:720});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.selectOption('#specialty','Cardiologia');
  await page.click('#start');
  const jump=async id=>{
@@ -502,6 +516,7 @@ test('roteiro guiado oferece apenas perguntas pendentes e preserva o modo livre'
 test('organizador exige confirmação individual e protege ficha, documentos e descarte',async({page})=>{
  await page.setViewportSize({width:320,height:740});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.click('#start');
  await page.locator('textarea').first().fill('Perfil preservado');
  const requests=[];
@@ -562,6 +577,7 @@ test('organizador exige confirmação individual e protege ficha, documentos e d
 test('histórico permite desfazer por campo e protege edições manuais e documentos',async({page})=>{
  await page.setViewportSize({width:320,height:720});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.click('#start');
  await expand(page,'#tools');
  await page.click('#openNotes');
@@ -613,6 +629,7 @@ test('histórico permite desfazer por campo e protege edições manuais e docume
 test('texto livre mostra origem, admite recusa e só aplica o destino confirmado',async({page})=>{
  await page.setViewportSize({width:320,height:720});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.selectOption('#specialty','Cardiologia');
  await page.click('#start');
  await expand(page,'#tools');
@@ -652,6 +669,7 @@ test('texto livre mostra origem, admite recusa e só aplica o destino confirmado
 test('divisão preserva a linha inteira e permite desfazer só um dos trechos',async({page})=>{
  await page.setViewportSize({width:320,height:720});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.click('#start');
  await expand(page,'#tools');
  await page.click('#openNotes');
@@ -721,6 +739,7 @@ test('divisão preserva a linha inteira e permite desfazer só um dos trechos',a
 test('anamnese em texto corrido permite corrigir a origem e não imprime os controles',async({page})=>{
  await page.setViewportSize({width:320,height:740});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.selectOption('#specialty','Cardiologia');
  await page.click('#start');
  await page.click('#reviewNow');
@@ -785,6 +804,7 @@ for(const [specialty,first,other,total] of [
  test('paciente virtual em '+specialty+' separa conversa, registro e revisão',async({page})=>{
   await page.setViewportSize({width:320,height:740});
   await page.goto(url);
+ await expand(page,'#classic');
   await page.selectOption('#specialty',specialty);
   await page.check('#simulate');
   await page.click('#start');
@@ -839,6 +859,7 @@ for(const [specialty,first,other,total] of [
 test('entrada simples, campos opcionais e revisão sem seções vazias',async({page})=>{
  await page.setViewportSize({width:320,height:690});
  await page.goto(url);
+ await expand(page,'#classic');
  await expect(page.locator('#start')).toHaveText('Começar estudo →');
  await page.check('#simulate');
  await expect(page.locator('#start')).toHaveText('Começar entrevista →');
@@ -867,6 +888,7 @@ test('entrada simples, campos opcionais e revisão sem seções vazias',async({p
 test('atalho da entrevista mantém a fala separada e preserva a anotação ao voltar',async({page})=>{
  await page.setViewportSize({width:320,height:700});
  await page.goto(url);
+ await expand(page,'#classic');
  await page.check('#simulate');
  await page.selectOption('#specialty','Cardiologia');
  await page.click('#start');

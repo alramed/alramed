@@ -66,6 +66,8 @@ test('saída para o simulador pede confirmação e descarta a ficha',async({page
  await expect(page.locator('#qp')).toHaveValue('Anotação 657');
  await page.click('#simulator');
  await page.click('#discard');
+ await expect(page.locator('#beginVisit')).toBeVisible();
+ await page.click('#classic summary');
  await expect(page.locator('#start')).toBeVisible();
  await expect(page.locator('body')).not.toContainText('657');
  await page.goBack();

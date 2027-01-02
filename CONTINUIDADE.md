@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**1 de janeiro de 2027 · Beta educacional v77 · Treino de semiologia**
+**1 de janeiro de 2027 · Beta educacional v78 · Consultório Virtual**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 75fb452](https://github.com/alramed/alramed/commit/75fb4525561ffbed15791aa60eaeb991b51877d1). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v77 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 2d18607](https://github.com/alramed/alramed/commit/2d18607e578ccda6e45b8b3f9ca98c37ab2f7619). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v78 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -96,6 +96,8 @@ A base desta revisão é o [commit 75fb452](https://github.com/alramed/alramed/c
 - v77. Plano de teste físico, revisão, preparação comercial e convite em rascunho. Sem divulgação externa, envio à Anvisa ou validação humana nesta rodada.
 
 Testes locais em Chromium com 61 aprovações e nova rodada direcionada de 20, com sobreposição. Passaram 22 testes de núcleo, dois de cobrança simulada e CSP. Verificar browser-tests e publish no último commit. Próxima tarefa após publicação: conduzir o piloto com estudantes e a revisão clínica independente conforme PILOTO-V77.md. Preservar limites da v67 e as 53 calculadoras.
+
+**01/01/2027 · v78.** [Publicação da v77](https://github.com/alramed/alramed/actions/runs/53216512268) · [Consultório Virtual](https://alramed.github.io/alramed/workspace/simulador.html). Estudante relatou dificuldade para entender a simulação. Agora a entrada mostra um paciente e uma ação principal. Perguntas digitadas por correspondência local ou sugestões, seis itens de exame, síntese opcional, resumo dos objetivos e revisão por lacunas. Sem IA externa, nota clínica, ampliação de especialidades ou alteração das calculadoras. Ficha anterior recolhida e estações OSCE mantidas. Ver workspace/README.md. Passaram 65 testes locais Chromium, 22 do núcleo e CSP. Conferir browser-tests e publish do último commit. Próximo passo do piloto: observar se o estudante inicia a entrevista, finaliza e encontra a revisão sem ajuda em aparelho físico. Mantidas as pendências científicas e comerciais da v77.
 
 **Prioridade de interface.** Conferir com estudantes a experiência de preencher o pré-natal, alternar roteiros e revisar o PDF. Submeter os campos à revisão clínica independente. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 

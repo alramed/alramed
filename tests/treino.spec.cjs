@@ -17,7 +17,7 @@ test('Estação, lacunas e descarte sem permissão',async({page:p})=>{
  expect(await p.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
  await p.reload();
  await expect(p.locator('#academy')).toContainText('Pratique uma consulta');
- await click(p,'Simulador');
+ await click(p,'Consultório Virtual');
  await expect(p.locator('#welcome')).toBeVisible();
 });
 test('Preferências, erro, intervalo e exclusão',async({page:p})=>{

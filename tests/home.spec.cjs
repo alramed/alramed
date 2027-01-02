@@ -45,6 +45,8 @@ test('mobile menu closes and the two clinical shortcuts lead to distinct screens
  await expect(page.locator('#workspaceLink')).toBeInViewport();
  await expect(page.locator('#simulationLink')).toBeInViewport();
  await page.click('#simulationLink');
+ await expect(page.locator('#beginVisit')).toBeVisible();
+ await page.click('#classic summary');
  await expect(page.locator('#start')).toBeVisible();
  await page.goBack();
  await page.click('#workspaceLink');

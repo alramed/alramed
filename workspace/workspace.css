@@ -284,3 +284,34 @@ footer summary{font-weight:500}
 #academy label{display:block;margin-top:18px}
 #academy p{line-height:1.55}
 #academy summary{padding:12px 0}
+
+/* Consultório Virtual */
+#welcome,#visit{max-width:620px;margin:0 auto 40px}
+.arrival .patientLine{display:flex;gap:14px;align-items:center;margin:24px 0 12px}
+.patientLine h2{margin:2px 0}
+#initial{display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;font-size:24px;width:56px;height:56px}
+#openingLine{color:var(--ink);font-size:1.15rem;padding:16px;border-radius:4px 18px 18px;background:var(--soft);margin:12px 0 22px}
+.arrival button,#visit>button,#openAcademy{width:100%;margin-top:8px}
+#switchPatient,#visit>.row button{border:0;background:transparent;color:var(--accent);padding:8px}
+#classic{margin:18px 0 8px;border-top:1px solid var(--line)}
+#classic>summary,#visit summary{padding:14px 0;color:var(--accent)}
+#visit h1{font-size:clamp(1.6rem,4vw,2rem);margin:8px 0 20px}
+#visit .panel{padding:clamp(14px,3vw,26px);overflow-wrap:anywhere}
+#visit .panel p{white-space:pre-wrap}
+#visit>p{font-size:.9rem}
+.conversation{max-height:clamp(155px,32vh,330px);overflow-y:auto;margin-bottom:16px}
+.bubble{margin:0 auto 10px 0;background:var(--soft);width:fit-content;max-width:90%;border-radius:4px 16px 16px;padding:10px 14px}
+.bubble strong{display:block;color:var(--accent);font-size:.84rem}
+.bubble.mine{background:var(--bg);margin-left:auto;margin-right:0;border-radius:16px 4px 16px 16px}
+.compose{display:flex;gap:6px;margin-top:8px}
+.compose input{font:inherit;height:46px;width:auto;border:1px solid var(--line);border-radius:12px;min-width:0;flex:1;padding:8px;color:var(--ink);background:var(--surface)}
+.compose button{color:var(--accent);background:var(--soft)}
+.suggest small{display:block;margin:14px 0 6px;letter-spacing:0;font-size:.9rem}
+.suggest button{color:var(--accent);text-align:left;font-weight:500;margin:3px 6px 3px 0;padding:8px 12px;font-size:.95rem}
+.examGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.examGrid button{text-align:left;min-height:66px}
+.examGrid button:disabled{opacity:1;background:var(--soft)}
+.examGrid strong{display:block;color:var(--accent);font-weight:500}
+#visit textarea{font-weight:400;margin-bottom:14px}
+#visit label{display:block}
+@media(max-width:600px){header{margin-bottom:14px}.arrival{padding:16px}.arrival .patientLine{margin:14px 0 8px}#visit .panel{padding:14px}}

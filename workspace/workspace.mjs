@@ -1325,12 +1325,226 @@ function setupAcademy(){
   if(primary)button.className='primary';
   return button;
  }
+ // Consultório. Só o resumo de atividades usa o armazenamento opcional do treino.
+ const visit=$('visit');
+ let selected=0, encounter=null;
+ const findings=[
+  ['Pressão arterial','112/72 mmHg','124/78 mmHg','116/74 mmHg','128/80 mmHg'],
+  ['Frequência cardíaca','76 bpm','80 bpm','82 bpm','78 bpm'],
+  ['Ausculta cardíaca','Ritmo regular.','Ritmo regular.',stations[2][3].at(-1)[2],stations[3][3].at(-1)[2]],
+  ['Ausculta pulmonar','Sons respiratórios presentes nos dois lados.','Sem ruídos adicionais descritos.','Sons respiratórios presentes nos dois lados.','Sem ruídos adicionais descritos.'],
+  ['Perfusão periférica','Enchimento capilar de 2 s.','Enchimento capilar de 2 s.','Enchimento capilar de 1 s.','Enchimento capilar de 2 s.'],
+  ['Temperatura','36,6 °C','36,8 °C','36,5 °C','36,4 °C']
+ ];
+ const fields=['Hipótese diagnóstica','Diagnósticos diferenciais','Exames complementares','Conduta proposta'];
+ const prompts=[
+  /queixa|motivo|incomod|trouxe|atrapalh|impact|o que (te |voce |a |o )?(sente|traz|houve|aconteceu)|como (se |voce se )?sente|por que veio/,
+  /quando|quanto tempo|desde|comec|inicio|evolu|piorou|melhorou|quantos dias/,
+  /alerg|reac|remedio|medicament/,
+  /quando|quantas vezes|quantos episodios|frequen|durou|duram|duracao|vezes|episodio|crise|comec|tempo/,
+  /junto|tontur|associad|acompanha|mais alguma|outro sintoma|sente mais|sentiu mais|o que mais/,
+  /famil|parente|seus pais|sua mae|seu pai|historico familiar/,
+  /cafe|energetic|remedio|medicament|tomou|consum|estimulant|descongestionante/
+ ];
+ function preview(){
+  const [,name,line]=stations[selected];
+  $('initial').textContent=name[0];
+  $('patientName').textContent=name;
+  $('openingLine').textContent='“'+line+'”';
+ }
+ $('clinicArea').onchange=()=>{selected=Number($('clinicArea').value)*2;preview()};
+ $('switchPatient').onclick=()=>{selected=selected%2?selected-1:selected+1;preview()};
+ $('openingLine').setAttribute('aria-live','polite');
+ preview();
+ function quitVisit(){
+  encounter=null;
+  visit.replaceChildren();
+  visit.hidden=true;
+  $('welcome').hidden=false;
+  $('beginVisit').focus();
+ }
+ function backVisit(){
+  if(encounter.step===0||encounter.step===3){
+   if(!encounter.step&&(encounter.chat.length||encounter.draft||encounter.exam.size||encounter.notes.some(Boolean))&&!confirm('Sair e descartar a conversa?'))return;
+   quitVisit();
+   history.replaceState(null,'',location.pathname);
+  }else drawVisit(encounter.step-1);
+ }
+ // Suporta Voltar do navegador sem misturar o histórico da ficha guiada.
+ window.addEventListener('popstate',event=>{
+  if(!encounter)return;
+  event.stopImmediatePropagation();
+  backVisit();
+  if(encounter)history.pushState(null,'','#consulta');
+ },true);
+ window.addEventListener('pagehide',()=>{if(encounter)quitVisit()});
+ $('beginVisit').disabled=false;
+ $('beginVisit').onclick=()=>{
+  encounter={step:0,chat:[],seen:new Set(),exam:new Set(),notes:fields.map(()=>''),draft:''};
+  history.pushState(null,'','#consulta');
+  $('welcome').hidden=true;
+  visit.hidden=false;
+  drawVisit(0);
+ };
+ function drawVisit(step){
+  const v=encounter;
+  v.step=step;
+  const [a,name,line,items]=stations[selected],first=name.split(',')[0];
+  visit.replaceChildren();
+  const top=add('div','',visit);
+  top.className='row';
+  action(step===0?'← Sair':step===3?'← Encerrar':'← Voltar',backVisit,false,top);
+  add('small',step===3?'Consulta concluída':'Etapa '+(step+1)+' de 3',top);
+  const h=add('h1',[name,'Exame físico','Seu raciocínio','Resumo da consulta'][step],visit);
+  h.tabIndex=-1;
+  h.focus({preventScroll:true});
+  window.scrollTo(0,0);
+  const panel=add('div','',visit);
+  panel.className='panel';
+  function logMessages(container){
+   container.replaceChildren();
+   const bubble=(speaker,text,mine)=>{
+    const row=add('div','',container);
+    row.className=mine?'bubble mine':'bubble';
+    add('strong',speaker,row);
+    add('div',text,row);
+   };
+   bubble(first,line,false);
+   for(const [q,r] of v.chat){bubble('Você',q,true);bubble(first,r,false)}
+   container.scrollTop=container.scrollHeight;
+  }
+  function historyPanel(){
+   const details=add('details','',panel);
+   add('summary','Consultar entrevista e achados · '+first,details);
+   const list=add('div','',details);
+   logMessages(list);
+   for(const i of v.exam)add('p',findings[i][0]+' · '+findings[i][selected+1],details);
+  }
+  function next(text,n){action(text,()=>drawVisit(n),true,visit)}
+  if(step===0){
+   const list=add('div','',panel);
+   list.className='conversation';
+   list.setAttribute('role','log');
+   list.setAttribute('aria-label','Entrevista');
+   const form=add('form','',panel);
+   add('label','O que você quer perguntar?',form).htmlFor='askPatient';
+   const compose=add('div','',form);
+   compose.className='compose';
+   const input=add('input','',compose);
+   input.id='askPatient';
+   input.maxLength=240;
+   input.autocomplete='off';
+   input.value=v.draft;
+   input.oninput=()=>{v.draft=input.value};
+   input.placeholder=a?'Quanto tempo durou?':'Quando começou?';
+   add('button','Enviar',compose).type='submit';
+   const status=add('div','',form);
+   status.setAttribute('role','status');
+   const suggest=add('div','',panel);
+   suggest.className='suggest';
+   const interviewItems=items.slice(0,-1);
+   function refresh(){
+    logMessages(list);
+    suggest.replaceChildren();
+    const left=interviewItems.filter(([i])=>!v.seen.has(i));
+    add('small',left.length?'Ou escolha uma pergunta':'Entrevista completa. Siga para o exame.',suggest);
+    for(const item of left)action(item[1],()=>reply(item[1],item),false,suggest);
+   }
+   function reply(q,item){
+    v.seen.add(item[0]);
+    v.chat.push([q,item[2]]);
+    input.value=v.draft='';
+    status.textContent='';
+    refresh();
+    list.scrollIntoView({block:'nearest'});
+   }
+   form.onsubmit=e=>{
+    e.preventDefault();
+    const q=input.value.trim();
+    const text=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const matches=interviewItems.filter(([i])=>prompts[i].test(text));
+    if(!matches.length&&/^(oi|ola|bom dia|boa tarde|boa noite)[!.? ]*$/.test(text)){
+     v.chat.push([q,'Olá! '+line]);
+     input.value=v.draft=status.textContent='';
+     refresh();
+     return;
+    }
+    if(matches.length!==1){
+     status.textContent=matches.length?'Pergunte sobre um assunto por vez.':'O roteiro não reconheceu a pergunta. Tente outras palavras ou use uma sugestão.';
+     return;
+    }
+    reply(q,matches[0]);
+   };
+   refresh();
+   next('Ir para o exame físico →',1);
+   add('p','Respostas de um roteiro fictício. Use apenas dados inventados. A conversa é descartada ao sair.',visit);
+  }else if(step===1){
+   historyPanel();
+   add('p','Toque em cada exame que quiser realizar em '+first+'.',panel);
+   const grid=add('div','',panel);
+   grid.className='examGrid';
+   findings.forEach((row,i)=>{
+    const btn=action(row[0],()=>{v.exam.add(i);show()},false,grid);
+    function show(){
+     btn.disabled=true;
+     add('strong',row[selected+1],btn);
+    }
+    if(v.exam.has(i))show();
+   });
+   next('Registrar meu raciocínio →',2);
+  }else if(step===2){
+   historyPanel();
+   add('p','Anotações opcionais para discutir com seu professor. O sistema não corrige decisões clínicas.',panel);
+   fields.forEach((caption,i)=>{
+    const label=add('label',caption,panel);
+    const input=add('textarea','',label);
+    input.rows=2;
+    input.autocomplete='off';
+    input.value=v.notes[i];
+    input.oninput=()=>{v.notes[i]=input.value};
+   });
+   next('Finalizar consulta',3);
+  }else{
+   // Uma competência de exame por estação, mesmo quando o aluno investiga outros achados.
+   if(v.exam.has(a?2:5))v.seen.add(a?7:8);
+   const missing=items.filter(([i])=>!v.seen.has(i));
+   for(const [i] of missing)mark(i,'gap');
+   record(a,'station',v.seen.size,items.length);
+   add('h2',v.seen.size+' de '+items.length+' objetivos explorados',panel);
+   add('p','Entrevista · '+[...v.seen].filter(i=>i<7).length+' de '+(items.length-1)+' temas. Exame físico · '+v.exam.size+' de 6 itens consultados.',panel);
+   add('p','O objetivo do exame neste caso era '+(a?'consultar a ausculta cardíaca.':'conferir a temperatura.')+' A contagem indica cobertura do roteiro, sem nota clínica.',panel);
+   if(missing.length){
+    add('h3','Para a próxima consulta',panel);
+    for(const [i,q,r] of missing){
+     add('strong',i===8?'Conferir a temperatura':i===7?'Consultar a ausculta cardíaca':q,panel);
+     add('p',i===8?findings[5][selected+1]:r,panel);
+    }
+   }else add('p','Você explorou todos os objetivos deste caso.',panel);
+   historyPanel();
+   if(v.notes.some(t=>t.trim())){
+    const notes=add('details','',panel);
+    add('summary','Meu raciocínio',notes);
+    v.notes.forEach((t,i)=>{if(t.trim()){add('strong',fields[i],notes);add('p',t,notes)}});
+   }
+   const ids=(missing.length?missing:items).map(([i])=>i);
+   function study(fn){
+    quitVisit();
+    history.replaceState(null,'','#pratica');
+    route();
+    fn(ids);
+   }
+   action(missing.length?'Revisar o que faltou':'Revisar cartões do caso',()=>study(deck),true,visit);
+   action('Responder questões do caso',()=>study(quiz),false,visit);
+   action('Escolher outro paciente',backVisit,false,visit);
+   add('p','Ao sair do resumo, a entrevista e as anotações serão apagadas.',visit);
+  }
+ }
  let timer,active=false;
  function screen(name,back=home){
   clearInterval(timer);
   active=false;
   root.replaceChildren();
-  action(back?'← Voltar':'← Simulador',back||exit);
+  action(back?'← Voltar':'← Consultório Virtual',back||exit);
   const heading=add('h1',name);
   heading.tabIndex=-1;
   heading.focus({preventScroll:true});
