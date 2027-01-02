@@ -1,4 +1,4 @@
-import {patientSpeech,interviewTurn,labels,narrativeSections,splitNote,checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
+import {dialogueRequest,ollamaChat,patientSpeech,interviewTurn,labels,narrativeSections,splitNote,checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
@@ -1364,7 +1364,89 @@ function setupAcademy(){
  $('switchPatient').onclick=()=>{selected=selected%2?selected-1:selected+1;preview()};
  $('openingLine').setAttribute('aria-live','polite');
  preview();
+ // Uma conexão por vez, descartada ao sair ou cancelar. Nenhuma sondagem na abertura.
+ let provider=null;
+ const engineStatus=$('engineStatus');
+ function report(message){
+  engineStatus.textContent=message;
+  if($('inVisitStatus'))$('inVisitStatus').textContent=message;
+ }
+ function disconnect(message='Modo padrão ativo.'){
+  provider?.abort.abort();
+  provider?.worker?.terminate();
+  provider=null;
+  $('connectBrowser').disabled=$('connectOllama').disabled=false;
+  $('disconnectAI').hidden=true;
+  $('beginVisit').disabled=false;
+  if($('stopInVisit'))$('stopInVisit').hidden=true;
+  report(message);
+ }
+ function workerRequest(engine,data,signal){
+  return new Promise((resolve,reject)=>{
+   const fail=()=>reject(Error('Modelo indisponível'));
+   const worker=engine.worker;
+   worker.onerror=fail;
+   worker.onmessageerror=fail;
+   worker.onmessage=({data:message})=>{
+    if(provider!==engine)return;
+    if(message.failed)return fail();
+    if(Number.isFinite(message.progress)){
+     report('Carregando Qwen no navegador · '+Math.round(message.progress*100)+'%');
+    }else if(message.ready||typeof message.content==='string')resolve(message.content);
+   };
+   signal.addEventListener('abort',fail,{once:true});
+   worker.postMessage(data);
+  });
+ }
+ async function runEngine(engine,job,ms){
+  const request=new AbortController();
+  const stop=()=>request.abort();
+  engine.abort.signal.addEventListener('abort',stop,{once:true});
+  const timer=setTimeout(stop,ms);
+  try{
+   if(engine.worker)return await workerRequest(engine,job,request.signal);
+   return await ollamaChat(job,request.signal);
+  }finally{
+   clearTimeout(timer);
+   engine.abort.signal.removeEventListener('abort',stop);
+  }
+ }
+ async function connect(browser){
+  if(provider)return;
+  if(browser&&(!navigator.gpu||typeof Worker==='undefined')){
+   report('WebGPU indisponível neste navegador. Use o modo padrão ou o Ollama.');
+   return;
+  }
+  const e={abort:new AbortController(),name:browser?'Qwen no navegador':'Ollama · Qwen',ready:false};
+  provider=e;
+  $('connectBrowser').disabled=$('connectOllama').disabled=$('beginVisit').disabled=true;
+  $('disconnectAI').hidden=false;
+  report(browser?'Preparando o download do modelo…':'Testando o Ollama neste computador…');
+  try{
+   if(browser){
+    e.worker=new Worker(new URL('./session.mjs',import.meta.url),{type:'module'});
+    await runEngine(e,{type:'load'},900000);
+    if(provider!==e)return;
+   }
+   report('Conferindo uma resposta fictícia…');
+   const probe=dialogueRequest(0,'Quando começou o cansaço?','Estou cansada.',1);
+   const content=await runEngine(e,{type:'generate',messages:probe.messages,schema:probe.schema},90000);
+   if(provider!==e)return;
+   if(!probe.verify(content))throw Error('Resposta incompatível');
+   e.ready=true;
+   $('beginVisit').disabled=false;
+   report(e.name+' ativo. Inicie a consulta e digite sua pergunta.');
+  }catch{
+   if(provider===e)disconnect(browser?'Não foi possível iniciar o modelo. Confira WebGPU, memória e conexão. Modo padrão ativo.':'Falha no teste do Ollama. Confira o modelo, a origem permitida e a permissão de rede local. Modo padrão ativo.');
+  }
+ }
+ $('connectBrowser').onclick=()=>connect(true);
+ $('connectOllama').onclick=()=>connect(false);
+ $('disconnectAI').onclick=()=>disconnect();
+ window.addEventListener('pagehide',()=>disconnect());
+ $('allowedOrigin').textContent=location.origin;
  function quitVisit(){
+  if(provider)disconnect();
   encounter=null;
   visit.replaceChildren();
   visit.hidden=true;
@@ -1395,6 +1477,8 @@ function setupAcademy(){
   drawVisit(0);
  };
  function drawVisit(step){
+  if(step!==0&&$('askPatient')?.disabled&&provider)disconnect();
+  if(step===3&&provider)disconnect();
   const v=encounter;
   v.step=step;
   const [a,name,line,items]=stations[selected],first=name.split(',')[0];
@@ -1430,6 +1514,12 @@ function setupAcademy(){
   }
   function next(text,n){action(text,()=>drawVisit(n),true,visit)}
   if(step===0){
+   if(provider?.ready){
+    const badge=add('div','',panel);
+    badge.className='row';
+    add('small',provider.name+' ativo',badge).id='inVisitStatus';
+    action('Desativar IA',()=>disconnect(),false,badge).id='stopInVisit';
+   }
    const list=add('div','',panel);
    list.className='conversation';
    list.setAttribute('role','log');
@@ -1481,13 +1571,17 @@ function setupAcademy(){
     const response=patientSpeech(selected,ids,v.chat.at(-1)?.[1]);
     showTurn(q,response||line);
    }
-   function reply(q,item,follow=false,part){
+   function reply(q,item,follow=false,part,generated){
     if(pending)return;
     const [id,,answer]=item;
     const repeat=v.seen.has(id);
     v.seen.add(id);
     v.last=id;
     if(!v.firstAsked)v.firstAsked=q;
+    if(generated){
+     if(repeat&&!follow)v.repeats++;
+     return showTurn(q,generated);
+    }
     if(repeat&&!follow){
      v.repeats++;
      return narrate(true,q);
@@ -1521,6 +1615,29 @@ function setupAcademy(){
      }
      action('Ver todas as sugestões',()=>{status.textContent='';refresh()},false,suggest);
      return;
+    }
+    if(provider?.ready&&!turn.part&&!turn.follow){
+     const e=provider;
+     const generate=async id=>{
+      const job=dialogueRequest(selected,q,v.chat.at(-1)?.[1]||line,id);
+      const content=await runEngine(e,{type:'generate',messages:job.messages,schema:job.schema},45000);
+      return job.verify(content);
+     };
+     pending=input.disabled=true;
+     status.textContent='O paciente está respondendo…';
+     let result;
+     try{
+      const id=turn.id??(await generate(null))?.id;
+      if(id!=null&&provider===e&&form.isConnected)result=await generate(id);
+     }catch{
+      if(provider===e)disconnect('Modelo interrompido. Modo padrão ativo.');
+     }finally{pending=input.disabled=false}
+     if(encounter!==v||!form.isConnected)return;
+     if(provider===e&&result){
+      report(e.name+' · Resposta gerada');
+      return reply(q,interviewItems.find(([i])=>i===result.id),false,null,result.text);
+     }
+     if(provider===e)report(e.name+' · Usando o roteiro nesta pergunta');
     }
     // Apenas o servidor local do piloto inclui essa opção. Nunca faz chamadas no site público.
     if(turn.kind==='unknown'&&$('localPilot')?.checked&&location.hostname==='127.0.0.1'){

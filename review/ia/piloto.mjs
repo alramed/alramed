@@ -33,7 +33,7 @@ export function pilot(run=interpret){
     if(req.url==='/'){res.writeHead(302,{location:'/workspace/simulador.html'});return res.end()}
     if(!files.has(req.url))return send(404);
     let file=await readFile(new URL('../..'+req.url,import.meta.url),'utf8');
-    if(req.url.endsWith('.html'))file=file.replace("default-src 'none';","default-src 'none'; connect-src 'self';")
+    if(req.url.endsWith('.html'))file=file.replace("connect-src http:", "connect-src 'self' http:")
      .replace('<section id="academy"', '<label><input type="checkbox" id="localPilot" autocomplete="off"> Usar Ollama neste computador para perguntas fictícias não reconhecidas. Envia a pergunta, a área e o último tema ao servidor local.</label><section id="academy"')
      .replace('<a class="blankSheet"','<a hidden class="blankSheet"');
     return send(200,file,files.get(req.url));

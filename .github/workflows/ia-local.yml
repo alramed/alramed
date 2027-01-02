@@ -1,0 +1,28 @@
+name: Ensaio local do Qwen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ia-local.yml'
+      - 'review/ia/inferencia.mjs'
+permissions:
+  contents: read
+jobs:
+  ollama:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Preparar o modelo no executor descartável
+        run: |
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama
+          curl --retry 8 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:11434/api/version
+          docker exec ollama ollama pull qwen2.5:1.5b
+      - name: Testar os quatro pacientes fictícios
+        run: node review/ia/inferencia.mjs

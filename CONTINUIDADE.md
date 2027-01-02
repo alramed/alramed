@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**2 de janeiro de 2027 · Beta educacional v81 · Reformulação e resumo da entrevista**
+**2 de janeiro de 2027 · Beta educacional v82 · Integração opcional do Qwen**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit f081ea2](https://github.com/alramed/alramed/commit/f081ea2aed7210c7e2289ec79aeace6a84cd8d24). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v81 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 3bf6734](https://github.com/alramed/alramed/commit/3bf6734d10c7698310fd1f480849d886f6dc56f4). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v82 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -104,6 +104,8 @@ Testes locais em Chromium com 61 aprovações e nova rodada direcionada de 20, c
 **02/01/2027 · v80.** [Publicação da v79](https://github.com/alramed/alramed/actions/runs/53293417474). Entrevista com retomada de temas anteriores, distinção entre frequência e duração, seleção de um tema por vez e controles para reduzir atribuições incorretas ao paciente. As 30 perguntas sintéticas usadas no ajuste passaram de 19 para 30 correspondências esperadas. Não estimam a precisão em uso real. Testes locais passaram no Chromium (69), no núcleo (24) e no piloto com respostas simuladas (2). CSP conferida. Verificar browser-tests e publish da v80. O novo ensaio review/ia/avaliar.mjs não completou por ausência do Ollama local. Seguem pendentes a avaliação com perguntas inéditas de estudantes e a revisão independente. Sem IA generativa pública.
 
 **02/01/2027 · v81.** [Publicação da v80](https://github.com/alramed/alramed/actions/runs/53298278472). No Consultório Virtual, o paciente pode reformular o último tema e recapitular apenas o que já foi explorado, sem ampliar a cobertura. Modelo local de bigramas limitado aos trechos autorais por fato, sem geração livre, API paga ou envio de perguntas. Ver workspace/README.md. Passaram 70 testes locais Chromium, 25 do núcleo e dois do piloto simulado. Verificar browser-tests e publish. O Ollama segue indisponível no ambiente e o ensaio real continua pendente. Priorizar teste com estudantes e avaliação independente das falas dos quatro casos.
+
+**02/01/2027 · v82.** [Publicação da v81](https://github.com/alramed/alramed/actions/runs/53300061069). Integração optativa de Qwen 2.5 1,5B no [Consultório Virtual](https://alramed.github.io/alramed/workspace/simulador.html) por WebLLM em WebGPU ou Ollama no mesmo dispositivo. Teste de ativação, respostas estruturadas e validação contra os fatos da estação. Nenhuma chave, conta, API paga ou download automático. Política de privacidade atualizada. O modo padrão permanece disponível. Testes Chromium com respostas simuladas passaram (74 na primeira rodada, depois cinco de integração incluindo um worker real com módulo substituto), além de 27 testes do núcleo e piloto. Conferir browser-tests, publish e o ensaio de inferência real antes de afirmar disponibilidade por dispositivo. Próximo passo: validar WebGPU e permissões em aparelhos físicos. Ver workspace/README.md.
 
 **Prioridade de interface.** Conferir com estudantes a experiência de preencher o pré-natal, alternar roteiros e revisar o PDF. Submeter os campos à revisão clínica independente. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 

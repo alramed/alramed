@@ -1,10 +1,10 @@
 # Workspace Clínico
 
-**Ficha de anamnese e Consultório Virtual · 2 de janeiro de 2027 · Beta educacional v81**
+**Ficha de anamnese e Consultório Virtual · 2 de janeiro de 2027 · Beta educacional v82**
 
 A ficha, o PDF, a cópia do texto e o simulador são exclusivos para exercícios com casos fictícios. Consulte os [limites da versão educacional](../ANVISA-V67.md).
 
-## Consultório Virtual · v81
+## Consultório Virtual · v82
 
 A entrada principal de simulador.html abre a escolha entre Clínica Médica e Cardiologia, com dois pacientes fictícios por área. Iniciar consulta abre uma entrevista sem cronômetro. A ficha guiada anterior continua em “Praticar o preenchimento da ficha” e as estações cronometradas continuam disponíveis em Meus estudos.
 
@@ -13,6 +13,17 @@ A entrada principal de simulador.html abre a escolha entre Clínica Médica e Ca
 3. Registre, se desejar, hipótese, diferenciais, exames e conduta para discussão com o docente. Voltar permite editar. Finalizar mostra a cobertura do roteiro e permite revisar lacunas com cartões ou questões. Não há correção do raciocínio ou atribuição de nota clínica.
 
 A conversa e as notas ficam em memória até sair, recarregar ou abrir uma revisão. A conclusão usa os mesmos contadores e preferências de estudos da v77. Ver tests/consultorio.spec.cjs. Avaliar com estudantes se entendem o primeiro passo sem instrução e se distinguem cobertura de acurácia clínica.
+
+### IA generativa opcional · v82
+
+Abra a opção antes de iniciar a consulta. Nada é baixado ou conectado automaticamente. O modo padrão continua funcionando. A opção é temporária. A ativação testa uma geração fictícia e valida o formato antes de habilitar o indicador de conexão.
+
+- **Carregar no navegador** usa Qwen2.5-1.5B-Instruct-q4f32_1-MLC via WebLLM 0.2.89 em um worker dedicado. Requer WebGPU, espaço para download e memória. O código vem do jsDelivr e os arquivos do modelo usam a configuração do WebLLM. O encerramento libera o worker. O cache do navegador pode persistir.
+- **Conectar ao Ollama** usa exclusivamente http://127.0.0.1:11434/api/chat com qwen2.5:1.5b. Instale o modelo com `ollama pull qwen2.5:1.5b` e configure OLLAMA_ORIGINS para a origem exata mostrada na tela. Não exponha a porta na rede. O navegador pode exigir permissão para acesso local. A conexão precisa ser com o mesmo aparelho.
+- **Entrevista** usa geração estruturada para as perguntas digitadas. O modelo pode identificar um tema desconhecido e gerar a fala com as expressões do caso. A verificação local rejeita campos extras e qualquer trecho fora do conjunto permitido. As sugestões, retomadas, resumos e avisos ainda usam o roteiro. A conversa completa, as anotações e a conta não entram no pedido. A geração não corrige diagnósticos ou condutas.
+- **Verificação** em tests/generative.spec.cjs com provedores simulados. Para testar a inferência real no Ollama, execute `node review/ia/inferencia.mjs` com Node 24 e o serviço disponível. O teste do adaptador não substitui conferir permissões do navegador ou WebGPU em dispositivo compatível.
+
+Referências técnicas de [WebLLM](https://webllm.mlc.ai/docs/user/basic_usage.html), [saída estruturada](https://docs.ollama.com/capabilities/structured-outputs) e [origens do Ollama](https://docs.ollama.com/faq).
 
 ### Reformulação e resumo · v81
 
@@ -137,7 +148,7 @@ O estudante pode corrigir o registro antes de concluir. Ao concluir, pode escolh
 - **Estudos.** Cada campo pode apontar para uma competência. Só os objetivos omitidos explicitamente geram sugestões. Eliminar duplicatas. A seleção é voluntária. O formato proposto é `{version:1,id:"workspace/entrevista.cronologia",reviewed:false}`. Manter separado de `alramed-study-v1`, dos identificadores `lab/` e dos índices da conta. A integração local exige permissão e ação de salvar, com exclusão e exercício de retorno. Não copiar o relato ou o exame para o histórico.
 - **Documentos.** A prévia e o PDF devem usar apenas o registro confirmado, identificar o exercício fictício e preservar ausências de informação. O PDF gerado pelo usuário é uma cópia externa à sessão. Modelos em branco não devem carregar respostas anteriores.
 - **Privacidade.** Nada de texto da consulta em URL, logs, análises, armazenamento, cache offline ou conta. Inicialmente sem recuperação ao recarregar. Avisar antes de iniciar. Dentro da aplicação, pedir confirmação antes de abandonar um rascunho preenchido. Limpar campos ao descarregar e verificar a restauração do navegador.
-- **IA futura.** O núcleo permanece independente de provedor. Uma futura chamada opcional deverá usar um servidor, sem credenciais no cliente. Limitar o envio a dados fictícios selecionados, explicitar o custo e permitir recusa. Mostrar sugestões lado a lado com o original e exigir confirmação de cada mudança. Uma falha do serviço deve preservar a edição manual. Não há integração externa nesta versão.
+- **IA futura.** O núcleo permanece independente de provedor. Uma futura chamada opcional deverá usar um servidor, sem credenciais no cliente. Limitar o envio a dados fictícios selecionados, explicitar o custo e permitir recusa. Mostrar sugestões lado a lado com o original e exigir confirmação de cada mudança. Uma falha do serviço deve preservar a edição manual. O modo padrão não depende de serviço externo. A v82 tem duas integrações locais opcionais descritas acima.
 
 ## Plano de entrega
 

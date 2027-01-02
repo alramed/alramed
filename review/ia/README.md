@@ -1,6 +1,6 @@
 # Piloto opcional de interpretação em português
 
-Este servidor é exclusivo para desenvolvimento, fora da publicação no GitHub Pages. O site público usa apenas o classificador embarcado. O piloto usa um modelo de linguagem para escolher o assunto de perguntas em que o classificador se absteve. Não gera fatos do paciente, diagnósticos ou correções de conduta.
+Este servidor é exclusivo para desenvolvimento, fora da publicação no GitHub Pages. A partir da v82, o site público também oferece geração local opcional, descrita em [Workspace](../../workspace/README.md). Este piloto anterior é independente dessa opção. O piloto usa um modelo de linguagem para escolher o assunto de perguntas em que o classificador se absteve. Não gera fatos do paciente, diagnósticos ou correções de conduta.
 
 ## Ensaio local
 
