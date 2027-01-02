@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**2 de janeiro de 2027 · Beta educacional v86 · Compatibilidade e modelo leve**
+**2 de janeiro de 2027 · Beta educacional v87 · Ativação da IA no celular**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit dae256c](https://github.com/alramed/alramed/commit/dae256cb78721201e830d1585910626c2ed6ba32). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v86 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit 8de4872](https://github.com/alramed/alramed/commit/8de48722011760bed5a1bc2c47ac9d6f5423140b). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v87 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -114,6 +114,8 @@ Testes locais em Chromium com 61 aprovações e nova rodada direcionada de 20, c
 **02/01/2027 · v85.** O ensaio v84 em SwiftShader excedeu cinco minutos na geração inicial. O botão para iniciar a consulta agora sai imediatamente do carregamento, preservando o paciente. A ativação usa um exemplo curto e lembra como continuar após 12 segundos. Passaram 16 testes direcionados de consulta e IA. Conferir no GitHub o ensaio em Mesa, os testes gerais e a publicação. A geração em aparelhos físicos permanece pendente de avaliação.
 
 **02/01/2027 · v86.** Os dois ensaios de WebGPU em software não concluíram a primeira resposta. O modelo leve de 0,5B passou a usar WebAssembly e Transformers.js no processador. O maior segue em WebGPU e o Ollama continua disponível. Conferir ensaio WebAssembly com pesos reais, browser-tests e publish. Passaram 16 testes direcionados e 28 do núcleo e piloto. Verificar em aparelho físico antes de estimar desempenho.
+
+**02/01/2027 · v87.** [Publicação v86](https://github.com/alramed/alramed/actions/runs/53308350368) · [Modelo leve no Chrome](https://github.com/alramed/alramed/actions/runs/53308350404). Ação direta “Ativar IA leve” com tamanho antes do download, progresso e cancelamento. WebGPU e Ollama em “Outras opções”. A consulta padrão não baixa o modelo. Passaram 79 testes locais Chromium e 28 do núcleo e piloto. O ensaio WebAssembly agora também roda no WebKit com perfil de iPhone 13 e verifica a continuidade após desativação. Conferir resultados de cada navegador e publicação. Testes físicos e avaliação independente seguem pendentes.
 
 **Prioridade de interface.** Conferir com estudantes a experiência de preencher o pré-natal, alternar roteiros e revisar o PDF. Submeter os campos à revisão clínica independente. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 

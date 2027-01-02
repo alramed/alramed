@@ -18,6 +18,7 @@ async function ollama(page,answer){
  });
  await page.goto(url);
  await page.click('#engineSettings > summary');
+ await page.click('#engineAlternatives > summary');
  expect(requests).toHaveLength(0);
  await page.click('#connectOllama');
  return requests;
@@ -70,6 +71,7 @@ test('worker WebLLM liga, escolhe tema, gera e encerra sem CDN real',async({page
  });
  await page.goto(url);
  await page.click('#engineSettings > summary');
+ await page.click('#engineAlternatives > summary');
  await page.click('#connectBrowser');
  await expect(page.locator('#engineStatus')).toContainText('ativo. Inicie');
  await page.click('#beginVisit');
@@ -95,6 +97,7 @@ test('worker real executa o adaptador com módulo substituto, sem baixar pesos',
  }));
  await page.goto(url);
  await page.click('#engineSettings > summary');
+ await page.click('#engineAlternatives > summary');
  await page.click('#connectBrowser');
  await expect(page.locator('#engineStatus')).toContainText('ativo. Inicie');
  await page.click('#beginVisit');
@@ -108,6 +111,7 @@ test('verificação não inicia download e bloqueia WebGPU sem adaptador',async(
  const requests=[];
  page.on('request',r=>requests.push(r.url()));
  await page.click('#engineSettings > summary');
+ await page.click('#engineAlternatives > summary');
  await page.click('#checkGPU');
  await expect(page.locator('#gpuResult')).toContainText('WebGPU indisponível');
  await page.click('#connectBrowser');
@@ -127,13 +131,14 @@ test('modelo leve e cancelamento durante o carregamento',async({page})=>{
  });
  await page.goto(url);
  await page.click('#engineSettings > summary');
+ await page.click('#engineAlternatives > summary');
  await page.click('#checkGPU');
  await expect(page.locator('#gpuResult')).toContainText('WebGPU disponível');
- await page.selectOption('#modelSize','light');
- await page.click('#connectBrowser');
+ await page.click('#connectLight');
  await expect(page.locator('#engineStatus')).toContainText('15%');
- await page.click('#engineSettings > summary');
+ await expect(page.locator('#aiDownload')).toHaveJSProperty('value',15);
  await page.click('#disconnectAI');
+ await expect(page.locator('#aiDownload')).toBeHidden();
  expect(await page.evaluate(()=>window.terminated)).toBe(true);
  await page.click('#beginVisit');
  await ask(page,'Quando começou?');
@@ -150,6 +155,7 @@ test('iniciar sem esperar pela IA interrompe o carregamento e mantém o caso esc
  await page.goto(url);
  await page.selectOption('#clinicArea','1');
  await page.click('#engineSettings > summary');
+ await page.click('#engineAlternatives > summary');
  await page.click('#connectBrowser');
  await expect(page.locator('#engineStatus')).toContainText('10%');
  await page.click('#beginVisit');
@@ -157,4 +163,32 @@ test('iniciar sem esperar pela IA interrompe o carregamento e mantém o caso esc
  await expect(page.locator('#visit h1')).toContainText('Bia');
  await ask(page,'Com que frequência?');
  await expect(page.locator('.conversation')).toContainText('Duas vezes ontem');
+});
+test('modo leve em tela pequena não exige GPU nem inicia antes do toque',async({page})=>{
+ await page.setViewportSize({width:320,height:650});
+ await page.addInitScript(()=>{
+  Object.defineProperty(navigator,'gpu',{value:undefined});
+  window.Worker=class{
+   constructor(){window.workerStarted=true}
+   postMessage(data){
+    if(data.type==='load'&&data.light)this.onmessage({data:{ready:true}});
+    if(data.type==='generate')this.onmessage({data:{content:JSON.stringify({v:data.schema.properties.v.enum[0]})}});
+   }
+   terminate(){}
+  };
+ });
+ await page.goto(url);
+ await page.click('#engineSettings > summary');
+ await expect(page.locator('#lightCost')).toContainText('520 MB');
+ await expect(page.locator('#connectOllama')).toBeHidden();
+ await expect(page.locator('#connectLight')).toBeVisible();
+ expect(await page.evaluate(()=>!!window.workerStarted)).toBe(false);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await page.click('#connectLight');
+ await expect(page.locator('#beginVisit')).toContainText('Iniciar consulta com IA');
+ await page.click('#beginVisit');
+ await ask(page,'Quando começou?');
+ await expect(page.locator('.bubble').last()).toContainText('dez dias');
+ await page.click('#stopInVisit');
+ await expect(page.locator('#inVisitStatus')).toContainText('Modo padrão');
 });

@@ -12,6 +12,12 @@ jobs:
   wasm:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, webkit]
+    env:
+      BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,9 +25,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Executar o Qwen leve no Chrome sem WebGPU
+      - name: Executar o Qwen leve no navegador sem WebGPU
         run: |
           npm ci --no-audit --no-fund
+          if [ "$BROWSER" = webkit ]; then npx playwright install --with-deps webkit; fi
           python3 -m http.server 4173 --bind 127.0.0.1 >/dev/null 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT

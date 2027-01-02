@@ -6,6 +6,7 @@ try{
  const page=await browser.newPage();
  await page.goto('http://127.0.0.1:4173/workspace/simulador.html');
  await page.click('#engineSettings > summary');
+ await page.click('#engineAlternatives > summary');
  await page.click('#connectOllama');
  await expect(page.locator('#engineStatus')).toContainText('ativo. Inicie',{timeout:95000});
  await page.click('#beginVisit');

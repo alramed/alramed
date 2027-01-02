@@ -328,3 +328,9 @@ footer summary{font-weight:500}
 #visit .row:has(#inVisitStatus){margin-bottom:12px}
 #gpuResult:empty{display:none}
 #disconnectAI{width:100%;margin-top:10px;color:var(--accent)}
+.lightChoice{background:var(--soft);border-radius:14px;padding:16px;margin-top:12px}
+#engineSettings #connectLight{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+#engineAlternatives button{margin:6px 0}
+#aiDownload{display:block;width:100%;margin:8px 0;accent-color:var(--accent)}
+#engineStatus:not(:empty){margin:14px 0 4px;font-weight:600}
+#engineSettings #lightCost,#engineSettings #modelFiles{margin:10px 0 16px}

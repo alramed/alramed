@@ -31,24 +31,34 @@
 <p class="notice">Converse com o paciente, faça o exame físico e receba sugestões do preceptor virtual.</p>
 <details id="engineSettings">
 <summary>IA generativa opcional</summary>
-<p>Use o Qwen 2.5 para conversar em português. As respostas são limitadas aos fatos do caso. Use apenas perguntas fictícias.</p>
+<p>O paciente responde com base no caso fictício. Para usar o modo padrão, basta iniciar a consulta.</p>
+<div class="lightChoice">
+<strong>Qwen leve · 0,5B</strong>
+<p id="lightCost">Cerca de 520 MB no primeiro download. Prefira Wi-Fi. Roda no aparelho, sem precisar de WebGPU ou do Ollama.</p>
+<button type="button" id="connectLight" aria-describedby="lightCost modelFiles">Ativar IA leve</button>
+</div>
+<p id="modelFiles">Os arquivos vêm de jsDelivr, GitHub e Hugging Face e podem ficar salvos no navegador.</p>
+<details id="engineAlternatives">
+<summary>Outras opções</summary>
+<strong>Qwen 1,5B · WebGPU</strong>
+<p id="browserCost">Requer aceleração gráfica. O download pode passar de 1 GB. Teste a compatibilidade antes de baixar.</p>
 <button type="button" id="checkGPU">Verificar WebGPU sem baixar</button>
 <p id="gpuResult" role="status"></p>
-<label for="modelSize">Modelo para o navegador</label>
-<select id="modelSize" autocomplete="off">
-<option value="standard">Qwen 2.5 · 1,5B (WebGPU)</option>
-<option value="light">Qwen 2.5 · 0,5B (leve, sem WebGPU)</option>
-</select>
-<button type="button" id="connectBrowser" aria-describedby="browserCost">Carregar no navegador</button>
-<p id="browserCost">O modelo leve usa o processador e baixa cerca de 520 MB. O maior requer WebGPU e pode baixar mais de 1 GB. Use Wi-Fi. O navegador pode guardar o modelo. O código e os arquivos vêm de jsDelivr, GitHub e Hugging Face. O modelo roda no aparelho.</p>
+<button type="button" id="connectBrowser" aria-describedby="browserCost modelFiles">Ativar com WebGPU</button>
+<hr>
+<strong>Ollama no computador</strong>
 <button type="button" id="connectOllama" aria-describedby="ollamaInfo">Conectar ao Ollama</button>
 <p id="ollamaInfo">Para quem já tem o Ollama neste computador. A pergunta e a última fala fictícia vão para 127.0.0.1. Use somente uma instalação local de confiança.</p>
 <details><summary>Como preparar o Ollama</summary>
 <p>Instale o Ollama no computador em que abriu o site e execute <code>ollama pull qwen2.5:1.5b</code>. Na configuração do serviço, defina <code>OLLAMA_ORIGINS</code> para <code id="allowedOrigin"></code> e reinicie o Ollama. Mantenha o serviço restrito ao próprio computador.</p>
 </details>
 </details>
-<button type="button" id="disconnectAI" hidden>Cancelar e usar o modo padrão</button>
+</details>
+<div id="aiNotice">
 <p id="engineStatus" role="status"></p>
+<progress id="aiDownload" max="100" hidden aria-label="Download do modelo"></progress>
+<button type="button" id="disconnectAI" hidden>Cancelar e usar o modo padrão</button>
+</div>
 <details id="classic">
 <summary>Praticar o preenchimento da ficha</summary>
 <fieldset class="paths">

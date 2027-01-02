@@ -1375,7 +1375,8 @@ function setupAcademy(){
   provider?.abort.abort();
   provider?.worker?.terminate();
   provider=null;
-  $('modelSize').disabled=$('checkGPU').disabled=$('connectBrowser').disabled=$('connectOllama').disabled=false;
+  $('connectLight').disabled=$('checkGPU').disabled=$('connectBrowser').disabled=$('connectOllama').disabled=false;
+  $('aiDownload').hidden=true;
   $('disconnectAI').hidden=true;
   $('beginVisit').textContent='Iniciar consulta →';
   if($('stopInVisit'))$('stopInVisit').hidden=true;
@@ -1391,7 +1392,10 @@ function setupAcademy(){
     if(provider!==engine)return;
     if(message.failed){engine.phase=message.phase;return fail()}
     if(Number.isFinite(message.progress)){
-     report('Carregando Qwen no navegador · '+Math.round(message.progress*100)+'%');
+     const percent=Math.max(0,Math.min(100,Math.round(message.progress*100)));
+     $('aiDownload').hidden=false;
+     $('aiDownload').value=percent;
+     report('Carregando Qwen no navegador · '+percent+'%');
     }else if(message.ready||typeof message.content==='string')resolve(message.content);
    };
    signal.addEventListener('abort',fail,{once:true});
@@ -1435,14 +1439,16 @@ function setupAcademy(){
   $('gpuResult').textContent=available?'WebGPU disponível. O teste não baixou arquivos. A execução ainda depende de memória e conexão.':noGpu;
   button.disabled=!!provider;
  };
- async function connect(browser){
+ async function connect(browser,light=false){
   if(provider)return;
-  const light=$('modelSize').value==='light';
   const e={abort:new AbortController(),name:browser?(light?'Qwen leve no navegador':'Qwen no navegador'):'Ollama · Qwen',ready:false};
   provider=e;
-  $('modelSize').disabled=$('checkGPU').disabled=$('connectBrowser').disabled=$('connectOllama').disabled=true;
+  $('connectLight').disabled=$('checkGPU').disabled=$('connectBrowser').disabled=$('connectOllama').disabled=true;
   $('beginVisit').textContent='Iniciar sem esperar pela IA →';
+  $('engineSettings').open=false;
+  $('disconnectAI').textContent='Cancelar e usar o modo padrão';
   $('disconnectAI').hidden=false;
+  $('beginVisit').scrollIntoView({block:'nearest'});
   report(browser?'Conferindo compatibilidade…':'Testando o Ollama neste computador…');
   try{
    if(browser){
@@ -1455,6 +1461,7 @@ function setupAcademy(){
     await runEngine(e,{type:'load',light},900000);
     if(provider!==e)return;
    }
+   $('aiDownload').hidden=true;
    e.phase='generation';
    report('Conferindo uma resposta fictícia…');
    const probe=browser?browserDialogue(3,'Sentiu algo junto?','',4):dialogueRequest(0,'Quando começou o cansaço?','Estou cansada.',1);
@@ -1462,7 +1469,8 @@ function setupAcademy(){
    if(provider!==e)return;
    if(!probe.verify(content)){e.phase='format';throw Error('Resposta incompatível')}
    e.ready=true;
-   $('beginVisit').textContent='Iniciar consulta →';
+   $('disconnectAI').textContent='Desativar IA';
+   $('beginVisit').textContent='Iniciar consulta com IA →';
    report(e.name+' ativo. Inicie a consulta e digite sua pergunta.');
   }catch{
    if(provider!==e)return;
@@ -1477,6 +1485,7 @@ function setupAcademy(){
    disconnect(browser?(errors[e.phase]||'Falha ao iniciar a IA.')+hint+' Modo padrão ativo.':'Falha no teste do Ollama. Confira o modelo, a origem permitida e a permissão de rede local. Modo padrão ativo.');
   }
  }
+ $('connectLight').onclick=()=>connect(true,true);
  $('connectBrowser').onclick=()=>connect(true);
  $('connectOllama').onclick=()=>connect(false);
  $('disconnectAI').onclick=()=>disconnect();

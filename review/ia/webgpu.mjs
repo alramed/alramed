@@ -16,10 +16,10 @@ try{
  });
  await page.goto('http://127.0.0.1:4173/workspace/simulador.html');
  await page.click('#engineSettings > summary');
+ await page.click('#engineAlternatives > summary');
  await page.click('#checkGPU');
  await expect(page.locator('#gpuResult')).toContainText('WebGPU disponível',{timeout:16000});
  console.log('Adaptador:',await page.evaluate(async()=>(await navigator.gpu.requestAdapter()).info.description));
- await page.selectOption('#modelSize','standard');
  await page.evaluate(()=>{
   const status=document.querySelector('#engineStatus');
   new MutationObserver(()=>{
