@@ -1426,7 +1426,7 @@ function setupAcademy(){
   }catch{return false}
   finally{clearTimeout(timer)}
  }
- const noGpu='WebGPU indisponível neste navegador. Nenhum modelo foi baixado. Use o modo padrão ou o Ollama.';
+ const noGpu='WebGPU indisponível neste navegador. Nenhum modelo foi baixado. Escolha o modelo leve, que usa o processador.';
  $('checkGPU').onclick=async()=>{
   const button=$('checkGPU');
   button.disabled=true;
@@ -1443,12 +1443,12 @@ function setupAcademy(){
   $('modelSize').disabled=$('checkGPU').disabled=$('connectBrowser').disabled=$('connectOllama').disabled=true;
   $('beginVisit').textContent='Iniciar sem esperar pela IA →';
   $('disconnectAI').hidden=false;
-  report(browser?'Conferindo WebGPU…':'Testando o Ollama neste computador…');
+  report(browser?'Conferindo compatibilidade…':'Testando o Ollama neste computador…');
   try{
    if(browser){
-    const compatible=await gpuAvailable();
+    const compatible=light?typeof WebAssembly==='object'&&typeof Worker==='function':await gpuAvailable();
     if(provider!==e)return;
-    if(!compatible)return disconnect(noGpu);
+    if(!compatible)return disconnect(light?'WebAssembly indisponível. Use o modo padrão.':noGpu);
     report('Carregando o módulo de IA…');
     e.phase='module';
     e.worker=new Worker(new URL('./session.mjs',import.meta.url),{type:'module'});
@@ -1467,7 +1467,7 @@ function setupAcademy(){
   }catch{
    if(provider!==e)return;
    const errors={
-    module:'Não foi possível carregar o WebLLM. Confira o acesso à internet.',
+    module:'Não foi possível carregar o módulo de IA. Confira o acesso à internet.',
     weights:'Falha ao carregar o modelo. Confira a conexão e o espaço disponível.',
     generation:'O navegador interrompeu a geração da resposta.',
     format:'O modelo respondeu fora do formato esperado.',

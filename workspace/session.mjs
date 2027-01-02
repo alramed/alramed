@@ -667,7 +667,7 @@ export function patientSpeech(patient,topics,previous='',random=Math.random){
 // Contrato de geração local. O modelo recebe somente a pergunta fictícia,
 // a última fala do paciente e as expressões permitidas para a entrevista.
 export const ollamaModel='qwen2.5:1.5b';
-export const lightModel='Qwen2.5-0.5B-Instruct-q4f32_1-MLC';
+export const lightModel='onnx-community/Qwen2.5-0.5B-Instruct';
 export const webModel='Qwen2.5-1.5B-Instruct-q4f32_1-MLC';
 export function dialogueRequest(patient,question,lastReply,topic){
  const lines=models[patient].lines;
@@ -734,25 +734,72 @@ export async function ollamaChat({messages,schema},signal){
  return (await response.json()).message.content;
 }
 
+// Modelo leve em WASM. Cada token é um índice permitido, inclusive na
+// classificação de temas. O último passo valida de novo a frase no app.
+async function cpuEngine(lib){
+ const {AutoTokenizer,AutoModelForCausalLM,env}=lib;
+ env.allowLocalModels=false;
+ env.backends.onnx.wasm.numThreads=1;
+ env.backends.onnx.wasm.proxy=false;
+ const tokenizer=await AutoTokenizer.from_pretrained(lightModel);
+ const model=await AutoModelForCausalLM.from_pretrained(lightModel,{
+  device:'wasm',dtype:'q8',progress_callback:info=>{
+   if(info.status==='progress'&&info.file?.endsWith('.onnx'))self.postMessage({progress:info.progress/100});
+  }
+ });
+ const tokens=Array.from({length:10},(_,i)=>{
+  const ids=tokenizer.encode(String(i),{add_special_tokens:false});
+  if(ids.length!==1)throw Error('Vocabulário incompatível');
+  return ids[0];
+ });
+ return async({messages,schema})=>{
+  const topic=!!schema.properties.tema;
+  const allowed=topic?schema.properties.tema.enum.map(n=>n===-1?'9':String(n)):schema.properties.v.enum;
+  const system=messages[0].content.replace('em JSON v','apenas').replace('Use português e JSON.','Responda apenas com um dígito.').replaceAll('-1','9');
+  const text=tokenizer.apply_chat_template([{role:'system',content:system},messages[1]],{tokenize:false,add_generation_prompt:true});
+  const inputs=tokenizer(text,{add_special_tokens:false});
+  const offset=inputs.input_ids.dims[1];
+  const mask=(ids,logits)=>{
+   const prefix=ids[0].slice(offset).map(id=>tokens.indexOf(Number(id))).join('');
+   const options=new Set(allowed.filter(code=>code.startsWith(prefix)).map(code=>tokens[Number(code[prefix.length])]));
+   if(!options.size)throw Error('Código sem continuação');
+   const scores=[...options].map(id=>[id,logits.data[id]]);
+   logits.data.fill(-Infinity);
+   for(const [id,value] of scores)logits.data[id]=value;
+   return logits;
+  };
+  const output=await model.generate({...inputs,max_new_tokens:allowed[0].length,do_sample:false,logits_processor:[mask]});
+  const code=Array.from(output.data.slice(offset),id=>tokens.indexOf(Number(id))).join('');
+  if(!allowed.includes(code))throw Error('Código inválido');
+  return JSON.stringify(topic?{tema:code==='9'?-1:Number(code)}:{v:code});
+ };
+}
+
 // O módulo pesado só é carregado neste worker após ativação explícita.
 if(typeof DedicatedWorkerGlobalScope!=='undefined'&&globalThis instanceof DedicatedWorkerGlobalScope){
- let engine,phase='module';
+ let engine,cpu,phase='module';
  self.onmessage=async({data})=>{
   try{
    if(data.type==='load'){
-    const {CreateMLCEngine}=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/lib/index.js');
+    if(data.light){
+     const lib=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js');
+     phase='weights';
+     cpu=await cpuEngine(lib);
+    }else{
+     const {CreateMLCEngine}=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/lib/index.js');
     phase='weights';
-    const model=data.light?lightModel:webModel;
-    engine=await CreateMLCEngine(model,{initProgressCallback:({progress})=>self.postMessage({progress})},{context_window_size:2048});
+     engine=await CreateMLCEngine(webModel,{initProgressCallback:({progress})=>self.postMessage({progress})},{context_window_size:2048});
+    }
     phase='generation';
     self.postMessage({ready:true});
    }else if(data.type==='generate'){
+    if(cpu)return self.postMessage({content:await cpu(data)});
     const result=await engine.chat.completions.create({
      messages:data.messages,temperature:.35,max_tokens:32,
      response_format:{type:'json_object',schema:JSON.stringify(data.schema)}
     });
     self.postMessage({content:result.choices[0].message.content});
    }
-  }catch{self.postMessage({failed:true,phase})}
+  }catch(error){self.postMessage({failed:true,phase,reason:error?.name})}
  };
 }

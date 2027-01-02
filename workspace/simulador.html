@@ -32,15 +32,15 @@
 <details id="engineSettings">
 <summary>IA generativa opcional</summary>
 <p>Use o Qwen 2.5 para conversar em português. As respostas são limitadas aos fatos do caso. Use apenas perguntas fictícias.</p>
-<button type="button" id="checkGPU">Verificar compatibilidade sem baixar</button>
+<button type="button" id="checkGPU">Verificar WebGPU sem baixar</button>
 <p id="gpuResult" role="status"></p>
 <label for="modelSize">Modelo para o navegador</label>
 <select id="modelSize" autocomplete="off">
-<option value="standard">Qwen 2.5 · 1,5B</option>
-<option value="light">Qwen 2.5 · 0,5B (mais leve)</option>
+<option value="standard">Qwen 2.5 · 1,5B (WebGPU)</option>
+<option value="light">Qwen 2.5 · 0,5B (leve, sem WebGPU)</option>
 </select>
 <button type="button" id="connectBrowser" aria-describedby="browserCost">Carregar no navegador</button>
-<p id="browserCost">Requer WebGPU e memória disponível. O modelo leve exige menos memória. O download do modelo maior pode passar de 1 GB. Use Wi-Fi. O navegador pode guardar o modelo. O código e os arquivos vêm de jsDelivr, GitHub e Hugging Face. O modelo roda no aparelho.</p>
+<p id="browserCost">O modelo leve usa o processador e baixa cerca de 520 MB. O maior requer WebGPU e pode baixar mais de 1 GB. Use Wi-Fi. O navegador pode guardar o modelo. O código e os arquivos vêm de jsDelivr, GitHub e Hugging Face. O modelo roda no aparelho.</p>
 <button type="button" id="connectOllama" aria-describedby="ollamaInfo">Conectar ao Ollama</button>
 <p id="ollamaInfo">Para quem já tem o Ollama neste computador. A pergunta e a última fala fictícia vão para 127.0.0.1. Use somente uma instalação local de confiança.</p>
 <details><summary>Como preparar o Ollama</summary>

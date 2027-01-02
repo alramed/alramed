@@ -19,7 +19,7 @@ try{
  await page.click('#checkGPU');
  await expect(page.locator('#gpuResult')).toContainText('WebGPU disponível',{timeout:16000});
  console.log('Adaptador:',await page.evaluate(async()=>(await navigator.gpu.requestAdapter()).info.description));
- await page.selectOption('#modelSize','light');
+ await page.selectOption('#modelSize','standard');
  await page.evaluate(()=>{
   const status=document.querySelector('#engineStatus');
   new MutationObserver(()=>{

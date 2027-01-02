@@ -1,6 +1,6 @@
 # ALRAMED · Continuidade do projeto
 
-**2 de janeiro de 2027 · Beta educacional v85 · Compatibilidade e modelo leve**
+**2 de janeiro de 2027 · Beta educacional v86 · Compatibilidade e modelo leve**
 
 [Repositório](https://github.com/alramed/alramed) · [Site](https://alramed.github.io/alramed/) · [Piloto](https://alramed.github.io/alramed/piloto/) · [Testes e publicação do piloto](https://github.com/alramed/alramed/actions/runs/49576463035)
 
@@ -10,7 +10,7 @@ Copie o pedido abaixo para continuar o Workspace Clínico.
 
 > Continue o desenvolvimento de alramed/alramed. Leia https://github.com/alramed/alramed/blob/main/CONTINUIDADE.md e confira o estado atual da branch main. Leia workspace/README.md e verifique a revisão pendente da etapa 6 antes de ampliar especialidades. A etapa 7 está implementada nos pilotos. A etapa 8 foi testada com regras locais. Mantenha a anamnese em branco separada do simulador. Priorize a escrita da anamnese e mantenha casos prontos no simulador. Preserve as decisões científicas e de licenciamento, use apenas serviços gratuitos e faça testes direcionados. Atualize o documento ao concluir a rodada e informe o que foi testado e publicado.
 
-A base desta revisão é o [commit 4ce6291](https://github.com/alramed/alramed/commit/4ce6291e6cad03c92ebed9f5e43f9e5b270c7f6f). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v85 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
+A base desta revisão é o [commit dae256c](https://github.com/alramed/alramed/commit/dae256cb78721201e830d1585910626c2ed6ba32). Em caso de divergência, confira o código e os registros posteriores antes de repetir trabalho. A v86 identifica a biblioteca e seu cache. O piloto tem publicação separada no mesmo site.
 
 ## Prioridade atual · Workspace Clínico
 
@@ -112,6 +112,8 @@ Testes locais em Chromium com 61 aprovações e nova rodada direcionada de 20, c
 **02/01/2027 · v84.** A primeira execução com o modelo WebGPU leve carregou os arquivos, mas não concluiu a resposta. A geração compacta agora usa códigos validados, com diagnóstico separado de tempo, formato e execução. Conferir o novo ensaio WebGPU e a publicação no GitHub. Testes de regressão em Chromium e conferência de todas as combinações de códigos no núcleo passaram.
 
 **02/01/2027 · v85.** O ensaio v84 em SwiftShader excedeu cinco minutos na geração inicial. O botão para iniciar a consulta agora sai imediatamente do carregamento, preservando o paciente. A ativação usa um exemplo curto e lembra como continuar após 12 segundos. Passaram 16 testes direcionados de consulta e IA. Conferir no GitHub o ensaio em Mesa, os testes gerais e a publicação. A geração em aparelhos físicos permanece pendente de avaliação.
+
+**02/01/2027 · v86.** Os dois ensaios de WebGPU em software não concluíram a primeira resposta. O modelo leve de 0,5B passou a usar WebAssembly e Transformers.js no processador. O maior segue em WebGPU e o Ollama continua disponível. Conferir ensaio WebAssembly com pesos reais, browser-tests e publish. Passaram 16 testes direcionados e 28 do núcleo e piloto. Verificar em aparelho físico antes de estimar desempenho.
 
 **Prioridade de interface.** Conferir com estudantes a experiência de preencher o pré-natal, alternar roteiros e revisar o PDF. Submeter os campos à revisão clínica independente. Preservar a ficha livre de exercícios, perguntas obrigatórias e controles de desempenho. Testes em aparelhos físicos e com estudantes continuam pendentes.
 

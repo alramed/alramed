@@ -1,0 +1,28 @@
+name: Ensaio WebAssembly do Consultório
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/wasm.yml'
+      - 'review/ia/wasm.mjs'
+permissions:
+  contents: read
+jobs:
+  wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Executar o Qwen leve no Chrome sem WebGPU
+        run: |
+          npm ci --no-audit --no-fund
+          python3 -m http.server 4173 --bind 127.0.0.1 >/dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node review/ia/wasm.mjs

@@ -1,11 +1,6 @@
 name: Ensaio WebGPU do Consultório
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/webgpu.yml'
-      - 'review/ia/webgpu.mjs'
 permissions:
   contents: read
 jobs:
@@ -19,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Executar o Qwen leve no Chrome com WebGPU por software
+      - name: Executar o Qwen 1,5B no Chrome com WebGPU por software
         run: |
           if ! ls /usr/share/vulkan/icd.d/lvp*.json >/dev/null 2>&1; then
             sudo apt-get update -qq
