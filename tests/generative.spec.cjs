@@ -58,7 +58,7 @@ test('falha na ativação não bloqueia o modo padrão',async({page})=>{
 });
 test('worker WebLLM liga, escolhe tema, gera e encerra sem CDN real',async({page})=>{
  await page.addInitScript(()=>{
-  Object.defineProperty(navigator,'gpu',{value:{}});
+  Object.defineProperty(navigator,'gpu',{value:{requestAdapter:async()=>({})}});
   window.Worker=class{
    postMessage(data){
     if(data.type==='load')return this.onmessage({data:{ready:true}});
@@ -80,7 +80,7 @@ test('worker WebLLM liga, escolhe tema, gera e encerra sem CDN real',async({page
 });
 test('worker real executa o adaptador com módulo substituto, sem baixar pesos',async({page,browserName})=>{
  test.skip(browserName!=='chromium','Interceptação de módulo em worker dedicada ao Chromium');
- await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:{}}));
+ await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:{requestAdapter:async()=>({})}}));
  await page.route('https://cdn.jsdelivr.net/**',route=>route.fulfill({
   headers:{'access-control-allow-origin':'*'},contentType:'text/javascript',
   body:`export async function CreateMLCEngine(name,opts){
@@ -101,4 +101,41 @@ test('worker real executa o adaptador com módulo substituto, sem baixar pesos',
  await ask(page,'Quando começou?');
  await expect(page.locator('#inVisitStatus')).toContainText('Resposta gerada');
  await expect(page.locator('.bubble').last()).toContainText('dez dias');
+});
+test('verificação não inicia download e bloqueia WebGPU sem adaptador',async({page})=>{
+ await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:{requestAdapter:async()=>null}}));
+ await page.goto(url);
+ const requests=[];
+ page.on('request',r=>requests.push(r.url()));
+ await page.click('#engineSettings > summary');
+ await page.click('#checkGPU');
+ await expect(page.locator('#gpuResult')).toContainText('WebGPU indisponível');
+ await page.click('#connectBrowser');
+ await expect(page.locator('#engineStatus')).toContainText('Nenhum modelo foi baixado');
+ expect(requests.filter(x=>!x.startsWith('http://127.0.0.1:4173/'))).toEqual([]);
+ await expect(page.locator('#beginVisit')).toBeEnabled();
+});
+test('modelo leve e cancelamento durante o carregamento',async({page})=>{
+ await page.addInitScript(()=>{
+  Object.defineProperty(navigator,'gpu',{value:{requestAdapter:async()=>({})}});
+  window.Worker=class{
+   postMessage(data){
+    if(data.light)this.onmessage({data:{progress:.15}});
+   }
+   terminate(){window.terminated=true}
+  };
+ });
+ await page.goto(url);
+ await page.click('#engineSettings > summary');
+ await page.click('#checkGPU');
+ await expect(page.locator('#gpuResult')).toContainText('WebGPU disponível');
+ await page.selectOption('#modelSize','light');
+ await page.click('#connectBrowser');
+ await expect(page.locator('#engineStatus')).toContainText('15%');
+ await page.click('#engineSettings > summary');
+ await page.click('#disconnectAI');
+ expect(await page.evaluate(()=>window.terminated)).toBe(true);
+ await page.click('#beginVisit');
+ await ask(page,'Quando começou?');
+ await expect(page.locator('.conversation')).toContainText('dez dias');
 });

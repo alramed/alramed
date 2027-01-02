@@ -667,6 +667,7 @@ export function patientSpeech(patient,topics,previous='',random=Math.random){
 // Contrato de geração local. O modelo recebe somente a pergunta fictícia,
 // a última fala do paciente e as expressões permitidas para a entrevista.
 export const ollamaModel='qwen2.5:1.5b';
+export const lightModel='Qwen2.5-0.5B-Instruct-q4f32_1-MLC';
 export const webModel='Qwen2.5-1.5B-Instruct-q4f32_1-MLC';
 export function dialogueRequest(patient,question,lastReply,topic){
  const lines=models[patient].lines;
@@ -713,12 +714,15 @@ export async function ollamaChat({messages,schema},signal){
 
 // O módulo pesado só é carregado neste worker após ativação explícita.
 if(typeof DedicatedWorkerGlobalScope!=='undefined'&&globalThis instanceof DedicatedWorkerGlobalScope){
- let engine;
+ let engine,phase='module';
  self.onmessage=async({data})=>{
   try{
    if(data.type==='load'){
     const {CreateMLCEngine}=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/lib/index.js');
-    engine=await CreateMLCEngine(webModel,{initProgressCallback:({progress})=>self.postMessage({progress})},{context_window_size:2048});
+    phase='weights';
+    const model=data.light?lightModel:webModel;
+    engine=await CreateMLCEngine(model,{initProgressCallback:({progress})=>self.postMessage({progress})},{context_window_size:2048});
+    phase='generation';
     self.postMessage({ready:true});
    }else if(data.type==='generate'){
     const result=await engine.chat.completions.create({
@@ -727,6 +731,6 @@ if(typeof DedicatedWorkerGlobalScope!=='undefined'&&globalThis instanceof Dedica
     });
     self.postMessage({content:result.choices[0].message.content});
    }
-  }catch{self.postMessage({failed:true})}
+  }catch{self.postMessage({failed:true,phase})}
  };
 }

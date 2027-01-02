@@ -1375,7 +1375,7 @@ function setupAcademy(){
   provider?.abort.abort();
   provider?.worker?.terminate();
   provider=null;
-  $('connectBrowser').disabled=$('connectOllama').disabled=false;
+  $('modelSize').disabled=$('checkGPU').disabled=$('connectBrowser').disabled=$('connectOllama').disabled=false;
   $('disconnectAI').hidden=true;
   $('beginVisit').disabled=false;
   if($('stopInVisit'))$('stopInVisit').hidden=true;
@@ -1389,7 +1389,7 @@ function setupAcademy(){
    worker.onmessageerror=fail;
    worker.onmessage=({data:message})=>{
     if(provider!==engine)return;
-    if(message.failed)return fail();
+    if(message.failed){engine.phase=message.phase;return fail()}
     if(Number.isFinite(message.progress)){
      report('Carregando Qwen no navegador · '+Math.round(message.progress*100)+'%');
     }else if(message.ready||typeof message.content==='string')resolve(message.content);
@@ -1411,23 +1411,46 @@ function setupAcademy(){
    engine.abort.signal.removeEventListener('abort',stop);
   }
  }
+ async function gpuAvailable(){
+  if(!navigator.gpu?.requestAdapter||typeof Worker==='undefined')return false;
+  let timer;
+  try{
+   return !!await Promise.race([
+    navigator.gpu.requestAdapter(),
+    new Promise(resolve=>{timer=setTimeout(()=>resolve(null),10000)})
+   ]);
+  }catch{return false}
+  finally{clearTimeout(timer)}
+ }
+ const noGpu='WebGPU indisponível neste navegador. Nenhum modelo foi baixado. Use o modo padrão ou o Ollama.';
+ $('checkGPU').onclick=async()=>{
+  const button=$('checkGPU');
+  button.disabled=true;
+  $('gpuResult').textContent='Verificando WebGPU…';
+  const available=await gpuAvailable();
+  $('gpuResult').textContent=available?'WebGPU disponível. O teste não baixou arquivos. A execução ainda depende de memória e conexão.':noGpu;
+  button.disabled=!!provider;
+ };
  async function connect(browser){
   if(provider)return;
-  if(browser&&(!navigator.gpu||typeof Worker==='undefined')){
-   report('WebGPU indisponível neste navegador. Use o modo padrão ou o Ollama.');
-   return;
-  }
-  const e={abort:new AbortController(),name:browser?'Qwen no navegador':'Ollama · Qwen',ready:false};
+  const light=$('modelSize').value==='light';
+  const e={abort:new AbortController(),name:browser?(light?'Qwen leve no navegador':'Qwen no navegador'):'Ollama · Qwen',ready:false};
   provider=e;
-  $('connectBrowser').disabled=$('connectOllama').disabled=$('beginVisit').disabled=true;
+  $('modelSize').disabled=$('checkGPU').disabled=$('connectBrowser').disabled=$('connectOllama').disabled=$('beginVisit').disabled=true;
   $('disconnectAI').hidden=false;
-  report(browser?'Preparando o download do modelo…':'Testando o Ollama neste computador…');
+  report(browser?'Conferindo WebGPU…':'Testando o Ollama neste computador…');
   try{
    if(browser){
+    const compatible=await gpuAvailable();
+    if(provider!==e)return;
+    if(!compatible)return disconnect(noGpu);
+    report('Carregando o módulo de IA…');
+    e.phase='module';
     e.worker=new Worker(new URL('./session.mjs',import.meta.url),{type:'module'});
-    await runEngine(e,{type:'load'},900000);
+    await runEngine(e,{type:'load',light},900000);
     if(provider!==e)return;
    }
+   e.phase='generation';
    report('Conferindo uma resposta fictícia…');
    const probe=dialogueRequest(0,'Quando começou o cansaço?','Estou cansada.',1);
    const content=await runEngine(e,{type:'generate',messages:probe.messages,schema:probe.schema},90000);
@@ -1437,7 +1460,14 @@ function setupAcademy(){
    $('beginVisit').disabled=false;
    report(e.name+' ativo. Inicie a consulta e digite sua pergunta.');
   }catch{
-   if(provider===e)disconnect(browser?'Não foi possível iniciar o modelo. Confira WebGPU, memória e conexão. Modo padrão ativo.':'Falha no teste do Ollama. Confira o modelo, a origem permitida e a permissão de rede local. Modo padrão ativo.');
+   if(provider!==e)return;
+   const errors={
+    module:'Não foi possível carregar o WebLLM. Confira o acesso à internet.',
+    weights:'Falha ao carregar o modelo. Confira a conexão e o espaço disponível.',
+    generation:'O modelo não concluiu o teste de resposta.'
+   };
+   const hint=!light&&e.phase!=='module'?' Experimente a versão leve.':'';
+   disconnect(browser?(errors[e.phase]||'Falha ao iniciar a IA.')+hint+' Modo padrão ativo.':'Falha no teste do Ollama. Confira o modelo, a origem permitida e a permissão de rede local. Modo padrão ativo.');
   }
  }
  $('connectBrowser').onclick=()=>connect(true);

@@ -326,3 +326,5 @@ footer summary{font-weight:500}
 #visit #inVisitStatus{letter-spacing:0;flex:1}
 #visit #stopInVisit{font-size:.86rem}
 #visit .row:has(#inVisitStatus){margin-bottom:12px}
+#gpuResult:empty{display:none}
+#disconnectAI{width:100%;margin-top:10px;color:var(--accent)}
