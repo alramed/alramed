@@ -1,10 +1,10 @@
 # Política de privacidade e armazenamento local da ALRAMED
 
-Versão de 1 de janeiro de 2027. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é [alramed.workspace@gmail.com](mailto:alramed.workspace@gmail.com).
+Versão de 2 de janeiro de 2027. O controlador dos dados e responsável pela ALRAMED é Caique Neves. O canal privado de atendimento é [alramed.workspace@gmail.com](mailto:alramed.workspace@gmail.com).
 
 ## O que acontece durante uma consulta
 
-O beta funciona sem cadastro. Pesquisas, critérios selecionados, valores e resultados são processados no navegador. A aplicação não mantém histórico de pacientes nem envia as respostas a uma API de cálculo. Use casos fictícios. Evite inserir nomes, prontuários, documentos ou relatos que identifiquem pessoas. Fechar a calculadora descarta a avaliação e preserva a busca enquanto a página estiver aberta. No Workspace Clínico, as anotações do treino fictício ficam na memória da página. Encerrar, sair ou recarregar descarta a sessão. As respostas não integram a cópia da conta.
+O beta funciona sem cadastro. No Consultório Virtual público, a IA identifica temas das perguntas no navegador. A conversa não é enviada a um servidor de IA nem usada para treinar o modelo. O preceptor usa as interações desta sessão para sugerir exercícios. Pesquisas, critérios selecionados, valores e resultados são processados no navegador. A aplicação não mantém histórico de pacientes nem envia as respostas a uma API de cálculo. Use casos fictícios. Evite inserir nomes, prontuários, documentos ou relatos que identifiquem pessoas. Fechar a calculadora descarta a avaliação e preserva a busca enquanto a página estiver aberta. No Workspace Clínico, as anotações do treino fictício ficam na memória da página. Encerrar, sair ou recarregar descarta a sessão. As respostas não integram a cópia da conta.
 
 O link de compartilhamento da calculadora identifica apenas a ferramenta. Ao copiar um resultado ou documento, o texto vai para a área de transferência do aparelho. Arquivos baixados e textos copiados podem permanecer após limpar a ficha. Os modelos em branco guardam a especialidade, o tipo de consulta e a seleção de seções. Use apenas dados fictícios.
 

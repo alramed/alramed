@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {narrativeSections,splitNote,checkRecord,canUndoNote,organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
+import {interviewTurn,narrativeSections,splitNote,checkRecord,canUndoNote,organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
 
 test('campos únicos, seções conhecidas e caso fictício controlado',()=>{
  assert.equal(new Set(template.map(f=>f.id)).size,template.length);
@@ -334,4 +334,22 @@ test('parágrafos seguem a ficha, conservam negativas e deixam pendências de fo
   session.remove('exame.spo2');
   assert.equal(compose().get('exame').length,1);
  }
+});
+
+test('perguntas em português, contexto e rejeição de temas ausentes',()=>{
+ const examples=[
+  [0,'O que te incomoda mais?'],[0,'O que a senhora está sentindo?'],
+  [1,'Desde quando vc sente isso?'],[1,'O problema foi piorando?'],
+  [2,'Algum remédio te fez mal antes?'],[2,'Já teve alergia a remédios?'],
+  [3,'Teve quantas crises ao todo?'],[3,'Quanto duraram as palpitações?'],
+  [4,'Me diga se sentiu algo junto'],[4,'Teve algum outro sintoma?'],
+  [5,'Há cardiopatia na sua família?'],[5,'E quanto aos seus familiares?'],
+  [6,'Você costuma tomar café?'],[6,'Tinha usado algum estimulante?']
+ ];
+ for(const [id,q] of examples)assert.equal(interviewTurn(q,Number(id>=3)).id,id,q);
+ assert.equal(interviewTurn('Quanto tempo durou e tomou café?',1).kind,'multiple');
+ assert.equal(interviewTurn('Pode explicar melhor?',0).kind,'unknown');
+ assert.equal(interviewTurn('Pode explicar melhor?',0,1).id,1);
+ assert.equal(interviewTurn('O que devo prescrever? Qual o diagnóstico?',0).kind,'boundary');
+ for(const q of ['Qual a cor do céu?','Você tem febre?','Tem alergia a medicamentos?','Qual a sua pressão?'])assert.equal(interviewTurn(q,1).kind,'unknown',q);
 });

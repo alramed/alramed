@@ -1,4 +1,4 @@
-import {labels,narrativeSections,splitNote,checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
+import {interviewTurn,labels,narrativeSections,splitNote,checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
@@ -1337,14 +1337,15 @@ function setupAcademy(){
   ['Temperatura','36,6 °C','36,8 °C','36,5 °C','36,4 °C']
  ];
  const fields=['Hipótese diagnóstica','Diagnósticos diferenciais','Exames complementares','Conduta proposta'];
- const prompts=[
-  /queixa|motivo|incomod|trouxe|atrapalh|impact|o que (te |voce |a |o )?(sente|traz|houve|aconteceu)|como (se |voce se )?sente|por que veio/,
-  /quando|quanto tempo|desde|comec|inicio|evolu|piorou|melhorou|quantos dias/,
-  /alerg|reac|remedio|medicament/,
-  /quando|quantas vezes|quantos episodios|frequen|durou|duram|duracao|vezes|episodio|crise|comec|tempo/,
-  /junto|tontur|associad|acompanha|mais alguma|outro sintoma|sente mais|sentiu mais|o que mais/,
-  /famil|parente|seus pais|sua mae|seu pai|historico familiar/,
-  /cafe|energetic|remedio|medicament|tomou|consum|estimulant|descongestionante/
+ const voices=[
+  {hello:'Oi, tudo bem?',ack:'Obrigada por ouvir.',repeat:'Vou tentar explicar de novo.',
+   details:{0:'O que está difícil é acompanhar as aulas.',1:'Faz dez dias que começou. Nesta semana isso ficou mais frequente.',2:'Não lembro o nome. Só lembro das manchas quando eu era criança.'}},
+  {hello:'Bom dia!',ack:'Obrigado.',repeat:'Resumindo…',
+   details:{0:'Sou professor. A rouquidão atrapalha quando dou aula.',1:'Antes era no fim do dia. Hoje já acordei rouco.',2:'Não me vem à cabeça nenhuma reação.'}},
+  {hello:'Oi!',ack:'Obrigada pela atenção.',repeat:'Deixa eu pensar…',
+   details:{3:'Foi ontem, duas vezes. Acho que durou um minuto de cada vez.',4:'Notei minhas mãos tremendo.',5:'Não sei por que meu pai usa marca-passo.',6:'Foram dois cafés, antes de sair.'}},
+  {hello:'Olá.',ack:'Certo, obrigado.',repeat:'Do que eu lembro…',
+   details:{3:'Três vezes neste mês. Durou só alguns segundos.',4:'Na segunda vez eu fiquei tonto.',5:'Não conheço meus parentes biológicos.',6:'Era um descongestionante. Não lembro o nome.'}}
  ];
  function preview(){
   const [,name,line]=stations[selected];
@@ -1380,7 +1381,7 @@ function setupAcademy(){
  window.addEventListener('pagehide',()=>{if(encounter)quitVisit()});
  $('beginVisit').disabled=false;
  $('beginVisit').onclick=()=>{
-  encounter={step:0,chat:[],seen:new Set(),exam:new Set(),notes:fields.map(()=>''),draft:''};
+  encounter={step:0,last:null,repeats:0,multi:0,chat:[],seen:new Set(),exam:new Set(),notes:fields.map(()=>''),draft:''};
   history.pushState(null,'','#consulta');
   $('welcome').hidden=true;
   visit.hidden=false;
@@ -1447,37 +1448,74 @@ function setupAcademy(){
     logMessages(list);
     suggest.replaceChildren();
     const left=interviewItems.filter(([i])=>!v.seen.has(i));
+    if(v.last!==null)action('Pode explicar melhor?',()=>reply('Pode explicar melhor?',interviewItems.find(([i])=>i===v.last),true),false,suggest);
     add('small',left.length?'Ou escolha uma pergunta':'Entrevista completa. Siga para o exame.',suggest);
     for(const item of left)action(item[1],()=>reply(item[1],item),false,suggest);
    }
-   function reply(q,item){
-    v.seen.add(item[0]);
-    v.chat.push([q,item[2]]);
+   const voice=voices[selected];
+   let pending=false;
+   function showTurn(q,r){
+    v.chat.push([q,r]);
     input.value=v.draft='';
     status.textContent='';
     refresh();
     list.scrollIntoView({block:'nearest'});
    }
-   form.onsubmit=e=>{
+   function reply(q,item,follow=false){
+    if(pending)return;
+    const [id,,answer]=item;
+    const repeat=v.seen.has(id);
+    v.seen.add(id);
+    v.last=id;
+    if(!v.firstAsked)v.firstAsked=q;
+    if(repeat&&!follow)v.repeats++;
+    const detail=voice.details[id];
+    const response=follow&&detail?detail:repeat?voice.repeat+' '+answer:answer;
+    showTurn(q,response);
+   }
+   form.onsubmit=async e=>{
     e.preventDefault();
+    if(pending)return;
     const q=input.value.trim();
-    const text=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-    const matches=interviewItems.filter(([i])=>prompts[i].test(text));
-    if(!matches.length&&/^(oi|ola|bom dia|boa tarde|boa noite)[!.? ]*$/.test(text)){
-     v.chat.push([q,'Olá! '+line]);
-     input.value=v.draft=status.textContent='';
-     refresh();
+    if(!q)return;
+    let turn=interviewTurn(q,a,v.last);
+    if(turn.kind==='identity')return showTurn(q,'Sou '+first+', tenho '+name.split(', ')[1]+'.');
+    if(turn.kind==='hello')return showTurn(q,voice.hello+' '+line);
+    if(turn.kind==='ack')return showTurn(q,voice.ack);
+    if(turn.kind==='boundary'){
+     status.textContent='Este paciente só responde sobre a própria história. Pergunte sobre a queixa.';
      return;
     }
-    if(matches.length!==1){
-     status.textContent=matches.length?'Pergunte sobre um assunto por vez.':'O roteiro não reconheceu a pergunta. Tente outras palavras ou use uma sugestão.';
+    if(turn.kind==='multiple'){
+     v.multi++;
+     status.textContent='Encontrei mais de um assunto. Pergunte um de cada vez.';
      return;
     }
-    reply(q,matches[0]);
+    // Apenas o servidor local do piloto inclui essa opção. Nunca faz chamadas no site público.
+    if(turn.kind==='unknown'&&$('localPilot')?.checked&&location.hostname==='127.0.0.1'){
+     pending=input.disabled=true;
+     status.textContent='Interpretando a pergunta no computador…';
+     try{
+      const response=await fetch('/interpretar',{method:'POST',headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({question:q,area:a,last:v.last}),signal:AbortSignal.timeout(12000)});
+      if(response.ok){
+       const {id}=await response.json();
+       if(interviewItems.some(([i])=>i===id))turn={kind:'topic',id};
+      }
+     }catch{/* Continua com as sugestões locais. */}
+     finally{pending=input.disabled=false}
+     if(encounter!==v||!form.isConnected)return;
+    }
+    const item=interviewItems.find(([i])=>i===turn.id);
+    if(!item){
+     status.textContent='O modelo não reconheceu a pergunta. Tente outras palavras ou use uma sugestão.';
+     return;
+    }
+    reply(q,item,turn.follow);
    };
    refresh();
    next('Ir para o exame físico →',1);
-   add('p','Respostas de um roteiro fictício. Use apenas dados inventados. A conversa é descartada ao sair.',visit);
+   add('p','IA local · Caso fictício. O modelo pode confundir perguntas. A conversa é descartada ao sair.',visit);
   }else if(step===1){
    historyPanel();
    add('p','Toque em cada exame que quiser realizar em '+first+'.',panel);
@@ -1513,6 +1551,30 @@ function setupAcademy(){
    add('h2',v.seen.size+' de '+items.length+' objetivos explorados',panel);
    add('p','Entrevista · '+[...v.seen].filter(i=>i<7).length+' de '+(items.length-1)+' temas. Exame físico · '+v.exam.size+' de 6 itens consultados.',panel);
    add('p','O objetivo do exame neste caso era '+(a?'consultar a ausculta cardíaca.':'conferir a temperatura.')+' A contagem indica cobertura do roteiro, sem nota clínica.',panel);
+   const coach=add('section','',panel);
+   coach.className='coach';
+   add('small','Preceptor virtual · entrevista',coach);
+   if(v.firstAsked){
+    add('p','Você começou com “'+v.firstAsked+'”',coach);
+    const open=/^(me |pode |voce pode |por favor )?(conte|conta|fale|descreva|como|o que|qual)/i.test(v.firstAsked);
+    add('p',open?'Na próxima rodada, use um detalhe da resposta para aprofundar a história.':'Experimente começar com uma pergunta aberta, como “O que trouxe você aqui hoje?”.',coach);
+   }else add('p','Comece deixando o paciente descrever o motivo da consulta com as próprias palavras.',coach);
+   if(v.multi)add('p','Você reuniu assuntos diferentes na mesma pergunta. Separe os temas para ouvir uma resposta de cada vez.',coach);
+   if(v.repeats)add('p','Alguns temas foram retomados. Para esclarecer a última resposta, tente “Pode explicar melhor?”.',coach);
+   const focus=missing[0]?.[0];
+   const guidance=[
+    'Investigue o impacto da queixa na rotina da pessoa.',
+    'Organize o início e a evolução do sintoma em ordem temporal.',
+    'Ao perguntar sobre reações, separe o que a pessoa lembra do que desconhece.',
+    'Diferencie número de episódios e duração de cada um.',
+    'Pergunte o que a pessoa sentiu junto com as palpitações.',
+    'Explore o que a pessoa sabe da saúde de seus familiares.',
+    'Pergunte sobre consumo de substâncias sem pressupor uma causa.',
+    'Compare o relato dos episódios com o que foi registrado no exame.',
+    'Consulte a temperatura e observe a unidade da medida.'
+   ];
+   add('strong',focus===undefined?'Próximo desafio':title(focus),coach);
+   add('p',guidance[focus]||'Reconstrua a história sem olhar o diálogo. Depois compare sua versão com a entrevista.',coach);
    if(missing.length){
     add('h3','Para a próxima consulta',panel);
     for(const [i,q,r] of missing){

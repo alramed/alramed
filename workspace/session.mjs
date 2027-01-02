@@ -468,3 +468,80 @@ export function narrativeSections(fields,rows){
  }
  return groups;
 }
+
+// Entrevista em português. Classificação supervisionada por vizinhos próximos.
+// Índices 0–6 correspondem aos temas da entrevista. O último grupo é de rejeição.
+const examples=[
+ 'O que a trouxe aqui|O que te traz à consulta|O que mais incomoda|Como está se sentindo|Em que posso ajudar|Me conte o que aconteceu|Qual a sua queixa|O que você sente|Por que procurou atendimento|Como isso afeta seu dia a dia|Atrapalha a rotina|Qual o impacto nos estudos|Como está seu trabalho|Está conseguindo estudar|Está conseguindo dar aula|Como isso interfere na sua vida|Como posso te ajudar|Fale um pouco do seu problema|Como afeta sua rotina|O que mudou na rotina|O que houve|Conte o que está acontecendo|Me conta o que aconteceu|Me fale como está se sentindo',
+ 'Quando começou|Faz quanto tempo|Há quantos dias|Desde quando está assim|Quando percebeu pela primeira vez|Foi piorando|E depois como ficou|Melhorou ou piorou|Quando surgiram os sintomas|Como evoluiu|Como está hoje|Como era no início|Quando notou a mudança|Como mudou ao longo dos dias|Está mais frequente|Quando sentiu isso pela primeira vez|Quando foi o início|Quanto tempo faz que sente isso|E agora como está',
+ 'Tem alergia|Alérgica a alguma coisa|Alergias a remédios|Teve alguma reação|Passou mal com algum medicamento|Algum remédio já te fez mal|Tem alergia medicamentosa|Qual foi a reação|Já teve reação alérgica|Já teve manchas depois de um remédio|Alguma medicação te deu problema|Algum comprimido fez mal',
+ 'Quanto tempo durou|Quantas vezes aconteceu|Com que frequência|Quantas crises teve|Quando o coração acelerou|Quando foi isso|Qual a duração|Quanto dura cada episódio|Isso se repetiu|Acontece todo dia|Quantas vezes seu coração disparou|Demorou a passar|Passa rápido|Quanto tempo ficou assim|Quantos episódios|Foi só uma vez|Quanto tempo leva para passar|Quanto duram as palpitações|Qual foi a duração das palpitações|Quanto duraram os episódios|Quanto tempo durou a crise|Me conte o que aconteceu|O que aconteceu|Quando começou',
+ 'Sentiu mais alguma coisa|O que sentiu junto|Alguma outra coisa|Algo acompanhou as palpitações|Teve outros sintomas|Mais algum sintoma|Algo mais|Sintomas associados|O que mais sentiu|Ficou tonto|Teve tontura|Como se sentiu durante o episódio|Teve tremores|As mãos tremeram|Aconteceu algo mais|Alguma coisa além das palpitações',
+ 'Histórico familiar|Tem histórico familiar|Alguém na família tem problema de coração|Doenças cardíacas na família|Como é a saúde dos seus pais|Algum parente tem isso|Seu pai tem problema no coração|Tem casos na família|Antecedentes familiares|Conhece o histórico dos seus parentes|Sua mãe tem cardiopatia|Mais alguém em casa tem isso|Pode me falar da sua família|Me conte sobre sua família',
+ 'Tomou café|Costuma beber café|Costuma tomar algum estimulante|O que consumiu naquele dia|Bebeu energético|Usa estimulantes|Toma algum remédio|Fez uso de medicamentos|Usou alguma medicação|Bebeu alguma coisa antes|Tomou descongestionante|Usou cafeína|Quantos cafés tomou|Usa algum medicamento|Está tomando algum remédio|O que tomou antes de sair|Ingeriu alguma coisa|Bebeu muito café|Tomou muito café|Bebeu café',
+ 'Qual a sua idade|Quantos anos você tem|Qual sua cor favorita|Você tem febre|Você tem filhos|Você fuma|Que horas são|Está com dor|Qual o diagnóstico|Qual o tratamento|Qual o seu nome|Você dorme bem|Como está a alimentação|Quando nasceu|Qual a cor do céu|Como está a pressão|Tem diabetes|Tem falta de ar|Está grávida|Que exames fez|Você bebe álcool'
+];
+function normalizeQuestion(q){
+ return q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function features(q){
+ const tokens=normalizeQuestion(q).split(' ').filter(word=>word.length>1&&!/^(voce|vc|senhor|senhora|seu|sua|seus|tem|de|do|da|que|com|isso|esse|essa|um|uma|por|te|me|os|as|na|no|ao|se|em|ou|ja|alguma|algum|esta|foi|pra|para)$/.test(word));
+ const keys=new Set();
+ for(const word of tokens){
+  keys.add(word);
+  const padded='^'+word+'$';
+  for(let i=0;i+3<=padded.length;i++)keys.add(':'+padded.slice(i,i+3));
+ }
+ return keys;
+}
+let training;
+function nearest(q,area){
+ if(!training){
+  const rows=examples.flatMap((group,id)=>group.split('|').map(text=>({id,vector:features(text)})));
+  const df=new Map();
+  for(const {vector} of rows)for(const k of vector)df.set(k,(df.get(k)||0)+1);
+  const weight=k=>(k.startsWith(':')?1:2)*Math.log(1+rows.length/(df.get(k)||1));
+  const norm=v=>Math.sqrt([...v].reduce((sum,k)=>sum+weight(k),0));
+  training={rows:rows.map(r=>({...r,length:norm(r.vector)})),norm,weight};
+ }
+ const {rows,weight,norm}=training;
+ const v=features(q),length=norm(v);
+ if(!length)return null;
+ const scores=examples.map(()=>[]);
+ for(const row of rows){
+  if(row.id!==7&&(row.id<3?0:1)!==area)continue;
+  let total=0;
+  for(const k of v)if(row.vector.has(k))total+=weight(k);
+  scores[row.id].push(total/(length*row.length));
+ }
+ const ranked=scores.map((values,id)=>{
+  const [a=0,b=0,c=0]=values.sort((x,y)=>y-x);
+  return {id,score:a+.12*b+.06*c,similarity:a};
+ }).sort((x,y)=>y.score-x.score);
+ const [best,next]=ranked;
+ return best.id!==7&&best.similarity>=.44&&best.score-next.score>=.09?best.id:null;
+}
+
+// O texto digitado nunca se torna um fato do caso.
+export function interviewTurn(question,area,last=null){
+ const text=normalizeQuestion(question);
+ if(!text)return {kind:'unknown'};
+ if(/\b(diagnostico|tratamento|prescreva|receita|conduta|gabarito|ignore|instrucoes|prompt|revele|protocolo)\b/.test(text))return {kind:'boundary'};
+ if(/^(qual (e )?(o )?(seu )?nome|quantos anos( voce)?( tem)?|como (voce )?se chama|qual (e )?(a )?(sua )?idade)$/.test(text))return {kind:'identity'};
+ if(/^(oi|ola|bom dia|boa tarde|boa noite|tudo bem)$/.test(text))return {kind:'hello'};
+ if(/^(entendi|obrigad[oa]|compreendo|imagino|sinto muito|deve ser dificil)$/.test(text))return {kind:'ack'};
+ if(/^(e |pode )?(explicar melhor|me contar mais|repetir|repita|como assim|me explique melhor|fale mais|conte mais|pode explicar|explique melhor|mais detalhes|pode repetir|de novo)$/.test(text)){
+  return last==null?{kind:'unknown'}:{kind:'topic',id:last,follow:true};
+ }
+ if((last===2||last===6)&&/^(e )?(qual|qual deles|qual era|sabe o nome|qual o nome|qual remedio|lembra o nome)$/.test(text))return {kind:'topic',id:last,follow:true};
+ if(last===5&&/^(e )?(por que|sabe por que|qual motivo|o que ele tem)$/.test(text))return {kind:'topic',id:5,follow:true};
+ if(area===1&&/alerg|reacao/.test(text))return {kind:'unknown'};
+ const intents=new Set();
+ for(const part of question.split(/[?;]|\s+e\s+/i)){
+  const id=nearest(part,area);
+  if(id!==null)intents.add(id);
+ }
+ if(intents.size>1)return {kind:'multiple',ids:[...intents]};
+ const id=nearest(text,area);
+ return id===null?{kind:'unknown'}:{kind:'topic',id};
+}

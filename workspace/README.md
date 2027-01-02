@@ -1,18 +1,25 @@
 # Workspace Clínico
 
-**Ficha de anamnese e Consultório Virtual · 1 de janeiro de 2027 · Beta educacional v78**
+**Ficha de anamnese e Consultório Virtual · 2 de janeiro de 2027 · Beta educacional v79**
 
 A ficha, o PDF, a cópia do texto e o simulador são exclusivos para exercícios com casos fictícios. Consulte os [limites da versão educacional](../ANVISA-V67.md).
 
-## Consultório Virtual · v78
+## Consultório Virtual · v79
 
 A entrada principal de simulador.html abre a escolha entre Clínica Médica e Cardiologia, com dois pacientes fictícios por área. Iniciar consulta abre uma entrevista sem cronômetro. A ficha guiada anterior continua em “Praticar o preenchimento da ficha” e as estações cronometradas continuam disponíveis em Meus estudos.
 
-1. Digite uma pergunta sobre um tema por vez ou toque em uma sugestão. A busca local compara palavras com temas do roteiro, sem IA generativa. Quando há ambiguidade ou falta de correspondência, reformule. Pode haver correspondência incorreta.
+1. Digite uma pergunta sobre um tema por vez ou toque em uma sugestão. Um classificador local estima o tema da pergunta a partir de exemplos em português. As falas são autorais e limitadas aos fatos de cada caso. Quando há ambiguidade ou falta de correspondência, reformule. Pode haver correspondência incorreta.
 2. Toque em um dos seis itens do exame. Os achados adicionais são fictícios e exclusivos do Consultório. O objetivo de exame nesta versão é temperatura em Clínica e ausculta cardíaca em Cardiologia.
 3. Registre, se desejar, hipótese, diferenciais, exames e conduta para discussão com o docente. Voltar permite editar. Finalizar mostra a cobertura do roteiro e permite revisar lacunas com cartões ou questões. Não há correção do raciocínio ou atribuição de nota clínica.
 
 A conversa e as notas ficam em memória até sair, recarregar ou abrir uma revisão. A conclusão usa os mesmos contadores e preferências de estudos da v77. Ver tests/consultorio.spec.cjs. Avaliar com estudantes se entendem o primeiro passo sem instrução e se distinguem cobertura de acurácia clínica.
+
+### IA de entrevista e preceptor
+
+- A função interviewTurn de session.mjs usa vizinhos próximos, termos e trigramas com peso por frequência inversa nos exemplos. A decisão considera a área, a similaridade mínima, a margem e exemplos de rejeição. Não é uma probabilidade de acerto. As perguntas do estudante não entram no treino do modelo.
+- O último tema sustenta esclarecimentos como “Pode explicar melhor?”. Cumprimentos e identificação não contam para a cobertura. Perguntas ambíguas podem ser reformuladas. As sugestões continuam disponíveis sem reconhecimento automático. Cada paciente tem suas próprias falas. Os achados do exame não mudam com a entrevista.
+- O preceptor usa regras sobre a primeira pergunta reconhecida, tentativas de abordar vários temas, repetições e objetivos omitidos. A interpretação da comunicação é aproximada. Não avalia hipóteses ou condutas. Cartões e questões reaproveitam as lacunas do resumo.
+- O [piloto de modelo de linguagem](../review/ia/README.md) é separado. Testar reconhecimento e clareza com estudantes antes de expandir.
 
 ## Ficha acadêmica em branco
 

@@ -315,3 +315,5 @@ footer summary{font-weight:500}
 #visit textarea{font-weight:400;margin-bottom:14px}
 #visit label{display:block}
 @media(max-width:600px){header{margin-bottom:14px}.arrival{padding:16px}.arrival .patientLine{margin:14px 0 8px}#visit .panel{padding:14px}}
+.coach{border-radius:16px;background:var(--soft);padding:18px;margin:18px 0}
+.coach p:last-child{margin-bottom:0}

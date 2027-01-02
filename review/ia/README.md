@@ -1,0 +1,16 @@
+# Piloto opcional de interpretação em português
+
+Este servidor é exclusivo para desenvolvimento, fora da publicação no GitHub Pages. O site público usa apenas o classificador embarcado. O piloto usa um modelo de linguagem para escolher o assunto de perguntas em que o classificador se absteve. Não gera fatos do paciente, diagnósticos ou correções de conduta.
+
+## Ensaio local
+
+1. Use Node 24 e Ollama com o modelo local qwen2.5:1.5b previamente instalado. O servidor não instala modelos nem cria contas.
+2. Execute `node review/ia/piloto.mjs` na raiz do projeto e abra [o piloto](http://127.0.0.1:4179/). O servidor escuta apenas no próprio computador. Não o exponha à rede.
+3. Comece sem marcar a opção Ollama. Tente uma pergunta fictícia fora dos exemplos. Marque a opção e repita. Somente em caso de tema não reconhecido, a pergunta, a área e o código do último tema vão ao servidor local. Nunca insira dados reais.
+4. Desligue o Ollama, repita e confira se as perguntas sugeridas permanecem utilizáveis. Encerre o servidor com Ctrl+C.
+
+O adaptador consulta a [API local de conversa](https://docs.ollama.com/api/chat) com [saída estruturada](https://docs.ollama.com/capabilities/structured-outputs). Aceita apenas códigos de entrevista da área selecionada. A interface exibe respostas do roteiro. O servidor descarta o texto de saída do modelo e não grava as perguntas. Revisar separadamente as configurações de logs do ambiente local.
+
+## Evidência e limites
+
+Execute `node --test workspace/session.test.mjs review/ia/piloto.test.mjs`. O ensaio do servidor e a verificação manual do navegador na v79 usaram respostas simuladas. Inferência real, desempenho e fidelidade de classificação com esse modelo continuam pendentes. Para o piloto humano, registre apenas contagens agregadas por tema de respostas corretas, incorretas e sem correspondência. Separe as perguntas de avaliação dos exemplos de treino.
