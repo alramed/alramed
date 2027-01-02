@@ -139,3 +139,22 @@ test('modelo leve e cancelamento durante o carregamento',async({page})=>{
  await ask(page,'Quando começou?');
  await expect(page.locator('.conversation')).toContainText('dez dias');
 });
+test('iniciar sem esperar pela IA interrompe o carregamento e mantém o caso escolhido',async({page})=>{
+ await page.addInitScript(()=>{
+  Object.defineProperty(navigator,'gpu',{value:{requestAdapter:async()=>({})}});
+  window.Worker=class{
+   postMessage(){this.onmessage({data:{progress:.1}})}
+   terminate(){window.stopped=true}
+  };
+ });
+ await page.goto(url);
+ await page.selectOption('#clinicArea','1');
+ await page.click('#engineSettings > summary');
+ await page.click('#connectBrowser');
+ await expect(page.locator('#engineStatus')).toContainText('10%');
+ await page.click('#beginVisit');
+ expect(await page.evaluate(()=>window.stopped)).toBe(true);
+ await expect(page.locator('#visit h1')).toContainText('Bia');
+ await ask(page,'Com que frequência?');
+ await expect(page.locator('.conversation')).toContainText('Duas vezes ontem');
+});

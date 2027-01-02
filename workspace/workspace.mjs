@@ -1377,7 +1377,7 @@ function setupAcademy(){
   provider=null;
   $('modelSize').disabled=$('checkGPU').disabled=$('connectBrowser').disabled=$('connectOllama').disabled=false;
   $('disconnectAI').hidden=true;
-  $('beginVisit').disabled=false;
+  $('beginVisit').textContent='Iniciar consulta →';
   if($('stopInVisit'))$('stopInVisit').hidden=true;
   report(message);
  }
@@ -1403,11 +1403,15 @@ function setupAcademy(){
   const stop=()=>request.abort();
   engine.abort.signal.addEventListener('abort',stop,{once:true});
   const timer=setTimeout(()=>{engine.phase='timeout';stop()},ms);
+  const hint=job.type==='generate'?setTimeout(()=>{
+   if(provider===engine)report(engine.ready?'Aguardando resposta. Desative a IA para usar o roteiro agora.':'Aguardando o teste. Você pode iniciar a consulta no modo padrão agora.');
+  },12000):null;
   try{
    if(engine.worker)return await workerRequest(engine,job,request.signal);
    return await ollamaChat(job,request.signal);
   }finally{
    clearTimeout(timer);
+   clearTimeout(hint);
    engine.abort.signal.removeEventListener('abort',stop);
   }
  }
@@ -1436,7 +1440,8 @@ function setupAcademy(){
   const light=$('modelSize').value==='light';
   const e={abort:new AbortController(),name:browser?(light?'Qwen leve no navegador':'Qwen no navegador'):'Ollama · Qwen',ready:false};
   provider=e;
-  $('modelSize').disabled=$('checkGPU').disabled=$('connectBrowser').disabled=$('connectOllama').disabled=$('beginVisit').disabled=true;
+  $('modelSize').disabled=$('checkGPU').disabled=$('connectBrowser').disabled=$('connectOllama').disabled=true;
+  $('beginVisit').textContent='Iniciar sem esperar pela IA →';
   $('disconnectAI').hidden=false;
   report(browser?'Conferindo WebGPU…':'Testando o Ollama neste computador…');
   try{
@@ -1452,12 +1457,12 @@ function setupAcademy(){
    }
    e.phase='generation';
    report('Conferindo uma resposta fictícia…');
-   const probe=(browser?browserDialogue:dialogueRequest)(0,'Quando começou o cansaço?','Estou cansada.',1);
+   const probe=browser?browserDialogue(3,'Sentiu algo junto?','',4):dialogueRequest(0,'Quando começou o cansaço?','Estou cansada.',1);
    const content=await runEngine(e,{type:'generate',messages:probe.messages,schema:probe.schema},browser?300000:90000);
    if(provider!==e)return;
    if(!probe.verify(content)){e.phase='format';throw Error('Resposta incompatível')}
    e.ready=true;
-   $('beginVisit').disabled=false;
+   $('beginVisit').textContent='Iniciar consulta →';
    report(e.name+' ativo. Inicie a consulta e digite sua pergunta.');
   }catch{
    if(provider!==e)return;
@@ -1502,6 +1507,7 @@ function setupAcademy(){
  window.addEventListener('pagehide',()=>{if(encounter)quitVisit()});
  $('beginVisit').disabled=false;
  $('beginVisit').onclick=()=>{
+  if(provider&&!provider.ready)disconnect();
   encounter={step:0,last:null,repeats:0,multi:0,chat:[],seen:new Set(),exam:new Set(),notes:fields.map(()=>''),draft:''};
   history.pushState(null,'','#consulta');
   $('welcome').hidden=true;

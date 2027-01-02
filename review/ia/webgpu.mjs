@@ -2,8 +2,8 @@
 // A configuração de renderização abaixo é exclusiva do Chrome de teste.
 import {chromium,expect} from '@playwright/test';
 const browser=await chromium.launch({channel:'chrome',args:[
- '--enable-unsafe-webgpu','--use-angle=swiftshader','--enable-features=Vulkan',
- '--use-vulkan=swiftshader','--disable-gpu-watchdog'
+ '--enable-unsafe-webgpu','--use-angle=vulkan','--enable-features=Vulkan',
+ '--use-vulkan=native','--disable-vulkan-surface','--disable-gpu-watchdog'
 ]});
 try{
  const page=await browser.newPage();
@@ -18,12 +18,12 @@ try{
  await page.click('#engineSettings > summary');
  await page.click('#checkGPU');
  await expect(page.locator('#gpuResult')).toContainText('WebGPU disponível',{timeout:16000});
- console.log('Adaptador:',await page.evaluate(async()=>(await navigator.gpu.requestAdapter()).info.architecture));
+ console.log('Adaptador:',await page.evaluate(async()=>(await navigator.gpu.requestAdapter()).info.description));
  await page.selectOption('#modelSize','light');
  await page.evaluate(()=>{
   const status=document.querySelector('#engineStatus');
   new MutationObserver(()=>{
-   if(!status.textContent.includes('%'))console.log('Etapa:',status.textContent);
+   if(!status.textContent.includes('%')&&!status.textContent.includes('Aguardando'))console.log('Etapa:',status.textContent);
   }).observe(status,{childList:true});
  });
  page.on('console',msg=>{if(msg.text().startsWith('Etapa:'))console.log(msg.text())});
