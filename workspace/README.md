@@ -1,10 +1,10 @@
 # Workspace Clínico
 
-**Ficha de anamnese e Consultório Virtual · 2 de janeiro de 2027 · Beta educacional v79**
+**Ficha de anamnese e Consultório Virtual · 2 de janeiro de 2027 · Beta educacional v80**
 
 A ficha, o PDF, a cópia do texto e o simulador são exclusivos para exercícios com casos fictícios. Consulte os [limites da versão educacional](../ANVISA-V67.md).
 
-## Consultório Virtual · v79
+## Consultório Virtual · v80
 
 A entrada principal de simulador.html abre a escolha entre Clínica Médica e Cardiologia, com dois pacientes fictícios por área. Iniciar consulta abre uma entrevista sem cronômetro. A ficha guiada anterior continua em “Praticar o preenchimento da ficha” e as estações cronometradas continuam disponíveis em Meus estudos.
 
@@ -17,7 +17,7 @@ A conversa e as notas ficam em memória até sair, recarregar ou abrir uma revis
 ### IA de entrevista e preceptor
 
 - A função interviewTurn de session.mjs usa vizinhos próximos, termos e trigramas com peso por frequência inversa nos exemplos. A decisão considera a área, a similaridade mínima, a margem e exemplos de rejeição. Não é uma probabilidade de acerto. As perguntas do estudante não entram no treino do modelo.
-- O último tema sustenta esclarecimentos como “Pode explicar melhor?”. Cumprimentos e identificação não contam para a cobertura. Perguntas ambíguas podem ser reformuladas. As sugestões continuam disponíveis sem reconhecimento automático. Cada paciente tem suas próprias falas. Os achados do exame não mudam com a entrevista.
+- O último tema sustenta esclarecimentos como “Pode explicar melhor?”. Após dois temas, use “Retomar um assunto” ou mencione o tema anterior na pergunta. Quando a entrevista reconhece dois assuntos na mesma pergunta, o estudante pode escolher por qual começar. Somente o assunto selecionado conta no resumo. Cumprimentos e identificação não contam para a cobertura. Perguntas ambíguas podem ser reformuladas. As sugestões continuam disponíveis sem reconhecimento automático. Cada paciente tem suas próprias falas. Os achados do exame não mudam com a entrevista.
 - O preceptor usa regras sobre a primeira pergunta reconhecida, tentativas de abordar vários temas, repetições e objetivos omitidos. A interpretação da comunicação é aproximada. Não avalia hipóteses ou condutas. Cartões e questões reaproveitam as lacunas do resumo.
 - O [piloto de modelo de linguagem](../review/ia/README.md) é separado. Testar reconhecimento e clareza com estudantes antes de expandir.
 

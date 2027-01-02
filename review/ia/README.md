@@ -14,3 +14,7 @@ O adaptador consulta a [API local de conversa](https://docs.ollama.com/api/chat)
 ## Evidência e limites
 
 Execute `node --test workspace/session.test.mjs review/ia/piloto.test.mjs`. O ensaio do servidor e a verificação manual do navegador na v79 usaram respostas simuladas. Inferência real, desempenho e fidelidade de classificação com esse modelo continuam pendentes. Para o piloto humano, registre apenas contagens agregadas por tema de respostas corretas, incorretas e sem correspondência. Separe as perguntas de avaliação dos exemplos de treino.
+
+## Verificação com modelo instalado · v80
+
+Execute `node review/ia/avaliar.mjs` em um ambiente com o Ollama local e o modelo indicado. O ensaio usa dez perguntas fictícias, verifica a disponibilidade do modelo e encaminha somente perguntas não reconhecidas pelo classificador, como no piloto. Registra apenas contagens. O código de saída 2 indica ensaio incompleto, 1 indica divergência ou ausência de chamadas ao modelo e 0 indica que a amostra passou. Nesta rodada, o serviço local estava ausente. A amostra não substitui uma avaliação independente.

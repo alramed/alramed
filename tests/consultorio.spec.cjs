@@ -120,3 +120,38 @@ test('IA local na Cardiologia retoma o tema ao voltar, sem contato com serviço 
  await expect(page.locator('.bubble').last()).toContainText('ontem, duas vezes');
  expect(requests).toEqual([]);
 });
+test('retoma uma pergunta antiga e diferencia frequência de duração',async({page})=>{
+ await page.goto(url);
+ await page.selectOption('#clinicArea','1');
+ await page.click('#beginVisit');
+ await ask(page,'Tem histórico familiar?');
+ await ask(page,'Quanto tempo durou?');
+ await ask(page,'E foram quantas ao todo?');
+ await expect(page.locator('.bubble').last()).toContainText('duas vezes ontem');
+ await ask(page,'E cada vez durou quanto?');
+ await expect(page.locator('.bubble').last()).toContainText('um minuto de cada vez');
+ await ask(page,'Voltando ao seu pai, o que ele usa?');
+ await expect(page.locator('.bubble').last()).toContainText('marca-passo');
+ await page.getByText('Retomar um assunto',{exact:true}).click();
+ await tap(page,'Quantas vezes aconteceu');
+ await expect(page.locator('.bubble').last()).toContainText('ontem, duas vezes');
+ await tap(page,'Ir para o exame');
+ await tap(page,'Registrar meu raciocínio');
+ await tap(page,'Finalizar consulta');
+ await expect(page.locator('#visit h2')).toContainText('2 de 5');
+});
+test('escolher uma parte da pergunta composta não marca as duas',async({page})=>{
+ await page.goto(url);
+ await page.click('#beginVisit');
+ await ask(page,'Quando começou e teve alguma alergia?');
+ await expect(page.locator('.mine')).toHaveCount(0);
+ await expect(page.locator('.suggest button')).toHaveCount(3);
+ await tap(page,'Já teve reação');
+ await expect(page.locator('.bubble').last()).toContainText('manchas');
+ await ask(page,'Quando foi sua última cirurgia?');
+ await expect(page.locator('.mine')).toHaveCount(1);
+ await tap(page,'Ir para o exame');
+ await tap(page,'Registrar meu raciocínio');
+ await tap(page,'Finalizar consulta');
+ await expect(page.locator('#visit h2')).toContainText('1 de 4');
+});

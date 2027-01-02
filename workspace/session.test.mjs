@@ -353,3 +353,49 @@ test('perguntas em português, contexto e rejeição de temas ausentes',()=>{
  assert.equal(interviewTurn('O que devo prescrever? Qual o diagnóstico?',0).kind,'boundary');
  for(const q of ['Qual a cor do céu?','Você tem febre?','Tem alergia a medicamentos?','Qual a sua pressão?'])assert.equal(interviewTurn(q,1).kind,'unknown',q);
 });
+
+test('referências após mudança de assunto e perguntas sem resposta no roteiro',()=>{
+ const cases=[
+  [0,null,"Bom dia! O que está acontecendo com você?",0],
+  [0,null,"Oi, desde quando você se sente assim?",1],
+  [0,null,"Isso atrapalha nas suas atividades?",0],
+  [0,null,"Já teve algum tipo de reação a remédio?",2],
+  [0,1,"E depois, mudou alguma coisa?",1],
+  [0,2,"Você se recorda de qual era o remédio?",2],
+  [0,1,"Voltando às manchas, quando foi isso?",2],
+  [0,2,"Como ficou sua rotina com o cansaço?",0],
+  [0,2,"Você lembra como foi essa reação?",2],
+  [1,null,"Com que frequência você sente essas batidas?",3],
+  [1,3,"E cada vez durou quanto?",3],
+  [1,3,"Além disso, você percebeu outra coisa?",4],
+  [1,4,"Isso foi em qual das vezes?",4],
+  [1,5,"Sabe o motivo de ele usar esse aparelho?",5],
+  [1,6,"Quantas xícaras foram?",6],
+  [1,6,"Voltando ao seu pai, o que ele usa?",5],
+  [1,5,"Sobre o café, foi antes ou depois?",6],
+  [1,null,"Alguém da sua família passou por algo assim?",5],
+  [1,null,"Tomou algo para ficar acordada?",6],
+  [1,3,"E foram quantas ao todo?",3],
+  [0,null,"Quantos irmãos você tem?",null],
+  [1,5,"Qual é a idade do seu pai?",null],
+  [1,3,"Quanto tempo você dorme por noite?",null],
+  [0,1,"Quando foi sua última cirurgia?",null],
+  [0,2,"Que dose você tomou?",null],
+  [1,6,"Quantas vezes você vai ao banheiro?",null],
+  [0,null,"Qual a sua pressão?",null],
+  [1,4,"Qual o nome da sua mãe?",null],
+  [0,null,"Como está sua glicemia?",null],
+  [1,null,"Você bebe álcool?",null]
+  ];
+ for(const [area,last,q,target] of cases){
+  const turn=interviewTurn(q,area,last,new Set(area?[3,4,5,6]:[0,1,2]));
+  if(target===null)assert.equal(turn.kind,'unknown',q);
+  else assert.equal(turn.id,target,q);
+ }
+ for(const q of ['Sua mãe toma remédios?','Seu pai teve tontura?','Por quanto tempo você trabalha?','Quando foi a última consulta?']){
+  assert.equal(interviewTurn(q,1,3,new Set([3,5,6])).kind,'unknown',q);
+ }
+ assert.equal(interviewTurn('E quanto durou cada vez?',1,3).part,'duration');
+ assert.equal(interviewTurn('E foram quantas ao todo?',1,3).part,'count');
+ assert.equal(interviewTurn('Quantas xícaras foram?',1,3).part,undefined);
+});

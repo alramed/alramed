@@ -1337,6 +1337,13 @@ function setupAcademy(){
   ['Temperatura','36,6 °C','36,8 °C','36,5 °C','36,4 °C']
  ];
  const fields=['Hipótese diagnóstica','Diagnósticos diferenciais','Exames complementares','Conduta proposta'];
+ // Desdobramentos dos fatos já presentes nas quatro estações.
+ const followUps=[
+  {drug:'Não lembro o nome do remédio. Eu era criança.'},
+  {drug:'Não lembro de ter tido uma reação a remédios.'},
+  {count:'Foram duas vezes ontem.',duration:'Cerca de um minuto de cada vez.',occasion:'Não sei dizer em qual das vezes. Lembro das mãos tremendo.',drink:'Tomei dois cafés antes de sair.'},
+  {count:'Foram três vezes neste mês.',duration:'Só alguns segundos.',occasion:'Na segunda vez. Foi quando senti tontura.',drink:'O que lembro é de ter usado um descongestionante naquele dia.'}
+ ];
  const voices=[
   {hello:'Oi, tudo bem?',ack:'Obrigada por ouvir.',repeat:'Vou tentar explicar de novo.',
    details:{0:'O que está difícil é acompanhar as aulas.',1:'Faz dez dias que começou. Nesta semana isso ficou mais frequente.',2:'Não lembro o nome. Só lembro das manchas quando eu era criança.'}},
@@ -1451,6 +1458,12 @@ function setupAcademy(){
     if(v.last!==null)action('Pode explicar melhor?',()=>reply('Pode explicar melhor?',interviewItems.find(([i])=>i===v.last),true),false,suggest);
     add('small',left.length?'Ou escolha uma pergunta':'Entrevista completa. Siga para o exame.',suggest);
     for(const item of left)action(item[1],()=>reply(item[1],item),false,suggest);
+    const earlier=interviewItems.filter(([i])=>v.seen.has(i)&&i!==v.last);
+    if(earlier.length){
+     const recall=add('details','',suggest);
+     add('summary','Retomar um assunto',recall);
+     for(const item of earlier)action(item[1],()=>reply(item[1],item,true),false,recall);
+    }
    }
    const voice=voices[selected];
    let pending=false;
@@ -1461,7 +1474,7 @@ function setupAcademy(){
     refresh();
     list.scrollIntoView({block:'nearest'});
    }
-   function reply(q,item,follow=false){
+   function reply(q,item,follow=false,part){
     if(pending)return;
     const [id,,answer]=item;
     const repeat=v.seen.has(id);
@@ -1469,7 +1482,7 @@ function setupAcademy(){
     v.last=id;
     if(!v.firstAsked)v.firstAsked=q;
     if(repeat&&!follow)v.repeats++;
-    const detail=voice.details[id];
+    const detail=followUps[selected][part]??voice.details[id];
     const response=follow&&detail?detail:repeat?voice.repeat+' '+answer:answer;
     showTurn(q,response);
    }
@@ -1478,7 +1491,8 @@ function setupAcademy(){
     if(pending)return;
     const q=input.value.trim();
     if(!q)return;
-    let turn=interviewTurn(q,a,v.last);
+    if(status.textContent)refresh();
+    let turn=interviewTurn(q,a,v.last,v.seen);
     if(turn.kind==='identity')return showTurn(q,'Sou '+first+', tenho '+name.split(', ')[1]+'.');
     if(turn.kind==='hello')return showTurn(q,voice.hello+' '+line);
     if(turn.kind==='ack')return showTurn(q,voice.ack);
@@ -1488,7 +1502,13 @@ function setupAcademy(){
     }
     if(turn.kind==='multiple'){
      v.multi++;
-     status.textContent='Encontrei mais de um assunto. Pergunte um de cada vez.';
+     status.textContent='Encontrei mais de um assunto. Qual você quer perguntar primeiro?';
+     suggest.replaceChildren();
+     for(const id of turn.ids){
+      const item=interviewItems.find(([i])=>i===id);
+      if(item)action(item[1],()=>reply(item[1],item),false,suggest);
+     }
+     action('Ver todas as sugestões',()=>{status.textContent='';refresh()},false,suggest);
      return;
     }
     // Apenas o servidor local do piloto inclui essa opção. Nunca faz chamadas no site público.
@@ -1508,10 +1528,10 @@ function setupAcademy(){
     }
     const item=interviewItems.find(([i])=>i===turn.id);
     if(!item){
-     status.textContent='O modelo não reconheceu a pergunta. Tente outras palavras ou use uma sugestão.';
+     status.textContent='O modelo não reconheceu a pergunta. Reformule ou toque em uma sugestão.';
      return;
     }
-    reply(q,item,turn.follow);
+    reply(q,item,turn.follow,turn.part);
    };
    refresh();
    next('Ir para o exame físico →',1);

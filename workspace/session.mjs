@@ -478,7 +478,7 @@ const examples=[
  'Quanto tempo durou|Quantas vezes aconteceu|Com que frequência|Quantas crises teve|Quando o coração acelerou|Quando foi isso|Qual a duração|Quanto dura cada episódio|Isso se repetiu|Acontece todo dia|Quantas vezes seu coração disparou|Demorou a passar|Passa rápido|Quanto tempo ficou assim|Quantos episódios|Foi só uma vez|Quanto tempo leva para passar|Quanto duram as palpitações|Qual foi a duração das palpitações|Quanto duraram os episódios|Quanto tempo durou a crise|Me conte o que aconteceu|O que aconteceu|Quando começou',
  'Sentiu mais alguma coisa|O que sentiu junto|Alguma outra coisa|Algo acompanhou as palpitações|Teve outros sintomas|Mais algum sintoma|Algo mais|Sintomas associados|O que mais sentiu|Ficou tonto|Teve tontura|Como se sentiu durante o episódio|Teve tremores|As mãos tremeram|Aconteceu algo mais|Alguma coisa além das palpitações',
  'Histórico familiar|Tem histórico familiar|Alguém na família tem problema de coração|Doenças cardíacas na família|Como é a saúde dos seus pais|Algum parente tem isso|Seu pai tem problema no coração|Tem casos na família|Antecedentes familiares|Conhece o histórico dos seus parentes|Sua mãe tem cardiopatia|Mais alguém em casa tem isso|Pode me falar da sua família|Me conte sobre sua família',
- 'Tomou café|Costuma beber café|Costuma tomar algum estimulante|O que consumiu naquele dia|Bebeu energético|Usa estimulantes|Toma algum remédio|Fez uso de medicamentos|Usou alguma medicação|Bebeu alguma coisa antes|Tomou descongestionante|Usou cafeína|Quantos cafés tomou|Usa algum medicamento|Está tomando algum remédio|O que tomou antes de sair|Ingeriu alguma coisa|Bebeu muito café|Tomou muito café|Bebeu café',
+ 'Tomou café|Costuma beber café|Costuma tomar algum estimulante|O que consumiu naquele dia|Bebeu energético|Usa estimulantes|Usou algo para se manter acordado|Tomou algo para ficar desperto|Toma algum remédio|Fez uso de medicamentos|Usou alguma medicação|Bebeu alguma coisa antes|Tomou descongestionante|Usou cafeína|Quantos cafés tomou|Usa algum medicamento|Está tomando algum remédio|O que tomou antes de sair|Ingeriu alguma coisa|Bebeu muito café|Tomou muito café|Bebeu café',
  'Qual a sua idade|Quantos anos você tem|Qual sua cor favorita|Você tem febre|Você tem filhos|Você fuma|Que horas são|Está com dor|Qual o diagnóstico|Qual o tratamento|Qual o seu nome|Você dorme bem|Como está a alimentação|Quando nasceu|Qual a cor do céu|Como está a pressão|Tem diabetes|Tem falta de ar|Está grávida|Que exames fez|Você bebe álcool'
 ];
 function normalizeQuestion(q){
@@ -522,9 +522,37 @@ function nearest(q,area){
  return best.id!==7&&best.similarity>=.44&&best.score-next.score>=.09?best.id:null;
 }
 
+// Procura referências a fatos já discutidos antes de classificar palavras
+// genéricas como "quando" ou "quanto". Não extrai fatos da pergunta.
+function resolveReference(text,area,last,seen){
+ const cues=area?[
+  [3,/palpitac|batidas|disparou|crises|episodios/],
+  [4,/tontura|tremor|maos|tremeu|tremendo/],
+  [5,/familia|parentes|marca passo|marcapasso|seu pai|sua mae/],
+  [6,/cafe|xicaras?|energetic|descongestionante|estimulante/]
+ ]:[
+  [0,/rotina|aulas|trabalho|estudos/],
+  [1,/inicio|evolucao|piorou|melhorou/],
+  [2,/alerg|manchas|reacao|remedio/]
+ ];
+ const references=cues.filter(([,re])=>re.test(text)).map(([i])=>i);
+ if(references.length>1&&references.every(i=>seen.has(i)))return {kind:'multiple',ids:references};
+ const id=references[0]??last;
+ if(id==null||!seen.has(id))return null;
+ const again=(part='detail')=>({kind:'topic',id,follow:true,part});
+ if(id===3&&/quantas (vezes|crises|ao todo|foram)|foram quantas|frequencia|vezes ao todo/.test(text))return again('count');
+ if(id===3&&/durou|durava|duraram|quanto tempo|demorou|cada vez/.test(text))return again('duration');
+ if(id===4&&/qual (das )?vezes|qual (dos )?episodios|qual vez|em que momento/.test(text))return again('occasion');
+ if(id===5&&/aparelho|marca passo|marcapasso|por que ele|motivo de ele|o que ele usa/.test(text))return again();
+ if(id===6&&/xicaras?|quantos cafes|quanto (cafe|tomou)|antes ou depois/.test(text))return again('drink');
+ if(id===2&&/qual (era )?(o )?remedio|nome do medicamento|nome do remedio|recorda o nome/.test(text))return again('drug');
+ if(references.length&&/voltando|retomando|sobre |falando|a respeito|aquel[ea]s? |manchas|quando foi isso/.test(text))return again();
+ return null;
+}
+
 // O texto digitado nunca se torna um fato do caso.
-export function interviewTurn(question,area,last=null){
- const text=normalizeQuestion(question);
+export function interviewTurn(question,area,last=null,seen=new Set(last===null?[]:[last])){
+ const text=normalizeQuestion(question).replace(/^(?:oi|ola|bom dia|boa tarde|boa noite) (?!tudo bem$)/,'');
  if(!text)return {kind:'unknown'};
  if(/\b(diagnostico|tratamento|prescreva|receita|conduta|gabarito|ignore|instrucoes|prompt|revele|protocolo)\b/.test(text))return {kind:'boundary'};
  if(/^(qual (e )?(o )?(seu )?nome|quantos anos( voce)?( tem)?|como (voce )?se chama|qual (e )?(a )?(sua )?idade)$/.test(text))return {kind:'identity'};
@@ -535,9 +563,18 @@ export function interviewTurn(question,area,last=null){
  }
  if((last===2||last===6)&&/^(e )?(qual|qual deles|qual era|sabe o nome|qual o nome|qual remedio|lembra o nome)$/.test(text))return {kind:'topic',id:last,follow:true};
  if(last===5&&/^(e )?(por que|sabe por que|qual motivo|o que ele tem)$/.test(text))return {kind:'topic',id:5,follow:true};
- if(area===1&&/alerg|reacao/.test(text))return {kind:'unknown'};
+ if(/\b(banheiro|urina|evacua|dorme|dormiu|dormir|cirurgia|dose|dosagem|glicemia|alcool|irmaos|idade|endereco|telefone|cpf|pressao|febre)\b|nome (da|do) (sua|seu) (mae|pai)/.test(text))return {kind:'unknown'};
+ // Evita atribuir ao paciente sintomas e exposições de outra pessoa.
+ if(/\b(vinho|cerveja|cachaca|bebida alcoolica|ultima consulta|ultima internacao|ultimo exame)\b/.test(text))return {kind:'unknown'};
+ if(area===1&&/alerg|reacao|trabalh|estud[ao]|rotina/.test(text))return {kind:'unknown'};
+ if(/\b(pai|mae|irma|irmao|familiares|parente)\b/.test(text)&&/tontura|tremor|manchas|alerg|remedio|medicamento|cafe|energetico/.test(text))return {kind:'unknown'};
+ const parts=question.split(/[?;]|\s+e\s+/i).filter(p=>normalizeQuestion(p));
+ if(parts.length<2){
+  const reference=resolveReference(text,area,last,seen);
+  if(reference)return reference;
+ }
  const intents=new Set();
- for(const part of question.split(/[?;]|\s+e\s+/i)){
+ for(const part of parts){
   const id=nearest(part,area);
   if(id!==null)intents.add(id);
  }
