@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/ia-local.yml'
       - 'review/ia/inferencia.mjs'
+      - 'review/ia/navegador.mjs'
 permissions:
   contents: read
 jobs:
@@ -22,7 +23,17 @@ jobs:
       - name: Preparar o modelo no executor descartável
         run: |
           docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama
-          curl --retry 8 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:11434/api/version
-          docker exec ollama ollama pull qwen2.5:1.5b
+          curl --retry 8 --retry-all-errors --max-time 5 --retry-delay 2 -fsS http://127.0.0.1:11434/api/version
+          curl -fsS --retry 2 --retry-all-errors -H "Content-Type: application/json" -d '{"model":"qwen2.5:1.5b","stream":false}' http://127.0.0.1:11434/api/pull
       - name: Testar os quatro pacientes fictícios
         run: node review/ia/inferencia.mjs
+      - name: Conferir consulta no Chrome com Ollama
+        run: |
+          npm ci --no-audit --no-fund
+          python3 -m http.server 4173 --bind 127.0.0.1 >/dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node review/ia/navegador.mjs
+      - name: Diagnóstico de inicialização
+        if: failure()
+        run: docker logs --tail 20 ollama
