@@ -20,15 +20,22 @@ try{
  await expect(page.locator('#gpuResult')).toContainText('WebGPU disponível',{timeout:16000});
  console.log('Adaptador:',await page.evaluate(async()=>(await navigator.gpu.requestAdapter()).info.architecture));
  await page.selectOption('#modelSize','light');
+ await page.evaluate(()=>{
+  const status=document.querySelector('#engineStatus');
+  new MutationObserver(()=>{
+   if(!status.textContent.includes('%'))console.log('Etapa:',status.textContent);
+  }).observe(status,{childList:true});
+ });
+ page.on('console',msg=>{if(msg.text().startsWith('Etapa:'))console.log(msg.text())});
  await page.click('#connectBrowser');
  const status=page.locator('#engineStatus');
- await expect(status).toHaveText(/ativo\. Inicie|Modo padrão ativo|indisponível/,{timeout:1010000});
+ await expect(status).toHaveText(/ativo\. Inicie|Modo padrão ativo|indisponível/,{timeout:1100000});
  console.log(await status.textContent());
  await expect(status).toContainText('ativo. Inicie');
  await page.click('#beginVisit');
  await page.fill('#askPatient','Quando começou?');
  await page.click('.compose button');
- await expect(page.locator('#inVisitStatus')).toContainText('Resposta gerada',{timeout:60000});
+ await expect(page.locator('#inVisitStatus')).toContainText('Resposta gerada',{timeout:190000});
  await expect(page.locator('.bubble').last()).toContainText('dez dias');
  console.log('Paciente respondeu via WebGPU com o tempo de evolução previsto.');
 }finally{await browser.close()}

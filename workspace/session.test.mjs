@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {patientSpeech,interviewTurn,narrativeSections,splitNote,checkRecord,canUndoNote,organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
+import {browserDialogue,dialogueRequest,patientSpeech,interviewTurn,narrativeSections,splitNote,checkRecord,canUndoNote,organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
 
 test('campos únicos, seções conhecidas e caso fictício controlado',()=>{
  assert.equal(new Set(template.map(f=>f.id)).size,template.length);
@@ -428,4 +428,18 @@ test('geração local preserva cada fato e não mistura áreas, pessoas ou achad
  assert.equal(interviewTurn('Pode resumir até aqui?',0).kind,'recap');
  assert.equal(interviewTurn('Pode dizer de outro jeito?',1).kind,'rephrase');
  assert.equal(interviewTurn('Resuma o diagnóstico',1).kind,'boundary');
+});
+
+test('códigos compactos do WebGPU preservam todas as opções e recusam dados extras',()=>{
+ for(const patient of [0,1,2,3]){
+  for(const id of patient<2?[0,1,2]:[3,4,5,6]){
+   const job=browserDialogue(patient,'Pergunta fictícia','',id);
+   const original=dialogueRequest(patient,'Pergunta fictícia','',id);
+   const codes=job.schema.properties.v.enum;
+   assert.equal(codes.length,Object.values(original.schema.properties).reduce((n,f)=>n*f.enum.length,1));
+   for(const v of codes)assert.equal(job.verify(JSON.stringify({v})).id,id);
+   for(const v of [null,[],999,'999999',codes[0]+'0'])assert.equal(job.verify(JSON.stringify({v})),null);
+   assert.equal(job.verify(JSON.stringify({v:codes[0],fake:true})),null);
+  }
+ }
 });

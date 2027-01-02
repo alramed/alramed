@@ -1,4 +1,4 @@
-import {dialogueRequest,ollamaChat,patientSpeech,interviewTurn,labels,narrativeSections,splitNote,checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
+import {browserDialogue,dialogueRequest,ollamaChat,patientSpeech,interviewTurn,labels,narrativeSections,splitNote,checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
@@ -1402,7 +1402,7 @@ function setupAcademy(){
   const request=new AbortController();
   const stop=()=>request.abort();
   engine.abort.signal.addEventListener('abort',stop,{once:true});
-  const timer=setTimeout(stop,ms);
+  const timer=setTimeout(()=>{engine.phase='timeout';stop()},ms);
   try{
    if(engine.worker)return await workerRequest(engine,job,request.signal);
    return await ollamaChat(job,request.signal);
@@ -1452,10 +1452,10 @@ function setupAcademy(){
    }
    e.phase='generation';
    report('Conferindo uma resposta fictícia…');
-   const probe=dialogueRequest(0,'Quando começou o cansaço?','Estou cansada.',1);
-   const content=await runEngine(e,{type:'generate',messages:probe.messages,schema:probe.schema},90000);
+   const probe=(browser?browserDialogue:dialogueRequest)(0,'Quando começou o cansaço?','Estou cansada.',1);
+   const content=await runEngine(e,{type:'generate',messages:probe.messages,schema:probe.schema},browser?300000:90000);
    if(provider!==e)return;
-   if(!probe.verify(content))throw Error('Resposta incompatível');
+   if(!probe.verify(content)){e.phase='format';throw Error('Resposta incompatível')}
    e.ready=true;
    $('beginVisit').disabled=false;
    report(e.name+' ativo. Inicie a consulta e digite sua pergunta.');
@@ -1464,7 +1464,9 @@ function setupAcademy(){
    const errors={
     module:'Não foi possível carregar o WebLLM. Confira o acesso à internet.',
     weights:'Falha ao carregar o modelo. Confira a conexão e o espaço disponível.',
-    generation:'O modelo não concluiu o teste de resposta.'
+    generation:'O navegador interrompeu a geração da resposta.',
+    format:'O modelo respondeu fora do formato esperado.',
+    timeout:'O aparelho demorou demais para concluir o teste.'
    };
    const hint=!light&&e.phase!=='module'?' Experimente a versão leve.':'';
    disconnect(browser?(errors[e.phase]||'Falha ao iniciar a IA.')+hint+' Modo padrão ativo.':'Falha no teste do Ollama. Confira o modelo, a origem permitida e a permissão de rede local. Modo padrão ativo.');
@@ -1649,8 +1651,8 @@ function setupAcademy(){
     if(provider?.ready&&!turn.part&&!turn.follow){
      const e=provider;
      const generate=async id=>{
-      const job=dialogueRequest(selected,q,v.chat.at(-1)?.[1]||line,id);
-      const content=await runEngine(e,{type:'generate',messages:job.messages,schema:job.schema},45000);
+      const job=(e.worker?browserDialogue:dialogueRequest)(selected,q,v.chat.at(-1)?.[1]||line,id);
+      const content=await runEngine(e,{type:'generate',messages:job.messages,schema:job.schema},e.worker?180000:45000);
       return job.verify(content);
      };
      pending=input.disabled=true;

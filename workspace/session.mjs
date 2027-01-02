@@ -702,6 +702,28 @@ export function dialogueRequest(patient,question,lastReply,topic){
  }
  return {messages,schema,verify};
 }
+// Em WebGPU o modelo gera os índices das expressões, sem recopiá-las.
+// Valida o código integral e submete a frase à mesma verificação do Ollama.
+export function browserDialogue(patient,question,lastReply,topic){
+ const job=dialogueRequest(patient,question,lastReply,topic);
+ if(topic==null)return job;
+ const fields=Object.entries(job.schema.properties);
+ let codes=[''];
+ for(const [,field] of fields)codes=codes.flatMap(prefix=>field.enum.map((_,i)=>prefix+i));
+ const schema={type:'object',properties:{v:{type:'string',enum:codes}},required:['v'],additionalProperties:false};
+ const messages=[
+  {role:'system',content:'Paciente fictício. Responda em JSON v com um dígito por grupo, na ordem. Escolha pelo índice a partir de 0. '+JSON.stringify(fields.map(([,field])=>field.enum))},
+  job.messages[1]
+ ];
+ function verify(content){
+  let value;
+  try{value=JSON.parse(content)}catch{return null}
+  if(!value||Object.keys(value).length!==1||!codes.includes(value.v))return null;
+  return job.verify(JSON.stringify(Object.fromEntries(fields.map(([key,field],i)=>[key,field.enum[Number(value.v[i])]]))));
+ }
+ return {schema,messages,verify};
+}
+
 export async function ollamaChat({messages,schema},signal){
  const response=await fetch('http://127.0.0.1:11434/api/chat',{
   method:'POST',signal,cache:'no-store',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',
@@ -726,7 +748,7 @@ if(typeof DedicatedWorkerGlobalScope!=='undefined'&&globalThis instanceof Dedica
     self.postMessage({ready:true});
    }else if(data.type==='generate'){
     const result=await engine.chat.completions.create({
-     messages:data.messages,temperature:.35,max_tokens:160,
+     messages:data.messages,temperature:.35,max_tokens:32,
      response_format:{type:'json_object',schema:JSON.stringify(data.schema)}
     });
     self.postMessage({content:result.choices[0].message.content});
