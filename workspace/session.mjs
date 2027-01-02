@@ -743,7 +743,7 @@ async function cpuEngine(lib){
  env.backends.onnx.wasm.proxy=false;
  const tokenizer=await AutoTokenizer.from_pretrained(lightModel);
  const model=await AutoModelForCausalLM.from_pretrained(lightModel,{
-  device:'wasm',dtype:'q8',progress_callback:info=>{
+  device:'wasm',dtype:'q8',session_options:{enableCpuMemArena:false,enableMemPattern:false},progress_callback:info=>{
    if(info.status==='progress'&&info.file?.endsWith('.onnx'))self.postMessage({progress:info.progress/100});
   }
  });
@@ -756,7 +756,9 @@ async function cpuEngine(lib){
   const topic=!!schema.properties.tema;
   const allowed=topic?schema.properties.tema.enum.map(n=>n===-1?'9':String(n)):schema.properties.v.enum;
   const system=messages[0].content.replace('em JSON v','apenas').replace('Use português e JSON.','Responda apenas com um dígito.').replaceAll('-1','9');
-  const text=tokenizer.apply_chat_template([{role:'system',content:system},messages[1]],{tokenize:false,add_generation_prompt:true});
+  // Formato ChatML do Qwen. Evita compilar o modelo de texto em cada turno.
+  const escape=value=>value.replaceAll('<|','< |');
+  const text='<|im_start|>system\n'+system+'<|im_end|>\n<|im_start|>user\n'+escape(messages[1].content)+'<|im_end|>\n<|im_start|>assistant\n';
   const inputs=tokenizer(text,{add_special_tokens:false});
   const offset=inputs.input_ids.dims[1];
   const mask=(ids,logits)=>{

@@ -192,3 +192,28 @@ test('modo leve em tela pequena não exige GPU nem inicia antes do toque',async(
  await page.click('#stopInVisit');
  await expect(page.locator('#inVisitStatus')).toContainText('Modo padrão');
 });
+test('travamento após ativação devolve a pergunta ao roteiro',async({page})=>{
+ await page.clock.install();
+ await page.addInitScript(()=>{
+  window.Worker=class{
+   postMessage(data){
+    if(data.type==='load')return this.onmessage({data:{ready:true}});
+    if(this.started)return;
+    this.started=true;
+    this.onmessage({data:{content:JSON.stringify({v:data.schema.properties.v.enum[0]})}});
+   }
+   terminate(){window.terminated=true}
+  };
+ });
+ await page.goto(url);
+ await page.click('#engineSettings > summary');
+ await page.click('#connectLight');
+ await expect(page.locator('#beginVisit')).toContainText('com IA');
+ await page.click('#beginVisit');
+ await ask(page,'Quando começou?');
+ await page.clock.fastForward(31000);
+ await expect(page.locator('#inVisitStatus')).toContainText('modo padrão');
+ await expect(page.locator('.bubble').last()).toContainText('dez dias');
+ await expect(page.locator('#askPatient')).toBeEnabled();
+ expect(await page.evaluate(()=>window.terminated)).toBe(true);
+});

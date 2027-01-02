@@ -1,5 +1,5 @@
 // Ensaio isolado com dados fictícios em executor sem GPU física.
-// Usa o modelo real no processador. A instrumentação só exibe falhas no ensaio sintético.
+// Usa o modelo real no processador sem interceptar arquivos da aplicação.
 import {chromium,webkit,devices,expect} from '@playwright/test';
 const mobile=process.env.BROWSER==='webkit';
 const browser=mobile?await webkit.launch():await chromium.launch({channel:'chrome'});
@@ -14,11 +14,6 @@ try{
  });
  await page.goto('http://127.0.0.1:4173/workspace/simulador.html');
  await page.click('#engineSettings > summary');
- await page.route('**/workspace/session.mjs',async route=>{
-  const response=await route.fetch();
-  const body=(await response.text()).replace('catch(error){self.postMessage','catch(error){console.error(String(error));self.postMessage');
-  await route.fulfill({response,body});
- });
  await expect(page.locator('#lightCost')).toContainText('520 MB');
  await page.evaluate(()=>{
   const status=document.querySelector('#engineStatus');
@@ -28,8 +23,10 @@ try{
  });
  page.on('console',msg=>{if(msg.text().startsWith('Etapa:'))console.log(msg.text())});
  await page.click('#connectLight');
+ const ready=page.locator('#engineStatus');
+ await expect(ready).toHaveText(/Conferindo uma resposta|ativo\. Inicie|Modo padrão ativo|indisponível|Aguardando o teste/,{timeout:360000});
  const status=page.locator('#engineStatus');
- await expect(status).toHaveText(/ativo\. Inicie|Modo padrão ativo|indisponível/,{timeout:1100000});
+ await expect(status).toHaveText(/ativo\. Inicie|Modo padrão ativo|indisponível/,{timeout:90000});
  console.log(await status.textContent());
  await expect(status).toContainText('ativo. Inicie');
  await page.click('#beginVisit');

@@ -1,10 +1,10 @@
 # Workspace Clínico
 
-**Ficha de anamnese e Consultório Virtual · 2 de janeiro de 2027 · Beta educacional v87**
+**Ficha de anamnese e Consultório Virtual · 2 de janeiro de 2027 · Beta educacional v88**
 
 A ficha, o PDF, a cópia do texto e o simulador são exclusivos para exercícios com casos fictícios. Consulte os [limites da versão educacional](../ANVISA-V67.md).
 
-## Consultório Virtual · v87
+## Consultório Virtual · v88
 
 A entrada principal de simulador.html abre a escolha entre Clínica Médica e Cardiologia, com dois pacientes fictícios por área. Iniciar consulta abre uma entrevista sem cronômetro. A ficha guiada anterior continua em “Praticar o preenchimento da ficha” e as estações cronometradas continuam disponíveis em Meus estudos.
 
@@ -14,12 +14,12 @@ A entrada principal de simulador.html abre a escolha entre Clínica Médica e Ca
 
 A conversa e as notas ficam em memória até sair, recarregar ou abrir uma revisão. A conclusão usa os mesmos contadores e preferências de estudos da v77. Ver tests/consultorio.spec.cjs. Avaliar com estudantes se entendem o primeiro passo sem instrução e se distinguem cobertura de acurácia clínica.
 
-### IA generativa opcional · v87
+### IA generativa opcional · v88
 
 Abra “IA generativa opcional” antes de iniciar a consulta. Toque em “Ativar IA leve” para usar o processador. As alternativas WebGPU e Ollama ficam em “Outras opções”. Nada é baixado ou conectado automaticamente. O modo padrão continua funcionando. A opção é temporária. A ativação testa uma geração fictícia e valida o formato antes de habilitar o indicador de conexão.
 
 - **Verificar WebGPU sem baixar** consulta o adaptador WebGPU local. Não transfere o modelo nem confirma se há memória suficiente para inferência. A verificação se repete ao carregar. O botão de cancelar continua disponível enquanto a seção está recolhida. Iniciar sem esperar interrompe o carregamento e abre o mesmo paciente pelo modo padrão.
-- **Geração no navegador** usa Qwen2.5-1.5B-Instruct-q4f32_1-MLC via WebLLM 0.2.89 com WebGPU ou Qwen2.5-0.5B-Instruct quantizado via Transformers.js 3.8.1 e WebAssembly, sem exigir GPU. Ambos usam um worker dedicado e precisam de espaço para download e memória. O código vem do jsDelivr e os arquivos do modelo usam a configuração do WebLLM. O encerramento libera o worker. O cache do navegador pode persistir.
+- **Geração no navegador** usa Qwen2.5-1.5B-Instruct-q4f32_1-MLC via WebLLM 0.2.89 com WebGPU ou Qwen2.5-0.5B-Instruct quantizado via Transformers.js 3.8.1 e WebAssembly, sem exigir GPU. Ambos usam um worker dedicado e precisam de espaço para download e memória. O código vem do jsDelivr e os arquivos do modelo usam a configuração do WebLLM. O encerramento libera o worker. O modelo leve tem 60 segundos para o teste de geração após carregar e 30 segundos por chamada durante a entrevista. A pergunta é reaproveitada no roteiro se a geração falhar. O cache do navegador pode persistir.
 - **Conectar ao Ollama** usa exclusivamente http://127.0.0.1:11434/api/chat com qwen2.5:1.5b. Instale o modelo com `ollama pull qwen2.5:1.5b` e configure OLLAMA_ORIGINS para a origem exata mostrada na tela. Não exponha a porta na rede. O navegador pode exigir permissão para acesso local. A conexão precisa ser com o mesmo aparelho.
 - **Entrevista** usa geração estruturada para as perguntas digitadas. O modelo pode identificar um tema desconhecido e gerar a fala com as expressões do caso. A verificação local rejeita campos extras e qualquer trecho fora do conjunto permitido. Em WebGPU, o modelo devolve um índice por grupo de expressões para reduzir a saída. A validação é a mesma do Ollama. As sugestões, retomadas, resumos e avisos ainda usam o roteiro. A conversa completa, as anotações e a conta não entram no pedido. A geração não corrige diagnósticos ou condutas.
 - **Verificação** em tests/generative.spec.cjs com provedores simulados. Para testar a inferência real no Ollama, execute `node review/ia/inferencia.mjs` com Node 24 e o serviço disponível. O ensaio review/ia/wasm.mjs usa o modelo leve no processador em Chrome e WebKit com perfil móvel. Esse perfil não reproduz a memória ou o desempenho de um iPhone físico. O ensaio manual review/ia/webgpu.mjs usa WebGPU por software com o modelo maior em um Chrome de teste. Não use os parâmetros de teste no navegador pessoal. Avaliar separadamente o desempenho em aparelhos físicos.
