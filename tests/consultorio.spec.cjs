@@ -155,3 +155,26 @@ test('escolher uma parte da pergunta composta não marca as duas',async({page})=
  await tap(page,'Finalizar consulta');
  await expect(page.locator('#visit h2')).toContainText('1 de 4');
 });
+test('reformula e resume somente a entrevista realizada, sem computar novos objetivos',async({page})=>{
+ await page.goto(url);
+ await page.click('#beginVisit');
+ await ask(page,'Pode resumir até aqui?');
+ await expect(page.locator('.bubble').last()).toContainText('O sono mudou');
+ await ask(page,'Quando começou?');
+ await tap(page,'Pode dizer de outro jeito?');
+ const response=page.locator('.bubble').last();
+ await expect(response).toContainText('dez dias');
+ await expect(response).not.toContainText('manchas');
+ await ask(page,'O que mais incomoda?');
+ await tap(page,'Pode resumir até aqui?');
+ await expect(response).toContainText('aulas');
+ await expect(response).toContainText('dez dias');
+ await expect(response).not.toContainText('remédio');
+ await ask(page,'Diga com outras palavras');
+ await expect(response).toContainText('aulas');
+ await expect(response).not.toContainText('dez dias');
+ await tap(page,'Ir para o exame');
+ await tap(page,'Registrar meu raciocínio');
+ await tap(page,'Finalizar consulta');
+ await expect(page.locator('#visit h2')).toContainText('2 de 4');
+});

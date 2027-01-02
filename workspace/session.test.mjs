@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {interviewTurn,narrativeSections,splitNote,checkRecord,canUndoNote,organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
+import {patientSpeech,interviewTurn,narrativeSections,splitNote,checkRecord,canUndoNote,organizeNotes,noteConflict,startSession,template,sections,practice,reviewTopics,validReviews,incomplete,guidance} from './session.mjs';
 
 test('campos únicos, seções conhecidas e caso fictício controlado',()=>{
  assert.equal(new Set(template.map(f=>f.id)).size,template.length);
@@ -398,4 +398,34 @@ test('referências após mudança de assunto e perguntas sem resposta no roteiro
  assert.equal(interviewTurn('E quanto durou cada vez?',1,3).part,'duration');
  assert.equal(interviewTurn('E foram quantas ao todo?',1,3).part,'count');
  assert.equal(interviewTurn('Quantas xícaras foram?',1,3).part,undefined);
+});
+
+test('geração local preserva cada fato e não mistura áreas, pessoas ou achados de exame',()=>{
+ const checks=[
+  [[/aulas/,/cansaço|cansada/],[/dez dias/,/semana/i,/frequente|mais vezes/],[/infância|criança/,/manchas/,/Não (lembro|sei)/,/remédio/]],
+  [[/professor/,/rouquidão|voz/],[/seis dias/,/fim do dia|final do dia/,/Hoje/],[/Não (me lembro|consigo lembrar)/,/reação/]],
+  [[],[],[],[/ontem/i,/duas vezes|dois momentos/,/um minuto/],[/mãos/,/trem/],[/pai/,/marca-passo/,/Não sei/],[/dois cafés/,/antes de sair/i]],
+  [[],[],[],[/mês/,/três vezes/,/segundos/],[/segunda vez/,/tonto|tontura/],[/não conheço/i,/biológic/],[/descongestionante/,/Não (lembro|sei)/]]
+ ];
+ for(const [patient,rows] of checks.entries()){
+  assert.equal(patientSpeech(patient,[]),'');
+  assert.equal(patientSpeech(patient,[7,8,99]),'');
+  for(const [id,patterns] of rows.entries()){
+   if(!patterns.length){assert.equal(patientSpeech(patient,[id]),'');continue}
+   const variants=new Set();
+   for(let seed=1;seed<=128;seed++){
+    let state=seed*19771;
+    const rng=()=>((state=state*16807%2147483647)/2147483647);
+    const text=patientSpeech(patient,[id,id],'',rng);
+    for(const pattern of patterns)assert.match(text,pattern);
+    assert.doesNotMatch(text,/undefined|\d|diagnóstico|tratamento|normal/i);
+    assert.notEqual(patientSpeech(patient,[id],text,rng),text);
+    variants.add(text);
+   }
+   assert.ok(variants.size>=2);
+  }
+ }
+ assert.equal(interviewTurn('Pode resumir até aqui?',0).kind,'recap');
+ assert.equal(interviewTurn('Pode dizer de outro jeito?',1).kind,'rephrase');
+ assert.equal(interviewTurn('Resuma o diagnóstico',1).kind,'boundary');
 });

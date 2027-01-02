@@ -1,4 +1,4 @@
-import {interviewTurn,labels,narrativeSections,splitNote,checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
+import {patientSpeech,interviewTurn,labels,narrativeSections,splitNote,checkRecord,canUndoNote,transcriptionMismatch,organizeNotes,noteConflict,incomplete,guidance,reviewTopics,validReviews,practice,startSession,sections,statesFor,measurementError} from './session.mjs';
 
 const $=id=>document.getElementById(id);
 const groups=Object.keys(sections);
@@ -1345,13 +1345,13 @@ function setupAcademy(){
   {count:'Foram três vezes neste mês.',duration:'Só alguns segundos.',occasion:'Na segunda vez. Foi quando senti tontura.',drink:'O que lembro é de ter usado um descongestionante naquele dia.'}
  ];
  const voices=[
-  {hello:'Oi, tudo bem?',ack:'Obrigada por ouvir.',repeat:'Vou tentar explicar de novo.',
+  {hello:'Oi, tudo bem?',ack:'Obrigada por ouvir.',
    details:{0:'O que está difícil é acompanhar as aulas.',1:'Faz dez dias que começou. Nesta semana isso ficou mais frequente.',2:'Não lembro o nome. Só lembro das manchas quando eu era criança.'}},
-  {hello:'Bom dia!',ack:'Obrigado.',repeat:'Resumindo…',
+  {hello:'Bom dia!',ack:'Obrigado.',
    details:{0:'Sou professor. A rouquidão atrapalha quando dou aula.',1:'Antes era no fim do dia. Hoje já acordei rouco.',2:'Não me vem à cabeça nenhuma reação.'}},
-  {hello:'Oi!',ack:'Obrigada pela atenção.',repeat:'Deixa eu pensar…',
+  {hello:'Oi!',ack:'Obrigada pela atenção.',
    details:{3:'Foi ontem, duas vezes. Acho que durou um minuto de cada vez.',4:'Notei minhas mãos tremendo.',5:'Não sei por que meu pai usa marca-passo.',6:'Foram dois cafés, antes de sair.'}},
-  {hello:'Olá.',ack:'Certo, obrigado.',repeat:'Do que eu lembro…',
+  {hello:'Olá.',ack:'Certo, obrigado.',
    details:{3:'Três vezes neste mês. Durou só alguns segundos.',4:'Na segunda vez eu fiquei tonto.',5:'Não conheço meus parentes biológicos.',6:'Era um descongestionante. Não lembro o nome.'}}
  ];
  function preview(){
@@ -1458,6 +1458,7 @@ function setupAcademy(){
     if(v.last!==null)action('Pode explicar melhor?',()=>reply('Pode explicar melhor?',interviewItems.find(([i])=>i===v.last),true),false,suggest);
     add('small',left.length?'Ou escolha uma pergunta':'Entrevista completa. Siga para o exame.',suggest);
     for(const item of left)action(item[1],()=>reply(item[1],item),false,suggest);
+    if(v.seen.size)action(v.seen.size===1?'Pode dizer de outro jeito?':'Pode resumir até aqui?',()=>narrate(v.seen.size===1),false,suggest);
     const earlier=interviewItems.filter(([i])=>v.seen.has(i)&&i!==v.last);
     if(earlier.length){
      const recall=add('details','',suggest);
@@ -1474,6 +1475,12 @@ function setupAcademy(){
     refresh();
     list.scrollIntoView({block:'nearest'});
    }
+   function narrate(one,q=one?'Pode dizer de outro jeito?':'Pode resumir até aqui?'){
+    if(pending)return;
+    const ids=interviewItems.map(([id])=>id).filter(id=>v.seen.has(id)&&(!one||id===v.last));
+    const response=patientSpeech(selected,ids,v.chat.at(-1)?.[1]);
+    showTurn(q,response||line);
+   }
    function reply(q,item,follow=false,part){
     if(pending)return;
     const [id,,answer]=item;
@@ -1481,9 +1488,12 @@ function setupAcademy(){
     v.seen.add(id);
     v.last=id;
     if(!v.firstAsked)v.firstAsked=q;
-    if(repeat&&!follow)v.repeats++;
+    if(repeat&&!follow){
+     v.repeats++;
+     return narrate(true,q);
+    }
     const detail=followUps[selected][part]??voice.details[id];
-    const response=follow&&detail?detail:repeat?voice.repeat+' '+answer:answer;
+    const response=follow&&detail?detail:answer;
     showTurn(q,response);
    }
    form.onsubmit=async e=>{
@@ -1493,6 +1503,7 @@ function setupAcademy(){
     if(!q)return;
     if(status.textContent)refresh();
     let turn=interviewTurn(q,a,v.last,v.seen);
+    if(turn.kind==='recap'||turn.kind==='rephrase')return narrate(turn.kind==='rephrase',q);
     if(turn.kind==='identity')return showTurn(q,'Sou '+first+', tenho '+name.split(', ')[1]+'.');
     if(turn.kind==='hello')return showTurn(q,voice.hello+' '+line);
     if(turn.kind==='ack')return showTurn(q,voice.ack);
@@ -1535,7 +1546,7 @@ function setupAcademy(){
    };
    refresh();
    next('Ir para o exame físico →',1);
-   add('p','IA local · Caso fictício. O modelo pode confundir perguntas. A conversa é descartada ao sair.',visit);
+   add('p','IA local · Caso fictício. As reformulações usam os fatos do roteiro. O modelo pode confundir perguntas. A conversa é descartada ao sair.',visit);
   }else if(step===1){
    historyPanel();
    add('p','Toque em cada exame que quiser realizar em '+first+'.',panel);

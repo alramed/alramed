@@ -1,10 +1,10 @@
 # Workspace Clínico
 
-**Ficha de anamnese e Consultório Virtual · 2 de janeiro de 2027 · Beta educacional v80**
+**Ficha de anamnese e Consultório Virtual · 2 de janeiro de 2027 · Beta educacional v81**
 
 A ficha, o PDF, a cópia do texto e o simulador são exclusivos para exercícios com casos fictícios. Consulte os [limites da versão educacional](../ANVISA-V67.md).
 
-## Consultório Virtual · v80
+## Consultório Virtual · v81
 
 A entrada principal de simulador.html abre a escolha entre Clínica Médica e Cardiologia, com dois pacientes fictícios por área. Iniciar consulta abre uma entrevista sem cronômetro. A ficha guiada anterior continua em “Praticar o preenchimento da ficha” e as estações cronometradas continuam disponíveis em Meus estudos.
 
@@ -13,6 +13,12 @@ A entrada principal de simulador.html abre a escolha entre Clínica Médica e Ca
 3. Registre, se desejar, hipótese, diferenciais, exames e conduta para discussão com o docente. Voltar permite editar. Finalizar mostra a cobertura do roteiro e permite revisar lacunas com cartões ou questões. Não há correção do raciocínio ou atribuição de nota clínica.
 
 A conversa e as notas ficam em memória até sair, recarregar ou abrir uma revisão. A conclusão usa os mesmos contadores e preferências de estudos da v77. Ver tests/consultorio.spec.cjs. Avaliar com estudantes se entendem o primeiro passo sem instrução e se distinguem cobertura de acurácia clínica.
+
+### Reformulação e resumo · v81
+
+Após uma pergunta reconhecida, use “Pode dizer de outro jeito?”. A partir do segundo assunto, “Pode resumir até aqui?” reúne os temas explorados. Ambos os pedidos também podem ser digitados. O pedido de reformulação retoma o último tema da entrevista. Repetir uma pergunta reconhecida varia a resposta. Revisitar um assunto não acrescenta um objetivo ao resumo.
+
+O modelo de bigramas em session.mjs estima transições entre palavras a partir de frases autorais de cada paciente. A geração é restrita às combinações de trechos do respectivo fato. A função recebe os códigos dos temas já explorados e a fala anterior do paciente, sem usar o texto do estudante como fonte de fatos. Ao alterar o vocabulário, confira cada combinação quanto a duração, ordem temporal, negações e incerteza. O recurso não oferece conversa livre com um modelo de grande porte. Os testes sintéticos não substituem a revisão independente.
 
 ### IA de entrevista e preceptor
 

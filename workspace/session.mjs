@@ -555,6 +555,8 @@ export function interviewTurn(question,area,last=null,seen=new Set(last===null?[
  const text=normalizeQuestion(question).replace(/^(?:oi|ola|bom dia|boa tarde|boa noite) (?!tudo bem$)/,'');
  if(!text)return {kind:'unknown'};
  if(/\b(diagnostico|tratamento|prescreva|receita|conduta|gabarito|ignore|instrucoes|prompt|revele|protocolo)\b/.test(text))return {kind:'boundary'};
+ if(/^(?:pode |voce pode |consegue |me |poderia )*(?:resumir|resuma|recapitule|recapitular|fazer um resumo|contar de novo|reconte)(?: (?:a historia|o que me contou|ate aqui|tudo|o que falamos|o que conversamos|para mim|pra mim))*$/.test(text))return {kind:'recap'};
+ if(/^(?:pode |voce pode |me |poderia )*(?:diga|dizer|falar|explicar|contar|repita|repetir) (?:isso )?(?:de outra forma|de outro jeito|com outras palavras)$/.test(text))return {kind:'rephrase'};
  if(/^(qual (e )?(o )?(seu )?nome|quantos anos( voce)?( tem)?|como (voce )?se chama|qual (e )?(a )?(sua )?idade)$/.test(text))return {kind:'identity'};
  if(/^(oi|ola|bom dia|boa tarde|boa noite|tudo bem)$/.test(text))return {kind:'hello'};
  if(/^(entendi|obrigad[oa]|compreendo|imagino|sinto muito|deve ser dificil)$/.test(text))return {kind:'ack'};
@@ -581,4 +583,83 @@ export function interviewTurn(question,area,last=null,seen=new Set(last===null?[
  if(intents.size>1)return {kind:'multiple',ids:[...intents]};
  const id=nearest(text,area);
  return id===null?{kind:'unknown'}:{kind:'topic',id};
+}
+
+// Modelo de linguagem de bigramas com decodificação restrita. Cada linha é
+// um fato e cada coluna uma escolha de expressão. Todas as combinações de
+// uma linha devem conservar o mesmo sentido, inclusive negação e incerteza.
+const speech=[
+ {
+  0:['Tenho dificuldade para|Está difícil|Não estou conseguindo','acompanhar as aulas|seguir as aulas','por causa do cansaço.|porque estou cansada.'],
+  1:['O cansaço começou|Comecei a sentir isso','há dez dias.|faz dez dias.','Nesta semana|Esta semana','isso ficou mais frequente.|aconteceu mais vezes.'],
+  2:['Quando eu era criança,|Na infância,','tive manchas.|apareceram manchas.','Não lembro|Não sei','o nome do remédio.|que remédio era.']
+ },
+ {
+  0:['Sou professor.|Trabalho como professor.','A rouquidão|Essa mudança na voz','está dificultando meu trabalho.|me atrapalha na hora de dar aula.'],
+  1:['Há seis dias|Faz seis dias que','comecei a ficar rouco|notei a rouquidão','no fim do dia.|no final do dia.','Hoje já acordei rouco.|Hoje acordei assim.'],
+  2:['Não me lembro de|Não consigo lembrar de','ter tido uma reação|ter apresentado alguma reação','a remédios.|a medicamentos.']
+ },
+ {
+  3:['Ontem meu coração disparou|Senti meu coração acelerar ontem','duas vezes.|em dois momentos.','Cada vez durou|Cada episódio durou','cerca de um minuto.|mais ou menos um minuto.'],
+  4:['Junto com as palpitações,|Quando meu coração acelerou,','senti minhas mãos tremerem.|notei que minhas mãos tremiam.'],
+  5:['Meu pai usa|Meu pai tem','um marca-passo.','Não sei o motivo.|Não sei por que ele usa.'],
+  6:['Antes de sair,|Naquele dia, antes de sair,','tomei|bebi','dois cafés.']
+ },
+ {
+  3:['Neste mês|Este mês','senti essas batidas|isso aconteceu','três vezes.','Durou alguns segundos.|Foram só alguns segundos.'],
+  4:['Na segunda vez,|Quando aconteceu pela segunda vez,','fiquei tonto.|senti tontura.'],
+  5:['Não conheço|Eu não conheço','meus parentes biológicos.|a minha família biológica.'],
+  6:['Naquele dia,|No dia em que isso aconteceu,','usei um descongestionante.|eu usei um descongestionante.','Não lembro qual era.|Não sei o nome.']
+ }
+];
+function prepareSpeech(facts){
+ const counts=new Map();
+ const lines=new Map();
+ for(const [key,columns] of Object.entries(facts)){
+  const slots=columns.map(column=>column.split('|'));
+  lines.set(Number(key),slots);
+  // Aprender as transições a partir das leituras paralelas de cada fato.
+  for(let n=0;n<Math.max(...slots.map(slot=>slot.length));n++){
+   let prev='^';
+   for(const word of slots.flatMap(slot=>slot[n%slot.length].split(' '))){
+    const pair=prev+' '+word;
+    counts.set(pair,(counts.get(pair)||0)+1);
+    prev=word;
+   }
+  }
+ }
+ return {counts,lines};
+}
+const models=speech.map(prepareSpeech);
+export function patientSpeech(patient,topics,previous='',random=Math.random){
+ const model=models[patient];
+ if(!model)return '';
+ const sentences=[];
+ for(const id of new Set(topics)){
+  const slots=model.lines.get(id);
+  if(!slots)continue;
+  let prev='^';
+  const result=[];
+  for(const slot of slots){
+   // Só as palavras permitidas na posição atual participam da amostragem.
+   let candidates=slot.map(fragment=>fragment.split(' '));
+   while(candidates.length){
+    const choices=[...new Set(candidates.map(words=>words[0]))];
+    const weights=choices.map(word=>(1+(model.counts.get(prev+' '+word)||0))*(previous.includes(word) ? .35 : 1));
+    let draw=random()*weights.reduce((sum,w)=>sum+w,0);
+    const word=choices.find((_,i)=>(draw-=weights[i])<0)??choices.at(-1);
+    result.push(word);
+    prev=word;
+    candidates=candidates.filter(words=>words[0]===word&&words.length>1).map(words=>words.slice(1));
+   }
+  }
+  let sentence=result.join(' ');
+  if(previous.includes(sentence)){
+   const alt=slots.find(slot=>slot.length>1);
+   const old=alt?.find(option=>sentence.startsWith(option+' '));
+   if(old)sentence=alt.find(option=>option!==old)+sentence.slice(old.length);
+  }
+  sentences.push(sentence);
+ }
+ return sentences.join(' ');
 }
